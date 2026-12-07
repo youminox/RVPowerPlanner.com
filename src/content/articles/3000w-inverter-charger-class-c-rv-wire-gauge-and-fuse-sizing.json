@@ -1,0 +1,91 @@
+{
+  "id": 848,
+  "type": "informational",
+  "cluster": "inverters-chargers",
+  "slug": "3000w-inverter-charger-class-c-rv-wire-gauge-and-fuse-sizing",
+  "title": "3000w Inverter Charger in a Class C Rv: AWG Cable & Fuse Sizing",
+  "metaDescription": "Calculate exact AWG cable gauge, voltage drop, and Class T fuse sizing for a 3000W inverter-charger in a Class C RV across 12V and 24V battery banks.",
+  "primaryKeyword": "3000w inverter charger class c rv wire gauge and fuse sizing",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1217,
+  "directAnswer": "For a 12V 3,000W inverter-charger in a Class C RV, size DC cables for 284A–325A continuous draw using 4/0 AWG marine copper (up to 10 feet one-way) and a 400A Class T fuse within 7 inches of the battery positive. A 24V bank halves current to 142A–162A, needing 1/0 or 2/0 AWG cable and a 200A Class T fuse.",
+  "sections": [
+    {
+      "heading": "Calculating Real DC Amperage at 12V Low-Voltage Cutoff",
+      "paragraphs": [
+        "Sizing DC cabling for a 3,000W inverter-charger starts with actual battery-side wattage, not the AC nameplate rating. Most pure sine wave inverter-chargers operate at 88% to 90% conversion efficiency under heavy load. Dividing 3,000W AC by 0.88 efficiency yields 3,409W of continuous DC demand. At a resting 12.8V LiFePO4 voltage, that equals 266.3A—but batteries sag under load, and you must size conductors for worst-case low-voltage operation.",
+        "When your Class C house bank drops to 12.0V under a rooftop air conditioner load, current climbs to 284.1A (3,409W ÷ 12.0V). At a typical 10.5V inverter low-voltage cutoff, DC draw peaks at 324.7A before shutdown, and compressor startup surges up to 6,000W can pull over 500A for a second. By comparison, stepping up to a 24V LiFePO4 bank cuts continuous current to 142.0A at 24.0V and 162.3A at 21.0V cutoff."
+      ]
+    },
+    {
+      "heading": "4/0 AWG vs. 2/0 AWG: Voltage Drop Across Class C Cable Runs",
+      "paragraphs": [
+        "In a 24-to-31-foot Class C RV, house batteries often sit in the entry stepwell while the inverter-charger mounts in a rear basement bay or under the dinette, creating one-way cable runs of 3 to 10 feet (6 to 20 feet round-trip). To keep DC voltage drop below the ABYC 3% threshold (0.36V on a 12V system), use the formula V_drop = Amps × Round-Trip Feet × Resistance per Foot. Marine-grade 4/0 AWG copper has a resistance of 0.000049 ohms per foot, whereas 2/0 AWG sits at 0.000078 ohms per foot.",
+        "At 284A over a 5-foot one-way run (10 feet round-trip), 4/0 AWG drops just 0.139V (1.16%), while at 10 feet one-way (20 feet round-trip) it drops 0.278V (2.32%)—safely under 3%. Running 2/0 AWG over that same 10-foot one-way distance produces a 0.443V drop (3.69%), wasting 126W as cable heat and risking premature low-voltage alarms when your 13,500 BTU A/C compressor cycles on. Beyond 10 feet one-way at 12V, run dual parallel 2/0 AWG cables per polarity or relocate the inverter closer to the battery bank."
+      ]
+    },
+    {
+      "heading": "Class T Fuse Sizing, Busbars, and AC Transfer Wiring",
+      "paragraphs": [
+        "Overcurrent protection must guard the 4/0 AWG cable against dead shorts from high-discharge lithium cells, which can deliver over 3,000A instantaneously during a fault. Multiplying the 324.7A worst-case draw by the 125% continuous-load safety factor equals 405.9A, making a 400A Class T fuse the industry standard for 12V 3,000W units (or 350A if your inverter manual specifies it). Never substitute ANL or standard MIDI fuses on large LiFePO4 banks—Class T fuses carry a 20,000A interrupting rating that prevents arc-welding across a blown link.",
+        "Install the Class T fuse holder within 7 inches of the battery bank's positive terminal or main copper busbar, and ensure every busbar and disconnect switch in the inverter path is rated for at least 400A to 500A continuous. Note that the built-in 100A–120A DC charger inside a 3,000W inverter-charger pushes roughly 1,728W at 14.4V—well below your 284A–325A discharge rating—so the same 4/0 AWG cables handle charging effortlessly. On the 120V AC input and output side, use 10 AWG copper marine triplex or THHN in conduit protected by a 30A AC breaker."
+      ],
+      "list": {
+        "items": [
+          "DC Positive & Negative (12V, <=10 ft one-way): 4/0 AWG 105°C marine-grade tinned copper with hydraulic-crimped 3/8-inch lugs.",
+          "Main Inverter Overcurrent Protection: 400A Class T fuse (12V) or 200A Class T fuse (24V) mounted within 7 inches of the battery positive.",
+          "Battery Bank Minimum Capacity: At least 300Ah–400Ah of 12V LiFePO4 (300A+ combined BMS discharge rating) to sustain 284A without BMS trips.",
+          "Chassis Ground & AC Wiring: 2/0 AWG or 4/0 AWG chassis ground bond; 10 AWG 3-conductor copper for 30A 120V AC shore/subpanel circuits."
+        ]
+      }
+    },
+    {
+      "heading": "Thermal Derating, Lugs, and Safe Class C Installation",
+      "paragraphs": [
+        "Even properly sized 4/0 AWG cable can overheat inside a cramped Class C under-step battery box or unventilated dinette bench if terminations are sloppy. Always specify 105°C-rated SAE J1127 or UL 1426 boat cable rather than 75°C welding cable with thin jackets, and seal every lug with adhesive-lined heat shrink to block road salt and moisture corrosion. Torque all busbar, fuse-holder, and inverter studs to manufacturer specs—typically 12 to 15 ft-lbs on M8 or 3/8-inch posts—because a single loose lug at 300A can generate enough localized resistance to melt plastic covers.",
+        "If your Class C RV regularly sees summer ambient temperatures above 104°F (40°C) inside exterior compartments, apply a 0.88 thermal derating factor to cable ampacity and mount the inverter-charger vertically with at least 4 inches of airflow clearance. Before finalizing your layout, compare portable supplemental charging options in our guide to the best portable LiFePO4 battery chargers for RVs so your 3,000W bank never sits depleted between generator or shore-power runs."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "3,000W Inverter-Charger Wire Gauge, Voltage Drop & Fuse Sizing (88% Efficiency)",
+    "headers": ["System & Run Length (1-Way)", "Max Continuous Amps", "Recommended Cable", "Voltage Drop", "Class T Fuse"],
+    "rows": [
+      ["12V Bank — 3 ft (6 ft round-trip)", "284A–325A", "4/0 AWG Copper", "0.08V (0.7%)", "400A Class T"],
+      ["12V Bank — 6 ft (12 ft round-trip)", "284A–325A", "4/0 AWG Copper", "0.17V (1.4%)", "400A Class T"],
+      ["12V Bank — 10 ft (20 ft round-trip)", "284A–325A", "4/0 AWG Copper", "0.28V (2.3%)", "400A Class T"],
+      ["12V Bank — 15 ft (30 ft round-trip)", "284A–325A", "Dual 2/0 AWG (Parallel)", "0.33V (2.8%)", "400A Class T"],
+      ["24V Bank — 10 ft (20 ft round-trip)", "142A–162A", "1/0 AWG or 2/0 AWG", "0.22V (0.9%)", "200A Class T"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top 3000W RV Inverter-Charger",
+    "title": "Renogy 3000W 12V Pure Sine Wave Inverter Charger",
+    "subtitle": "Delivers 3,000W continuous (6,000W surge) with an integrated 100A LiFePO4-compatible charger and automatic 30A transfer switch.",
+    "specs": [
+      "3,000W continuous / 6,000W peak surge",
+      "Built-in 100A multi-stage battery charger",
+      "15ms automatic AC transfer switch"
+    ],
+    "queryUS": "Renogy 3000W 12V pure sine wave inverter charger",
+    "queryES": "inversor cargador 3000W 12V onda pura autocaravana",
+    "ctaLabel": "Check 3000W Inverter Charger Price"
+  },
+  "targetTransactionalSlug": "best-portable-lifepo4-battery-charger-rv",
+  "relatedSlugs": ["best-portable-lifepo4-battery-charger-rv"],
+  "faqs": [
+    {
+      "question": "Can I use 2/0 AWG cable for a 3000W inverter-charger in a Class C RV?",
+      "answer": "Only on ultra-short 12V runs under 3 feet one-way if your inverter manual explicitly permits it, or on a 24V system. For standard 12V Class C installations of 4 to 10 feet one-way, 4/0 AWG copper is required to handle 284A–325A safely and keep voltage drop under 3%."
+    },
+    {
+      "question": "Why is a Class T fuse required instead of an ANL fuse for a 3000W lithium setup?",
+      "answer": "LiFePO4 battery banks can discharge thousands of amps during a dead short, which can cause a lower-rated ANL fuse to arc across and fail to break the circuit. A 400A Class T fuse has a 20,000A interrupting rating and trips fast enough to protect 4/0 AWG cables and your inverter."
+    },
+    {
+      "question": "How many 12V LiFePO4 batteries do I need to run a 3000W inverter-charger?",
+      "answer": "You need at least 300Ah to 400Ah of 12V LiFePO4 capacity with a combined BMS continuous discharge rating of at least 300A (such as three 100Ah 100A-BMS batteries wired in parallel). A single 100Ah battery will trip its BMS immediately above ~1,200W."
+    }
+  ]
+}

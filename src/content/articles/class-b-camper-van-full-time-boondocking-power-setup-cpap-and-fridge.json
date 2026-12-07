@@ -1,0 +1,130 @@
+{
+  "id": 1189,
+  "type": "informational",
+  "cluster": "boondocking-setups",
+  "slug": "class-b-camper-van-full-time-boondocking-power-setup-cpap-and-fridge",
+  "title": "Class B Camper Van Power Blueprint for Full Time (Cpap And Fridge)",
+  "metaDescription": "Calculate exact watt-hours, 12V LiFePO4 battery bank size, rooftop solar, and DC-DC alternator charging for full-time Class B van boondocking with a CPAP and fridge.",
+  "primaryKeyword": "class b camper van full time boondocking power setup cpap and fridge",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1150,
+  "directAnswer": "A full-time Class B camper van boondocking with a 12V compressor fridge and a CPAP machine typically consumes 1,250Wh to 1,750Wh daily. To sustain two cloudy days without generator use, install 300Ah to 400Ah of 12V LiFePO4 batteries (3,264Wh to 4,352Wh usable at 85% DoD), paired with 400W of rooftop solar and a 40A–60A DC-DC alternator charger.",
+  "sections": [
+    {
+      "heading": "Daily Watt-Hour Math: CPAP, 12V Fridge, and Van Living Loads",
+      "paragraphs": [
+        "Sizing a full-time Class B camper van electrical system starts with 24-hour watt-hour math. A typical 65L to 85L 12V DC compressor fridge draws 45W running; at a 35% to 45% duty cycle in 75°F cabin temperatures, it consumes 378Wh to 486Wh daily, climbing toward 650Wh in 95°F heat. Add a CPAP on an OEM 12V DC converter without a heated humidifier (12W to 18W for 8 hours = 96Wh to 144Wh), and these two core loads demand 500Wh to 800Wh daily.",
+        "Full-time van life adds steady background loads that push your budget to 1,250Wh–1,750Wh. A MaxxAir roof fan running 10 hours at medium speed pulls 180Wh, LED lights and the water pump add 60Wh, and USB-C PD laptop and phone charging adds 120Wh. Working remotely with Starlink for 6 hours (45W = 270Wh) or enabling a CPAP humidifier (up to 450Wh overnight) pushes consumption to 1,600Wh–1,950Wh:"
+      ],
+      "list": {
+        "items": [
+          "12V Compressor Fridge (45W, 40% duty cycle): ~432Wh/day (up to 650Wh in summer heat).",
+          "CPAP Machine via 12V DC Cord (15W average, 8 hrs, no humidifier): ~120Wh/day.",
+          "CPAP with Heated Humidifier + Hose (45W–60W, 8 hrs): 360Wh–480Wh/day.",
+          "MaxxAir Fan (18W x 10 hrs) + LED Lights & Water Pump: ~240Wh/day.",
+          "Starlink + Laptop/Phone Charging (remote-work day): ~390Wh/day."
+        ]
+      }
+    },
+    {
+      "heading": "Sizing Your 12V LiFePO4 Bank for Two-Day Rain Autonomy",
+      "paragraphs": [
+        "A 100Ah or 200Ah bank leaves little margin for full-time boondocking with medical equipment and refrigeration. At 12.8V nominal and 85% Depth of Discharge (DoD), 200Ah of LiFePO4 yields 2,176Wh usable—barely 1.3 days during a rainstorm. Stepping up to 300Ah (3,840Wh nominal, 3,264Wh usable) or 400Ah (5,120Wh nominal, 4,352Wh usable) buys two overcast days while keeping a 15% reserve so your BMS never trips overnight.",
+        "In tight Class B wheel-well or bench bays, three 100Ah or two 200Ah 12V LiFePO4 batteries weigh 68 to 90 lbs—protecting payload on Sprinter, Transit, or ProMaster vans. Wire parallel batteries with equal-length 2/0 AWG marine copper cables to busbars, and place a 250A to 300A Class-T fuse within 7 inches of the main positive terminal."
+      ]
+    },
+    {
+      "heading": "Rooftop Solar vs. DC-DC Alternator Charging on a Van Roof",
+      "paragraphs": [
+        "Class B roofs are constrained by a 14x14-inch vent fan, roof rack, and optional AC, capping flat-mounted solar at 300W to 450W. Even with a 95%-efficient MPPT controller, flat panels harvest roughly 75% to 80% of rated wattage. In 4.5 peak sun hours, a 400W array produces 1,350Wh to 1,440Wh daily—enough to break even in open desert, but short in shaded forest camps.",
+        "That roof-space ceiling makes a 40A to 60A DC-DC alternator charger essential for full-time van boondockers. A 50A charger outputting 14.4V pushes ~720W into your LiFePO4 bank while driving, recovering 1,440Wh in two highway hours. Before installing a 60A unit (~860W draw), confirm your alternator's spare capacity (220A–250A Sprinter or Transit alternators handle 50A–60A at highway RPM) and avoid heavy charging at idle."
+      ]
+    },
+    {
+      "heading": "DC-to-DC CPAP Conversion and Inverter Efficiency Traps",
+      "paragraphs": [
+        "One of the fastest ways to waste 200Wh every night is plugging a CPAP's standard 120V AC wall brick into a 2,000W pure sine wave inverter. Most large RV inverters draw 18W to 25W in standby idle power just to stay energized (144Wh to 200Wh over 8 hours) on top of 10% to 12% DC-to-AC conversion losses. That turns a 120Wh CPAP night into a 315Wh drain. Switching to a manufacturer-approved 12V-to-24V DC converter cord bypasses the inverter completely and cuts overnight CPAP consumption by more than half.",
+        "Keep your inverter switched off overnight and route all continuous loads through a 12V blade fuse block using 10 AWG or 12 AWG tinned copper wire. Minimizing voltage drop below 3% prevents your 12V compressor fridge from falsely triggering its low-voltage disconnect when the compressor starts. Reserve the inverter strictly for short, high-wattage AC tasks such as an induction burner, kettle, or camera charger."
+      ]
+    },
+    {
+      "heading": "Cold-Weather Protection and Accurate State-of-Charge Monitoring",
+      "paragraphs": [
+        "Full-time van lifers chasing mild weather still encounter sub-freezing nights on mountain passes or high-desert plateaus. Standard LiFePO4 cells can discharge safely down to -4°F (-20°C), but charging them below 32°F (0°C) causes irreversible lithium plating. Mount your battery bank inside the heated living cabin rather than under the chassis, or invest in self-heating 12V LiFePO4 batteries with low-temperature charge cutoffs that warm cells to 41°F before accepting solar or alternator current.",
+        "Finally, never judge a lithium bank's remaining CPAP runtime by resting voltage alone. Because LiFePO4 holds a flat 13.0V to 13.3V plateau across most of its discharge curve, a voltage-only meter can read 80% when you are actually below 25%. Install a 500A coulomb-counting battery shunt on the main negative cable so you know your exact remaining amp-hours and watt-hours before going to sleep."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Class B Van Full-Time Power Sizing (CPAP + 12V Fridge + Living Loads)",
+    "headers": [
+      "Daily Setup Profile",
+      "Daily Load (Wh)",
+      "Recommended LiFePO4 Bank",
+      "Usable Wh (85% DoD)",
+      "Solar + DC-DC Pairing"
+    ],
+    "rows": [
+      [
+        "Lean DC CPAP (No Humidifier) + 12V Fridge",
+        "1,100 Wh",
+        "300Ah 12V (3,840Wh)",
+        "3,264 Wh (2.9 days)",
+        "300W Solar + 40A DC-DC"
+      ],
+      [
+        "Standard Full-Time (DC CPAP + Fridge + Fan + Laptop)",
+        "1,350 Wh",
+        "300Ah 12V (3,840Wh)",
+        "3,264 Wh (2.4 days)",
+        "400W Solar + 50A DC-DC"
+      ],
+      [
+        "Remote Work (DC CPAP + Fridge + Starlink 6h)",
+        "1,580 Wh",
+        "400Ah 12V (5,120Wh)",
+        "4,352 Wh (2.7 days)",
+        "400W Solar + 60A DC-DC"
+      ],
+      [
+        "Heated CPAP (AC Inverter) + Summer Fridge + Starlink",
+        "1,950 Wh",
+        "400Ah–500Ah 12V",
+        "4,352–5,440 Wh",
+        "400W Solar + 60A DC-DC"
+      ]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top Class B Lithium + Solar Kit",
+    "title": "300Ah–400Ah 12V LiFePO4 & 400W MPPT Van Power Kit",
+    "subtitle": "Built for full-time Class B boondocking with 3,264Wh–4,352Wh usable capacity, low-temp cutoff, and MPPT solar harvesting.",
+    "specs": [
+      "3,840Wh–5,120Wh nominal / 85% daily DoD",
+      "400W monocrystalline solar + 40A MPPT",
+      "Built-in BMS with low-temp charge protection"
+    ],
+    "queryUS": "12V 300Ah LiFePO4 battery 400W solar kit RV van",
+    "queryES": "bateria LiFePO4 12V 300Ah kit solar 400W camper",
+    "ctaLabel": "Check Class B Power Kit Prices"
+  },
+  "targetTransactionalSlug": "best-class-a-motorhome-lithium-upgrade-kit",
+  "relatedSlugs": [
+    "best-class-a-motorhome-lithium-upgrade-kit"
+  ],
+  "faqs": [
+    {
+      "question": "How many amp-hours of LiFePO4 do I need for a CPAP and 12V fridge in a camper van?",
+      "answer": "Most full-time Class B boondockers need 300Ah to 400Ah at 12V (3,264Wh to 4,352Wh usable at 85% DoD). That covers a 1,250Wh–1,750Wh daily load for at least two overcast days without running the engine."
+    },
+    {
+      "question": "Should I run my CPAP on 12V DC or a 120V AC inverter when boondocking?",
+      "answer": "Always use a 12V DC converter cord when possible. Bypassing a 120V AC inverter eliminates 18W–25W of overnight idle draw and 10%–12% conversion loss, saving 150Wh to 200Wh every night."
+    },
+    {
+      "question": "Can 400W of rooftop solar keep up with a full-time Class B van setup?",
+      "answer": "In sunny open desert (5+ peak sun hours), 400W of flat rooftop solar harvests 1,500Wh–1,800Wh daily, which covers a DC CPAP and 12V fridge. In winter or shaded camps, pair it with a 40A–60A DC-DC alternator charger."
+    }
+  ]
+}

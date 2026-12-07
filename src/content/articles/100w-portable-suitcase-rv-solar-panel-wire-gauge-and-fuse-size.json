@@ -1,0 +1,93 @@
+{
+  "id": 303,
+  "type": "informational",
+  "cluster": "rv-solar-panels",
+  "slug": "100w-portable-suitcase-rv-solar-panel-wire-gauge-and-fuse-size",
+  "title": "100W Portable Suitcase RV Solar: Correct AWG Wire Gauge & Inline Fuse Rating",
+  "metaDescription": "Size the right AWG wire gauge and inline fuse for a 100W portable suitcase RV solar panel. Prevent voltage drop over 15–40 ft runs with real amp and watt-hour math.",
+  "primaryKeyword": "100w portable suitcase rv solar panel wire gauge and fuse size",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1150,
+  "directAnswer": "For a 100W portable suitcase RV solar panel (5.5A–6.9A peak), use 10 AWG copper wire for 20–35 foot extension runs to keep round-trip voltage drop near 2%, or 12 AWG for short 10–15 foot leads. Install a 15A inline fuse within 7 inches of the RV battery positive terminal (10A–15A on the PV input).",
+  "sections": [
+    {
+      "heading": "Why a 100W Portable Suitcase Needs Thicker Wire Than You Think",
+      "paragraphs": [
+        "A typical 100W 12V portable solar suitcase produces around 18.0V at maximum power (Vmp) and 5.56A of current (Imp), with a short-circuit current (Isc) near 6.0A and an open-circuit voltage (Voc) around 22.0V. Because 6 amps sounds modest, many RV owners assume skinny 16 AWG or 14 AWG extension cords are plenty. The problem is that portable suitcases are designed to sit out in direct sunlight while your camper stays parked in the shade—often 20 to 40 feet away.",
+        "Every foot of copper wire adds electrical resistance, and current must travel both out to the RV and back to the panel. At 12V–14.4V, losing 0.75V across an undersized cable represents over a 5% power loss and drops a 14.4V absorption charge to 13.65V. On a 100Ah LiFePO4 battery, starving absorption voltage prevents reaching 100% State of Charge, costing 100Wh to 150Wh of usable overnight capacity."
+      ]
+    },
+    {
+      "heading": "Round-Trip Voltage Drop Math for 15-Foot to 40-Foot Runs",
+      "paragraphs": [
+        "To size wire accurately, multiply your one-way distance by two to get the round-trip conductor length, then apply the DC voltage drop formula: Vdrop = (2 × Length in ft × Amps × Ohms per 1,000 ft) ÷ 1,000. Standard stranded copper measures roughly 2.525 Ω/1,000 ft for 14 AWG, 1.588 Ω/1,000 ft for 12 AWG, 0.999 Ω/1,000 ft for 10 AWG, and 0.628 Ω/1,000 ft for 8 AWG. Aim for 2% or less voltage drop on battery-side leads and under 3% total.",
+        "Using a 25-foot one-way extension (50 feet round-trip) at 6.0A on a 14.4V charging circuit, 14 AWG wire loses 0.76V (5.3% drop)—wasting 4.6W continuously. Stepping up to 12 AWG cuts the loss to 0.48V (3.3%), while 10 AWG drops only 0.30V (2.1%). Below are practical gauge targets by one-way distance:"
+      ],
+      "list": {
+        "items": [
+          "10 to 15 ft one-way (20–30 ft round-trip): 12 AWG minimum (0.29V / 2.0% drop at 15 ft); 10 AWG keeps drop at 1.25%.",
+          "20 to 25 ft one-way (40–50 ft round-trip): 10 AWG recommended (0.30V / 2.1% drop at 25 ft); avoid 14 AWG entirely.",
+          "30 to 40 ft one-way (60–80 ft round-trip): 10 AWG for MPPT runs (2.7% drop at 18V) or 8 AWG for PWM runs (0.30V / 2.1% drop at 14.4V).",
+          "Factory RV sidewall solar ports: Verify internal wiring is at least 10 AWG–12 AWG before adding a 25 ft external extension."
+        ]
+      }
+    },
+    {
+      "heading": "Inline Fuse Sizing: Battery Side vs. Solar Panel Side",
+      "paragraphs": [
+        "Fuses protect wire insulation from melting during a dead short—not the solar panel itself. Your most critical fuse sits on the positive lead between the charge controller and the RV battery, installed within 7 inches (18 cm) of the battery positive post. Even one 100Ah 12V battery can dump over 1,000 amps into a pinched wire. Size this fuse at 125% of the controller's continuous output rating: a 10A controller takes a 15A inline ATC/ATO or MIDI fuse (10A × 1.25 = 12.5A, rounded to 15A), sitting safely below the 25A–30A ampacity of 12 AWG and 10 AWG copper.",
+        "On the solar input side, a single 100W panel is current-limited to its ~6.0A Isc. Applying the NEC 1.56× safety factor (6.0A × 1.56 = 9.36A) gives a 10A inline MC4 fuse—or 15A if you later parallel a second 100W panel. Never put a 25A or 30A fuse on 14 AWG alligator-clip leads, as the wire can overheat before the fuse blows."
+      ]
+    },
+    {
+      "heading": "PWM on the Suitcase vs. MPPT Inside the RV: Controller Placement Matters",
+      "paragraphs": [
+        "Many 100W portable suitcases ship with a weatherproof PWM controller bolted to the back leg, sending 13.6V–14.4V battery-level voltage down the entire 15- to 30-foot cable. Because voltage is lower, every 0.4V of cable loss directly reduces your charging setpoint and slows absorption recovery. Over 5.0 peak sun hours, a PWM suitcase with 14 AWG leads often harvests only 320Wh to 350Wh per day.",
+        "Mounting an MPPT controller inside your RV battery compartment lets the long extension carry higher panel voltage (~18V Vmp at 5.56A) before stepping down to 14.4V at ~6.7A next to the battery. At 18V over a 25-foot 10 AWG run, drop is just 1.7% (0.30V), harvesting roughly 410Wh to 440Wh per day—about 25% more energy for a 12V fridge or 100Ah LiFePO4 bank."
+      ]
+    },
+    {
+      "heading": "Connectors, Polarity Traps, and Weatherproof Cable Selection",
+      "paragraphs": [
+        "Before plugging a 100W suitcase into an RV's factory SAE sidewall port (common on Furrion and Zamp trailers), check polarity with a multimeter. Many factory SAE ports use reverse polarity compared to aftermarket solar cables, which will blow your inline fuse or damage an unprotected PWM controller. A polarity-reversing SAE adapter or keyed Anderson Powerpole (SB50) connector prevents campsite shorts.",
+        "Always choose UV-resistant PV wire or tinned marine duplex cable (10 AWG) rather than PVC automotive wire, which cracks in sunlight and corrodes at crimps. If you are comparing folding panels, controllers, and included cables, check our guide to the best 100W portable solar suitcases for RVs to see which kits include true 10 AWG leads and inline fusing."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "100W Portable Solar Suitcase Wire Gauge & Voltage Drop (6.0A Peak Current)",
+    "headers": ["One-Way Distance", "Round-Trip Length", "Recommended AWG", "Drop @ 14.4V (PWM)", "Inline Fuse (Battery Side)"],
+    "rows": [
+      ["10 ft", "20 ft", "12 AWG", "0.19V (1.3%)", "15A (within 7\" of battery)"],
+      ["15 ft", "30 ft", "12 AWG (or 10 AWG)", "0.29V (2.0%)", "15A (within 7\" of battery)"],
+      ["25 ft", "50 ft", "10 AWG", "0.30V (2.1%)", "15A (within 7\" of battery)"],
+      ["35 ft", "70 ft", "8 AWG (PWM) / 10 AWG (MPPT)", "0.26V (1.8% @ 8 AWG)", "15A–20A (within 7\" of battery)"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top 100W Suitcase Kit",
+    "title": "Renogy 100W 12V Monocrystalline Portable Solar Suitcase",
+    "subtitle": "Includes a 20A Voyager waterproof PWM controller, 10 ft tray cables with alligator clips, and protective case.",
+    "specs": ["100W monocrystalline (~5.56A Imp)", "20A waterproof PWM controller", "Adjustable aluminum kickstand"],
+    "queryUS": "Renogy 100W portable solar suitcase 12V",
+    "queryES": "Renogy 100W panel solar portatil maleta 12V",
+    "ctaLabel": "Check 100W Solar Suitcase Price"
+  },
+  "targetTransactionalSlug": "best-100w-portable-solar-suitcase-rv",
+  "relatedSlugs": ["best-100w-portable-solar-suitcase-rv"],
+  "faqs": [
+    {
+      "question": "What size fuse do I need for a 100W portable solar panel?",
+      "answer": "Use a 15A inline fuse within 7 inches of the RV battery positive terminal (sized at 125% of a 10A controller's output, well within 12 AWG or 10 AWG wire limits). On the panel-to-controller side, a 10A or 15A inline MC4 fuse is ideal."
+    },
+    {
+      "question": "Can I use 12 AWG wire for a 25-foot 100W solar suitcase extension?",
+      "answer": "12 AWG works at 25 feet (50 feet round-trip) if you use an RV-mounted MPPT controller running at 18V (2.7% drop), though 10 AWG is better (1.7% drop). For a suitcase-mounted PWM controller at 14.4V, 12 AWG drops 3.3%, so 10 AWG is strongly recommended."
+    },
+    {
+      "question": "Does a 100W solar suitcase really need a fuse on the battery clips?",
+      "answer": "Yes. While the 100W panel only outputs ~6A, your 12V RV battery can discharge hundreds of amps into a pinched wire or accidental clip touch. An inline 15A fuse near the positive battery clip prevents melted insulation and electrical fires."
+    }
+  ]
+}

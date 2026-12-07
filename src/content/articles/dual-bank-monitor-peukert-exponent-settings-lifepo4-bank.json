@@ -1,0 +1,91 @@
+{
+  "id": 766,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "dual-bank-monitor-peukert-exponent-settings-lifepo4-bank",
+  "title": "Dual Bank Monitor for LIFEPO4 BANK: Peukert Exponent & Tail Current Setup",
+  "metaDescription": "Configure dual bank monitor Peukert exponent settings for a LiFePO4 bank. Learn exact 1.05 Peukert math, 2%–4% tail current, 14.2V sync voltage, and 99% efficiency.",
+  "primaryKeyword": "dual bank monitor peukert exponent settings lifepo4 bank",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1141,
+  "directAnswer": "For a LiFePO4 RV house bank on a dual-bank shunt monitor, set the Peukert exponent to 1.05, Charge Efficiency Factor to 99%, Charged Voltage to 14.0V–14.2V (0.2V–0.4V below absorption), and Tail Current to 2%–4% of bank capacity (4A–8A for 200Ah) with a 3-minute detection delay, while using the auxiliary input for chassis starter voltage.",
+  "sections": [
+    {
+      "heading": "Why Lead-Acid Peukert Defaults Break LiFePO4 SoC Math",
+      "paragraphs": [
+        "Most dual-bank RV battery monitors ship configured for flooded or AGM lead-acid batteries with a default Peukert exponent of 1.25. Peukert's Law describes how a battery's effective amp-hour capacity shrinks as discharge current rises, following the formula effective capacity = C20 × (I20 / I)^(k - 1). On a 200Ah 12.8V LiFePO4 bank (2,560Wh), the 20-hour reference rate I20 is 10A. If you run a 1,500W microwave through a 90% efficient inverter, your DC draw hits roughly 130A (1,664W at 12.8V). With a 1.25 exponent, the monitor calculates (10 / 130)^0.25 = 0.526, telling you the bank suddenly has only 105Ah of usable capacity and dropping your displayed State of Charge (SoC) nearly twice as fast as real energy is leaving the cells.",
+        "Lithium iron phosphate chemistry has very low internal resistance and suffers minimal capacity loss under high C-rates. Changing the Peukert exponent to 1.05 yields (10 / 130)^0.05 = 0.879, and setting it to 1.02 yields 0.950—matching real-world LiFePO4 discharge curves where a 0.5C to 0.65C load still delivers 95% to 98% of rated watt-hours. Using 1.05 as your baseline prevents false low-battery alarms when running coffee makers, air fryers, or soft-started rooftop air conditioners, while still accounting for minor voltage sag and cable I²R heat losses."
+      ]
+    },
+    {
+      "heading": "Dialing In Tail Current and Charged Voltage for 100% Sync",
+      "paragraphs": [
+        "Because LiFePO4 voltage sits on a flat plateau between 13.1V and 13.3V from 20% to 90% State of Charge, a dual-bank monitor cannot rely on resting voltage to know when your house bank is full. Instead, it uses coulomb counting through a negative-busbar shunt and only resets to 100% SoC when three conditions are met simultaneously: battery voltage exceeds the Charged Voltage threshold, net charging current drops below the Tail Current threshold, and both conditions hold for the Charged Detection Time (typically 3 minutes).",
+        "Set Charged Voltage 0.2V to 0.4V below your charger's absorption setpoint. If your MPPT solar controller or shore-power converter absorbs at 14.4V, program Charged Voltage to 14.0V or 14.2V; setting it to 14.5V guarantees the monitor will never synchronize to 100%, causing cumulative drift over a multi-week trip. For Tail Current, use 2% to 4% of total bank capacity—4A to 8A on a 200Ah bank, or 8A to 16A on a 400Ah bank. If your RV runs continuous parasitic loads while charging, such as a 1.5A router and a 3.5A 12V compressor fridge cycle, a 2% (4A) setting on a 200Ah bank may never be reached; raising Tail Current to 3% or 4% ensures reliable daily synchronization."
+      ]
+    },
+    {
+      "heading": "Charge Efficiency Factor and Dual-Bank Starter Monitoring",
+      "paragraphs": [
+        "The Charge Efficiency Factor (CEF) tells your monitor what percentage of charging amp-hours actually turn into stored chemical energy rather than heat. Lead-acid batteries waste 15% to 20% of charging current to gassing and internal resistance, so factory defaults sit at 80% to 85%. LiFePO4 cells achieve roughly 99% coulombic efficiency. If you leave CEF at 85% on a 300Ah (3,840Wh) lithium bank, every 100Ah pushed in by your solar panels only adds 85Ah to the monitor's counter—creating a 15Ah (192Wh) under-reporting error per cycle until the next full 14.2V synchronization.",
+        "On a dual-bank monitor, only Bank 1 (the house LiFePO4 bank) passes through the high-current shunt and uses Peukert, Tail Current, and CEF parameters. Bank 2 connects via a fused 16 AWG or 18 AWG positive sense wire to your chassis starter battery (typically a 12V AGM or flooded battery). Because Bank 2 measures voltage only, configure a separate low-voltage alarm at 12.1V (roughly 50% lead-acid SoC) and a high-voltage alternator check at 14.5V so parasitic cab draws or a failing DC-DC charger never leave you stranded."
+      ]
+    },
+    {
+      "heading": "Step-by-Step Dual-Bank Configuration Checklist",
+      "paragraphs": [
+        "Follow this exact sequence after installing your shunt on the main negative terminal of the LiFePO4 house bank—making sure every chassis ground, inverter negative, and solar negative connects to the load side of the shunt rather than directly to the battery post:"
+      ],
+      "list": {
+        "items": [
+          "Battery Capacity (Bank 1): Enter total parallel LiFePO4 amp-hours (e.g., 200Ah for two 100Ah 12.8V batteries, or 400Ah for a 5,120Wh bank).",
+          "Peukert Exponent: Change from 1.25 to 1.05 (use 1.03–1.05 for single or parallel LiFePO4 banks under high inverter loads).",
+          "Charge Efficiency Factor: Set to 99% to match lithium coulombic efficiency and eliminate multi-day drift.",
+          "Charged Voltage: Set to 14.0V–14.2V (always 0.2V–0.4V lower than your MPPT or shore converter absorption voltage).",
+          "Tail Current & Time: Set Tail Current to 2%–4% of Ah capacity (4A–8A per 200Ah) with a 3-minute detection delay.",
+          "Zero-Current Calibration & Bank 2 Alarm: Disconnect all house loads and chargers to zero the shunt, then set Bank 2 starter battery low-voltage alarm to 12.1V."
+        ]
+      }
+    }
+  ],
+  "dataTable": {
+    "caption": "Recommended Dual-Bank Monitor Settings by LiFePO4 House Bank Size (12.8V Nominal)",
+    "headers": ["House Bank Size", "Nominal Wh", "Peukert Exponent", "Charged Voltage", "Tail Current (2%–4%)", "Charge Efficiency"],
+    "rows": [
+      ["100Ah (12.8V)", "1,280 Wh", "1.05", "14.0V–14.2V", "2.0A – 4.0A", "99%"],
+      ["200Ah (12.8V)", "2,560 Wh", "1.05", "14.0V–14.2V", "4.0A – 8.0A", "99%"],
+      ["300Ah (12.8V)", "3,840 Wh", "1.05", "14.0V–14.2V", "6.0A – 12.0A", "99%"],
+      ["400Ah (12.8V)", "5,120 Wh", "1.05", "14.0V–14.2V", "8.0A – 16.0A", "99%"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top Dual-Bank Shunt Monitor",
+    "title": "Victron Energy SmartShunt 500A/50mV Dual-Bank Battery Monitor",
+    "subtitle": "Tracks 12V/24V LiFePO4 house SoC via Bluetooth with an Aux input for starter battery voltage.",
+    "specs": [
+      "500A continuous shunt with 0.01A resolution",
+      "Programmable Peukert (1.00–1.50) & Tail Current",
+      "Auxiliary B2 terminal for chassis starter voltage"
+    ],
+    "queryUS": "Victron SmartShunt 500A dual bank battery monitor",
+    "queryES": "Victron SmartShunt 500A monitor bateria",
+    "ctaLabel": "Check Dual-Bank Monitor Price"
+  },
+  "targetTransactionalSlug": "best-12v-battery-voltage-gauge-rv",
+  "relatedSlugs": ["best-12v-battery-voltage-gauge-rv"],
+  "faqs": [
+    {
+      "question": "Why does my LiFePO4 battery monitor still say 85% when my charger is in float?",
+      "answer": "Your Charged Voltage is likely set too close to or above your charger's absorption voltage, or your Tail Current is set lower than your RV's active parasitic loads. Lower Charged Voltage to 14.0V–14.2V and raise Tail Current to 3%–4% of bank capacity."
+    },
+    {
+      "question": "Should I set the Peukert exponent to 1.00 or 1.05 for LiFePO4?",
+      "answer": "Both work well, but 1.05 is safer for real-world RV wiring. While LiFePO4 cells themselves behave close to 1.02, setting 1.05 slightly compensates for high-current inverter cable losses and BMS resistance during 100A+ draws."
+    },
+    {
+      "question": "Does a dual-bank monitor track amp-hours on the starter battery too?",
+      "answer": "Most RV dual-bank monitors (like the Victron SmartShunt Aux or BMV-712) track full amp-hours and SoC on Bank 1 via the shunt, while monitoring voltage and temperature or midpoint voltage on Bank 2. Tracking starter voltage is enough to catch alternator or parasitic draw issues."
+    }
+  ]
+}

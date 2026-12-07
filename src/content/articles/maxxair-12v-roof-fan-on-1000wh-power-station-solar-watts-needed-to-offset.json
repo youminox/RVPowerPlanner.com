@@ -1,0 +1,97 @@
+{
+  "id": 1060,
+  "type": "informational",
+  "cluster": "appliance-runtime",
+  "slug": "maxxair-12v-roof-fan-on-1000wh-power-station-solar-watts-needed-to-offset",
+  "title": "Running a Maxxair 12v Roof Fan on 1000WH POWER STATION: Solar Panel Watts Needed to Run Continuously",
+  "metaDescription": "Calculate the exact solar panel watts needed to run a Maxxair 12V roof fan continuously on a 1000Wh power station across speeds 1 to 10, including DC losses.",
+  "primaryKeyword": "maxxair 12v roof fan on 1000wh power station solar watts needed to offset",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1071,
+  "directAnswer": "To run a Maxxair 12V roof fan continuously (24/7) on a 1000Wh power station, you need 100W of solar for low speeds (240Wh/day), 200W of solar for medium speeds (480Wh/day), and 400W of solar for continuous high-speed exhaust (1,272Wh/day). These figures assume 4.0 to 5.0 peak sun hours and 78% real-world MPPT solar charging efficiency.",
+  "sections": [
+    {
+      "heading": "Maxxair 12V Amp Draw and Daily Watt-Hours by Fan Speed",
+      "paragraphs": [
+        "A Maxxair MaxxFan Deluxe uses a variable-speed 12V DC brushless motor, which means its power consumption scales dramatically between gentle overnight circulation and full-throttle daytime exhaust. At a regulated 12.8V DC supply, Speed 1 draws roughly 0.2A (2.6W), Speed 4 pulls about 0.8A (10.2W), Speed 6 climbs to 1.6A (20.5W), and Speed 10 peaks near 4.2A (53.8W). Over a full 24-hour cycle, that gap translates to anywhere from 62Wh/day on whisper-quiet night mode up to 1,291Wh/day at maximum airflow.",
+        "Most boondockers do not leave a roof fan locked on Speed 10 around the clock. A realistic summer profile—12 hours at Speed 6 (20.5W) during hot afternoons plus 12 hours at Speed 3 (7.7W) overnight—consumes 246Wh + 92Wh = 338Wh per day. Even with occasional lid-lift motor bursts (1.5A for 5 seconds) and the 0.05A (0.6W) thermostat standby draw, your true 24-hour DC budget stays close to 350Wh."
+      ]
+    },
+    {
+      "heading": "How Much Usable Energy a 1000Wh Power Station Actually Delivers",
+      "paragraphs": [
+        "Although a 1000Wh power station is marketed at 1,000Wh to 1,024Wh, you cannot extract every nominal watt-hour into a 12V roof fan. LiFePO4 portable stations reserve 5% to 10% at the bottom of the pack to protect cell longevity, and their internal DC-DC buck converter loses roughly 6% to 8% stepping internal 25.6V or 51.2V battery voltage down to a regulated 12.8V–13.4V carport output. That leaves roughly 860Wh to 900Wh of real usable 12V DC energy.",
+        "Without any solar recharging, 880Wh of usable DC capacity runs a Maxxair fan for about 114 hours (4.7 days) at Speed 3 (7.7W), 43 hours (1.8 days) at Speed 6 (20.5W), or just 16.4 hours at Speed 10 (53.8W). Never power a 12V roof fan through a 120V AC-to-12V wall adapter plugged into the station's inverter: inverter idle draw (10W–15W) plus double conversion losses can waste over 320Wh per day."
+      ]
+    },
+    {
+      "heading": "Sizing Your Solar Array for 24/7 Continuous Fan Operation",
+      "paragraphs": [
+        "To offset your Maxxair fan completely so the 1000Wh power station finishes each evening at the same State of Charge it started with, divide your daily fan watt-hours by your location's Peak Sun Hours (PSH) multiplied by 0.78 real-world system efficiency. That 0.78 derating factor accounts for MPPT tracking overhead (~95%), panel heat losses (~10%), and non-ideal roof tilt or dust (~8%).",
+        "Using this formula—Required Solar Watts = Daily Fan Wh ÷ (PSH × 0.78)—reveals why a single 100W panel only covers low-to-moderate ventilation, while 200W to 400W is needed for aggressive cooling or cloudy regions:"
+      ],
+      "list": {
+        "items": [
+          "Overnight + Low-Speed Profile (Speed 3 continuous, 185Wh/day): Needs 47W in 5.0 PSH or 59W in 4.0 PSH — one 100W panel easily offsets it.",
+          "Mixed 24-Hour Comfort Profile (12h Speed 6 + 12h Speed 3, 350Wh/day): Needs 90W in 5.0 PSH or 112W in 4.0 PSH — a 200W panel guarantees a daily surplus.",
+          "Steady Medium-High Cooling (Speed 6 continuous, 492Wh/day): Needs 126W in 5.0 PSH or 158W in 4.0 PSH — pair your station with 200W of solar.",
+          "Maximum Exhaust (Speed 10 continuous, 1,291Wh/day): Needs 331W in 5.0 PSH or 414W in 4.0 PSH — requires a 400W to 500W solar array."
+        ]
+      }
+    },
+    {
+      "heading": "Checking MPPT Input Limits and Cold-Weather Crossover Loads",
+      "paragraphs": [
+        "Before connecting 400W of solar to a 1000Wh power station, verify two specs on your unit's data sheet: maximum solar input wattage (typically 400W to 500W on modern 1kWh stations) and maximum open-circuit voltage (Voc), which often caps at 50V to 60V. Wiring two 200W panels in series can push Voc past 48V in freezing morning air, so check whether parallel wiring is safer for your controller.",
+        "If you camp year-round, remember that ventilation is only half of your 12V climate budget. In winter or high-altitude shoulder seasons, running the Maxxair fan on Speed 1 for moisture control (62Wh/day) alongside a heater shifts your load profile significantly—explore our guide to the best 12V diesel air heater for RV setups to see how heating amp draw pairs with your 1000Wh power station."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Maxxair 12V Roof Fan Runtime on 1000Wh Station (880Wh Usable) & Solar Offset",
+    "headers": [
+      "Maxxair Speed",
+      "Draw @ 12.8V",
+      "24-Hr Energy",
+      "No-Solar Runtime",
+      "Solar Needed (4.5 PSH)"
+    ],
+    "rows": [
+      ["Speed 1 (10%)", "0.2A (2.6W)", "62 Wh/day", "338 hrs (14.1 days)", "50W – 100W"],
+      ["Speed 3 (30%)", "0.6A (7.7W)", "185 Wh/day", "114 hrs (4.7 days)", "100W"],
+      ["Speed 6 (60%)", "1.6A (20.5W)", "492 Wh/day", "43 hrs (1.8 days)", "200W"],
+      ["Speed 8 (80%)", "2.8A (35.8W)", "859 Wh/day", "24.5 hrs (1.0 day)", "250W – 300W"],
+      ["Speed 10 (100%)", "4.2A (53.8W)", "1,291 Wh/day", "16.4 hrs", "400W"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top 1000Wh Power Station",
+    "title": "EcoFlow DELTA 2 1024Wh LiFePO4 Portable Power Station",
+    "subtitle": "Delivers ~880Wh usable 12V DC energy with a 500W MPPT solar input for continuous off-grid fan operation.",
+    "specs": [
+      "1,024Wh LiFePO4 (3,000+ cycles)",
+      "500W max solar input (11–60V MPPT)",
+      "12.6V / 10A (126W) regulated DC port"
+    ],
+    "queryUS": "EcoFlow DELTA 2 1024Wh LiFePO4 portable power station",
+    "queryES": "EcoFlow DELTA 2 1024Wh estacion energia portatil",
+    "ctaLabel": "Check 1000Wh Power Station Price"
+  },
+  "targetTransactionalSlug": "best-12v-diesel-air-heater-for-rv",
+  "relatedSlugs": ["best-12v-diesel-air-heater-for-rv"],
+  "faqs": [
+    {
+      "question": "Can a 100W solar panel run a Maxxair 12V fan 24/7 on a 1000Wh power station?",
+      "answer": "Yes, at low to medium-low speeds (Speeds 1 through 4, drawing 2.6W to 10.2W). A 100W panel produces roughly 310Wh to 390Wh per day in 4 to 5 peak sun hours, which covers 62Wh to 245Wh of daily fan draw. Above Speed 5, upgrade to 200W."
+    },
+    {
+      "question": "How long will a 1000Wh power station run a Maxxair fan without solar?",
+      "answer": "Accounting for 880Wh of usable 12V DC capacity, a 1000Wh power station runs a Maxxair fan for about 114 hours on Speed 3 (7.7W), 43 hours on Speed 6 (20.5W), or 16.4 hours on Speed 10 (53.8W) before recharging is needed."
+    },
+    {
+      "question": "Should I plug my Maxxair fan into the 12V DC port or 120V AC inverter?",
+      "answer": "Always use the 12V regulated DC output (wired via Anderson or a 12V carport plug). Running a 12V fan through the 120V AC inverter with an AC-to-DC converter wastes 10W to 15W in continuous inverter idle draw plus conversion losses."
+    }
+  ]
+}

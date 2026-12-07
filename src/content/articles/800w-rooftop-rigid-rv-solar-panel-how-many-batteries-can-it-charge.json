@@ -1,0 +1,93 @@
+{
+  "id": 430,
+  "type": "informational",
+  "cluster": "rv-solar-panels",
+  "slug": "800w-rooftop-rigid-rv-solar-panel-how-many-batteries-can-it-charge",
+  "title": "800W Rooftop Rigid RV Solar: How Much Battery Capacity Can It Recharge Daily?",
+  "metaDescription": "Calculate how many 100Ah LiFePO4 or AGM RV batteries an 800W rooftop rigid solar array recharges daily across 3.5 to 5.5 peak sun hours, plus MPPT sizing math.",
+  "primaryKeyword": "800w rooftop rigid rv solar panel how many batteries can it charge",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1244,
+  "directAnswer": "An 800W rooftop rigid RV solar array generates roughly 2,300Wh to 3,500Wh per day depending on season and latitude, after flat-mount heat and MPPT losses. That daily harvest recharges 180Ah to 275Ah of 12.8V LiFePO4 capacity—enough to replenish two to three 100Ah lithium batteries from 85% Depth of Discharge, or four 100Ah AGM batteries from 50%.",
+  "sections": [
+    {
+      "heading": "Flat-Roof Harvest Math: Why 800W Rarely Delivers 800 Watts",
+      "paragraphs": [
+        "Rigid monocrystalline panels rated at 800W are tested under laboratory Standard Test Conditions (1,000 W/m² irradiance at 77°F/25°C cell temperature). Bolted flat to an RV roof, panels never track the sun's angle, and dark roof surfaces routinely push cell temperatures to 130°F–145°F. Because silicon panels lose roughly 0.35% to 0.42% output per degree Celsius above 25°C, combined with 4% to 6% MPPT conversion and wiring losses, a flat 800W rooftop array typically peaks around 620W to 660W (a 0.78 to 0.82 real-world derate factor).",
+        "Multiplying that derated output by local Peak Sun Hours (PSH) gives your true daily energy harvest. In a 3.5-PSH winter or northern shoulder-season day, 800W × 3.5 × 0.82 yields about 2,296Wh (179Ah at 12.8V). In 4.5-PSH spring or fall weather, output rises to 2,952Wh (231Ah at 12.8V). Under 5.5-PSH Southwest summer sun—accounting for slightly higher heat derating at 0.78—you harvest roughly 3,432Wh (268Ah at 12.8V)."
+      ]
+    },
+    {
+      "heading": "Matching 800W Rooftop Solar to 12V LiFePO4 vs. AGM Banks",
+      "paragraphs": [
+        "A standard 100Ah 12V LiFePO4 battery stores 1,280Wh nominal (12.8V × 100Ah) and provides 1,088Wh of usable energy at a safe 85% Depth of Discharge (DoD). Dividing your 800W solar harvest by 1,088Wh shows exact daily recharge capacity: 2,296Wh refills 2.1 batteries (211Ah drawn), 2,952Wh refills 2.7 batteries (271Ah drawn), and 3,432Wh refills 3.15 batteries (315Ah drawn). For most boondockers, a 300Ah 12V LiFePO4 bank (3,840Wh total, 3,264Wh usable) is the natural match for an 800W rigid array.",
+        "Lead-acid and AGM batteries tell a very different story. A 100Ah 12V AGM battery holds 1,200Wh nominal, but limiting discharge to 50% DoD leaves just 600Wh usable. Because AGM chemistry suffers from higher internal resistance and slower absorption acceptance (roughly 85% round-trip charging efficiency), restoring 600Wh takes about 705Wh of solar input. A 2,952Wh solar day can theoretically replenish four 100Ah AGM batteries (400Ah total, 2,400Wh usable), though long 14.4V absorption tails mean afternoon watts often go uncollected."
+      ]
+    },
+    {
+      "heading": "Sizing Your Battery Bank for Daytime Loads vs. Overnight Reserve",
+      "paragraphs": [
+        "Solar harvest figures represent gross energy produced, not net energy stored in your batteries. While the sun is up, your RV's 12V compressor fridge (~50W average, or ~600Wh during 12 daylight hours), Starlink dish (~55W × 8 hours = 440Wh), and laptop charging (~150Wh) pull directly from the MPPT controller first. Subtracting ~1,190Wh of daytime consumption from a 2,952Wh harvest leaves 1,762Wh (138Ah at 12.8V) to refill the battery bank before sunset.",
+        "Because daytime loads eat into net charging capacity, choosing the right battery bank depends on whether you prioritize single-day recovery or multi-day cloudy-weather autonomy:"
+      ],
+      "list": {
+        "items": [
+          "200Ah 12V LiFePO4 (2,560Wh / 2,176Wh usable): Reaches 100% State of Charge by early afternoon on most sunny days, ideal if you run heavy daytime inverter loads and light overnight draws.",
+          "300Ah 12V LiFePO4 (3,840Wh / 3,264Wh usable): The balanced daily-driver pairing—captures a full 4.5–5.5 PSH harvest while giving you a 1-day cloudy buffer for a 12V fridge and remote work.",
+          "400Ah 12V LiFePO4 (5,120Wh / 4,352Wh usable): Best for multi-day shade or occasional high-surge 120V AC use (microwave, hair dryer, short A/C runs), though 800W needs 1.5 to 2 sunny days to refill it from empty.",
+          "400Ah 12V AGM (4,800Wh / 2,400Wh usable): The practical ceiling for lead-acid with 800W solar, yielding roughly 200Ah of usable capacity at over 240–260 lbs of battery weight."
+        ]
+      }
+    },
+    {
+      "heading": "MPPT Controller, Array Voltage, and 12V vs. 24V Charging Amps",
+      "paragraphs": [
+        "To deliver all 800W of rooftop potential to a 12V battery bank, your MPPT charge controller must handle peak current safely. Dividing 660W of real-world midday output by a 13.5V bulk charging voltage equals 48.9A, while rare cool-weather cloud-edge spikes near 800W hit 59.3A. A 50A MPPT clips occasional peaks, whereas a 60A MPPT controller captures every watt. If you wire four 200W rigid panels (~22.5V Voc each) in a 2S2P configuration (~45V Voc) or 4S (~90V Voc), choose at least a 100V/60A or 150V/60A MPPT so freezing-morning Voc spikes never exceed the controller's voltage limit.",
+        "Stepping up to a 24V LiFePO4 bank (25.6V nominal, such as a 200Ah 24V bank storing 5,120Wh) cuts charging amperage in half—roughly 24A to 30A for the exact same 800W array. That allows a smaller 30A or 40A MPPT controller and thinner 10 AWG roof-to-controller wiring while delivering identical daily watt-hours."
+      ]
+    },
+    {
+      "heading": "When 800W Rooftop Solar Needs Portable Ground Panels",
+      "paragraphs": [
+        "Even a 300Ah or 400Ah lithium bank will slowly fall behind if you camp under dense forest canopy, travel during 2.5-PSH winter months (1,640Wh/day), or run a 12V rooftop air conditioner for several hours daily. Because rigid rooftop panels cannot be tilted toward low winter sun or moved out from under tree shade, pairing your roof array with a dedicated 400W portable solar panel on a second MPPT controller lets you park in the shade while harvesting another 1,300Wh to 1,800Wh from a sunny clearing.",
+        "Before adding another battery or extra roof panels, compare portable expansion options in our guide to the best 400W portable solar panel for RVs, or plug your exact appliance hours into the RVPowerPlanner Autonomy Calculator to see whether more storage or extra ground solar solves your bottleneck."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "800W Rooftop Rigid Solar Daily Recharge Capacity by Peak Sun Hours (12.8V LiFePO4 vs. AGM)",
+    "headers": ["Sun Condition", "Daily Harvest (Wh)", "12.8V Ah Restored", "100Ah LiFePO4 Recharged (85% DoD)", "100Ah AGM Recharged (50% DoD)"],
+    "rows": [
+      ["3.5 PSH (Winter / Cloudy)", "2,296 Wh", "179 Ah", "2.1 batteries", "3.2 batteries"],
+      ["4.5 PSH (Spring / Fall)", "2,952 Wh", "231 Ah", "2.7 batteries", "4.1 batteries"],
+      ["5.5 PSH (Southwest Summer)", "3,432 Wh", "268 Ah", "3.1 batteries", "4.8 batteries"],
+      ["2.5 PSH (Deep Shade / Dec.)", "1,640 Wh", "128 Ah", "1.5 batteries", "2.3 batteries"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Best 800W Rooftop Kit",
+    "title": "Renogy 800W (4x200W) 12V/24V Monocrystalline Rigid RV Solar Kit",
+    "subtitle": "Four 200W rigid monocrystalline panels paired with a 60A MPPT controller for 2,300–3,400Wh daily harvest.",
+    "specs": ["800W (4 × 200W) rigid monocrystalline", "60A MPPT charge controller (12V/24V)", "Recharges 200Ah–300Ah LiFePO4 daily"],
+    "queryUS": "800w rigid solar panel kit RV MPPT",
+    "queryES": "kit placa solar rigida 800w camper MPPT",
+    "ctaLabel": "Check 800W Solar Kit Price"
+  },
+  "targetTransactionalSlug": "best-400w-portable-solar-panel-rv",
+  "relatedSlugs": ["best-400w-portable-solar-panel-rv"],
+  "faqs": [
+    {
+      "question": "How many 100Ah lithium batteries can an 800W RV solar array charge in one day?",
+      "answer": "In typical 4.5 to 5.5 peak sun hours, an 800W rigid rooftop array produces 2,950Wh to 3,430Wh—enough to fully recharge two to three 100Ah 12V LiFePO4 batteries from an 85% Depth of Discharge (1,088Wh each)."
+    },
+    {
+      "question": "Is 300Ah or 400Ah of LiFePO4 better for 800W of rooftop solar?",
+      "answer": "A 300Ah 12V LiFePO4 bank (3,264Wh usable) is the best one-day match for 800W of solar, refilling completely on a sunny day. Choose 400Ah if you want an extra cloudy-day reserve and don't mind taking 1.5 to 2 sunny days to reach 100% after heavy draw."
+    },
+    {
+      "question": "What size MPPT controller do I need for 800W of rigid RV solar panels?",
+      "answer": "For a 12V battery bank, use a 60A MPPT controller (rated 100V or 150V Voc depending on series/parallel wiring) to capture full 660W–800W peaks without clipping. For a 24V battery bank, a 30A to 40A MPPT controller is sufficient."
+    }
+  ]
+}

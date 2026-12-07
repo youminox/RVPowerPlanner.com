@@ -1,0 +1,92 @@
+{
+  "id": 568,
+  "type": "informational",
+  "cluster": "portable-power-stations",
+  "slug": "1024wh-power-station-cpap-machine-ac-inverter-idle-drain",
+  "title": "1024WH Power Station for Cpap Machine: Inverter Idle Consumption & Usable Capacity Loss",
+  "metaDescription": "Calculate how AC inverter idle drain and conversion losses cut a 1024Wh power station's CPAP runtime in half, and see exact DC vs. AC watt-hour math for RVs.",
+  "primaryKeyword": "1024wh power station cpap machine ac inverter idle drain",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1134,
+  "directAnswer": "Leaving the 120V AC inverter switched on inside a 1,024Wh LiFePO4 power station burns 12W to 20W in standby idle drain—wasting 96Wh to 160Wh per 8-hour night before your CPAP even draws a watt. Combined with 85% AC conversion efficiency, AC operation cuts CPAP runtime from 6–7 nights down to just 3 nights without a humidifier.",
+  "sections": [
+    {
+      "heading": "Why a 1,024Wh Power Station Never Delivers 1,024Wh at the AC Outlet",
+      "paragraphs": [
+        "When you plug a CPAP machine's standard wall brick into the 120V AC outlet of a 1,024Wh LiFePO4 portable power station, your battery faces three stacked energy penalties. First, the internal Battery Management System (BMS) reserves roughly 8% to 10% of cell capacity to protect longevity, leaving about 920Wh of actual DC energy. Second, stepping low-voltage battery power up to 120V AC and then back down to 12V or 24V DC inside the CPAP power brick incurs roughly 15% conversion loss at light 15W to 55W loads.",
+        "The third and most overlooked penalty is inverter idle consumption (also called tare loss or no-load draw). Because a 1,024Wh station typically houses a 1,500W to 1,800W pure sine wave inverter, keeping its MOSFETs, cooling fans, and control circuitry energized consumes 12W to 20W continuously—whether your CPAP is actively blowing air or sitting idle. At a 15W average idle draw, simply leaving the AC button on for an 8-hour sleep cycle burns 120Wh, or nearly 13% of your usable battery every single night."
+      ]
+    },
+    {
+      "heading": "8-Hour Nightly Watt-Hour Math: AC Wall Brick vs. 12V DC Converter",
+      "paragraphs": [
+        "To see how severely AC inverter idle drain shrinks off-grid autonomy, compare a typical modern CPAP (such as a ResMed AirSense 11 at 10 cmH2O) running for 8 hours per night with the heated humidifier and heated tubing turned off. In this dry-air configuration, the blower itself averages about 15W of real DC demand—just 120Wh per night. Running through a 92% efficient 12V-to-24V DC converter plugged into the station's 12V car socket draws only 130Wh from the 920Wh usable pack, yielding 7.0 full nights of sleep.",
+        "Switch that exact same 15W CPAP load to the 120V AC outlet and the math changes dramatically. Dividing 15W by 85% inverter efficiency raises the active draw to 17.6W, and adding the 15W inverter idle overhead pushes total battery drain to 32.6W. Over 8 hours, you consume 261Wh per night—cutting your 1,024Wh power station from 7.0 nights down to 3.5 nights. Enabling a heated humidifier and heated hose (55W average load) escalates AC consumption to 79.7W, or 638Wh per night, leaving only 1.4 nights before low-voltage shutdown."
+      ]
+    },
+    {
+      "heading": "Understanding 12V vs. 24V CPAP Voltage Requirements in an RV",
+      "paragraphs": [
+        "Bypassing the AC inverter is the single highest-impact upgrade for RV CPAP users, but matching your machine's input voltage is critical. While a Philips DreamStation runs natively on 12V DC (drawing up to 6.67A at 80W peak), ResMed AirSense 10 and AirSense 11 units require a regulated 24V DC input (up to 2.71A or 3.75A). You cannot splice a ResMed directly to a 12V cigarette plug without a boost converter, and most 1,024Wh power stations cap their 12V car socket at 10A (120W to 136W continuous).",
+        "Follow these practical steps to eliminate inverter idle drain safely on your next boondocking trip:"
+      ],
+      "list": {
+        "items": [
+          "Verify your CPAP's DC input label: 12V units need a fused 12V DC cord; 24V units need a brand-specific 12V-to-24V step-up DC converter.",
+          "Confirm your power station's 12V cigarette port delivers at least 10A (120W–136W) if you plan to run a heated humidifier on DC.",
+          "Disable the 120V AC inverter button completely before bed; even a 15W standby draw wastes 360Wh across a three-night weekend.",
+          "Turn off the CPAP humidifier and heated tube when dry-camping, dropping nightly draw from ~478Wh DC down to ~130Wh DC."
+        ]
+      }
+    },
+    {
+      "heading": "Recharging Your 1,024Wh Station Between Off-Grid Nights",
+      "paragraphs": [
+        "Even when running on DC, a 1,024Wh power station paired with a humidified CPAP (478Wh/night) or shared with Starlink and laptop charging will need daily replenishment on trips longer than two nights. In 5.0 peak sun hours across western boondocking spots, a 200W portable solar panel connected to the station's MPPT input harvests roughly 800Wh to 850Wh per day—easily covering a 130Wh dry CPAP night or a 478Wh humidified night with surplus power left for phones and camera batteries.",
+        "If overcast skies block solar charging, your RV's tow-vehicle alternator or onboard 12V DC outlet can push 96W to 120W into the station while driving, recovering a full 130Wh dry CPAP night in roughly 90 minutes on the road. For RV setups that also power high-draw remote-work gear alongside medical devices, compare multi-day runtime options in our guide to the best portable power station for Starlink in an RV."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "1,024Wh Power Station (~920Wh Usable) CPAP Runtime: AC Inverter vs. DC Port",
+    "headers": ["CPAP Mode & Connection", "CPAP Load", "Inverter Idle + Loss", "Total Battery Draw", "8-Hr Nightly Wh", "Est. Nights"],
+    "rows": [
+      ["No Humidifier (12V/24V DC Port)", "15 W", "0 W idle (92% eff.)", "16.3 W", "130 Wh", "7.0 nights"],
+      ["No Humidifier (120V AC Outlet)", "15 W", "15 W idle (85% eff.)", "32.6 W", "261 Wh", "3.5 nights"],
+      ["Humidifier + Heated Tube (DC Port)", "55 W", "0 W idle (92% eff.)", "59.8 W", "478 Wh", "1.9 nights"],
+      ["Humidifier + Heated Tube (AC Outlet)", "55 W", "15 W idle (85% eff.)", "79.7 W", "638 Wh", "1.4 nights"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Best 1024Wh LiFePO4 Station",
+    "title": "EcoFlow DELTA 2 1024Wh LiFePO4 Portable Power Station",
+    "subtitle": "Delivers 1,024Wh LiFePO4 capacity with a 12.6V/10A (126W) regulated DC car port for zero-inverter CPAP nights.",
+    "specs": [
+      "1,024Wh LiFePO4 / 3,000+ cycles",
+      "126W regulated 12V DC car output",
+      "500W MPPT solar input (11–60V)"
+    ],
+    "queryUS": "EcoFlow DELTA 2 1024Wh LiFePO4 portable power station",
+    "queryES": "EcoFlow DELTA 2 1024Wh estacion de energia portatil",
+    "ctaLabel": "Check 1024Wh Station Price"
+  },
+  "targetTransactionalSlug": "best-portable-power-station-for-starlink-rv",
+  "relatedSlugs": [
+    "best-portable-power-station-for-starlink-rv"
+  ],
+  "faqs": [
+    {
+      "question": "How much battery does a 1024Wh power station AC inverter waste overnight?",
+      "answer": "Most 1,024Wh power stations consume 12W to 20W just to keep their 120V AC inverter powered on. Over an 8-hour night, that standby idle drain wastes 96Wh to 160Wh—about 10% to 17% of your usable battery capacity—before accounting for conversion losses."
+    },
+    {
+      "question": "How many nights will a 1024Wh power station run a CPAP machine?",
+      "answer": "Without a heated humidifier, a 1,024Wh station runs a CPAP for about 7 nights via a 12V/24V DC converter, or 3.5 nights through the AC outlet. With a heated humidifier and heated hose enabled, expect 1.9 nights on DC or just 1.4 nights on AC."
+    },
+    {
+      "question": "Can I plug a 24V ResMed CPAP directly into a 1024Wh station's 12V car port?",
+      "answer": "No, you must use a 12V-to-24V DC converter cable designed for your specific ResMed model (such as AirSense 10 or 11). The converter plugs into the power station's 12V socket and steps voltage up to 24V DC while keeping the AC inverter off."
+    }
+  ]
+}

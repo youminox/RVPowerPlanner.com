@@ -1,0 +1,90 @@
+{
+  "id": 1160,
+  "type": "informational",
+  "cluster": "boondocking-setups",
+  "slug": "class-a-motorhome-7-nights-boondocking-power-setup-remote-work-starlink",
+  "title": "Class A Motorhome Power Blueprint for 7 Nights (Remote Work Starlink)",
+  "metaDescription": "Size your Class A motorhome LiFePO4 battery bank and rooftop solar array for 7 nights of boondocking with remote work, laptops, and Starlink loads.",
+  "primaryKeyword": "class a motorhome 7 nights boondocking power setup remote work starlink",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1158,
+  "directAnswer": "A Class A motorhome boondocking for 7 nights with remote work and Starlink needs 600Ah to 900Ah of 12.8V LiFePO4 storage (6,528Wh to 9,792Wh usable at 85% DoD) paired with 1,000W to 1,200W of rooftop solar. This covers 2,300Wh to 3,300Wh of daily demand while providing a 2.5-day cloudy-weather reserve.",
+  "sections": [
+    {
+      "heading": "Daily Watt-Hour Math for a Class A Remote-Work Rig",
+      "paragraphs": [
+        "Sizing a 7-night off-grid power system for a Class A motorhome starts with separating your continuous coach loads from your remote-office demand. A 12V DC compressor refrigerator draws roughly 800Wh per day, while a 120V residential refrigerator running through a 3,000W pure sine wave inverter consumes 1,500Wh to 1,800Wh daily once you add the inverter's 20W to 28W standby idle draw (480Wh to 672Wh every 24 hours). Add LED lighting (200Wh), water pump and monitor panels (120Wh), and furnace blower cycling on cool mornings (240Wh), and your baseline coach load lands between 1,360Wh and 2,832Wh per day.",
+        "Remote work adds two predictable DC or AC loads: Starlink and your workstation. A Standard Starlink dish running on an inverter averages 55W (62W DC equivalent at 88% inverter efficiency), totaling 744Wh over a 12-hour workday and evening stream—provided snow-melt heating is disabled. Converting Starlink to a direct 12V-to-48V/57V DC PoE injector trims that to roughly 580Wh per day. Pairing two laptops, a 27-inch USB-C monitor, and a cellular backup router adds 80W for 8 hours (640Wh), bringing total daily consumption to roughly 2,350Wh with a 12V fridge or 3,350Wh with a residential AC fridge."
+      ],
+      "list": {
+        "items": [
+          "12V Compressor Fridge + Coach Baseline (lights, pump, furnace fan): ~1,360Wh/day (106Ah at 12.8V).",
+          "Residential 120V Fridge + 3,000W Inverter Idle Draw + Coach Baseline: ~2,450Wh/day (191Ah at 12.8V).",
+          "Starlink Standard (12 hrs/day, snow melt off, DC PoE vs. AC inverter): 580Wh to 744Wh/day.",
+          "Dual-Laptop Workstation + External Monitor (8 hrs/day at 80W avg): ~640Wh/day (50Ah at 12.8V)."
+        ]
+      }
+    },
+    {
+      "heading": "Sizing the LiFePO4 Battery Bank for Seven Nights Off-Grid",
+      "paragraphs": [
+        "Over seven consecutive nights, a Class A remote-work setup consumes 16,450Wh to 23,450Wh (16.45kWh to 23.45kWh). Carrying enough battery capacity to survive seven days with zero charging would require 1,600Ah to 2,200Ah of 12.8V LiFePO4—costing excessive weight, bay space, and budget. Instead, size your battery bank to hold 2.5 days of zero-sun autonomy, letting rooftop solar replenish each day's draw while your lithium bank bridges overnight loads and storm fronts.",
+        "Using 85% Depth of Discharge (1,088Wh usable per 100Ah 12.8V module), a 12V-fridge Class A needing 2,350Wh/day requires 5,875Wh of usable reserve, which translates cleanly to a 600Ah 12V LiFePO4 bank (7,680Wh nominal, 6,528Wh usable). A residential-fridge coach pulling 3,350Wh/day needs 8,375Wh usable, pointing to an 800Ah or 900Ah 12V bank (8,704Wh to 9,792Wh usable). When running a 3,000W inverter near full load (~284A at 12V), consider a 24V (25.6V) 400Ah bank instead to halve DC cable amperage and reduce voltage drop."
+      ]
+    },
+    {
+      "heading": "Rooftop Solar Harvest and MPPT Controller Architecture",
+      "paragraphs": [
+        "Most 34-to-42-foot Class A motorhomes offer enough unobstructed roof space between A/C shrouds and vents for 1,000W to 1,200W of rigid monocrystalline panels. Flat-mounted RV solar panels incur heat, dust, and angle losses, so multiply your array wattage by local peak sun hours and a 0.80 system efficiency factor. In 4.5 peak sun hours, a 1,000W array produces 3,600Wh/day (281Ah at 12.8V), while a 1,200W array harvests 4,320Wh/day (337.5Ah at 12.8V)—exceeding a 3,350Wh daily budget by nearly 1,000Wh to recover from cloudy days.",
+        "At 14.2V absorption charging, 1,200W of solar pushes up to 84.5A into a 12V bank, requiring either a single 100A MPPT charge controller (such as a 150V/100A unit) or two parallel 50A MPPT controllers. Splitting your roof panels into two independent MPPT strings—front and rear—prevents a single roof A/C shadow from dragging down the entire array's output during morning and late-afternoon work hours."
+      ]
+    },
+    {
+      "heading": "Managing Multi-Day Cloud Cover, Alternator Charge, and Generator Backup",
+      "paragraphs": [
+        "Real 7-night boondocking trips rarely deliver seven straight days of clear skies. During two consecutive overcast days where solar harvest drops to 20% (~860Wh/day on a 1,200W array), a 3,350Wh/day Class A experiences a 2,490Wh daily net deficit—4,980Wh over 48 hours. With a 900Ah LiFePO4 bank (9,792Wh usable), your State of Charge dips to roughly 49%, leaving plenty of headroom before you ever risk an overnight BMS disconnect.",
+        "To guarantee zero dropped video calls during extended storms, pair your solar with a 60A DC-DC charger wired to the Class A chassis alternator, which replaces ~760Wh per hour of highway driving so you arrive at camp at 100% SoC. If a three-day storm stalls solar below 15%, running your coach's built-in generator through an 80A to 100A lithium-profile inverter/charger for just two hours injects 2,200Wh to 2,800Wh directly back into the bank."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "7-Night Class A Boondocking Power Sizing by Coach Configuration (Remote Work + Starlink)",
+    "headers": ["Coach Configuration", "Daily Load", "Recommended LiFePO4 Bank", "Usable Wh (85% DoD)", "Min. Rooftop Solar (4.5 PSH)"],
+    "rows": [
+      ["12V Fridge + DC Starlink + 1 Laptop", "1,950 Wh", "500Ah 12V (6,400 Wh)", "5,440 Wh", "800W (2,880 Wh/day)"],
+      ["12V Fridge + DC Starlink + Dual Workstations", "2,350 Wh", "600Ah 12V (7,680 Wh)", "6,528 Wh", "1,000W (3,600 Wh/day)"],
+      ["Residential Fridge + AC Starlink + Dual Workstations", "3,350 Wh", "900Ah 12V / 450Ah 24V", "9,792 Wh", "1,200W (4,320 Wh/day)"],
+      ["All-Electric + Microwave + Heavy Winter Furnace", "4,100 Wh", "1,000Ah 12V / 500Ah 24V", "10,880 Wh", "1,400W+ (5,040 Wh/day)"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "High-Capacity Boondocking Core",
+    "title": "LiTime 12V 300Ah LiFePO4 Deep Cycle RV Battery (2-Pack / 3-Pack Scalable)",
+    "subtitle": "Delivers 3,840Wh nominal (3,264Wh usable at 85% DoD) per module with a 200A BMS for Class A inverter loads.",
+    "specs": [
+      "3,840Wh nominal / 3,264Wh usable per 300Ah battery",
+      "200A continuous BMS (2,560W max output per unit)",
+      "Parallel-scalable to 600Ah or 900Ah in compact Class A bays"
+    ],
+    "queryUS": "LiTime 12V 300Ah LiFePO4 battery RV",
+    "queryES": "LiTime 12V 300Ah LiFePO4 bateria RV",
+    "ctaLabel": "Compare 300Ah LiFePO4 Prices"
+  },
+  "targetTransactionalSlug": "best-battery-setup-for-travel-trailer",
+  "relatedSlugs": ["best-battery-setup-for-travel-trailer"],
+  "faqs": [
+    {
+      "question": "Can 400Ah of LiFePO4 and 600W of solar last 7 nights in a Class A with Starlink?",
+      "answer": "Only with strict load discipline: you would need a propane refrigerator, a direct 12V DC Starlink conversion, and under 1,600Wh/day total usage. In 4.5 peak sun hours, 600W of solar yields ~2,160Wh/day, leaving little margin if two cloudy days hit back-to-back."
+    },
+    {
+      "question": "Should I convert Starlink to 12V DC for a Class A boondocking setup?",
+      "answer": "Yes. Running Starlink directly off a 12V-to-48V/57V DC PoE boost converter eliminates both the 12% inverter conversion loss and the need to leave a 3,000W inverter idling overnight—saving 500Wh to 700Wh per day if your fridge already runs on propane or 12V DC."
+    },
+    {
+      "question": "Does a Class A motorhome need a 24V or 48V battery bank for 7-night boondocking?",
+      "answer": "A 12V bank works well up to 600Ah–900Ah if your inverter is 2,000W to 3,000W and cable runs are kept under 5 feet with 4/0 AWG wire. However, stepping up to 24V or 48V cuts DC current in half or quarter, reduces heat losses, and simplifies wiring for 1,200W+ solar arrays."
+    }
+  ]
+}

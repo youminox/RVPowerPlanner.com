@@ -1,0 +1,88 @@
+{
+  "id": 775,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "dual-bank-monitor-soc-drift-troubleshooting-cold-weather-camping",
+  "title": "Dual Bank Monitor for COLD WEATHER CAMPING: Fixing State-of-Charge (SoC) Drift",
+  "metaDescription": "Step-by-step State-of-Charge (SoC) drift troubleshooting for a dual bank RV battery monitor in cold weather, including shunt math, tail-current tuning, and parasitic load checks.",
+  "primaryKeyword": "dual bank monitor soc drift troubleshooting cold weather camping",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1080,
+  "directAnswer": "Cold-weather State-of-Charge (SoC) drift on a dual bank RV monitor happens when freezing temperatures alter battery capacity, unshunted parasitic loads bypass Coulomb counting, or premature tail-current resets trigger false 100% syncs. Fix drift by zero-calibrating your shunt, lowering tail-current thresholds to 1%–2% of bank Ah, tuning Peukert settings, and verifying real-time amperage with a DC clamp meter.",
+  "sections": [
+    {
+      "heading": "Why Freezing Temperatures Break Coulomb Counting on Dual-Bank Shunts",
+      "paragraphs": [
+        "A shunt-based dual bank battery monitor tracks State of Charge by counting amp-hours flowing in and out of your house bank while monitoring voltage on your secondary chassis or auxiliary bank. In 70°F (21°C) weather, a 200Ah 12.8V LiFePO4 house bank holds 2,560Wh, and a 99% charge efficiency factor keeps SoC within 1%–2% over several days. Once ambient temperatures drop to 20°F (-7°C), internal cell resistance climbs, usable LiFePO4 capacity dips by 10% to 15% (leaving roughly 2,176Wh to 2,304Wh), and an AGM starter bank can lose 25% to 35% of its effective amp-hours under heavy furnace or glow-plug loads.",
+        "When your monitor's capacity setting still assumes 200Ah at room temperature, every 10A furnace blower cycle (128W) removes a larger percentage of real remaining energy than the display reports. On mixed-chemistry dual-bank RVs—such as a 200Ah lithium house bank paired with a 95Ah AGM chassis battery—cold-induced voltage sag also confuses automatic battery isolators or DC-DC chargers, causing unlogged cross-bank current transfers that compound SoC error by 5% to 12% per night."
+      ]
+    },
+    {
+      "heading": "Unshunted Loads, Cross-Bank Leakage, and Zero-Current Deadbands",
+      "paragraphs": [
+        "Most shunts have a zero-current deadband between 0.05A and 0.10A to prevent electrical noise from registering as phantom draw. During winter camping, small continuous loads—such as a 0.18A propane/CO detector, a 0.12A tank-heater relay coil, or a 0.25A DC-DC charger standby draw—can sit near that threshold or get wired directly to the battery negative post instead of the shunt's LOAD terminal. Even a modest 0.30A unshunted leak pulls 7.2Ah (92Wh at 12.8V) every 24 hours without subtracting a single percent from your monitor.",
+        "Over a four-day cold-weather boondocking trip, that 92Wh daily blind spot adds up to 368Wh (28.8Ah) of invisible drain—roughly 14.4% SoC drift on a 200Ah bank. Before adjusting software settings, compare the monitor's reported amperage against an external reading using a guide to the best DC clamp meter for RV diagnostics. Clamping the main negative battery cable while all house loads are off immediately exposes whether current is bypassing the shunt or flowing between banks through a stuck solenoid."
+      ]
+    },
+    {
+      "heading": "Fixing False 100% Sync Resets and Cold Absorption Cutoffs",
+      "paragraphs": [
+        "The fastest way a dual bank monitor drifts upward in winter is a premature 100% SoC synchronization. Most monitors reset to 100% when battery voltage stays above the Charged Voltage threshold while charge current drops below the Tail Current percentage for 3 to 5 minutes. If your 200Ah bank has a 4% tail current setting (8.0A) and a 13.8V charged voltage, a cold-weather MPPT controller or shore converter can easily taper below 8.0A when the battery is only at 82% SoC—tricking the monitor into displaying 100% when you are actually missing 36Ah (461Wh).",
+        "Cold-temperature BMS protection creates the opposite drift problem. Standard LiFePO4 cells block charging below 32°F (0°C), halting solar or alternator input at 0.0A while the furnace continues pulling 8A (102W) overnight. Follow this five-step calibration sequence once your battery compartment warms above 40°F (4°C):"
+      ],
+      "list": {
+        "items": [
+          "Disconnect all loads and chargers, then run a Zero Current Calibration in the monitor menu so resting draw reads exactly 0.00A.",
+          "Set Charged Voltage 0.2V–0.3V below your charger's absorption setpoint (14.1V for a 14.4V LiFePO4 profile; 14.4V for a 14.7V cold-compensated AGM profile).",
+          "Lower Tail Current to 1.0%–2.0% of bank capacity (2.0A–4.0A on a 200Ah bank) and extend Charged Detection Time to 5 minutes.",
+          "Match the Peukert Exponent and Charge Efficiency Factor to your house chemistry (1.05 and 99% for LiFePO4; 1.25 and 85%–90% for AGM).",
+          "Verify both house and auxiliary bank resting voltages with a multimeter after a 2-hour rest, then manually sync to 100% only after true absorption finishes."
+        ]
+      }
+    },
+    {
+      "heading": "Dual-Bank Wiring Checks to Prevent Future Winter Drift",
+      "paragraphs": [
+        "Even perfectly tuned monitor parameters cannot compensate for a miswired negative busbar. On a dual-bank setup, the house battery negative post must connect exclusively to the shunt's BATT- terminal, while every negative wire—chassis ground, inverter negative, solar controller, DC-DC charger, and furnace—must land on the LOAD- side or a downstream negative busbar. A single 15A diesel-heater glow plug or 100A inverter surge routed straight to the battery post creates instant 10% to 15% SoC drift during a single cold morning.",
+        "Finally, verify that your secondary bank sense wire (used on dual-bank monitors to track starter battery voltage) is fused at 1A and landed directly on the chassis battery positive terminal rather than a shared ignition bus. Voltage drop across thin factory RV wiring during 120A+ engine cranking or 40A DC-DC charging can skew auxiliary voltage readings by 0.6V to 1.1V, masking a dying starter battery until you are stranded at a freezing trailhead."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Cold-Weather Dual Bank Monitor Calibration Targets (200Ah 12V House Bank)",
+    "headers": ["Parameter", "LiFePO4 (Cold-Heated)", "AGM / Lead-Acid", "Drift Impact if Misconfigured"],
+    "rows": [
+      ["Charged Voltage Threshold", "14.1V – 14.2V", "14.4V – 14.6V", "Premature 100% reset (+15% to +25% error)"],
+      ["Tail Current (% of 200Ah)", "1.5% – 2.0% (3A–4A)", "1.0% – 1.5% (2A–3A)", "False full sync during slow cold taper"],
+      ["Peukert Exponent", "1.05", "1.22 – 1.28", "Underestimates loss under 80A+ inverter load"],
+      ["Charge Efficiency Factor", "99%", "85% – 90%", "Overstates recharged Wh by 10%–15% per cycle"],
+      ["Unshunted Load Tolerance", "< 0.05A", "< 0.05A", "0.30A leak = 28.8Ah (368Wh) drift in 4 days"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Recommended Dual-Bank Monitor",
+    "title": "Victron Energy BMV-712 Smart Dual-Bank Battery Monitor",
+    "subtitle": "500A precision shunt tracks house SoC while the auxiliary input monitors starter bank voltage via Bluetooth.",
+    "specs": ["500A / 50mV high-precision shunt", "Dual-bank voltage & midpoint monitoring", "Configurable Peukert, tail current & Bluetooth app"],
+    "queryUS": "Victron Energy BMV-712 Smart battery monitor 500A shunt",
+    "queryES": "Victron Energy BMV-712 Smart monitor bateria shunt",
+    "ctaLabel": "Check Dual-Bank Monitor Price"
+  },
+  "targetTransactionalSlug": "best-dc-clamp-meter-for-rv-diagnostics",
+  "relatedSlugs": ["best-dc-clamp-meter-for-rv-diagnostics"],
+  "faqs": [
+    {
+      "question": "Why does my RV battery monitor still say 90% when my furnace shuts off in freezing weather?",
+      "answer": "Two issues usually cause this: either unshunted parasitic loads and cold capacity loss created positive SoC drift so the battery is actually near 10%, or the battery's resting voltage sagged below your furnace's 10.5V–11.0V low-voltage cutoff under a 10A blower surge."
+    },
+    {
+      "question": "Should I adjust my battery monitor's Ah capacity setting for winter camping?",
+      "answer": "Do not permanently lower the rated Ah setting for LiFePO4; instead, keep your nominal capacity (e.g., 200Ah) and plan around 10%–15% less usable watt-hours near freezing. For AGM banks in sustained sub-freezing trips, tightening your low-SoC alarm from 50% to 60% prevents deep-discharge sulfation."
+    },
+    {
+      "question": "How often should I resync a dual bank monitor in cold weather?",
+      "answer": "A properly tuned shunt should auto-sync to 100% whenever your chargers complete a full absorption cycle above 40°F (4°C). If you camp off-grid for more than 5–7 days without reaching full absorption, expect 3%–8% cumulative drift and perform a full shore or generator recharge to reset the baseline."
+    }
+  ]
+}

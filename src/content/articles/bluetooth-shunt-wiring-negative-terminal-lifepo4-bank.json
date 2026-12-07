@@ -1,0 +1,91 @@
+{
+  "id": 796,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "bluetooth-shunt-wiring-negative-terminal-lifepo4-bank",
+  "title": "Bluetooth Shunt for LIFEPO4 BANK: Negative Busbar & Shunt Wiring Diagram",
+  "metaDescription": "Step-by-step negative terminal and busbar wiring guide for installing a Bluetooth battery shunt on an RV LiFePO4 bank, with cable sizing, amp math, and setup values.",
+  "primaryKeyword": "bluetooth shunt wiring negative terminal lifepo4 bank",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1085,
+  "directAnswer": "To wire a Bluetooth shunt on an RV LiFePO4 bank, install the shunt in series between the battery bank's single main negative post (B- side) and a dedicated negative distribution busbar (Load- side). Every DC load, solar controller, converter, and chassis ground must land on that load-side busbar so zero current bypasses the shunt.",
+  "sections": [
+    {
+      "heading": "Why Negative-Side Shunt Placement Eliminates Ghost Loads",
+      "paragraphs": [
+        "Standard RV voltage gauges fail on lithium iron phosphate banks because LiFePO4 cells hold a nearly flat 13.1V to 13.3V resting plateau between 20% and 80% State of Charge—a tiny 0.2V window covering more than half your usable watt-hours. A 500A/50mV Bluetooth shunt solves this by measuring the micro-voltage drop across a precision 0.1 milliohm (0.0001 Ω) manganin resistor placed on the negative return path. At a 100A DC load (1,280W at 12.8V), Ohm's Law produces a clean 10mV (0.01V) signal while dissipating just 1.0W of heat (I² × R = 100² × 0.0001).",
+        "The golden rule of shunt wiring is strict separation between Battery Minus (B-) and Load Minus (P-). If a single negative cable—such as your RV chassis ground, furnace return, or MPPT solar negative—is bolted directly to a battery negative post instead of the load-side busbar, that current bypasses the 0.1 mΩ resistor completely. A 1.5A parasitic draw (19.2W at 12.8V from a propane detector, USB outlets, and stereo memory) bypassing the shunt silently drains 36Ah (460.8Wh) every 24 hours while your phone app still reports 100% full."
+      ]
+    },
+    {
+      "heading": "Step-by-Step Negative Busbar & Shunt Wiring Sequence",
+      "paragraphs": [
+        "Before touching a wrench, isolate your bank by switching off the shore-power breaker, disconnecting solar PV inputs, and opening the main positive battery disconnect. On a multi-battery 12V LiFePO4 bank (for example, two 100Ah batteries in parallel for 200Ah / 2,560Wh, or four 100Ah batteries for 400Ah / 5,120Wh), link all battery negative terminals together with equal-length 2/0 AWG cables, or run equal-length 2 AWG leads from each battery negative to a pre-shunt battery busbar. From that common battery-side point, run one short 2/0 AWG or 4/0 AWG jumper to the shunt's B- (BATTERY MINUS) stud.",
+        "Next, bolt a short, heavy-gauge jumper from the shunt's LOAD MINUS (SYSTEM MINUS) stud to your main negative distribution busbar. Land every negative conductor in the RV—inverter negative, 12V DC fuse block, MPPT solar charge controller, DC-DC alternator charger, shore-power converter, and the chassis frame ground—onto this load-side busbar. Finally, route the shunt's thin red B+ voltage-sense wire (typically 18 AWG to 22 AWG with an inline 1A fuse) directly to the bank's main positive post or positive busbar so the unit can power its Bluetooth radio and track pack voltage."
+      ],
+      "list": {
+        "items": [
+          "Step 1: Isolate all charging and load sources (shore power, solar PV breaker, and main DC disconnect).",
+          "Step 2: Connect all parallel LiFePO4 battery negative posts together, then run one main jumper to the shunt B- stud.",
+          "Step 3: Connect the shunt LOAD- stud to a dedicated copper negative busbar using 2/0 AWG or 4/0 AWG cable.",
+          "Step 4: Land all DC loads, chargers, inverter negatives, and the RV chassis ground onto the load-side busbar.",
+          "Step 5: Attach the fused red B+ sense wire to the positive post and torque M10 shunt lugs to 15–18 Nm (11–13 ft-lbs)."
+        ]
+      }
+    },
+    {
+      "heading": "Cable Sizing, Voltage Drop, and Inverter Surge Math",
+      "paragraphs": [
+        "Under-sizing the negative jumper between your LiFePO4 bank, shunt, and busbar creates unnecessary resistance and heat under heavy inverter loads. A 3,000W pure sine wave inverter operating at 88% efficiency while battery voltage sags to 12.0V under load pulls 284A continuous DC current (3,000W ÷ 0.88 ÷ 12.0V), and motor-start surges from a 13,500 BTU rooftop air conditioner can spike to 350A–400A for several seconds. That load profile demands a 500A-rated Bluetooth shunt and 4/0 AWG copper cabling rated above 400A ampacity inside enclosed RV battery compartments.",
+        "Even a few feet of undersized wire adds measurable loss. Using 2/0 AWG copper (0.0779 Ω per 1,000 ft) on a 4-foot negative path at 200A (2,560W) results in just 0.062V of voltage drop (0.48% at 12.8V) and 12.4W of heat. Dropping down to 4 AWG wire (0.2485 Ω per 1,000 ft) on that same 200A circuit triples the voltage drop to 0.199V and wastes 39.8W as heat—enough to overheat crimped lugs and trigger premature inverter low-voltage cutouts."
+      ]
+    },
+    {
+      "heading": "Configuring LiFePO4 Shunt Parameters for Accurate SoC",
+      "paragraphs": [
+        "Out of the box, most Bluetooth shunts ship with flooded lead-acid defaults—such as a 1.25 Peukert exponent, 95% charge efficiency, and a 13.2V charged voltage—that cause a lithium bank to falsely jump to 100% mid-charge. Open your shunt app after powering up and program your exact bank capacity (for example, 200Ah or 400Ah), lower the Peukert exponent to 1.05 because LiFePO4 cells suffer minimal capacity loss at high discharge rates, and raise the charge efficiency factor to 99% (0.99).",
+        "To ensure your shunt reliably resets to 100% only when the bank is truly full, set Charged Voltage to 14.2V (0.2V to 0.4V below a standard 14.4V–14.6V LiFePO4 absorption target so minor wire drop never blocks synchronization), set Tail Current to 2.0% of bank capacity (4.0A on a 200Ah bank or 8.0A on a 400Ah bank), and set Charged Detection Time to 3 minutes. Once calibrated, you can pair your app's live amp-hour readout with our guide to the best 12V battery voltage gauge for RVs to cross-check dash or cabin displays."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Bluetooth Shunt & Negative Cable Sizing by RV LiFePO4 Bank Load",
+    "headers": ["Max Inverter / DC Load", "Peak Current (12.0V)", "Min Shunt Rating", "Min Negative Jumper", "Shunt Heat @ Load (0.1 mΩ)"],
+    "rows": [
+      ["1,000W Inverter + 12V Loads", "95A – 110A", "300A / 50mV", "2 AWG", "0.90W – 1.21W"],
+      ["2,000W Inverter + 12V Loads", "185A – 210A", "500A / 50mV", "2/0 AWG", "3.42W – 4.41W"],
+      ["3,000W Inverter + Rooftop A/C", "284A – 350A", "500A / 50mV", "4/0 AWG", "8.07W – 12.25W"],
+      ["4,000W+ Dual-Inverter Bank", "380A – 450A", "1,000A / 50mV", "Dual 2/0 AWG", "14.44W – 20.25W"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top-Rated Bluetooth Shunt",
+    "title": "Victron Energy SmartShunt 500A/50mV IP65 Bluetooth Battery Monitor",
+    "subtitle": "Precision 0.1 mΩ shunt with VictronConnect app tracking, ±0.4% current accuracy, and M10 brass terminals.",
+    "specs": [
+      "500A continuous / 50mV rating",
+      "±0.4% current & SoC accuracy",
+      "Bluetooth app + VE.Direct port"
+    ],
+    "queryUS": "Victron SmartShunt 500A Bluetooth battery monitor RV",
+    "queryES": "Victron SmartShunt 500A monitor bateria Bluetooth",
+    "ctaLabel": "Check SmartShunt 500A Price"
+  },
+  "targetTransactionalSlug": "best-12v-battery-voltage-gauge-rv",
+  "relatedSlugs": ["best-12v-battery-voltage-gauge-rv"],
+  "faqs": [
+    {
+      "question": "Can I put the RV chassis ground directly on the battery negative terminal?",
+      "answer": "No. Every negative return path—including the RV chassis or frame ground—must connect to the load side of the shunt or a negative busbar wired after the shunt. Any cable bolted directly to the battery negative post bypasses the shunt, causing untracked phantom drain and inaccurate State of Charge readings."
+    },
+    {
+      "question": "Do I need a 300A or 500A Bluetooth shunt for a 200Ah LiFePO4 bank?",
+      "answer": "A 500A shunt is the safest choice for most RVs. Even on a 200Ah bank, a 2,000W to 3,000W inverter draws 190A to 285A continuous (and 350A+ during compressor surges), which pushes a 300A shunt near its thermal limit while costing only slightly less than a 500A model."
+    },
+    {
+      "question": "Where does the thin red wire on a Bluetooth shunt connect?",
+      "answer": "The thin red B+ sense wire (usually 18–22 AWG with an inline 1A fuse) connects directly to the positive terminal of your LiFePO4 bank or your main positive busbar. It powers the shunt's internal processor and Bluetooth radio (drawing ~1mA to 10mA) and measures exact bank voltage for watt-hour calculations."
+    }
+  ]
+}

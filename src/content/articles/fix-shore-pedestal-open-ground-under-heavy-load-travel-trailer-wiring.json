@@ -1,0 +1,88 @@
+{
+  "id": 1588,
+  "type": "informational",
+  "cluster": "electrical-troubleshooting",
+  "slug": "fix-shore-pedestal-open-ground-under-heavy-load-travel-trailer-wiring",
+  "title": "How to Fix Shore Pedestal Open Ground Under Heavy Load (TRAVEL TRAILER WIRING)",
+  "metaDescription": "Diagnose and fix a shore pedestal open ground fault that only appears under heavy load in travel trailer wiring using voltage drop math, EMS checks, and panel tests.",
+  "primaryKeyword": "fix shore pedestal open ground under heavy load travel trailer wiring",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1241,
+  "directAnswer": "An open ground fault that only triggers under heavy load happens when a corroded, loose, or high-resistance equipment grounding conductor fails to hold zero potential once 15A to 28A of AC current flows. Inspect the campground pedestal ground lug, your 30A/50A plug blades, and the travel trailer main panel ground bus for heat damage, then measure neutral-to-ground voltage under load.",
+  "sections": [
+    {
+      "heading": "Why Open Ground Faults Appear Only Under Heavy AC Loads",
+      "paragraphs": [
+        "At idle—when your travel trailer only draws 0.5A (60W) for LED lights and control boards—a multimeter or plug-in tester will often report a normal 120V hot-to-neutral and 120V hot-to-ground reading even on a compromised pedestal. The moment you start a 13,500 BTU rooftop air conditioner (13.2A / 1,584W running, 42A locked-rotor inrush), an electric water heater element (12.0A / 1,440W), and a 55A converter (6.5A / 780W AC), total current climbs to 31.7A on a 30A TT-30R circuit. By Ohm's Law (V = I × R), any hidden resistance along the campground neutral or equipment grounding path suddenly produces a measurable voltage shift.",
+        "Electrical Management Systems (EMS) continuously monitor neutral-to-ground (N-G) potential and ground continuity. Under a 25A load, just 0.3 ohms of corrosion on a pedestal neutral-ground bond or a loose breaker-panel ground lug creates a 7.5V drop (25A × 0.3Ω). When N-G voltage rises above 3.0V to 5.0V—or when thermal expansion in a heated terminal opens a marginal splice—your EMS cuts power and displays an Open Ground or Ground Fault code to protect your trailer chassis from becoming energized."
+      ]
+    },
+    {
+      "heading": "Step-by-Step Pedestal, Shore Cord, and Plug Inspection",
+      "paragraphs": [
+        "Start troubleshooting at the campground pedestal before opening any panels inside the trailer. A healthy 25-foot 10 AWG copper 30A shore cord has roughly 0.025 ohms of resistance per conductor (0.050 ohms on a 50-foot cord), meaning 25A of load should drop only 1.25V round-trip. However, if a worn TT-30R receptacle jaw or oxidized brass ground pin adds 0.5 ohms of contact resistance, that single connection dissipates 312.5W of waste heat (P = I² × R = 25² × 0.5Ω), rapidly overheating the molded plug head and breaking ground continuity.",
+        "Unplug the shore cord, shut off the pedestal breaker, and visually inspect the U-shaped ground pin on your 30A or 50A plug for pitting, green copper oxidation, or melted strain-relief plastic. If the plug looks clean, perform these four live-load checks with a true-RMS digital multimeter:"
+      ],
+      "list": {
+        "items": [
+          "Measure Hot-to-Neutral (L1-N) at the pedestal with the breaker on and zero load: expect 116V to 124V AC.",
+          "Turn on your A/C and water heater (~25A / 3,000W combined) and re-measure L1-N: a drop below 108V indicates an undersized campground feeder or loose hot/neutral lug.",
+          "Measure Neutral-to-Ground (N-G) under that same 25A load: anything above 2.0V AC signals a high-resistance neutral return or failing pedestal ground rod bond.",
+          "Test continuity across your shore cord ground pin to the trailer-side twist-lock ground terminal: resistance must read under 0.2 ohms while flexing the cord ends."
+        ]
+      }
+    },
+    {
+      "heading": "Tracing Travel Trailer Main Panel and Chassis Ground Bonding",
+      "paragraphs": [
+        "If pedestal voltages stay rock-solid under a 25A load while your trailer still trips an open ground, the fault lives inside your travel trailer wiring. Open the 120V AC distribution center and inspect the aluminum or copper ground bus bar. Road vibration routinely backs out set screws securing the 10 AWG shore-cord ground wire, the 8 AWG chassis bonding conductor, and the 12 AWG branch-circuit grounds to the A/C and microwave. Torque every terminal screw to manufacturer spec—typically 20 to 25 inch-pounds—and verify that the neutral bus and ground bus remain strictly isolated inside the RV panel.",
+        "Next, inspect the 8 AWG or 6 AWG green/bare copper bonding wire where it exits the converter/distribution center and bolts to the trailer's steel I-beam frame. Road salt and moisture corrode self-tapping frame screws, creating 1 to 4 ohms of resistance between the AC ground bus and the chassis. Also verify your 12V DC converter and battery negative-to-frame ground: a 55A converter pulling 780W AC at 120V outputs roughly 648W DC (45A at 14.4V), and a loose chassis bond or undersized DC protection can mask ground-loop symptoms—reviewing our guide on the best 12V inline circuit breakers for RV systems helps ensure the DC side is properly isolated and protected."
+      ]
+    },
+    {
+      "heading": "Load-Testing With an EMS and 500A Battery Shunt",
+      "paragraphs": [
+        "Once you clean and re-torque the pedestal plug, distribution ground bus, and chassis bonding lug, run a staged load test rather than switching every appliance on simultaneously. Plug your 30A or 50A EMS into the pedestal first without the trailer attached to confirm the pedestal passes baseline polarity and ground checks. Then connect the trailer with all branch breakers off, turn on only the 12V converter breaker, and watch your 500A battery shunt: if your LiFePO4 bank is at 40% State of Charge, the converter may immediately pull 50A DC at 14.4V (720W DC, or roughly 847W / 7.1A AC at 85% converter efficiency).",
+        "Add the 1,440W electric water heater (12.0A) next, bringing total draw to ~19.1A (2,287W), and monitor N-G voltage and EMS ground status for 10 full minutes to let terminals warm up. Finally, start the 13,500 BTU A/C (13.2A running) while temporarily switching the water heater to propane so total current stays near 20.3A (2,431W) rather than overloading a 30A breaker. If N-G voltage holds steady under 1.5V and the EMS stays green for 30 minutes, your open ground under heavy load is permanently resolved."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Travel Trailer 30A Shore Load & Ground Voltage Thresholds",
+    "headers": ["Load Scenario", "AC Current (120V)", "Power Draw (W)", "Max Safe N-G Voltage", "Typical EMS Action"],
+    "rows": [
+      ["Idle (Lights & Control Boards)", "0.5 A", "60 W", "< 0.5 V AC", "Normal / Green"],
+      ["55A Converter Bulk Charging", "6.8 A", "816 W", "< 1.0 V AC", "Normal / Green"],
+      ["Converter + Electric Water Heater", "18.8 A", "2,256 W", "< 1.8 V AC", "Pass if Ground < 0.2 Ω"],
+      ["A/C + Water Heater + Converter", "32.0 A", "3,840 W", "> 3.5 V (Fault Risk)", "Open Ground / Overcurrent Trip"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top Diagnostic & Protection Gear",
+    "title": "Hughes Power Watchdog 30A Smart EMS + 500A RV Battery Shunt",
+    "subtitle": "Monitors live N-G voltage, shore amperage, and DC converter draw to catch load-triggered open grounds before damage occurs.",
+    "specs": ["30A / 3,600W real-time EMS cutoff", "500A precision DC shunt monitoring", "Bluetooth fault & watt-hour logging"],
+    "queryUS": "Hughes Power Watchdog 30A EMS 500A RV shunt",
+    "queryES": "protector sobretensiones autocaravana 30A EMS shunt 500A",
+    "ctaLabel": "Check EMS & Shunt Price"
+  },
+  "targetTransactionalSlug": "best-12v-inline-circuit-breakers-for-rv",
+  "relatedSlugs": [
+    "best-12v-inline-circuit-breakers-for-rv"
+  ],
+  "faqs": [
+    {
+      "question": "Can a bad campground pedestal cause an open ground only when the A/C runs?",
+      "answer": "Yes. A loose or corroded pedestal neutral or ground lug can pass an unloaded continuity test at 0.5A, then drop 4V to 10V under a 13A–25A A/C and converter load, triggering an EMS open ground fault."
+    },
+    {
+      "question": "Should neutral and ground be bonded together inside a travel trailer panel?",
+      "answer": "No. In a travel trailer, the AC neutral bus and ground bus must stay strictly isolated inside the RV distribution panel. Neutral and ground are bonded only at the shore power source (or inside an inverter/generator transfer switch)."
+    },
+    {
+      "question": "Is it safe to use a ground-lifting cheater plug to bypass an EMS open ground error?",
+      "answer": "Never use a cheater plug or disable your EMS to clear an open ground warning. Without a low-impedance equipment ground, a single hot-wire short to your trailer skin can energize the entire metal frame at 120V AC."
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "id": 797,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "bluetooth-shunt-wiring-negative-terminal-agm-bank",
+  "title": "Bluetooth Shunt for AGM BANK: Negative Busbar & Shunt Wiring Diagram",
+  "metaDescription": "Step-by-step guide to wiring a Bluetooth shunt to the negative terminal and busbar of an RV AGM battery bank, including Peukert math, cable sizing, and zero-error calibration.",
+  "primaryKeyword": "bluetooth shunt wiring negative terminal agm bank",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1140,
+  "directAnswer": "To wire a Bluetooth shunt to an AGM RV battery bank, connect the shunt's 'Battery Minus' (B-) terminal directly to the main negative post of the AGM bank—with zero other wires on that post. Route all RV DC loads, chassis grounds, inverter negatives, and solar controller negatives to a common negative busbar connected to the shunt's 'Load/System Minus' (P-) terminal.",
+  "sections": [
+    {
+      "heading": "How a 500A Shunt Measures AGM Amp-Hours (And Why Wiring Order Matters)",
+      "paragraphs": [
+        "A Bluetooth battery monitor uses a precision calibrated resistor—typically a 500A/50mV brass shunt with an internal resistance of just 0.0001 ohms (0.1 milliohms)—to measure every electron entering and leaving your AGM bank. When your 12V RV compressor fridge draws 5.5A (66W at 12.0V), it creates a tiny 0.55 millivolt drop across the shunt; when a 2,000W inverter pulls 185A DC under load, that drop rises to 18.5 millivolts. Because AGM resting voltage sags dramatically under heavy current, voltage-only gauges misread State of Charge (SoC) by 20% to 35%, whereas a properly wired shunt tracks net amp-hours to within 1%.",
+        "If even a single chassis ground, solar negative, or inverter return bypasses the shunt and lands directly on an AGM negative post, the monitor becomes blind to that circuit. For example, if a 30A MPPT solar controller is accidentally landed on the battery post instead of the negative busbar, the shunt will never count the 360W to 430W of daytime solar harvest—reporting your 200Ah AGM bank as depleted to 50% SoC (1,200Wh remaining) even when your batteries are actually sitting at 85% full."
+      ]
+    },
+    {
+      "heading": "Negative Terminal vs. Negative Busbar: Step-by-Step Wiring Sequence",
+      "paragraphs": [
+        "Before touching a wrench, isolate your AGM bank by turning off the main 12V battery disconnect switch, unplugging shore power, and covering or switching off rooftop solar panels so the MPPT controller cannot push voltage onto an open bus. On a parallel 12V AGM bank—such as two 100Ah batteries wired in parallel for 200Ah (2,400Wh total, 1,200Wh usable at 50% DoD)—connect your positive output from Battery 1 and your main negative shunt lead from Battery 2 so current shares evenly across both batteries.",
+        "Follow this exact physical wiring order from the AGM negative post out to the RV negative busbar to ensure every watt-hour of charge and discharge flows through the shunt:"
+      ],
+      "list": {
+        "items": [
+          "1. Clear the AGM Bank Negative Post: Remove all RV grounds, inverter cables, and charger negatives from the main battery negative terminal until only the inter-battery parallel jumper remains.",
+          "2. Install the Battery-to-Shunt Cable: Bolt a 6-inch to 12-inch copper cable (2/0 AWG for a 2,000W inverter or 4 AWG for converter-only rigs) from the AGM negative post to the shunt's 'B-' (Battery Minus) stud.",
+          "3. Mount the Common Negative Busbar: Secure a 250A–600A copper negative busbar within 12 inches of the shunt, then bridge the shunt's 'P-' (Load/System Minus) stud to the busbar with the same heavy-gauge cable.",
+          "4. Land All System Negatives on the Busbar: Reconnect your RV fuse panel ground, chassis frame ground, shore converter negative, solar MPPT negative, DC-DC charger negative, and inverter negative onto the busbar studs.",
+          "5. Connect the B+ Sense Wire: Attach the fused 18–22 AWG positive sense lead (1A inline fuse) from the shunt module to the AGM bank's positive post so it can read voltage and calculate watts."
+        ]
+      }
+    },
+    {
+      "heading": "Cable Gauge, Torque Specs, and Voltage Drop Math for AGM Banks",
+      "paragraphs": [
+        "Undersized jumper cables between the AGM negative post, the shunt, and the negative busbar create dangerous heat and artificial voltage sag. At 180A DC (roughly a 2,000W AC microwave running on an inverter at 12.2V and 90% efficiency), a 2-foot round trip of 4 AWG cable has a resistance of 0.0005 ohms and drops 0.09V—wasting 16.2W as heat right inside your battery compartment. Upgrading that short shunt jumper to 2/0 AWG cuts resistance to 0.00016 ohms, reducing voltage drop to 0.029V and keeping wasted heat to just 5.2W.",
+        "Equally critical is fastener torque on the 3/8-inch (M10) brass shunt bolts and busbar studs. Most 500A Bluetooth shunts specify 15 to 18 ft-lbs (20 to 24 Nm) of torque; a loose lug adding just 0.002 ohms of contact resistance dissipates 64.8W of heat at 180A, enough to melt heat-shrink tubing. Place the heavy inverter lug flat against the shunt pad first, with smaller ring terminals stacked outward."
+      ]
+    },
+    {
+      "heading": "Programming AGM Peukert Exponent and Tail Current in the App",
+      "paragraphs": [
+        "Once your Bluetooth shunt powers up and pairs with your phone, leaving it on factory lithium defaults will skew your AGM State of Charge readings within two days. AGM lead-acid batteries suffer from the Peukert effect: as discharge current rises, effective capacity shrinks. While a 200Ah AGM bank delivers its full 200Ah at a slow 10A (C/20) rate over 20 hours, pulling 100A for an inverter drops effective capacity closer to 152Ah. Set the Peukert exponent in your shunt app to 1.15–1.25 for quality AGM cells (versus 1.05 for LiFePO4), and set the Charge Efficiency Factor to 88%–90% to account for gassing and heat losses during bulk charging.",
+        "Next, configure synchronization parameters so the shunt resets to 100% only when the AGM bank is genuinely full. Set 'Charged Voltage' to 0.2V below your converter or MPPT absorption voltage (14.2V for a 14.4V AGM profile) and set 'Tail Current' to 2.0% of bank capacity—4.0A on a 200Ah bank or 8.0A on a 400Ah bank—for 3 minutes so your 50% DoD floor stays accurate."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Recommended Shunt Cable Sizing & AGM Bank Calibration Settings",
+    "headers": ["AGM Bank Capacity", "50% DoD Usable Wh", "Max Inverter Load", "Shunt Jumper Gauge", "App Tail Current (2%)"],
+    "rows": [
+      ["100Ah 12V AGM", "600 Wh", "1,000W (~92A DC)", "4 AWG Copper", "2.0 A"],
+      ["200Ah 12V AGM", "1,200 Wh", "2,000W (~185A DC)", "2/0 AWG Copper", "4.0 A"],
+      ["300Ah 12V AGM", "1,800 Wh", "2,500W (~230A DC)", "2/0 AWG Copper", "6.0 A"],
+      ["400Ah 12V AGM", "2,400 Wh", "3,000W (~275A DC)", "4/0 AWG Copper", "8.0 A"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top-Rated 500A Bluetooth Shunt",
+    "title": "Victron Energy SmartShunt 500A/50mV Bluetooth Battery Monitor",
+    "subtitle": "Measures 0.01A resolution with programmable AGM Peukert exponent and instant smartphone telemetry.",
+    "specs": ["500A continuous / 0.1 mΩ shunt", "Custom Peukert & tail-current sync", "No dashboard hole cutting required"],
+    "queryUS": "Victron SmartShunt 500A Bluetooth battery monitor",
+    "queryES": "Victron SmartShunt 500A monitor bateria Bluetooth",
+    "ctaLabel": "Check 500A Bluetooth Shunt Price"
+  },
+  "targetTransactionalSlug": "best-rv-power-usage-monitor-30a-50a",
+  "relatedSlugs": ["best-rv-power-usage-monitor-30a-50a"],
+  "faqs": [
+    {
+      "question": "Can I connect my RV chassis ground directly to the AGM negative terminal?",
+      "answer": "No. If the RV chassis ground stays on the AGM negative post, any 12V appliance grounded through the trailer frame (such as electric brakes, tongue jack, or slide-out motors) will bypass the shunt completely. Move the chassis ground cable to your common negative busbar on the P- side of the shunt."
+    },
+    {
+      "question": "Does a Bluetooth shunt drain an AGM battery during storage?",
+      "answer": "A typical 500A Bluetooth shunt draws under 1mA (0.001A) in standby, which equals roughly 0.72Ah per month or 8.6Wh. On a 200Ah AGM bank, that parasitic draw represents less than 0.4% of capacity per month—negligible compared to normal AGM self-discharge of 2% to 3%."
+    },
+    {
+      "question": "Why does my shunt still show 92% when my AGM voltage reads 12.8V?",
+      "answer": "Resting AGM voltage takes 2 to 4 hours to settle after charging, and surface charge can make a 92% bank read 12.8V temporarily. Alternatively, if your shunt's Charged Voltage is set too high (above your converter's absorption voltage), the monitor may never auto-sync to 100%."
+    }
+  ]
+}

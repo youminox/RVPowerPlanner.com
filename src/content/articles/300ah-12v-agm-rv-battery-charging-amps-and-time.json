@@ -1,0 +1,93 @@
+{
+  "id": 212,
+  "type": "informational",
+  "cluster": "rv-batteries",
+  "slug": "300ah-12v-agm-rv-battery-charging-amps-and-time",
+  "title": "300AH 12V AGM RV Battery: Recommended Charge Rate & Shore/Solar Recharge Time",
+  "metaDescription": "Calculate exact charging amps and recharge hours for a 300Ah 12V AGM RV battery bank on shore power, generator, and solar—including the 2.5-hour absorption tail.",
+  "primaryKeyword": "300ah 12v agm rv battery charging amps and time",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1198,
+  "directAnswer": "A 300Ah 12V AGM RV battery bank holds 150Ah (1,800Wh at 12.0V) of usable capacity at a safe 50% Depth of Discharge. The recommended bulk charge rate is 0.10C to 0.20C (30A to 60A, with 90A max). Expect 4.5 to 7.0 hours on shore power—including the mandatory 2.5-hour absorption tail—to reach 100%.",
+  "sections": [
+    {
+      "heading": "Recommended Charge Rate (C-Rate) for a 300Ah AGM Bank",
+      "paragraphs": [
+        "Most deep-cycle AGM (Absorbent Glass Mat) manufacturers specify an optimal bulk charge rate of 0.10C to 0.20C. For a 300Ah 12V bank—typically three 100Ah AGM batteries wired in parallel—that equals 30A to 60A of charging current. While high-rate or thin-plate pure lead (TPPL) AGM models can accept up to 0.30C (90A), sustained currents above 60A generate excess internal heat, open pressure-relief valves, and dry out the fiberglass mat separator over time.",
+        "Unlike lithium, an AGM bank cannot accept full bulk amperage all the way to 100% State of Charge (SoC). It requires a strict three-stage profile: Bulk (constant current up to 14.4V–14.7V at 77°F), Absorption (constant 14.4V–14.7V while current tapers down to 1.5A–3.0A, or 0.5%–1.0% of capacity), and Float (13.2V–13.6V). Even though replacing 150Ah at 60A looks like 2.5 hours on paper, rising internal resistance forces the charger to throttle current sharply once the bank passes 80% SoC."
+      ]
+    },
+    {
+      "heading": "Calculating Shore Power Recharge Hours by Converter Amperage",
+      "paragraphs": [
+        "To estimate real-world shore or generator recharge time from 50% DoD (150Ah removed, or 1,800Wh at 12.0V nominal), apply a 1.15 lead-acid inefficiency factor: 150Ah × 1.15 = 172.5Ah of gross charge energy (roughly 2,484Wh at 14.4V). Because roughly 70% of that energy goes in during the bulk phase up to 80% SoC, a 30A RV converter needs (172.5Ah × 0.70) ÷ 30A = 4.0 hours of bulk charging, plus 2.5 to 3.0 hours of absorption, totaling 6.5 to 7.0 hours.",
+        "Stepping up to a 45A converter trims the bulk phase to 2.7 hours (5.2 to 5.7 hours total), while a 60A inverter-charger reaches 80% SoC in just 2.0 hours for a 4.5-hour total recharge. Going larger to an 80A or 100A charger only shaves about 30 minutes off the bulk window because the 2.5-hour absorption plateau from 80% to 100% SoC is governed by battery chemistry and cannot be rushed without overvolting the plates."
+      ]
+    },
+    {
+      "heading": "Real-World Recharge Scenarios: Shore, Generator, and Solar",
+      "paragraphs": [
+        "Your actual recharge hours also depend on whether 12V DC house loads—such as a compressor fridge drawing 4A or a furnace blower pulling 7A—are running while you charge, since those loads subtract directly from your net charging amps. Below are realistic recovery times for a 300Ah 12V AGM bank starting at 50% DoD (150Ah depleted):"
+      ],
+      "list": {
+        "items": [
+          "30A Shore Converter (No DC Loads): 4.0 hrs bulk + 2.5–3.0 hrs absorption = 6.5–7.0 hrs to 100% SoC.",
+          "60A Inverter-Charger on Generator: 2.0 hrs bulk + 2.5 hrs absorption = 4.5 hrs to 100% SoC (or 2.0 hrs to reach 80% SoC).",
+          "400W Rooftop Solar + MPPT (5.0 Peak Sun Hours): ~22A–26A peak output harvests ~1,500Wh–1,650Wh/day (~115Ah), requiring 1.5 sunny days to recover 150Ah.",
+          "600W–800W Solar Array + MPPT (5.0 Peak Sun Hours): ~35A–48A peak output harvests ~2,400Wh–3,000Wh/day, completing both bulk and absorption in one clear day."
+        ]
+      }
+    },
+    {
+      "heading": "Solar Array Sizing & MPPT Controller Math for 300Ah AGM",
+      "paragraphs": [
+        "Because a 300Ah AGM bank needs roughly 2,484Wh at 14.4V to recover from a 50% discharge, sizing your solar array requires dividing that energy target by your peak sun hours and an 85% real-world system efficiency factor (accounting for panel heat derating, wire drop, and MPPT conversion). In 5.0 peak sun hours, the math is 2,484Wh ÷ (5.0 × 0.85) = 584W. A 600W rooftop array paired with a 45A–50A MPPT charge controller is therefore the practical minimum for single-day off-grid recovery.",
+        "During winter boondocking with only 3.0 peak sun hours, that same 600W array harvests roughly 1,530Wh (about 106Ah at 14.4V), leaving a 44Ah deficit if you pull 150Ah nightly. Pairing solar with a 40A DC-to-DC alternator charger from your tow vehicle or motorhome engine fills that gap by delivering a steady 40A (around 550W) while driving between campsites, and ensures your AGM bank still hits a full 100% absorption reset at least once every 5 to 7 days to prevent permanent sulfation."
+      ]
+    },
+    {
+      "heading": "Temperature Compensation, Voltage Drop, and the LiFePO4 Alternative",
+      "paragraphs": [
+        "AGM charging voltage is sensitive to both ambient temperature and cable resistance. Most AGM manufacturers specify -3mV to -5mV per cell per °C (-18mV to -30mV per 12V battery) from a 77°F (25°C) baseline. At 32°F (0°C), absorption voltage must rise from 14.4V to roughly 15.0V to avoid chronic undercharging; at 100°F (38°C), it should drop to ~14.0V to prevent thermal runaway. Likewise, use 2 AWG or 1/0 AWG copper cables between a 60A charger and the 300Ah bank—even a 0.4V line drop tricks the charger into entering absorption early and adds over 2 hours to your recharge time.",
+        "If waiting 4.5 to 7.0 hours for a slow absorption tail frustrates your boondocking routine, compare the weight and recovery speed of lithium. Three 100Ah AGM batteries weigh 180–210 lbs and yield 1,800Wh usable, whereas a 200Ah LiFePO4 setup—or even a pair of budget 100Ah lithium batteries—accepts full 0.5C charge current nearly to 98% SoC with almost zero absorption lag. Check our guide on the best budget LiFePO4 RV batteries under $250 to see how much generator fuel and roof space you can save."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "300Ah 12V AGM Recharge Time by Charger Amperage (50% to 100% SoC, 150Ah Replaced)",
+    "headers": ["Charger Output", "C-Rate", "Bulk Time (50%–80%)", "Absorption Tail (80%–100%)", "Total Time to 100%"],
+    "rows": [
+      ["20A Converter / Charger", "0.07C", "6.0 hrs", "2.5–3.0 hrs", "8.5–9.0 hrs"],
+      ["30A Converter / Charger", "0.10C", "4.0 hrs", "2.5–3.0 hrs", "6.5–7.0 hrs"],
+      ["45A Converter / Charger", "0.15C", "2.7 hrs", "2.5–3.0 hrs", "5.2–5.7 hrs"],
+      ["60A Inverter-Charger", "0.20C", "2.0 hrs", "2.5 hrs", "4.5 hrs"],
+      ["80A Inverter-Charger", "0.27C", "1.5 hrs", "2.5 hrs", "4.0 hrs"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "300Ah AGM Power Focus",
+    "title": "Renogy 12V 100Ah AGM Deep Cycle Battery (3-Pack for 300Ah)",
+    "subtitle": "Delivers 150Ah (1,800Wh) usable energy at 50% DoD with a 30A–60A recommended bulk charge rate.",
+    "specs": ["300Ah total (3× 100Ah parallel)", "30A–60A recommended charge (90A max)", "1,800Wh usable at 50% DoD"],
+    "queryUS": "12V 100Ah AGM deep cycle RV battery",
+    "queryES": "bateria AGM 12V 100Ah ciclo profundo autocaravana",
+    "ctaLabel": "Check 12V AGM Battery Price"
+  },
+  "targetTransactionalSlug": "best-budget-lifepo4-rv-battery-under-250",
+  "relatedSlugs": ["best-budget-lifepo4-rv-battery-under-250"],
+  "faqs": [
+    {
+      "question": "What is the best charge amp setting for a 300Ah 12V AGM RV battery?",
+      "answer": "Set your charger between 30A (0.10C) and 60A (0.20C) for daily longevity. Most 300Ah AGM banks accept up to 90A (0.30C) maximum, but staying at 45A–60A minimizes internal heat and keeps the absorption phase predictable."
+    },
+    {
+      "question": "Why does my 300Ah AGM battery take so long to go from 80% to 100%?",
+      "answer": "AGM internal resistance rises sharply above 80% State of Charge, forcing the charger to hold a constant 14.4V–14.7V absorption voltage while amperage tapers down to 1.5A–3.0A. That final 20% (30Ah) always takes 2.5 to 3.0 hours regardless of charger size."
+    },
+    {
+      "question": "Can a 30A RV converter fully charge a 300Ah AGM battery bank?",
+      "answer": "Yes, provided the converter outputs a true 14.4V–14.7V bulk/absorption voltage rather than a fixed 13.6V float. From 50% DoD, a 30A converter needs roughly 6.5 to 7.0 hours to reach 100%."
+    }
+  ]
+}

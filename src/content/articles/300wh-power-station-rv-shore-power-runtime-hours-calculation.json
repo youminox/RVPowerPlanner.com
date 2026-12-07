@@ -1,0 +1,95 @@
+{
+  "id": 516,
+  "type": "informational",
+  "cluster": "portable-power-stations",
+  "slug": "300wh-power-station-rv-shore-power-runtime-hours-calculation",
+  "title": "300WH Power Station for Rv Shore Power: Exact Runtime Hours & Overnight Math",
+  "metaDescription": "Calculate exact RV shore power runtime hours on a 300Wh LiFePO4 power station. Includes inverter idle loss, converter breaker math, overnight loads, and sizing limits.",
+  "primaryKeyword": "300wh power station rv shore power runtime hours calculation",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1150,
+  "directAnswer": "A 300Wh LiFePO4 power station delivers roughly 240Wh to 255Wh of usable 120V AC power after 15% inverter and BMS reserve losses. With the RV converter breaker turned off, that supports 10 to 15 watts of overnight standby draw for 9 to 10 hours, or a 40W AC CPAP for about 4.9 hours.",
+  "sections": [
+    {
+      "heading": "Real Usable Watt-Hours: Why 300Wh Shrinks to 255Wh on Shore Power",
+      "paragraphs": [
+        "When you plug an RV shore power cord into a 300Wh portable power station using a 15A-to-30A dogbone adapter, you never get the full 300 watt-hours printed on the box. First, the internal Battery Management System (BMS) reserves roughly 5% to 10% at the bottom of the LiFePO4 pack to prevent cell over-discharge. Second, stepping 12.8V or 25.6V DC battery power up to 120V AC through the built-in pure sine wave inverter costs another 12% to 15% in conversion heat. Multiplying 300Wh by 0.85 combined efficiency leaves approximately 255Wh of real 120V AC energy at the outlet.",
+        "On top of percentage losses, every AC inverter burns a constant standby idle draw just to stay energized—typically 10W to 15W on a 300W-class station. Your true runtime equation is Runtime (Hours) = 255Wh ÷ (RV AC Load Watts + 12W Idle Draw). Ignoring that 12W overhead is why RVers often overestimate overnight runtime by 20% to 40% on light loads."
+      ]
+    },
+    {
+      "heading": "The RV Converter Trap: Why Shore Power Trips a 300Wh Station Instantly",
+      "paragraphs": [
+        "The moment you connect a 300Wh power station to your RV's 30A TT-30R shore inlet, your rig's onboard AC-to-DC converter wakes up and attempts to bulk-charge your 12V house battery at 13.6V to 14.6V. A standard 45-amp RV converter pulls roughly 580W to 720W AC at full output (45A × 13.6V ÷ 0.85 converter efficiency ≈ 720W). Because most 300Wh power stations cap continuous AC output at 300W to 350W, leaving the converter breaker switched on triggers an immediate overload shutdown.",
+        "Even if your RV has a smaller 25-amp converter or your house battery is nearly full, a 250W converter draw plus 12W inverter idle (262W total) drains 255Wh in just 0.97 hours—under 58 minutes. To run any shore-power outlets from a 300Wh unit, open your RV breaker panel and flip the Converter/Charger breaker OFF first, isolating only the 120V circuits you need."
+      ]
+    },
+    {
+      "heading": "Exact Runtime Hours for Common RV Shore-Power Loads",
+      "paragraphs": [
+        "With the converter breaker off, electric water heater off, and fridge switched to propane, your 300Wh station feeds only the 120V outlets and low-wattage electronics you leave active. Using 255Wh usable AC capacity and a 12W inverter idle draw, here is the exact runtime math across common RV loads:",
+        "Notice how sharply runtime drops once an appliance crosses 50W. A 120V television or laptop brick cuts a 300Wh station down to a single evening, while any resistive heating element—even a small 300W travel kettle or fridge AC heater—either trips the inverter or empties the pack before a single meal is finished."
+      ],
+      "list": {
+        "items": [
+          "RV Outlet Standby + Two Phone Chargers (15W load + 12W idle = 27W): 255Wh ÷ 27W = 9.4 hours.",
+          "120V CPAP Machine, No Humidifier (40W load + 12W idle = 52W): 255Wh ÷ 52W = 4.9 hours.",
+          "Starlink Standard Dish on AC (50W load + 12W idle = 62W): 255Wh ÷ 62W = 4.1 hours.",
+          "32-Inch 120V RV TV + Soundbar (75W load + 12W idle = 87W): 255Wh ÷ 87W = 2.9 hours.",
+          "120V Absorption Fridge Element (325W load + 12W idle = 337W): Trips 300W inverter or lasts 0.75 hours."
+        ]
+      }
+    },
+    {
+      "heading": "Overnight Math and EMS Ground-Fault Quirks",
+      "paragraphs": [
+        "For a full 10-hour overnight run on shore power, divide 255Wh by 10 hours to find your maximum budget: 25.5W total. Subtracting the 12W inverter idle draw leaves just 13.5W for RV appliances—enough to keep a cellular hotspot and two phones charged, but not enough for an AC-plugged CPAP for 8 hours (416Wh at 52W total) or a 120V mini-fridge (350Wh to 500Wh overnight).",
+        "Also watch out for RV surge protectors and Electrical Management Systems (EMS). Most 300Wh portable power stations have a floating neutral, meaning there is no bond between neutral and ground. When plugged into an external 30A EMS, the EMS reads an Open Ground fault and refuses to pass power into the RV until you insert a neutral-ground bonding plug into a spare outlet on the power station."
+      ]
+    },
+    {
+      "heading": "When 300Wh Is Enough vs. Stepping Up to 3,000Wh Shore Power",
+      "paragraphs": [
+        "A 300Wh LiFePO4 power station makes sense on an RV trip only as a compact backup for phones, a Wi-Fi router, or brief laptop work—ideally plugged into the station's DC/USB-C ports rather than the RV's 30A shore inlet. Bypassing the 120V inverter eliminates the 12W idle loss and 15% conversion penalty, giving you 270Wh to 285Wh of direct DC runtime.",
+        "If you want to run your RV's shore power inlet overnight—supporting the converter, microwave, or a 13,500 BTU rooftop air conditioner—a 300Wh unit is roughly 10× too small. Running a 1,500W A/C compressor at 120V pulls 12.5A (1,650W with inverter loss), which requires a high-output 3,000Wh power station with a native 30A TT-30R outlet for 1.5 to 2 hours of cooling or a full weekend of off-grid 120V power."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "300Wh Power Station RV Shore Power Runtime (255Wh Usable AC, 12W Inverter Idle)",
+    "headers": ["RV Shore-Power Load", "Appliance Watts", "Total Draw (+12W Idle)", "Exact Runtime", "10-Hour Overnight Viability"],
+    "rows": [
+      ["Router + 2 Phones", "15 W", "27 W", "9.4 hrs", "Borderline (9.4 hrs max)"],
+      ["CPAP (No Humidifier)", "40 W", "52 W", "4.9 hrs", "No (needs ~416Wh for 8 hrs)"],
+      ["Starlink AC Dish", "50 W", "62 W", "4.1 hrs", "No (needs ~620Wh for 10 hrs)"],
+      ["32\" TV + Streaming", "75 W", "87 W", "2.9 hrs", "Evening use only"],
+      ["45A RV Converter (On)", "580 W", "592 W", "0 hrs (Overload)", "Trips 300W–350W inverter"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Compact LiFePO4 Backup",
+    "title": "Jackery Explorer 300 Plus LiFePO4 Portable Power Station",
+    "subtitle": "288Wh LiFePO4 capacity with 300W pure sine wave AC output and 100W USB-C PD.",
+    "specs": ["288Wh LiFePO4 / 3,000+ cycles", "300W AC pure sine wave (600W surge)", "8.27 lb compact grab-and-go build"],
+    "queryUS": "300Wh LiFePO4 portable power station",
+    "queryES": "estacion energia portatil 300Wh LiFePO4",
+    "ctaLabel": "Check 300Wh LiFePO4 Price"
+  },
+  "targetTransactionalSlug": "best-3000wh-power-station-for-rv-ac",
+  "relatedSlugs": ["best-3000wh-power-station-for-rv-ac"],
+  "faqs": [
+    {
+      "question": "Can a 300Wh power station run an RV through the 30A shore power plug?",
+      "answer": "Yes, with a 15A-to-30A dogbone adapter, but only if you switch off the RV's AC-to-DC converter breaker, electric water heater, and AC fridge element first. Otherwise the 45A converter's 580W+ draw will immediately overload a 300W inverter."
+    },
+    {
+      "question": "How many hours will a 300Wh power station run an RV CPAP overnight?",
+      "answer": "At 120V AC without a heated humidifier (~40W plus 12W inverter idle = 52W), a 300Wh station's 255Wh usable AC capacity lasts about 4.9 hours. Using a 12V DC CPAP adapter cable removes the 12W inverter idle and stretches runtime to roughly 6.8 to 7.1 hours."
+    },
+    {
+      "question": "Why does my RV surge protector show Open Ground on a 300Wh power station?",
+      "answer": "Most portable power stations use a floating neutral inverter, which triggers an Open Ground fault on RV EMS surge protectors. Plugging a neutral-ground bonding plug into an open AC outlet on the power station resolves the fault."
+    }
+  ]
+}

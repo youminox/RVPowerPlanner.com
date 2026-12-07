@@ -1,0 +1,95 @@
+{
+  "id": 188,
+  "type": "informational",
+  "cluster": "rv-batteries",
+  "slug": "280ah-24v-lifepo4-rv-battery-charging-amps-and-time",
+  "title": "280AH 24V LIFEPO4 RV Battery: Recommended Charge Rate & Shore/Solar Recharge Time",
+  "metaDescription": "Calculate exact charging amps and recharge hours for a 280Ah 24V LiFePO4 RV battery bank across 20A–100A shore chargers, MPPT solar arrays, and DC-DC alternators.",
+  "primaryKeyword": "280ah 24v lifepo4 rv battery charging amps and time",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1189,
+  "directAnswer": "A 280Ah 24V LiFePO4 RV battery (7,168Wh at 25.6V nominal) charges best at 56A (0.2C, ~1,613W) and supports up to 140A (0.5C). Refilling an 85% Depth of Discharge (238Ah / 6,093Wh) takes about 6.5 hours on a 40A shore charger, 3.5 hours on an 80A inverter-charger, or one 5-hour sun day with 1,600W of solar.",
+  "sections": [
+    {
+      "heading": "280Ah 24V Capacity Math and Optimal C-Rate Amps",
+      "paragraphs": [
+        "A 280Ah 24V LiFePO4 battery bank uses eight 3.2V cells in series (8S), giving it a true nominal voltage of 25.6V rather than 24.0V. Multiplying 280Ah by 25.6V equals 7,168Wh (7.17kWh) of total stored energy—roughly the same energy as 560Ah at 12.8V. Using a practical daily Depth of Discharge (DoD) of 85% gives you 238Ah or 6,093Wh of usable DC power while preserving a 15% (42Ah) buffer so your Battery Management System (BMS) never trips unexpectedly.",
+        "For everyday longevity, lithium cell manufacturers recommend a 0.2C standard charge rate, which equals 56A at 24V (280Ah × 0.2). At a 28.8V bulk/absorption voltage, 56A delivers 1,613W into the bank. Most 280Ah 24V packs allow up to 0.5C (140A, or ~4,032W) for fast generator recovery, though you must verify your internal BMS continuous charge limit—many budget 24V units cap charging at 100A to 150A."
+      ]
+    },
+    {
+      "heading": "Shore Power and Generator Recharge Hours (20A to 100A)",
+      "paragraphs": [
+        "Unlike lead-acid batteries that spend hours creeping through a slow absorption stage, LiFePO4 accepts full rated current up to roughly 85%–90% State of Charge (SoC). Only the final 10%–15% enters a Constant Voltage (CV) taper at 28.8V–29.2V, adding about 30 minutes (0.5 hours) to your linear amp-hour math. Because LiFePO4 has 99% coulombic efficiency, dividing your depleted amp-hours (238Ah at 85% DoD) by charger amperage plus 0.5 hours gives a highly accurate recharge estimate.",
+        "Also account for 120V AC shore-pedestal limits. Because a 24V charger operates at roughly double the voltage of a 12V unit, a 60A 24V charger draws around 1,920W (16A AC at 90% charger efficiency)—fitting comfortably on a 20A household outlet or 30A RV pedestal. Pushing to a 100A 24V charger pulls ~3,200W (26.7A AC), leaving little headroom on a 30A shore cord if your rooftop A/C or water heater is running."
+      ],
+      "list": {
+        "items": [
+          "20A 24V Charger (~576W DC / 5.3A AC): 238Ah ÷ 20A + 0.5h CV = 12.4 hours for 15% to 100% SoC.",
+          "40A 24V Charger (~1,152W DC / 10.7A AC): 238Ah ÷ 40A + 0.5h CV = 6.5 hours—safe on any 15A household outlet.",
+          "60A 24V Charger (~1,728W DC / 16.0A AC): 238Ah ÷ 60A + 0.5h CV = 4.5 hours (ideal 0.21C daily rate).",
+          "80A 24V Inverter-Charger (~2,304W DC / 21.3A AC): 238Ah ÷ 80A + 0.5h CV = 3.5 hours on a 30A pedestal or 3,000W+ generator.",
+          "100A 24V Charger (~2,880W DC / 26.7A AC): 238Ah ÷ 100A + 0.5h CV = 2.9 hours (requires 30A–50A shore power)."
+        ]
+      }
+    },
+    {
+      "heading": "Sizing Rooftop Solar to Refill 280Ah at 24V",
+      "paragraphs": [
+        "When boondocking off-grid, an MPPT solar charge controller converts high-voltage rooftop panels into 24V charging current. Real-world RV arrays typically yield 80% to 85% of their nameplate wattage due to flat roof mounting, panel heat, and wiring losses. At an average 27.2V charging voltage, an 800W solar array produces roughly 680W real power (25A), harvesting 3,400Wh (125Ah) over 5.0 peak sun hours—meaning it takes 1.8 sunny days to recover a full 85% DoD discharge.",
+        "Stepping up to a 1,200W array delivers ~1,020W (37.5A), generating 5,100Wh (188Ah) in 5.0 peak sun hours and recovering 85% DoD in 1.2 days. To reliably refill 6,093Wh in a single 5-hour sun window—especially when running a 12V/24V fridge and Starlink simultaneously—aim for 1,600W of solar (~1,360W real / 50A / 6,800Wh per day). Pair this with our guide on the best 300Ah-class LiFePO4 RV battery banks if you are still finalizing your 24V bank layout."
+      ]
+    },
+    {
+      "heading": "Alternator DC-to-DC Charging on Drive Days",
+      "paragraphs": [
+        "Most RVs and tow vehicles still run a 12V chassis alternator, so charging a 24V house bank while driving requires a 12V-to-24V boost DC-DC charger. A 30A output 24V DC-DC unit delivers roughly 840W to the battery (30Ah per hour of driving) while drawing 75A to 80A from the 12V starter alternator. Four hours of highway travel restores 120Ah (43% SoC, or ~3,072Wh), which easily covers overnight loads between campsites.",
+        "Upgrading to a 50A 24V DC-DC charger (or dual parallel units) pushes ~1,400W into the house bank and recovers 238Ah in 4.8 driving hours, but it pulls 125A to 135A from the 12V chassis side. Before installing a 50A boost charger, confirm your vehicle alternator is rated for at least 220A–250A continuous output so you do not overheat it at idle."
+      ]
+    },
+    {
+      "heading": "Voltage Profiles, Wiring, and Low-Temperature Limits",
+      "paragraphs": [
+        "Set your MPPT, inverter-charger, and DC-DC charger to a 28.8V–29.2V absorption voltage (3.60V–3.65V per cell) with a 30-minute absorption timer and a 27.2V float voltage. Avoid legacy 24V lead-acid profiles that equalize at 31.0V+ or float above 28.0V, as overvoltage triggers BMS high-voltage disconnect faults and stresses cells.",
+        "Because 24V cuts amperage in half compared to 12V for the same wattage, a 100A 24V charger only needs 2 AWG or 1/0 AWG copper cable for short runs under 6 feet—saving substantial wire cost and voltage drop. Finally, never charge standard LiFePO4 cells below 32°F (0°C); either install your 280Ah bank in a heated bay or choose a self-heating model with low-temp charge protection."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "280Ah 24V LiFePO4 Recharge Time by Charger Source (15% to 100% SoC / 238Ah / 6,093Wh)",
+    "headers": ["Charge Source", "24V Charge Amps", "DC Power (W)", "C-Rate", "Est. Recharge Time"],
+    "rows": [
+      ["20A 24V Shore Charger", "20A", "576W", "0.07C", "12.4 Hours"],
+      ["40A 24V Shore / DC-DC", "40A", "1,152W", "0.14C", "6.5 Hours"],
+      ["60A 24V Charger (Optimal)", "60A", "1,728W", "0.21C", "4.5 Hours"],
+      ["80A 24V Inverter-Charger", "80A", "2,304W", "0.29C", "3.5 Hours"],
+      ["1,600W MPPT Solar (5 PSH)", "~50A avg", "~1,360W real", "0.18C", "1.0 Sunny Day (4.5–5h)"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top 24V High-Capacity Bank",
+    "title": "LiTime 24V 280Ah (or 300Ah-Class) LiFePO4 RV Battery",
+    "subtitle": "Delivers 7,168Wh nominal capacity with a 200A BMS for heavy 24V inverters and rapid 0.2C–0.5C recharging.",
+    "specs": ["7,168Wh nominal / 6,093Wh usable (85% DoD)", "200A BMS continuous charge & discharge", "Low-temp protection & 4,000+ cycles"],
+    "queryUS": "24V 280Ah LiFePO4 battery RV BMS",
+    "queryES": "24V 280Ah LiFePO4 bateria RV",
+    "ctaLabel": "Check 24V 280Ah LiFePO4 Price"
+  },
+  "targetTransactionalSlug": "best-300ah-lifepo4-rv-battery-bank",
+  "relatedSlugs": ["best-300ah-lifepo4-rv-battery-bank"],
+  "faqs": [
+    {
+      "question": "How many amps should I charge a 280Ah 24V LiFePO4 battery?",
+      "answer": "The ideal everyday charge rate is 56A (0.2C, ~1,613W at 28.8V), which balances fast recovery with maximum cycle life. Most 280Ah 24V batteries safely accept up to 100A–140A (0.36C–0.5C) if your BMS and wiring are rated for it."
+    },
+    {
+      "question": "Can I charge a 280Ah 24V battery on a 15A household RV outlet?",
+      "answer": "Yes. A 40A 24V charger draws roughly 1,280W (10.7A at 120V AC), which runs safely on a standard 15A household circuit without tripping the breaker and refills an 85% discharged bank in about 6.5 hours."
+    },
+    {
+      "question": "How much solar do I need to charge a 280Ah 24V LiFePO4 battery in one day?",
+      "answer": "To replace 85% DoD (6,093Wh) in 5.0 peak sun hours while accounting for 15% real-world MPPT and heat losses, you need roughly 1,450W to 1,600W of solar panels."
+    }
+  ]
+}

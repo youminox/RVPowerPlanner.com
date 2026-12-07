@@ -1,0 +1,92 @@
+{
+  "id": 917,
+  "type": "informational",
+  "cluster": "inverters-chargers",
+  "slug": "45a-lithium-converter-class-c-rv-alternator-load-safety",
+  "title": "45a Lithium Converter in a Class C Rv: Alternator & Wiring Thermal Limits",
+  "metaDescription": "Calculate alternator thermal headroom, voltage drop, and I²R cable heat when running a 45A lithium converter and LiFePO4 bank in a Class C RV.",
+  "primaryKeyword": "45a lithium converter class c rv alternator load safety",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1096,
+  "directAnswer": "A 45A lithium converter delivers 657W (45A at 14.6V) from shore or generator power, keeping AC draw at 6.4A (773W). However, upgrading a Class C RV to LiFePO4 also removes lead-acid self-limiting resistance on the chassis alternator link. Without a 30A–40A DC-DC charger and 6 AWG–4 AWG wiring, direct alternator surges can exceed 80A and overheat undersized cables.",
+  "sections": [
+    {
+      "heading": "45A Lithium Converter Load Math vs. Class C Alternator Output",
+      "paragraphs": [
+        "When you replace an older lead-acid converter with a dedicated 45A lithium converter (14.4V–14.6V bulk/absorption profile), the converter itself pulls 120V AC power from shore power or your onboard generator—not directly from the chassis alternator. At full 45A output and 14.6V, the DC side delivers 657W. Factoring in a typical 85% conversion efficiency, the converter draws roughly 773W (6.44A at 120V AC), which is well within a 30A shore pedestal or a 4,000W Class C generator.",
+        "The alternator thermal risk appears when Class C owners either power an inverter-charger from the chassis battery while driving or leave the factory Battery Isolation Relay (BIR) connecting the house LiFePO4 bank directly to the chassis alternator. Because a LiFePO4 battery holds a flat 13.2V–13.4V bulk voltage and low internal resistance (10–30 mΩ), it does not taper current like an AGM bank. Instead, it acts like a near-short-circuit load that can pull 70A to 100A+ from a Class C alternator at highway RPM."
+      ]
+    },
+    {
+      "heading": "Why Class C Alternators Overheat at Idle and Slow Climbs",
+      "paragraphs": [
+        "Most Ford E-450 (7.3L V8) and Chevy Express 4500 Class C chassis ship with 145A to 240A alternators, but cold nameplate ratings are misleading. In a 190°F under-hood engine bay, copper stator resistance rises and safe continuous output derates to roughly 65% of the cold rating. A 210A alternator realistically supports about 135A continuous at 2,000+ engine RPM, and only 95A to 110A at 700 RPM idle where cooling fan airflow drops sharply.",
+        "Before adding house charging, your Class C chassis already consumes substantial amperage. Subtracting baseline vehicle loads—18A for dash A/C blowers, 14A for headlights and clearance markers, and 18A for the ECM, fuel pump, and ignition—leaves roughly 85A of continuous thermal headroom on the highway and only 45A to 60A at idle. Pushing an unregulated 80A lithium surge on top of dash A/C during a slow mountain grade or campground idle can bake alternator diodes within 20 to 30 minutes."
+      ],
+      "list": {
+        "items": [
+          "210A Alternator Hot Continuous Limit (~65%): ~136A max safe sustained output.",
+          "Base Class C Chassis Loads (ECM + Lights + Dash A/C): 45A–50A continuous.",
+          "Available Highway Charging Headroom: ~85A total (keep house draw ≤ 40A–45A).",
+          "Available Idle Charging Headroom: ~45A–60A (zero margin for unregulated LiFePO4 surges)."
+        ]
+      }
+    },
+    {
+      "heading": "Conductor Sizing, Voltage Drop, and I²R Heat on Class C Runs",
+      "paragraphs": [
+        "In a 24-to-32-foot Class C motorhome, the house battery compartment often sits 15 to 20 feet behind the chassis alternator—creating a 30-to-40-foot round-trip circuit through the frame rails. Many builders wired the factory isolator with 8 AWG or 6 AWG copper. Using 8 AWG copper (0.628 Ω per 1,000 ft) over a 36-foot round trip gives 0.0226 Ω of total resistance. At 45A continuous, voltage drop is 1.02V (7.0% loss), and the wire dissipates 45.8W of heat (45² × 0.0226).",
+        "If an unregulated alternator surge hits 80A through that same 36-foot 8 AWG run, voltage drop climbs to 1.81V and I²R cable heating jumps to 144.6W—more than triple the thermal load. Inside a warm chassis loom near exhaust routing, 144.6W can soften 60°C-rated PVC insulation and trip auto-resetting 50A thermal breakers. Upgrading to 4 AWG marine-grade copper (0.249 Ω per 1,000 ft) cuts 45A round-trip resistance to 0.0090 Ω, dropping voltage loss to 0.40V (2.8%) and reducing cable heat to just 18.2W."
+      ]
+    },
+    {
+      "heading": "Safe Integration: DC-DC Chargers, Transfer Switches, and Fusing",
+      "paragraphs": [
+        "The cleanest way to pair a 45A lithium converter with safe Class C alternator charging is to disconnect or bypass the factory solenoid's charge path to the house bank and install a current-limited 30A or 40A DC-DC charger. A 40A DC-DC unit draws roughly 44A–46A from the chassis side (at ~90% efficiency), capping alternator thermal stress while boosting output voltage to a true 14.4V–14.6V regardless of chassis voltage drop.",
+        "On the AC side, verify that your 45A lithium converter is wired downstream of a properly rated Automatic Transfer Switch (ATS) so shore power and generator feeds never collide. When both a 45A AC-to-DC converter (via generator) and a 40A DC-DC charger operate simultaneously, their combined 85A charge rate remains safe for a 200Ah LiFePO4 bank (0.425C), provided your house busbar and main battery fuse are rated for at least 125A to 150A."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Class C RV Charging Circuit Thermal & Voltage Drop Comparison (36-Ft Round Trip)",
+    "headers": ["Wire Gauge (Copper)", "Resistance (36 ft)", "45A Drop / Heat (I²R)", "80A Surge Drop / Heat", "Recommended Max Breaker"],
+    "rows": [
+      ["8 AWG", "0.0226 Ω", "1.02V / 45.8W", "1.81V / 144.6W (Unsafe)", "40A–50A"],
+      ["6 AWG", "0.0142 Ω", "0.64V / 28.8W", "1.14V / 90.9W (Hot)", "60A"],
+      ["4 AWG", "0.0090 Ω", "0.40V / 18.2W", "0.72V / 57.6W (Safe)", "80A–100A"],
+      ["2 AWG", "0.0056 Ω", "0.25V / 11.3W", "0.45V / 35.8W (Optimal)", "125A–150A"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Recommended 45A Lithium Converter",
+    "title": "Progressive Dynamics PD9145ALV 45A Lithium Converter",
+    "subtitle": "Delivers a true 14.6V LiFePO4 charge profile at 45A (657W) with reverse-polarity and thermal protection.",
+    "specs": [
+      "45A DC continuous / 14.6V LiFePO4 output",
+      "6.4A–7.0A AC input draw at 120V",
+      "Variable-speed cooling fan & thermal derating"
+    ],
+    "queryUS": "Progressive Dynamics PD9145ALV 45A lithium converter",
+    "queryES": "cargador convertidor litio 12V 45A autocaravana",
+    "ctaLabel": "Check 45A Lithium Converter Price"
+  },
+  "targetTransactionalSlug": "best-automatic-transfer-switch-rv-inverter",
+  "relatedSlugs": [
+    "best-automatic-transfer-switch-rv-inverter"
+  ],
+  "faqs": [
+    {
+      "question": "Does a 45A lithium converter draw power from my Class C RV alternator?",
+      "answer": "No. A 45A lithium converter is an AC-to-DC charger that draws roughly 773W (6.4A at 120V AC) from shore power or your onboard generator. Alternator load only happens if your chassis alternator is connected to the house LiFePO4 battery via an isolator solenoid or a DC-DC charger."
+    },
+    {
+      "question": "Can I charge a LiFePO4 house bank directly from a Ford E-450 alternator without a DC-DC charger?",
+      "answer": "It is risky. Because LiFePO4 batteries have very low internal resistance, they can pull 70A–100A+ continuously from a Ford E-450 alternator through a standard solenoid, overheating the alternator at idle and overtaxing factory 8 AWG or 6 AWG wiring."
+    },
+    {
+      "question": "What wire gauge is safe for a 45A lithium converter to house battery run?",
+      "answer": "For short converter-to-battery runs under 6 feet (12 feet round trip), 6 AWG copper with a 60A fuse keeps voltage drop under 0.25V. For longer 15-to-20-foot Class C chassis runs, use 4 AWG copper to limit voltage loss and I²R cable heat."
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "id": 782,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "bluetooth-shunt-zero-current-calibration-agm-bank",
+  "title": "Bluetooth Shunt for AGM BANK: Zero-Current Calibration Steps",
+  "metaDescription": "Follow step-by-step zero-current calibration for a Bluetooth shunt on an RV AGM battery bank to eliminate phantom amp-hour drift and protect your 50% DoD limit.",
+  "primaryKeyword": "bluetooth shunt zero current calibration agm bank",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1199,
+  "directAnswer": "To perform zero-current calibration on a Bluetooth shunt for an AGM bank, disconnect all loads and chargers by removing the cable from the shunt's load-side terminal, wait 10 minutes for temperature stabilization, and tap Zero Current Calibration in the app. This eliminates ±0.2A phantom drift (4.8Ah or ~58Wh daily error) that otherwise skews 50% AGM depth-of-discharge tracking.",
+  "sections": [
+    {
+      "heading": "Why a 0.2A Shunt Offset Ruins AGM State-of-Charge Math",
+      "paragraphs": [
+        "A standard 500A/50mV RV Bluetooth shunt measures current across a precision 0.0001-ohm (0.1 milliohm) manganin resistor. At that resistance, every 1A of DC current produces just 100 microvolts (0.1mV) of voltage drop. Because the signal is so small, minor analog-to-digital converter noise, board temperature shifts, or dissimilar-metal thermal voltages at the brass lugs can create a persistent zero-current offset of ±0.10A to ±0.35A even when nothing in your RV is turned on.",
+        "On a 200Ah 12V AGM battery bank, your nominal capacity is 2,400Wh, but respecting the 50% Depth of Discharge (DoD) ceiling leaves only 100Ah (1,200Wh) of safe usable energy. A seemingly tiny +0.25A phantom offset logs 6.0Ah (72Wh at 12.0V) of false drain every 24 hours. Over a 7-day boondocking trip, that single uncalibrated offset invents 42.0Ah (504Wh) of phantom usage—skewing your State of Charge readout by 42% of your entire usable AGM budget."
+      ]
+    },
+    {
+      "heading": "Pre-Calibration Isolation: Eliminating Hidden RV Parasitic Draws",
+      "paragraphs": [
+        "Most zero-current calibration failures happen because RV owners flip the main 12V battery disconnect switch and assume current is zero. In reality, safety and standby circuits are frequently wired directly to the battery or shunt busbar ahead of the disconnect switch. A hardwired propane/CO detector draws 0.08A to 0.15A (1.0W–1.8W), a Bluetooth stereo memory circuit pulls 0.05A, and an idle MPPT solar controller or inverter standby circuit can add 0.03A to 1.20A.",
+        "If you tap calibrate while a 0.15A parasitic load is still flowing, the shunt permanently memorizes 0.15A as its new 0.00A baseline. That forces a 3.6Ah (43.2Wh) daily undercount forever, tricking you into thinking your 200Ah AGM bank is at 58% SoC when it has actually crossed below 40% DoD and started sulfating. Always physically unbolt the load-side negative cable from the shunt and confirm 0.00A with a DC clamp meter before calibrating."
+      ]
+    },
+    {
+      "heading": "Step-by-Step Zero-Current Calibration on Your Bluetooth Shunt",
+      "paragraphs": [
+        "Once your shunt's load side is physically isolated, allow the unit to sit idle for 10 minutes before opening your Bluetooth monitor app (such as VictronConnect, Renogy DC Home, or AiLi). Heavy alternator or inverter loads—like pulling 100A (1,200W) to run a microwave—warm the shunt's manganin element and create temporary Seebeck microvolt offsets until the metal returns to ambient temperature."
+      ],
+      "list": {
+        "items": [
+          "Shut down all charging sources: switch off the shore-power converter breaker, cover or disconnect solar panels at the PV breaker, and turn off the engine/DC-DC charger.",
+          "Open the main 12V battery disconnect switch and turn off your inverter's physical power switch.",
+          "Unbolt the negative cable(s) from the shunt's LOAD / SYSTEM MINUS terminal so only the battery negative (B-) cable and shunt power wire remain attached.",
+          "Wait 10 minutes for the shunt bar to reach ambient temperature, then verify zero current with a DC clamp meter around the B- cable.",
+          "Open the Bluetooth shunt app, navigate to Settings > Battery or Calibration, and note the uncalibrated stray reading (often ±0.08A to ±0.30A).",
+          "Tap Zero Current Calibration (or Calibrate 0A), confirm the live readout locks to 0.00A (0W), then reattach and torque the load-side cable to 10–14 Nm."
+        ]
+      }
+    },
+    {
+      "heading": "Pairing Zero Calibration With AGM Peukert and Tail-Current Settings",
+      "paragraphs": [
+        "Zeroing the baseline stops phantom drift during idle hours, but accurate AGM tracking also requires matching the monitor's discharge math to lead-acid chemistry. Unlike LiFePO4 batteries with a Peukert exponent near 1.05, AGM batteries have a Peukert exponent between 1.15 and 1.25. On a 200Ah AGM bank rated at the 20-hour rate (10A draw = 2,400Wh), running a 100A inverter load (1,200W) shrinks effective capacity to roughly 126Ah total—meaning your 50% safe limit arrives at just 63Ah pulled rather than 100Ah.",
+        "You must also configure auto-sync parameters so the shunt resets to 100% SoC only when the AGM bank is genuinely full. Set Charged Voltage to 14.2V–14.4V (about 0.2V below your charger's 14.4V–14.6V absorption voltage), set Tail Current to 1.5%–2.0% of bank capacity (3.0A–4.0A for a 200Ah bank), and set Charged Detection Time to 3–5 minutes. This prevents brief solar spikes from falsely resetting your SoC to 100% mid-afternoon."
+      ]
+    },
+    {
+      "heading": "Post-Calibration Verification and Seasonal Drift Checks",
+      "paragraphs": [
+        "After reconnecting the load-side negative cable, run a quick 2-minute sanity check with a single known DC appliance. Turn on one 12V LED ceiling light (typically 0.40A–0.50A, or 4.8W–6.0W) or run the 12V water pump (4.5A–6.0A, or 54W–72W) and verify the app reading matches your DC clamp meter within ±0.05A. If your propane/CO detector is wired to the house bank, seeing a steady 0.08A–0.12A draw with everything else off confirms your zero point is now clean.",
+        "Re-check your zero-current calibration every 6 months or after any DC busbar rewiring. Loose shunt sense-wire lugs or corroded negative terminals add milliohm resistance that mimics current drift under load. If your current monitor lacks app-based zero-current calibration, Peukert compensation, or temperature-compensated sync, consider upgrading to a dedicated smart shunt—see our guide to the best Bluetooth RV battery monitor for models built to handle AGM banks accurately."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Impact of Uncalibrated Zero-Current Shunt Offset on a 200Ah 12V AGM Bank (100Ah / 1,200Wh Usable at 50% DoD)",
+    "headers": ["Shunt Zero Offset", "Daily Drift (Ah)", "Daily Energy Error (12.0V)", "7-Day Drift (Ah)", "Usable AGM Budget Skew"],
+    "rows": [
+      ["±0.05A (Calibrated)", "1.2 Ah/day", "14.4 Wh/day", "8.4 Ah", "8.4% of 100Ah usable"],
+      ["±0.15A (Minor Offset)", "3.6 Ah/day", "43.2 Wh/day", "25.2 Ah", "25.2% of 100Ah usable"],
+      ["±0.25A (Uncalibrated)", "6.0 Ah/day", "72.0 Wh/day", "42.0 Ah", "42.0% of 100Ah usable"],
+      ["±0.40A (Thermal/Noise)", "9.6 Ah/day", "115.2 Wh/day", "67.2 Ah", "67.2% of 100Ah usable"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top Bluetooth Shunt Monitor",
+    "title": "Victron Energy SmartShunt 500A/50mV IP65 Bluetooth Battery Monitor",
+    "subtitle": "Precision 500A Bluetooth shunt with app-based zero-current calibration and AGM Peukert presets.",
+    "specs": [
+      "500A continuous / 50mV precision shunt",
+      "±0.4% current accuracy with 0A calibration",
+      "Custom Peukert & tail-current AGM sync"
+    ],
+    "queryUS": "Victron SmartShunt 500A Bluetooth battery monitor",
+    "queryES": "Victron SmartShunt 500A monitor bateria bluetooth",
+    "ctaLabel": "Check SmartShunt 500A Price"
+  },
+  "targetTransactionalSlug": "best-bluetooth-rv-battery-monitor",
+  "relatedSlugs": ["best-bluetooth-rv-battery-monitor"],
+  "faqs": [
+    {
+      "question": "Can I calibrate zero current using just the RV battery disconnect switch?",
+      "answer": "Not reliably. Many RVs wire propane/CO detectors (0.08A–0.15A), stereo memory circuits (0.05A), or solar controllers directly ahead of the main disconnect. Unbolting the load-side negative cable from the shunt guarantees 0.00A flow before you calibrate."
+    },
+    {
+      "question": "How often should I run zero-current calibration on an AGM bank?",
+      "answer": "Run zero-current calibration once every 6 months, after any major DC rewiring, or whenever you notice a steady ±0.10A or greater offset (2.4Ah/day error) while all RV loads and chargers are confirmed off."
+    },
+    {
+      "question": "Why does my Bluetooth shunt read 90% SoC when my 12V AGM rests at 12.2V?",
+      "answer": "A 12V AGM battery resting at 12.2V is around 50% to 60% State of Charge, not 90%. That mismatch usually happens when an uncalibrated zero-current offset accumulates phantom amp-hours over several days, or when AGM Peukert (1.20) and charge efficiency (90%–92%) settings are left at lithium defaults."
+    }
+  ]
+}

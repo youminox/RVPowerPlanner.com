@@ -1,0 +1,86 @@
+{
+  "id": 1148,
+  "type": "informational",
+  "cluster": "appliance-runtime",
+  "slug": "diesel-air-heater-on-100ah-agm-solar-watts-needed-to-offset",
+  "title": "Running a Diesel Air Heater on 100AH AGM: Solar Panel Watts Needed to Run Continuously",
+  "metaDescription": "Calculate exact amp-hours, watt-hours, and solar panel watts needed to run a 12V diesel air heater continuously on a 100Ah AGM RV battery in winter.",
+  "primaryKeyword": "diesel air heater on 100ah agm solar watts needed to offset",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1065,
+  "directAnswer": "To run a 12V diesel air heater continuously on a 100Ah AGM battery (600Wh usable at 50% DoD), you need 200W to 400W of solar panels. A heater drawing 400Wh to 585Wh over 24 hours requires at least 300W of solar in 3.0 winter peak sun hours to offset daily consumption and complete AGM absorption charging.",
+  "sections": [
+    {
+      "heading": "100Ah AGM Usable Capacity and Glow-Plug Voltage Sag",
+      "paragraphs": [
+        "A 100Ah 12V AGM battery holds 1,200 watt-hours (Wh) on paper (12.0V × 100Ah), but safe RV operation limits you to a 50% Depth of Discharge (DoD). Discharging an AGM bank past 50Ah (600Wh, roughly 12.06V at rest) accelerates lead-sulfate crystal buildup on the plates and permanently slashes cycle life. That leaves exactly 600Wh of usable DC energy between full charge and your nightly cutoff.",
+        "Diesel air heaters also create a sharp initial surge that catches many AGM setups off guard. During the 3-to-5-minute glow-plug ignition and shutdown purge cycles, a typical 2kW or 5kW heater pulls 9A to 12A at 12.2V (110W to 146W). Under that 10A load, an AGM battery experiences temporary voltage sag—meaning a battery sitting at 55% State of Charge can dip below the heater's 10.5V–11.0V low-voltage cutoff and trigger an E-01 error code even though capacity remains."
+      ]
+    },
+    {
+      "heading": "24-Hour Diesel Heater Amp-Hour and Watt-Hour Math",
+      "paragraphs": [
+        "Once ignition finishes and the combustion chamber stabilizes, a diesel air heater's power draw drops dramatically to just the blower fan and fuel metering pump. On low to medium heat settings, most 2kW heaters draw 0.9A to 1.6A (11W to 20W), while 5kW units running near maximum output pull 2.5A to 3.5A (30W to 42W). Each startup and cooldown cycle adds roughly 0.9Ah (11Wh) to your daily budget.",
+        "Because continuous heating spans both mild shoulder-season nights and freezing mountain mornings, sizing solar requires looking at realistic 24-hour duty cycles rather than peak wattage alone. Below is what a 12V diesel air heater actually consumes over a full 24-hour day:"
+      ],
+      "list": {
+        "items": [
+          "Mild Cycling (1.3A average + 2 glow-plug starts): 32.8Ah or ~400Wh per 24 hours (1.5 days on 100Ah AGM).",
+          "Cold Winter Continuous (2.0A average, steady medium-low fan): 48.0Ah or ~585Wh per 24 hours (1.0 day on 100Ah AGM).",
+          "Sub-Freezing High Output (2.5A average, frequent high-fan ramps): 60.0Ah or ~732Wh per 24 hours (exceeds 600Wh AGM limit in 19.6 hours).",
+          "Overnight-Only Mode (10 hours at 1.6A + 1 start): 16.9Ah or ~206Wh per night (2.9 nights without recharging)."
+        ]
+      }
+    },
+    {
+      "heading": "Calculating Solar Watts Needed for Continuous Winter Runtime",
+      "paragraphs": [
+        "Diesel heaters run when days are shortest, so sizing solar off summer 5.0 peak sun hours will leave your 100Ah AGM battery chronically undercharged. In late fall and winter, realistic solar availability averages 2.5 to 3.5 peak sun hours (PSH) per day, and real-world MPPT harvest efficiency sits around 75% to 78% after accounting for cold-angle tilt losses, wiring resistance, and controller overhead. Dividing your daily heater watt-hours by (PSH × 0.75) reveals the minimum array size.",
+        "For a 400Wh/day mild duty cycle in 3.5 PSH, 400Wh ÷ (3.5 × 0.78) equals 146W—making a 200W solar panel (~546Wh/day harvest) the practical baseline. For a 585Wh/day winter duty cycle in 3.0 PSH, 585Wh ÷ (3.0 × 0.75) equals 260W, so you need at least 300W of solar (~675Wh/day) to break even. Pushing into 732Wh/day sub-freezing operation during 2.5 PSH requires 732Wh ÷ (2.5 × 0.75) = 390W, or a 400W solar array."
+      ]
+    },
+    {
+      "heading": "The AGM Absorption Bottleneck and Wiring Losses",
+      "paragraphs": [
+        "Even when your daily solar harvest mathematically equals your heater's watt-hours, AGM chemistry introduces a charging bottleneck that lithium does not share. Above 80% State of Charge, an AGM battery's internal resistance rises steeply and forces the MPPT controller into a tapered absorption stage at 14.4V to 14.7V. Reaching 100% full charge requires holding absorption voltage for 2 to 4 hours, meaning an undersized 200W panel may generate plenty of midday amps yet run out of daylight before finishing the top 20%.",
+        "To prevent deficit cycling and keep your 100Ah AGM healthy, oversize your solar array by 25% to 35% above raw heater draw and install 10 AWG tinned copper wire with a 20A inline fuse directly to the battery terminals. Thin factory 14 AWG leads can drop 0.8V to 1.2V during glow-plug startup, causing false low-voltage shutdowns even when your solar array is working properly. If you also run heavy AC loads like an induction stove, check our guide to the best single-burner induction cooktop for RVs before assuming one 100Ah AGM can handle both cooking and overnight heat."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "24-Hour Diesel Air Heater Draw vs. 100Ah AGM Runtime and Solar Array Size (3.0 Winter Peak Sun Hours)",
+    "headers": ["Heater Duty Cycle", "Daily Draw (Ah)", "Daily Energy (Wh)", "100Ah AGM Runtime (50% DoD)", "Recommended Solar Array"],
+    "rows": [
+      ["Overnight Only (10 hrs @ 1.6A)", "16.9 Ah", "206 Wh", "2.9 nights (no solar)", "100W–150W"],
+      ["24h Mild Cycling (1.3A avg)", "32.8 Ah", "400 Wh", "36.6 hours", "200W"],
+      ["24h Cold Winter (2.0A avg)", "48.0 Ah", "585 Wh", "24.6 hours", "300W"],
+      ["24h Sub-Freezing (2.5A avg)", "60.0 Ah", "732 Wh", "19.6 hours (exceeds 50% DoD)", "400W + 200Ah bank"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Reliable 100Ah AGM Option",
+    "title": "Renogy 12V 100Ah Deep Cycle AGM Battery",
+    "subtitle": "Provides 600Wh usable capacity at 50% DoD with low self-discharge and cold-cranking stability for diesel glow plugs.",
+    "specs": ["1,200Wh nominal / 600Wh usable", "1,100A max 5-sec discharge", "Maintenance-free sealed AGM"],
+    "queryUS": "Renogy 12V 100Ah Deep Cycle AGM Battery",
+    "queryES": "Renogy 12V 100Ah bateria AGM ciclo profundo",
+    "ctaLabel": "Check 100Ah AGM Price"
+  },
+  "targetTransactionalSlug": "best-single-burner-induction-cooktop-rv",
+  "relatedSlugs": ["best-single-burner-induction-cooktop-rv"],
+  "faqs": [
+    {
+      "question": "Can a single 100W solar panel keep up with a diesel heater on a 100Ah AGM battery?",
+      "answer": "Only for overnight-only use (8–10 hours, ~200Wh/night). In 3.0 winter peak sun hours, a 100W panel harvests roughly 225Wh/day—not enough to offset 400Wh to 585Wh of continuous 24-hour diesel heater operation."
+    },
+    {
+      "question": "Why does my diesel heater shut off with a low-voltage error when my 100Ah AGM still reads 12.2V?",
+      "answer": "During the 10A–12A glow-plug startup surge, AGM voltage sags temporarily and undersized wiring adds extra voltage drop. Using 10 AWG wire directly to the battery and keeping the AGM above 50% State of Charge prevents premature cutoffs."
+    },
+    {
+      "question": "Is 300W of solar enough to run a diesel heater 24/7 in winter?",
+      "answer": "Yes, for mild-to-cold conditions up to ~585Wh/day (2.0A average) in 3.0 peak sun hours, 300W of solar harvests around 675Wh/day. In heavy sub-freezing weather (732Wh/day), upgrade to 400W of solar and consider a second 100Ah battery."
+    }
+  ]
+}

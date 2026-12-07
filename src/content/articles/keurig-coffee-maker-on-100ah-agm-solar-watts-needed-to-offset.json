@@ -1,0 +1,128 @@
+{
+  "id": 1008,
+  "type": "informational",
+  "cluster": "appliance-runtime",
+  "slug": "keurig-coffee-maker-on-100ah-agm-solar-watts-needed-to-offset",
+  "title": "Running a Keurig Coffee Maker on 100AH AGM: Solar Panel Watts Needed to Run Continuously",
+  "metaDescription": "Calculate the exact solar panel watts needed to offset a Keurig coffee maker on a 100Ah 12V AGM RV battery, including 142A inverter draw and Peukert sag.",
+  "primaryKeyword": "keurig coffee maker on 100ah agm solar watts needed to offset",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1080,
+  "directAnswer": "Brewing one 10 oz cup on a 1,500W Keurig consumes about 70Wh to 85Wh of DC battery energy through an inverter. To offset 2 to 4 cups daily on a 100Ah AGM battery continuously day after day, you need 100W to 200W of solar. Running the 1,500W heating element nonstop requires roughly 2,000W of solar.",
+  "sections": [
+    {
+      "heading": "Keurig Wattage, Amp Draw, and Inverter Losses on 12V AGM",
+      "paragraphs": [
+        "Most standard Keurig models—including the K-Classic, K-Compact, and K-Mini—feature a 1,400W to 1,500W resistive heating element at 120V AC. While that heating coil only stays energized for about 2.5 to 3 minutes per brew cycle, the instantaneous load on a 12V RV battery bank is massive. Dividing 1,500W by an 88% pure sine wave inverter efficiency yields 1,705W of DC demand, which equals 142.1 amps at a nominal 12.0V (and up to 155A as battery voltage sags toward 11.0V under load).",
+        "Because of that 142A surge, a single 100Ah AGM battery cannot be paired with a 1,000W or 1,500W inverter—the Keurig's heating element and water pump startup will trip overload protection immediately. You need at least a 2,000W pure sine wave inverter wired with 2/0 AWG copper cables kept under 4 feet in length to minimize voltage drop before the inverter's low-voltage alarm sounds."
+      ]
+    },
+    {
+      "heading": "Why Peukert's Law Shrinks a 100Ah AGM Battery Under 1,500W Loads",
+      "paragraphs": [
+        "On paper, a 100Ah 12V AGM battery stores 1,200Wh total and 600Wh usable down to a safe 50% Depth of Discharge (DoD). However, lead-acid and AGM ratings are measured at a slow 20-hour discharge rate (5A continuous). When you pull 142A—more than a 1.4C rate—Peukert's Law (typically a 1.15 to 1.25 exponent for AGM) drastically reduces effective capacity and triggers sharp terminal voltage sag.",
+        "At a 142A draw, a healthy 100Ah AGM battery behaves more like a 55Ah to 65Ah bank during the brew, and resting voltage can temporarily dip from 12.6V down to 11.2V–11.5V. Even though voltage rebounds after the 3-minute brew finishes, running more than 4 to 5 cups back-to-back without recharging risks tripping a standard 10.5V–11.0V inverter low-voltage cutoff and leaves very little reserve for your 12V fridge or furnace fan."
+      ]
+    },
+    {
+      "heading": "Solar Watts Needed to Offset Daily Keurig Use vs. Continuous Heating",
+      "paragraphs": [
+        "When RVers ask how many solar watts are needed to run a Keurig continuously, there are two distinct calculations: offsetting daily morning brews indefinitely without draining the 100Ah AGM, versus sustaining a nonstop 1,500W heating load in real time. Below is the exact math for both scenarios assuming 4.5 peak sun hours and an 80% real-world MPPT and panel-heat harvest factor (100W solar ≈ 360Wh/day):"
+      ],
+      "list": {
+        "items": [
+          "1 cup/day (2.5 min brew + preheat ≈ 80Wh DC): Needs just 25W–50W of solar to break even, though a 100W panel is the practical minimum.",
+          "2 cups/day (~160Wh DC + 15Wh inverter idle = 175Wh): Fully offset by a single 100W solar panel (360Wh/day), leaving 185Wh surplus for lights and phone charging.",
+          "4 cups/day (~320Wh DC + 20Wh inverter idle = 340Wh): Requires 100W minimum in ideal sun, or 200W of solar (720Wh/day) to guarantee full AGM absorption recharge before sunset.",
+          "True 1,500W continuous heating (1,705W DC/hr): Demands roughly 2,000W of solar panels (1,705W / 0.85 real-time panel derating) to match the draw without touching the battery."
+        ]
+      }
+    },
+    {
+      "heading": "AGM Recharge Limits and Why 200W Solar Is the Sweet Spot",
+      "paragraphs": [
+        "Off-grid solar math for AGM batteries is not just about replacing watt-hours—it is about the slow absorption phase required to prevent lead sulfation. Unlike lithium batteries that accept full current up to 99% state of charge, an AGM battery tapers its charge acceptance once it reaches 80% to 85% full, often needing 2 to 4 hours at 14.4V–14.7V to return to a true 100% state of charge.",
+        "If you brew 3 to 4 cups every morning (240Wh to 340Wh DC) and only install a 100W solar panel, your AGM bank may never finish absorption on partly cloudy days or in northern latitudes with 3.5 peak sun hours. Stepping up to 200W of solar delivers roughly 11A to 13A at midday through an MPPT controller, replenishing your morning coffee draw in under 2 hours and giving the AGM battery plenty of afternoon sun to complete its desulfating absorption cycle—while also leaving headroom if you later add a high-efficiency appliance like a single-burner RV induction cooktop."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Keurig Coffee Maker Power & Solar Offset on a 100Ah 12V AGM Battery",
+    "headers": [
+      "Daily Usage Scenario",
+      "DC Energy Used (88% Inv.)",
+      "% of 100Ah AGM Usable (600Wh)",
+      "Min. Solar Watts (4.5 Sun Hrs)",
+      "Recommended Solar Array"
+    ],
+    "rows": [
+      [
+        "1 Cup/Day (10 oz)",
+        "80 Wh",
+        "13.3%",
+        "25 W",
+        "100 W"
+      ],
+      [
+        "2 Cups/Day (10 oz each)",
+        "175 Wh",
+        "29.2%",
+        "50 W",
+        "100 W"
+      ],
+      [
+        "4 Cups/Day (10 oz each)",
+        "340 Wh",
+        "56.7%",
+        "95 W",
+        "200 W"
+      ],
+      [
+        "6 Cups/Day + Keep-Warm",
+        "540 Wh",
+        "90.0%",
+        "150 W",
+        "300 W"
+      ],
+      [
+        "Continuous 1,500W Heating",
+        "1,705 Wh / hr",
+        "Exceeds Safe C-Rate",
+        "2,005 W",
+        "2,000 W+"
+      ]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Heavy-Duty 100Ah AGM",
+    "title": "Renogy 12V 100Ah Deep Cycle AGM Battery",
+    "subtitle": "Maintenance-free sealed AGM design built for high-current RV inverter bursts up to 1,000A (5 sec) and reliable 50% DoD cycling.",
+    "specs": [
+      "1,200Wh total / 600Wh safe 50% DoD",
+      "100A max continuous / 1,000A surge",
+      "Sealed spill-proof VRLA construction"
+    ],
+    "queryUS": "Renogy 12V 100Ah Deep Cycle AGM battery",
+    "queryES": "Renogy 12V 100Ah bateria AGM ciclo profundo",
+    "ctaLabel": "Check 100Ah AGM Price"
+  },
+  "targetTransactionalSlug": "best-single-burner-induction-cooktop-rv",
+  "relatedSlugs": [
+    "best-single-burner-induction-cooktop-rv"
+  ],
+  "faqs": [
+    {
+      "question": "Can a single 100Ah AGM battery run a Keurig without tripping the inverter?",
+      "answer": "Yes, provided the battery is healthy, fully charged, and paired with at least a 2,000W pure sine wave inverter using heavy 2/0 AWG cables. Expect temporary voltage sag down to 11.2V–11.5V during the 2.5-minute 142A heating cycle, so turn off other heavy DC loads while brewing."
+    },
+    {
+      "question": "How many cups of coffee can a 100Ah AGM battery brew before reaching 50% DoD?",
+      "answer": "A 100Ah AGM battery has 600Wh of safe usable energy at 50% DoD. At roughly 80Wh DC per 10 oz cup (including inverter losses), you can brew about 6 to 7 cups total if no other appliances are running, though voltage sag may trigger an inverter alarm sooner if brewed back-to-back."
+    },
+    {
+      "question": "Is 100W of solar enough to offset a Keurig every morning?",
+      "answer": "For 1 to 2 cups per day (80Wh to 175Wh DC), a 100W solar panel generating ~360Wh in 4.5 peak sun hours easily offsets the draw. If you brew 4+ cups daily or camp in cloudy weather, upgrade to 200W of solar so your AGM battery finishes its absorption charge."
+    }
+  ]
+}

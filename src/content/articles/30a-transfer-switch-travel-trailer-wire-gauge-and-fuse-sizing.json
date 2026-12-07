@@ -1,0 +1,93 @@
+{
+  "id": 936,
+  "type": "informational",
+  "cluster": "inverters-chargers",
+  "slug": "30a-transfer-switch-travel-trailer-wire-gauge-and-fuse-sizing",
+  "title": "30a Transfer Switch in a Travel Trailer: AWG Cable & Fuse Sizing",
+  "metaDescription": "Complete AWG wire gauge, breaker, and DC fuse sizing math for installing a 30A automatic transfer switch in a travel trailer without voltage drop or melted lugs.",
+  "primaryKeyword": "30a transfer switch travel trailer wire gauge and fuse sizing",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1240,
+  "directAnswer": "A 30A 120V AC travel trailer transfer switch handles up to 3,600W (30A × 120V) and requires 10 AWG copper Romex or 10/3 stranded cable on the shore input and panel output, protected by a 30A breaker. Size the inverter AC leg to 10 AWG for 2,000W–3,000W units, and match DC battery cables and Class T fuses to inverter draw.",
+  "sections": [
+    {
+      "heading": "120V AC Ampacity Math: Why 10 AWG Copper Is Mandatory for 30A Legs",
+      "paragraphs": [
+        "A standard 30A travel trailer shore-power hookup delivers 3,600W of continuous 120V AC power (30A × 120V). Under NEC ampacity rules, 10 AWG copper is rated for a maximum 30A overcurrent device, whereas 12 AWG copper is capped at 20A (2,400W). Running 25A to 30A through 12 AWG wire—such as when a 13,500 BTU roof air conditioner and a 60A converter-charger run simultaneously—causes excessive I²R resistive heating and premature breaker nuisance trips.",
+        "Voltage drop math confirms why 10 AWG is non-negotiable on a 25-foot travel trailer cable run (50 feet round-trip). At roughly 1.0 ohm per 1,000 feet, 50 feet of 10 AWG copper has 0.05Ω of resistance, producing a 1.5V drop at 30A (1.25% loss, keeping 120V at 118.5V). By comparison, 12 AWG (1.59Ω per 1,000 feet) drops 2.39V while running significantly hotter. Use 10/2 NM-B Romex with ground for fixed interior runs, or 10/3 AWG finely stranded marine/SOOW cable with crimped ferrules inside vibration-prone storage bays."
+      ]
+    },
+    {
+      "heading": "Sizing the Inverter Input Leg, Pass-Through, and Neutral Bonding",
+      "paragraphs": [
+        "An RV automatic transfer switch (ATS) routes two 120V AC sources—Shore/Generator priority and Inverter secondary—into one 30A output feeding your trailer's distribution panel. While the shore input and panel output are always 30A (10 AWG), your inverter AC input depends on wattage: a 2,000W inverter outputs 16.7A at 120V (2,000W ÷ 120V), and a 3,000W unit outputs 25A (3,000W ÷ 120V). Wiring the inverter-to-ATS leg in 10 AWG copper ensures uniform lug clamping and future-proofs for a 3,000W upgrade.",
+        "Neutral-to-ground bonding and converter isolation are equally critical. On shore power, the pedestal supplies the neutral-ground bond; on battery power, the inverter's internal relay provides it. Wire your RV's AC-to-DC converter-charger ahead of the transfer switch—or on a shore-only sub-panel—so the inverter never powers it. Otherwise, you create a parasitic loop (12V DC → 120V AC at 90% → 14.6V DC at 85% = 76.5% net), wasting 235Wh per 1,000Wh cycled."
+      ]
+    },
+    {
+      "heading": "30A AC Breaker Protection vs. DC Side Fuse Sizing",
+      "paragraphs": [
+        "A 30A transfer switch is a switching device, not an overcurrent protector. Its shore input relies on the 30A pedestal breaker, and its output feeds your trailer's 30A main distribution breaker. If your inverter feeds the ATS secondary terminal without a built-in output breaker, install a dedicated 25A or 30A 120V AC breaker inline between the inverter and the ATS to protect the 10 AWG conductors.",
+        "Meanwhile, the 12V DC side feeding that inverter carries 10 times the amperage and demands heavy-gauge copper plus high-interrupt Class T or ANL fusing. Because 12V DC draw equals AC watts divided by battery voltage and inverter efficiency (typically 88%), here is the exact DC cable and fuse sizing for common travel trailer inverter setups:"
+      ],
+      "list": {
+        "items": [
+          "1,000W Inverter (12V DC): ~95A continuous draw (1,000W ÷ 12V ÷ 0.88) → 4 AWG copper + 125A ANL or MRBF fuse.",
+          "2,000W Inverter (12V DC): ~189A continuous draw (2,000W ÷ 12V ÷ 0.88) → 2/0 AWG copper + 250A Class T fuse.",
+          "3,000W Inverter (12V DC): ~284A continuous draw (3,000W ÷ 12V ÷ 0.88) → 4/0 AWG copper + 350A–400A Class T fuse.",
+          "45A–60A 12V Converter-Charger (DC output to battery): 6 AWG to 4 AWG copper + 60A–80A MRBF or Maxi fuse."
+        ]
+      }
+    },
+    {
+      "heading": "Relay Delay, Shore-Power Priority, and Load Shedding Math",
+      "paragraphs": [
+        "Quality 30A RV transfer switches include a 20- to 30-second time-delay relay on the shore/generator priority input. This brief pause allows a portable inverter-generator or campground pedestal to stabilize voltage and frequency (115V–124V at 60Hz) before the mechanical contactor snaps closed, preventing arc pitting on the 30A silver-alloy contacts and shielding compressor motors in your roof A/C.",
+        "Load shedding also matters when switching from 30A shore power (3,600W) to inverter power (typically 2,000W). Running a 13,500 BTU air conditioner (~1,500W running, 3,000W startup surge) alongside a 1,000W microwave (1,450W input) pulls 2,950W—fine on 30A shore power, but an instant overload on a 2,000W inverter. Adding a soft-start kit drops A/C surge to ~1,700W, and upgrading your converter ensures fast shore recovery; see our guide to the best RV lithium converter-charger to pair a 45A–60A unit with your transfer switch."
+      ]
+    },
+    {
+      "heading": "Terminal Torque, Strain Relief, and Common Travel Trailer Mistakes",
+      "paragraphs": [
+        "Most 30A transfer switch failures in travel trailers stem from loose screw lugs rather than undersized wire. Road vibration gradually backs out bare stranded copper under box terminals, raising resistance: just 0.05Ω at 30A generates P = I²R = 900 × 0.05 = 45W of localized heat—enough to melt a polycarbonate ATS enclosure. Torque every hot, neutral, and ground lug to spec (typically 20–25 in-lbs) and re-verify after 500 towing miles.",
+        "Secure every knockout with UL-listed Romex clamps or watertight strain-relief glands so frame flex never pulls on the copper leads. Mount the 30A ATS within 3 to 5 feet of the main AC panel inside a dry, ventilated compartment, and label all three 10/3 lines—Shore In, Inverter In, and Panel Out."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "30A Travel Trailer Transfer Switch: Wire Gauge, Breaker & DC Fuse Sizing",
+    "headers": ["Circuit Leg", "Max Load (120V / 12V)", "Required Copper Gauge", "Overcurrent Protection", "Max 1-Way Run"],
+    "rows": [
+      ["Shore Input to ATS", "30A / 3,600W (120V AC)", "10 AWG (10/2 NM-B or 10/3 SOOW)", "30A Pedestal Breaker", "35 ft (<2% drop)"],
+      ["ATS Output to Main Panel", "30A / 3,600W (120V AC)", "10 AWG (10/2 NM-B or 10/3 SOOW)", "30A Main Panel Breaker", "10 ft (<0.5% drop)"],
+      ["2,000W Inverter AC to ATS", "16.7A / 2,000W (120V AC)", "10 AWG (recommended for 30A lugs)", "20A–30A AC Breaker", "15 ft (<0.5% drop)"],
+      ["2,000W Inverter DC Input", "189A / 2,270W (12V DC)", "2/0 AWG Marine Copper", "250A Class T Fuse", "6 ft (<1.5% drop)"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top 30A RV Transfer Switch",
+    "title": "Go Power! TS-30 30A Automatic Transfer Switch",
+    "subtitle": "Automatically switches between 30A shore power and inverter AC with a built-in 20–30 second generator delay.",
+    "specs": ["30A / 120V AC (3,600W max)", "20–30 sec priority delay", "10 AWG–6 AWG box lugs"],
+    "queryUS": "Go Power TS-30 30A automatic transfer switch RV",
+    "queryES": "interruptor transferencia automatico 30A RV",
+    "ctaLabel": "Check 30A Transfer Switch Price"
+  },
+  "targetTransactionalSlug": "best-rv-lithium-converter-charger",
+  "relatedSlugs": ["best-rv-lithium-converter-charger"],
+  "faqs": [
+    {
+      "question": "Can I use 12 AWG wire on a 30A RV transfer switch?",
+      "answer": "No. 12 AWG copper is only rated for 20A (2,400W) and violates NEC ampacity rules on a 30A (3,600W) circuit. Always use 10 AWG copper for the shore input, main panel output, and inverter AC leg."
+    },
+    {
+      "question": "Does a 30A transfer switch need a fuse or breaker?",
+      "answer": "Yes, the 30A ATS does not contain its own overcurrent protection. The shore leg is protected by the 30A pedestal breaker, the output feeds your 30A main panel breaker, and the inverter leg should have a 20A–30A AC breaker if not built into the inverter."
+    },
+    {
+      "question": "How do I stop my RV converter from draining the battery through the transfer switch?",
+      "answer": "Wire the converter-charger on the shore-only side ahead of the transfer switch, or turn off its dedicated AC branch breaker when boondocking on inverter power so it cannot create a 23.5% efficiency loss charging loop."
+    }
+  ]
+}

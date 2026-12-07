@@ -1,0 +1,91 @@
+{
+  "id": 1584,
+  "type": "informational",
+  "cluster": "electrical-troubleshooting",
+  "slug": "fix-parasitic-battery-drain-on-30a-extension-cord-24v-solar-system",
+  "title": "How to Fix Parasitic Battery Drain On 30a Extension Cord (24V SOLAR SYSTEM)",
+  "metaDescription": "Stop parasitic battery drain on a 30A extension cord in a 24V RV solar system. Use a 500A shunt, EMS, and step-by-step amp math to isolate hidden loads.",
+  "primaryKeyword": "fix parasitic battery drain on 30a extension cord 24v solar system",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1138,
+  "directAnswer": "To fix parasitic battery drain on a 30A extension cord in a 24V RV solar system, first verify with an EMS that the TT-30 cord delivers 108V–132V AC so your inverter-charger does not invert from the 25.6V bank. Next, open the solar breaker and use a 500A shunt to isolate inverter idle draw, converter losses, and 12V loads.",
+  "sections": [
+    {
+      "heading": "Why a 30A Extension Cord Triggers Drain in a 24V Solar System",
+      "paragraphs": [
+        "When an RV with a 24V LiFePO4 battery bank (25.6V nominal) is plugged into a 30A 120V AC extension cord, owners assume the shore line keeps the batteries topped off. In reality, if a 50-foot or 100-foot 10 AWG TT-30 extension cord suffers high resistance, loose plug blades, or a tripped pedestal breaker, line voltage at the RV inlet can sag below 104V–108V AC. Your 30A Electrical Management System (EMS) or inverter-charger transfer switch immediately rejects that unstable shore power and drops into inverting or standby mode without an obvious alarm.",
+        "Once shore pass-through opens, every active circuit shifts onto your 24V solar bank. A typical 3,000W 24V inverter draws 20W to 28W just sitting idle—consuming 0.78A to 1.09A at 25.6V, or 480Wh to 672Wh every 24 hours. Add a 12V-to-24V/24V-to-12V DC-DC converter powering always-on coach electronics (10W to 15W, or 0.39A to 0.59A at 25.6V), and your 24V 100Ah bank (2,560Wh nominal) loses 720Wh to 1,032Wh per day even with every light switched off."
+      ]
+    },
+    {
+      "heading": "Step-by-Step 500A Shunt Diagnostics on the 24V Negative Bus",
+      "paragraphs": [
+        "To measure the exact leak, switch off your PV solar array breaker and disconnect the 30A extension cord so zero charging current masks the draw. Read your 500A battery shunt (installed directly on the main 24V battery negative terminal) to capture total resting amperage. A healthy 24V RV in storage with the inverter off and battery disconnect open should read 0.00A to 0.05A (under 1.3W, or 31Wh/day). Anything above 0.25A (6.4W at 25.6V, or 154Wh/day) indicates an active parasitic load.",
+        "Next, isolate subsystems in sequence while watching the 500A shunt update in real time:"
+      ],
+      "list": {
+        "items": [
+          "Test the 30A cord and pedestal with an EMS or multimeter: confirm 114V–126V hot-to-neutral, 0V neutral-to-ground, and less than 4% voltage drop under a 15A (1,800W) test load.",
+          "Shut off the 24V inverter-charger rocker switch (or open its main Class-T/ANL DC disconnect): if current drops from ~1.35A to ~0.40A, the inverter was stuck inverting or searching.",
+          "Disable the 24V-to-12V step-down converter breaker: a drop of 0.35A to 0.60A (9W to 15.4W) confirms the leak lives on the 12V coach fuse panel.",
+          "Pull 12V ATC/ATO fuses one by one with the converter back on: common culprits include propane/CO detectors (0.10A @ 12V), absorption fridge control boards (0.25A @ 12V), antenna boosters (0.12A @ 12V), and tank-heater relays."
+        ]
+      }
+    },
+    {
+      "heading": "Calculating Voltage Drop Across Long 30A TT-30 Extension Cords",
+      "paragraphs": [
+        "A standard 30A RV extension cord uses 10 AWG copper conductors rated for 3,600W at 120V. Across a 25-foot cord carrying 24A (2,880W), resistance is roughly 0.05 ohms round-trip, creating a minor 1.2V drop (120V down to 118.8V). However, chaining two 50-foot 10 AWG cords (100 feet total) raises round-trip resistance to ~0.20 ohms; at 24A, voltage drops 4.8V in the wire alone—and if a weathered campground pedestal already sits at 109V, your RV inlet sees 104.2V.",
+        "At 104.2V AC, most smart 30A EMS units and 24V hybrid inverter-chargers trigger a low-voltage cutoff to protect compressor motors. When that cutoff trips while you are away, the 24V battery bank stops receiving shore bulk/float current and immediately shoulders the inverter idle draw plus any 120V phantom loads—such as a 325W refrigerator AC heating element (14.1A DC at 25.6V including 90% inverter efficiency), which empties a 2,560Wh 24V battery in under 6.5 hours."
+      ]
+    },
+    {
+      "heading": "Eliminating Phantom Loads and Protecting the 24V Bus",
+      "paragraphs": [
+        "Once you isolate the offending circuit, fix the root cause rather than relying on solar to mask the drain. Replace tarnished TT-30 plug ends or undersized 12 AWG adapter pigtails with a dedicated 10 AWG (or 8 AWG for runs over 50 feet) 30A cord, and configure your inverter-charger's AC input current limit to 20A–24A so heavy appliances do not trip the pedestal breaker and force silent battery discharge.",
+        "For storage between trips, install a dedicated 24V master disconnect switch alongside a properly sized Class-T or ANL fuse on the positive bus—review our guide on the best ANL and Class-T fuses for RV lithium to match interrupt ratings to your 24V bank's short-circuit current. Keep only the MPPT solar controller and 500A shunt wired ahead of the disconnect, or wire a low-draw 24V-to-12V dedicated circuit solely for essential safety detectors if the rig stays occupied."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "24V RV Solar System Parasitic & Fault-Mode Drain Breakdown (25.6V Nominal)",
+    "headers": ["Load / Fault Source", "Watts (W)", "24V Bank Current (A)", "Daily Energy Loss (Wh/24h)", "Days to Drain 24V 100Ah (2,176Wh Usable)"],
+    "rows": [
+      ["Healthy Storage (Shunt + BMS Only)", "0.8 W", "0.03 A", "19 Wh", "114.5 days"],
+      ["12V Coach Parasitics via 24V-12V Converter", "11.5 W", "0.45 A", "276 Wh", "7.9 days"],
+      ["24V Inverter-Charger Idle (No AC Load)", "24.0 W", "0.94 A", "576 Wh", "3.8 days"],
+      ["Inverter Idle + 12V Parasitics Combined", "35.5 W", "1.39 A", "852 Wh", "2.6 days"],
+      ["Unpowered 30A Cord + Fridge on AC (325W)", "361.0 W", "14.10 A", "8,664 Wh", "0.25 days (6.0 hrs)"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Essential 24V Diagnostic Kit",
+    "title": "Victron SmartShunt 500A + 30A RV EMS Surge Protector",
+    "subtitle": "Pinpoint 0.01A parasitic leaks on your 24V negative bus and block low-voltage 30A shore cord dropouts automatically.",
+    "specs": [
+      "500A continuous shunt (6.5V–70V DC compatible for 24V banks)",
+      "0.01A current resolution with Bluetooth app logging",
+      "30A TT-30 EMS with <104V / >132V automatic shore cutoff"
+    ],
+    "queryUS": "Victron SmartShunt 500A 30A RV EMS surge protector",
+    "queryES": "Victron SmartShunt 500A protector sobretension 30A autocaravana",
+    "ctaLabel": "Check 500A Shunt & EMS Prices"
+  },
+  "targetTransactionalSlug": "best-anl-and-class-t-fuses-for-rv-lithium",
+  "relatedSlugs": ["best-anl-and-class-t-fuses-for-rv-lithium"],
+  "faqs": [
+    {
+      "question": "Can a 30A extension cord itself drain my 24V RV battery?",
+      "answer": "The cord itself does not consume DC power, but a faulty, overheated, or overly long 30A extension cord causes AC voltage drop below 104V–108V. That forces your EMS or 24V inverter-charger to reject shore power and silently run RV loads from your 24V solar batteries."
+    },
+    {
+      "question": "What is a normal parasitic draw on a 24V RV solar system?",
+      "answer": "With the inverter off and 12V disconnect open, a 24V LiFePO4 bank should draw under 0.05A (1.3W, or ~31Wh/day) for the shunt and BMS. With the 24V-to-12V converter and safety detectors active, expect 0.30A to 0.50A (7.7W to 12.8W)."
+    },
+    {
+      "question": "Why does my 500A shunt show discharge even when plugged into 30A shore power?",
+      "answer": "Either your 30A cord has no live voltage (tripped GFCI/pedestal breaker or open neutral), your EMS tripped due to low voltage, or your inverter-charger's AC input breaker is off—leaving the 24V battery bank to power the converter and inverter idle draw."
+    }
+  ]
+}

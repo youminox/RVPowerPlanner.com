@@ -1,0 +1,86 @@
+{
+  "id": 1193,
+  "type": "informational",
+  "cluster": "boondocking-setups",
+  "slug": "class-c-motorhome-2-nights-boondocking-power-setup-cpap-and-fridge",
+  "title": "Class C Motorhome Power Blueprint for 2 Nights (CPAP And Fridge)",
+  "metaDescription": "Calculate the exact LiFePO4 battery bank, DC-DC charger, and solar wattage for a Class C motorhome boondocking 2 nights with a CPAP machine and RV fridge.",
+  "primaryKeyword": "class c motorhome 2 nights boondocking power setup cpap and fridge",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1236,
+  "directAnswer": "For 2 nights of Class C boondocking with a CPAP and fridge, plan on 1,570Wh to 3,390Wh of total energy. A 200Ah 12V LiFePO4 bank (2,176Wh usable at 85% DoD) handles a propane fridge and DC CPAP without solar, while a 12V compressor fridge or heated CPAP humidifier requires 300Ah LiFePO4 plus 400W of solar.",
+  "sections": [
+    {
+      "heading": "48-Hour Class C Load Math: CPAP, Fridge, and House Parasitics",
+      "paragraphs": [
+        "Sizing a Class C motorhome power setup for a two-night, 48-hour off-grid trip starts with separating continuous baseline draws from overnight medical loads. Standard Class C house parasitics—including the LP/CO safety detector (0.15A continuous, 46Wh/day), water pump cycling (20Wh/day), LED cabin lighting (154Wh/day), roof vent fan (77Wh/day), and USB device charging (30Wh/day)—consume roughly 325Wh per 24 hours, or 650Wh across two days. Adding a 2-way propane absorption fridge only tacks on about 200Wh/day (400Wh for two nights) to power its control board and gas valve solenoid, whereas a modern 10-cubic-foot 12V DC compressor fridge running at a 40% duty cycle draws 58W average for 650Wh/day, totaling 1,300Wh over 48 hours.",
+        "Your CPAP configuration creates the widest swing in battery sizing. Running a ResMed or Philips Respironics machine on a dedicated 12V-to-24V DC converter with the heated humidifier and heated hose turned off averages 32W—consuming 256Wh per 8-hour night, or 512Wh across two nights. By contrast, plugging that same CPAP into a 120V pure sine wave inverter with the humidifier and heated tube active pulls roughly 75W at the machine plus 15W of inverter idle draw and 12% conversion loss, jumping to 720Wh per night and 1,440Wh for two nights."
+      ],
+      "list": {
+        "items": [
+          "Propane Fridge + DC CPAP (No Humidifier) + House Loads: 400Wh + 512Wh + 650Wh = 1,562Wh (122Ah at 12.8V) over 2 nights.",
+          "12V Compressor Fridge + DC CPAP (No Humidifier) + House Loads: 1,300Wh + 512Wh + 650Wh = 2,462Wh (192Ah at 12.8V) over 2 nights.",
+          "Propane Fridge + AC CPAP (Humidifier On) + House Loads: 400Wh + 1,440Wh + 650Wh = 2,490Wh (195Ah at 12.8V) over 2 nights.",
+          "12V Compressor Fridge + AC CPAP (Humidifier On) + House Loads: 1,300Wh + 1,440Wh + 650Wh = 3,390Wh (265Ah at 12.8V) over 2 nights."
+        ]
+      }
+    },
+    {
+      "heading": "Why Factory Class C Lead-Acid Banks Fail on Night Two",
+      "paragraphs": [
+        "Most Class C motorhomes roll off the dealer lot with one or two 12V flooded lead-acid or AGM house batteries rated around 80Ah to 100Ah each. Even with dual 100Ah AGM batteries (2,400Wh nominal), a strict 50% Depth of Discharge limit caps your safe usable energy at just 1,200Wh before voltage sags below 12.0V. Under a 6A compressor fridge surge or furnace blower startup, voltage sag triggers early low-voltage disconnects on CPAP DC adapters—often shutting down your breathing therapy at 3:00 AM on night two.",
+        "Switching to 12.8V LiFePO4 batteries eliminates voltage sag and unlocks 85% daily usable capacity (1,088Wh per 100Ah module) with a 15% safety buffer above BMS cutoff. A 200Ah 12V LiFePO4 bank delivers 2,176Wh usable (170Ah), comfortably covering the 1,562Wh propane-fridge and DC-CPAP profile with 614Wh to spare. Once you introduce a 12V compressor fridge or heated CPAP humidification, stepping up to a 300Ah LiFePO4 bank (3,264Wh usable) gives you the reserve needed to survive two overcast days without running your noisy onboard generator."
+      ]
+    },
+    {
+      "heading": "Rooftop Solar and DC-DC Alternator Sizing for Class C Roofs",
+      "paragraphs": [
+        "Unlike large fifth wheels, a 24-to-31-foot Class C roof has tight real estate broken up by a cabover bunk curve, a 13,500 BTU roof air conditioner, plumbing stacks, and two ceiling vents. Most Class C roofs comfortably accommodate 300W to 400W of rigid monocrystalline panels without custom racking. Through an MPPT solar charge controller operating at 85% real-world efficiency, a 400W array harvests roughly 1,530Wh per day in 4.5 peak sun hours—enough to offset a 12V compressor fridge (650Wh/day) and DC CPAP (256Wh/day) while still banking 624Wh of net surplus.",
+        "Because Class C motorhomes are driven between campsites, pairing your rooftop solar with a 40A or 60A DC-DC charger off the chassis alternator is critical. Factory Class C solenoid isolators are designed for lead-acid voltages and can overheat a 150A alternator when feeding low-resistance lithium cells. A regulated 50A DC-DC charger safely delivers roughly 640Wh per hour of highway driving, meaning a 90-minute drive to your boondocking spot tops off 960Wh into your house bank before you even deploy camp chairs."
+      ]
+    },
+    {
+      "heading": "Inverter Selection and Wiring Tweaks for Reliable Overnight Sleep",
+      "paragraphs": [
+        "If you must run your CPAP on 120V AC with heated humidification, avoid powering it through a massive 2,000W or 3,000W whole-coach inverter overnight. Large inverters draw 18W to 30W just sitting idle—wasting 144Wh to 240Wh over an 8-hour night before your CPAP even draws a breath. Instead, install a dedicated 300W to 500W pure sine wave inverter (idle draw under 5W) wired directly to your LiFePO4 busbar with 8 AWG copper cable and a 50A ANL fuse, or switch to a native 12V/24V DC CPAP cord to eliminate inverter losses completely.",
+        "Finally, verify your Class C shore-power converter before departure. Legacy 45A or 55A converters built for flooded batteries bulk at 13.6V, leaving a LiFePO4 bank stranded at 80% State of Charge—costing you 400Wh to 600Wh of capacity before you leave the driveway. Upgrading to a lithium-profile 14.6V converter ensures your bank hits 100% full before every weekend trip. For even larger multi-day rigs and high-wattage off-grid builds, compare full system architectures in our best off-grid power system for fifth wheel guide."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "2-Night (48-Hour) Class C Boondocking Power Requirements by Load Profile",
+    "headers": ["Load Profile (48 Hours)", "Total Energy Needed", "Min. LiFePO4 Bank (No Solar)", "Recommended Solar + Battery"],
+    "rows": [
+      ["Propane Fridge + DC CPAP (No Heat)", "1,562 Wh (122 Ah)", "200Ah (2,176 Wh usable)", "100Ah–200Ah + 200W Solar"],
+      ["12V Fridge + DC CPAP (No Heat)", "2,462 Wh (192 Ah)", "300Ah (3,264 Wh usable)", "200Ah + 300W–400W Solar"],
+      ["Propane Fridge + AC CPAP (Humidifier)", "2,490 Wh (195 Ah)", "300Ah (3,264 Wh usable)", "200Ah + 300W–400W Solar"],
+      ["12V Fridge + AC CPAP (Humidifier)", "3,390 Wh (265 Ah)", "400Ah (4,352 Wh usable)", "300Ah + 400W Solar + 50A DC-DC"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Best Class C 2-Night Upgrade",
+    "title": "LiTime 12V 200Ah Plus LiFePO4 & 400W MPPT Solar Kit",
+    "subtitle": "Provides 2,176Wh usable battery capacity at 85% DoD with a 200A BMS and 1,530Wh/day solar harvest.",
+    "specs": ["2,560Wh nominal / 2,176Wh usable at 85% DoD", "200A BMS supports 2,560W continuous load", "400W monocrystalline panels + 40A MPPT controller"],
+    "queryUS": "LiTime 12V 200Ah LiFePO4 battery 400W solar kit RV",
+    "queryES": "LiTime 12V 200Ah LiFePO4 bateria kit solar 400W",
+    "ctaLabel": "Check 200Ah + 400W Solar Price"
+  },
+  "targetTransactionalSlug": "best-off-grid-power-system-for-fifth-wheel",
+  "relatedSlugs": ["best-off-grid-power-system-for-fifth-wheel"],
+  "faqs": [
+    {
+      "question": "Can one 100Ah LiFePO4 battery run a CPAP and RV fridge for 2 nights?",
+      "answer": "Only if you have a propane fridge, use a 12V DC CPAP cord without the heated humidifier, and add at least 200W of solar. Without solar, 100Ah LiFePO4 (1,088Wh usable) falls short of the 1,562Wh required over 48 hours."
+    },
+    {
+      "question": "How much solar fits on a Class C motorhome roof?",
+      "answer": "Most 24-to-31-foot Class C roofs fit 300W to 400W of rigid solar panels around the roof A/C and vents, harvesting roughly 1,150Wh to 1,530Wh per sunny day through an MPPT controller."
+    },
+    {
+      "question": "Should I run my CPAP on a 12V DC cord or 120V inverter in a Class C?",
+      "answer": "Always use a dedicated 12V-to-24V DC CPAP adapter when boondocking. Eliminating the 120V inverter cuts overnight CPAP power draw from ~720Wh down to ~256Wh—saving nearly 465Wh per night."
+    }
+  ]
+}

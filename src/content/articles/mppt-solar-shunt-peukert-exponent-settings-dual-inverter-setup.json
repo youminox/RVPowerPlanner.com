@@ -1,0 +1,97 @@
+{
+  "id": 749,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "mppt-solar-shunt-peukert-exponent-settings-dual-inverter-setup",
+  "title": "Mppt Solar Shunt for DUAL INVERTER SETUP: Peukert Exponent & Tail Current Setup",
+  "metaDescription": "Configure your MPPT solar shunt Peukert exponent, tail current, and charged voltage for a dual-inverter RV system to stop SoC drift under 300A+ loads.",
+  "primaryKeyword": "mppt solar shunt peukert exponent settings dual inverter setup",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1085,
+  "directAnswer": "For a dual-inverter RV system using LiFePO4 batteries, set your MPPT-networked shunt Peukert exponent to 1.02–1.05, tail current to 2%–4% of total amp-hour capacity, and charged voltage 0.2V below your MPPT absorption target (such as 14.2V for 12V or 28.4V for 24V). Leaving the default 1.25 Peukert exponent causes massive State-of-Charge drift during 250A–500A dual-inverter surges.",
+  "sections": [
+    {
+      "heading": "Why Dual-Inverter Loads Break Default Peukert Exponent Math",
+      "paragraphs": [
+        "A dual-inverter RV bank—such as two 3,000W inverters wired in split-phase 240V or parallel 120V—can pull 3,500W to 6,000W continuously when running two rooftop air conditioners and an electric water heater. At 12.8V nominal with 88% inverter efficiency, a 4,000W AC load draws roughly 355A DC from the battery bank. Smart shunts estimate State of Charge (SoC) under high current using Peukert's formula for effective current: I_eff = I × (I / I_20)^(k - 1), where I_20 is your bank's 20-hour discharge rate and k is the Peukert exponent.",
+        "Most shunts ship with k = 1.25 for lead-acid batteries. On a 600Ah 12.8V LiFePO4 bank (I_20 = 30A), a 300A dual-inverter draw is 10 times the 20-hour rate. With k = 1.25, the shunt calculates 300 × 10^0.25 = 533.5A of effective drain—reporting nearly 89% capacity consumed in a single hour instead of the actual ~305Ah used. Changing the Peukert exponent to 1.03 drops the calculated effective current to 300 × 10^0.03 = 321.5A, keeping SoC within 2% of reality."
+      ]
+    },
+    {
+      "heading": "Step-by-Step MPPT Solar Shunt Calibration by Battery Chemistry",
+      "paragraphs": [
+        "When your shunt shares voltage and current telemetry with an MPPT solar charge controller over a VE.Direct, CAN bus, or Bluetooth network, both devices must agree on absorption and float targets. If your MPPT absorbs at 14.4V (12V system) or 28.8V (24V system), set the shunt's Charged Voltage 0.2V to 0.3V lower—14.2V or 28.5V—so minor cable voltage drop under inverter idle loads does not block the 100% sync.",
+        "Apply these exact baseline parameters in your shunt app before running dual-inverter loads:"
+      ],
+      "list": {
+        "items": [
+          "LiFePO4 (12.8V / 25.6V / 51.2V): Peukert Exponent 1.02–1.05; Tail Current 2%–4% (12A–24A on a 600Ah bank); Charged Detection Time 3–5 minutes; Charge Efficiency Factor 98%–99%.",
+          "AGM / Gel Deep Cycle: Peukert Exponent 1.15–1.25 (use manufacturer's C5/C20 spec); Tail Current 1.5%–2.5%; Charged Detection Time 4 minutes; Charge Efficiency Factor 85%–90%.",
+          "Flooded Lead-Acid: Peukert Exponent 1.20–1.30; Tail Current 2%–3%; Charged Detection Time 5 minutes; Charge Efficiency Factor 80%–85%.",
+          "Dual-Inverter Idle Offset: Subtract 3A–6A (at 12V) if both inverters stay powered on during solar absorption, or raise Tail Current by 1% so standby draw does not prevent a 100% reset."
+        ]
+      }
+    },
+    {
+      "heading": "Preventing False 100% Resets with Tail Current and MPPT Sync",
+      "paragraphs": [
+        "Tail current tells the shunt that battery acceptance current has tapered down, confirming the cells are truly full. On a 600Ah LiFePO4 bank with a 3% tail current (18A), the shunt will only reset to 100% SoC if battery voltage stays above Charged Voltage (14.2V) AND net current remains below 18A for the full Charged Detection Time (3 minutes). Setting tail current too high—like 8% (48A)—triggers premature 100% resets while the bank is still at 88% SoC.",
+        "Passing clouds complicate MPPT-coupled systems because solar harvest can drop from 80A to 10A in seconds. If your shunt's Charged Voltage is set too low (such as 13.6V, near LiFePO4 resting voltage), a sudden cloud drop plus dual-inverter idle draw (around 50W combined, or 3.9A at 12.8V) can fool the monitor into syncing at 100% mid-afternoon. Keeping Charged Voltage within 0.2V of MPPT absorption guarantees a reset occurs only at the true top of the charge curve."
+      ]
+    },
+    {
+      "heading": "Shunt Sizing, Thermal Drift, and Dual-Inverter Wiring Rules",
+      "paragraphs": [
+        "Standard 500A resistive shunts (50mV at 500A = 0.1 milliohms) handle brief surges well, but running 400A continuously generates I^2 × R = 400^2 × 0.0001 = 16W of heat right at the brass block. Over 45 minutes of dual-AC operation, shunt temperature climbs and introduces copper-manganin resistance drift, skewing amp-hour counting by 3% to 5%. For 12V dual-inverter banks exceeding 350A continuous, step up to a 1,000A shunt, migrate to a 24V or 48V bank (halving or quartering DC amperage), or use a non-contact Hall-effect sensor.",
+        "Wiring topology matters just as much as Peukert math. Every negative conductor—both inverter chassis-to-busbar negatives, the MPPT solar controller negative, and the DC fuse block negative—must land on the Load/System side of the shunt. Only a single short, heavy-gauge cable (such as 4/0 AWG or dual 2/0 AWG) should connect the Battery Minus side of the shunt to the battery bank's negative busbar, ensuring 100% of solar amps and inverter amps pass through the measurement path."
+      ]
+    },
+    {
+      "heading": "Verifying Accuracy After Your First Full Off-Grid Cycle",
+      "paragraphs": [
+        "After saving your Peukert and tail current values, run a real-world calibration test. Discharge your bank down to roughly 30% SoC using both inverters—for example, pulling 2,800W AC (~250A DC at 12.8V) for two hours—and compare the shunt's reported amp-hours consumed against your battery BMS Bluetooth readings. If the shunt reads 510Ah while your BMS reports 500Ah used, lower the Peukert exponent by 0.01 (from 1.04 to 1.03) and re-test.",
+        "Once your shunt tracks within 1% to 2% of actual BMS capacity across a heavy discharge and full MPPT recharge, explore our guide on the best Hall-effect RV battery monitor if you want zero-heat current sensing above 500A without replacing your main negative busbar."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Recommended MPPT Solar Shunt Settings for Dual-Inverter RV Banks",
+    "headers": ["Battery Bank Setup", "Peukert Exponent", "Charged Voltage", "Tail Current (% / Amps)", "500A vs 1000A Shunt"],
+    "rows": [
+      ["12.8V 600Ah LiFePO4 (7,680Wh)", "1.03", "14.2V (14.4V MPPT)", "3% (18A)", "1,000A or Hall-Effect"],
+      ["25.6V 300Ah LiFePO4 (7,680Wh)", "1.03", "28.4V (28.8V MPPT)", "3% (9A)", "500A Shunt Sufficient"],
+      ["51.2V 200Ah LiFePO4 (10,240Wh)", "1.02", "56.8V (57.6V MPPT)", "2.5% (5A)", "500A Shunt Sufficient"],
+      ["12V 600Ah AGM (7,200Wh)", "1.20", "14.4V (14.7V MPPT)", "2% (12A)", "1,000A Recommended"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top MPPT-Ready Shunt",
+    "title": "Victron Energy SmartShunt 500A / 1000A Bluetooth Battery Monitor",
+    "subtitle": "Network-ready shunt with programmable Peukert exponent, tail current, and VE.Direct MPPT sync.",
+    "specs": [
+      "Adjustable Peukert (1.00–1.50) & Tail Current (0.5%–10%)",
+      "Direct VE.Smart & VE.Direct MPPT solar sync",
+      "Available in 500A, 1000A, and 2000A models"
+    ],
+    "queryUS": "Victron SmartShunt 1000A battery monitor RV",
+    "queryES": "Victron SmartShunt 1000A monitor bateria",
+    "ctaLabel": "Check SmartShunt Price"
+  },
+  "targetTransactionalSlug": "best-hall-effect-rv-battery-monitor",
+  "relatedSlugs": ["best-hall-effect-rv-battery-monitor"],
+  "faqs": [
+    {
+      "question": "What Peukert exponent should I use for LiFePO4 batteries with dual inverters?",
+      "answer": "Set the Peukert exponent between 1.02 and 1.05 for LiFePO4 banks. Even under heavy 250A–400A dual-inverter loads, lithium iron phosphate experiences minimal Peukert capacity loss compared to lead-acid batteries (1.15–1.25)."
+    },
+    {
+      "question": "Why does my shunt jump to 100% before my MPPT finishes charging?",
+      "answer": "A premature 100% jump happens when Charged Voltage is set too low (near resting voltage) or Tail Current is set too high. Raise Charged Voltage to 0.2V below MPPT absorption and lower Tail Current to 2%–4%."
+    },
+    {
+      "question": "Do I connect my MPPT negative wire to the battery or the shunt?",
+      "answer": "Connect the MPPT solar controller negative—along with both inverter negatives—to the Load/System side of the shunt. Connecting anything directly to the battery negative bypasses the shunt and corrupts State-of-Charge tracking."
+    }
+  ]
+}

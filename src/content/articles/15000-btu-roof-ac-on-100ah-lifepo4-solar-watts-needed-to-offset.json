@@ -1,0 +1,92 @@
+{
+  "id": 1042,
+  "type": "informational",
+  "cluster": "appliance-runtime",
+  "slug": "15000-btu-roof-ac-on-100ah-lifepo4-solar-watts-needed-to-offset",
+  "title": "Running a 15000 Btu Roof Ac on 100AH LIFEPO4: Solar Panel Watts Needed to Run Continuously",
+  "metaDescription": "Calculate the exact solar panel watts needed to offset a 15,000 BTU RV roof AC on a 100Ah LiFePO4 battery, including inverter losses, BMS limits, and duty cycles.",
+  "primaryKeyword": "15000 btu roof ac on 100ah lifepo4 solar watts needed to offset",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1119,
+  "directAnswer": "To offset a 15,000 BTU RV roof AC running continuously at 1,650W AC (1,895W DC after 88% inverter efficiency), you need 2,400W to 2,500W of flat-mounted solar panels at solar noon. At a 60% compressor duty cycle, 1,600W of solar breaks even. A single 100Ah 12V LiFePO4 battery has a 100A BMS (1,280W max) and cannot run it alone.",
+  "sections": [
+    {
+      "heading": "Real Wattage and DC Amperage of a 15,000 BTU Roof AC",
+      "paragraphs": [
+        "A standard 15,000 BTU rooftop RV air conditioner pulls 1,500W to 1,800W of 120V AC power while the compressor is actively cooling—roughly 12.5A to 15A at the shore-power pedestal. For off-grid planning, a realistic continuous compressor baseline is 1,650W AC. When powered through a 12V pure sine wave inverter operating at 88% efficiency, plus a 20W inverter standby draw, that 1,650W AC load demands 1,895W on the DC side (1,650 / 0.88 + 20). At a nominal 12.8V LiFePO4 voltage, your battery bank must deliver 148A DC continuously.",
+        "Compressor startup is even more demanding. Without a soft-start capacitor module, a 15,000 BTU AC triggers a locked-rotor surge of 3,200W to 4,200W (250A to 330A DC) for a fraction of a second. Even with a soft-start kit reducing surge to roughly 1,900W–2,100W, a single 100Ah 12V LiFePO4 battery hits a hard wall: most 100Ah batteries ship with a 100A Battery Management System (BMS) capped at 1,280W DC continuous, which will trip over-current protection within seconds."
+      ]
+    },
+    {
+      "heading": "How Long One 100Ah LiFePO4 Battery Lasts Without Solar",
+      "paragraphs": [
+        "Assuming you somehow bypassed the 100A BMS limit—or paired two 100Ah batteries in parallel for 200A of discharge headroom while measuring a single 100Ah module's energy share—a 12.8V 100Ah LiFePO4 battery stores 1,280Wh nominal and 1,088Wh usable at a safe 85% Depth of Discharge (DoD). At a full 1,895W DC continuous draw in 100°F+ unshaded sun, 1,088Wh is exhausted in just 0.57 hours, or roughly 34 minutes.",
+        "In milder 85°F weather where the thermostat cycles the compressor at a 60% duty cycle (36 minutes cooling at 1,895W DC, 24 minutes fan-only at ~225W DC), average power drops to 1,227W DC. That still drains 1,088Wh in 53 minutes. Here is how a single 100Ah LiFePO4 share behaves across common operating modes:"
+      ],
+      "list": {
+        "items": [
+          "100% Duty Cycle (1,650W AC / 1,895W DC): 148A DC draw — trips a single 100A BMS; 34 minutes theoretical runtime.",
+          "60% Duty Cycle (1,062W AC avg / 1,227W DC): 95.9A DC average — 53 minutes usable runtime from 1,088Wh.",
+          "40% Duty Cycle (768W AC avg / 893W DC): 69.8A DC average — 73 minutes usable runtime from 1,088Wh.",
+          "Fan-Only Mode (~180W AC / 225W DC): 17.6A DC draw — 4.8 hours usable runtime from 1,088Wh."
+        ]
+      }
+    },
+    {
+      "heading": "Solar Panel Watts Needed for Continuous Daytime Offset",
+      "paragraphs": [
+        "To run a 15,000 BTU roof AC continuously off solar without depleting your battery bank, your MPPT solar charge controller must deliver at least as many DC watts as your inverter consumes. However, flat-mounted RV roof panels rarely hit their Standard Test Conditions (STC) sticker rating. Between summer cell temperatures exceeding 130°F (which derates silicon output by 12% to 16%), flat horizontal mounting angles, and 3%–5% MPPT conversion loss, real-world peak-noon harvest averages roughly 78% of rated panel wattage.",
+        "Dividing your DC load by that 0.78 derating factor reveals the exact array size required for net-zero operation at solar noon. For a 100% continuous compressor load of 1,895W DC, you need 2,429W of solar panels (2,400W to 2,500W). At a 60% duty cycle (1,227W DC average), you need 1,573W—practically a 1,600W array. Even a 40% duty cycle (893W DC average) requires 1,145W of solar, or roughly six 200W panels."
+      ]
+    },
+    {
+      "heading": "Roof Space Reality and Building a Viable Off-Grid AC System",
+      "paragraphs": [
+        "A typical 200W rigid monocrystalline solar panel measures about 58 by 27 inches (10.9 square feet). Fitting 2,400W requires twelve 200W panels—roughly 131 square feet of unobstructed roof area—which exceeds the usable roof space of almost every travel trailer and Class C motorhome once you subtract the AC shroud, roof vents, and refrigerator chimney. Even 1,600W (eight 200W panels, or ~87 square feet) usually requires a 35-to-40-foot fifth wheel or a combination of roof panels plus ground-deployed portable solar blankets.",
+        "If you plan to boondock with air conditioning, pair your solar array with at least three to four 100Ah 12V LiFePO4 batteries in parallel (3,264Wh to 4,352Wh usable and 300A–400A combined BMS capacity) or step up to a 24V/48V lithium bank, a 3,000W pure sine wave inverter, and a soft-start kit. Keep every other appliance as lean as possible too: swapping a power-hungry residential AC fridge for a high-efficiency 12V portable fridge/freezer (averaging 40W–50W, or ~500Wh/day) frees up hundreds of precious solar watts for your roof AC."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "15,000 BTU Roof AC Power Draw & Solar Offset Requirements (88% Inverter, 78% Solar Derating)",
+    "headers": ["AC Duty Cycle", "Avg AC Watts", "DC Load (12.8V)", "100Ah Usable Runtime", "Solar Watts Needed (Noon Offset)"],
+    "rows": [
+      ["100% (Continuous Cooling)", "1,650 W", "1,895 W (148 A)", "34 min (exceeds 100A BMS)", "2,400–2,500 W"],
+      ["60% (Warm Afternoon)", "1,062 W", "1,227 W (95.9 A)", "53 min", "1,600 W"],
+      ["40% (Mild / Shaded)", "768 W", "893 W (69.8 A)", "73 min", "1,150–1,200 W"],
+      ["Fan Only (No Compressor)", "180 W", "225 W (17.6 A)", "4.8 hrs", "300 W"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "100Ah LiFePO4 Building Block",
+    "title": "LiTime 12V 100Ah LiFePO4 Deep Cycle RV Battery",
+    "subtitle": "1,280Wh nominal (1,088Wh usable at 85% DoD) with 100A BMS—wire 2 to 4 in parallel for high-draw inverters.",
+    "specs": [
+      "1,280Wh nominal / 1,088Wh usable capacity",
+      "100A continuous BMS (parallel up to 4S4P)",
+      "4,000+ cycles at 100% DoD"
+    ],
+    "queryUS": "LiTime 12V 100Ah LiFePO4 battery RV",
+    "queryES": "LiTime 12V 100Ah LiFePO4 bateria",
+    "ctaLabel": "Check 100Ah LiFePO4 Price"
+  },
+  "targetTransactionalSlug": "best-12v-portable-fridge-freezer-for-campers",
+  "relatedSlugs": [
+    "best-12v-portable-fridge-freezer-for-campers"
+  ],
+  "faqs": [
+    {
+      "question": "Can one 100Ah LiFePO4 battery run a 15,000 BTU RV air conditioner?",
+      "answer": "No. A 15,000 BTU AC draws roughly 148A DC through an inverter while cooling, which immediately trips the 100A BMS on a standard 100Ah 12V LiFePO4 battery. Even with a higher-amp BMS, 1,088Wh of usable energy only lasts about 34 minutes."
+    },
+    {
+      "question": "How many solar panels do I need to run a 15,000 BTU RV AC all day?",
+      "answer": "To offset a 15,000 BTU AC continuously at 100% duty cycle, you need 2,400W to 2,500W of solar panels to overcome heat derating and inverter losses. In moderate 60% duty-cycle weather, 1,600W of solar can keep up during peak midday sun."
+    },
+    {
+      "question": "Does a soft-start kit reduce how many solar watts a 15,000 BTU AC needs?",
+      "answer": "No. A soft-start kit slashes the brief 0.5-second startup surge so your inverter and BMS do not trip, but it does not reduce continuous running watts. Your solar array must still match the 1,650W AC (1,895W DC) steady-state cooling draw."
+    }
+  ]
+}

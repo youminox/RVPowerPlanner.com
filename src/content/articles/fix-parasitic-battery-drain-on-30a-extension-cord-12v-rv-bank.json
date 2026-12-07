@@ -1,0 +1,90 @@
+{
+  "id": 1583,
+  "type": "informational",
+  "cluster": "electrical-troubleshooting",
+  "slug": "fix-parasitic-battery-drain-on-30a-extension-cord-12v-rv-bank",
+  "title": "How to Fix Parasitic Battery Drain On 30a Extension Cord (12V RV BANK)",
+  "metaDescription": "Stop 12V RV battery drain on a 30A extension cord. Learn the exact voltage-drop math, converter tests, fuse-pull diagnostics, and 500A shunt + EMS fixes.",
+  "primaryKeyword": "fix parasitic battery drain on 30a extension cord 12v rv bank",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1062,
+  "directAnswer": "Parasitic battery drain on a 30A RV extension cord happens when 120V voltage sag, a tripped converter breaker, or blown reverse-polarity fuses stop your AC-to-DC converter from charging, leaving hidden 12V loads (0.5A to 3.5A) to deplete your bank. Fix it by verifying 13.6V–14.4V converter output, upgrading to a 10 AWG cord, and isolating circuits with a 500A shunt.",
+  "sections": [
+    {
+      "heading": "Why a 12V RV Bank Drains While Plugged Into a 30A Cord",
+      "paragraphs": [
+        "Plugged-in RVs still suffer dead 12V batteries when the AC-to-DC converter stops offsetting continuous DC parasitic draws. A standard 30A shore connection supplies 3,600W at 120V, yet your converter typically draws only 500W to 900W AC to deliver 45A to 60A at 13.6V DC. If the converter's dedicated 15A AC breaker trips, its internal DC reverse-polarity fuses blow, or low cord voltage forces it into protective shutdown, your 12V bank immediately shoulders every background load alone.",
+        "Those background loads add up faster than most owners expect. A propane/CO detector draws 0.10A (1.2W), a refrigerator control board pulls 0.35A (4.2W), stereo memory and USB ports consume 0.20A (2.4W), and a forgotten inverter left in standby wastes 1.2A to 1.8A (15W to 22W). Combined, a 2.0A parasitic draw pulls 48Ah (614Wh at 12.8V) every 24 hours—wiping out nearly 100% of a 100Ah AGM battery's safe 600Wh reserve in a single day."
+      ]
+    },
+    {
+      "heading": "30A Extension Cord Voltage Drop & Dogbone Bottlenecks",
+      "paragraphs": [
+        "Long or undersized extension cords frequently trigger silent converter dropouts. A 100-foot 12 AWG cord carries roughly 0.32 ohms of round-trip copper resistance. If you run a 13A space heater or rooftop A/C compressor (1,560W) through that cord, voltage drop equals 13A × 0.32 ohms = 4.16V. On a 110V campground pedestal or household garage circuit, delivered voltage sags to 105.8V—right near the 104V low-voltage cutoff where an EMS trips or a converter derates output.",
+        "Using a 15A-to-30A dogbone adapter into a household outlet compounds the risk because the circuit is capped at 1,800W (15A × 120V), and shared garage circuits often sag further when a freezer or compressor cycles. Switching to a dedicated 10 AWG 30A extension cord (0.20 ohms per 100 feet) cuts voltage drop by 37.5%, keeping AC input above 112V so the converter stays locked in bulk or float mode."
+      ]
+    },
+    {
+      "heading": "Step-by-Step 12V Parasitic Drain & Converter Diagnostic",
+      "paragraphs": [
+        "Before replacing batteries, isolate whether your problem is a charging failure on the 120V side or an excessive hidden draw on the 12V side. Use a digital multimeter and a 500A battery shunt (or DC clamp meter) to run this sequence in order:"
+      ],
+      "list": {
+        "items": [
+          "Check 120V cord and EMS status: Confirm pedestal/outlet voltage stays between 110V and 126V under a 1,000W load; if an EMS reports E2/E3 low voltage, shorten or upsize the 30A cord.",
+          "Measure battery terminal voltage: With shore power connected, a healthy converter reads 13.4V–13.6V (lead-acid float) or 13.8V–14.6V (LiFePO4). Reading 12.6V or lower proves the converter is offline.",
+          "Inspect converter breakers and DC fuses: Reset the 15A/20A converter AC breaker in the main panel and check the two 30A or 40A ATO/ATC reverse-polarity fuses on the converter face.",
+          "Perform a 500A shunt fuse-pull test: Unplug the 30A cord, turn off all lights, and watch net amps on your shunt. Pull 12V branch fuses one by one until the negative amp reading drops to near 0.0A.",
+          "Isolate the inverter and solar controller: Flip the inverter DC breaker off; a 1.5A drop confirms standby tare loss of 18W–20W (432Wh/day) was draining the bank."
+        ]
+      }
+    },
+    {
+      "heading": "Sizing a 500A Shunt & 30A EMS to Prevent Repeat Failures",
+      "paragraphs": [
+        "Voltage readings alone lie—especially on LiFePO4 batteries whose resting voltage stays between 13.1V and 13.3V from 90% down to 20% State of Charge. Installing a 500A shunt on the negative battery terminal measures exact bidirectional current flow down to 0.01A. If your converter is supposed to push +45A but the shunt reads -1.8A while plugged in, you spot the fault in seconds rather than discovering a dead bank days later.",
+        "Pair the shunt with an inline 30A Electrical Management System (EMS) at the pedestal or extension cord connection. While a shunt guards your 12V DC side, an EMS monitors 120V AC voltage, frequency, and open-ground faults, displaying real-time cord amps so you never exceed 24A continuous (80% of 30A = 2,880W) or 12A continuous on a 15A dogbone (1,440W). See our full comparison of the best 30A and 50A RV EMS surge protectors for models with remote displays and auto-reconnect."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Common RV 12V Parasitic Loads & 30A Cord Voltage-Drop Impact",
+    "headers": ["Load / Condition", "Current Draw", "Power (W)", "24-Hour Energy Loss", "Impact on 100Ah Bank"],
+    "rows": [
+      ["Propane/CO Detector + Radio Memory", "0.20A DC", "2.5W", "4.8Ah (61Wh)", "8.0% of AGM / 4.8% LiFePO4"],
+      ["12V Fridge Board + Tank Pad Switches", "0.55A DC", "7.0W", "13.2Ah (169Wh)", "26.4% of AGM / 13.2% LiFePO4"],
+      ["Inverter Idle Standby + Starlink Router", "2.60A DC", "33.3W", "62.4Ah (799Wh)", "124.8% of AGM (Dead) / 62.4% LiFePO4"],
+      ["100 ft 12 AWG Cord at 15A Load", "15.0A AC", "1,800W", "4.8V AC Line Drop", "Triggers EMS / Converter Cutoff"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Essential Diagnostic Kit",
+    "title": "Victron SmartShunt 500A + Progressive Industries 30A EMS",
+    "subtitle": "Pinpoint 0.01A parasitic 12V draws via Bluetooth while protecting your 30A cord from low-voltage sag.",
+    "specs": [
+      "500A continuous DC shunt with 0.01A resolution",
+      "30A / 3,600W EMS with low-voltage (<104V) cutoff",
+      "Real-time State of Charge & pedestal amp readout"
+    ],
+    "queryUS": "500A RV battery shunt monitor and 30A EMS surge protector",
+    "queryES": "monitor bateria shunt 500A protector sobretensiones 30A caravana",
+    "ctaLabel": "Check 500A Shunt & EMS Prices"
+  },
+  "targetTransactionalSlug": "best-30a-50a-rv-ems-surge-protector",
+  "relatedSlugs": ["best-30a-50a-rv-ems-surge-protector"],
+  "faqs": [
+    {
+      "question": "Can a 30A RV extension cord drain my 12V battery?",
+      "answer": "The cord itself does not draw 12V power, but an undersized or overly long 30A cord causes 120V voltage sag below 104V–108V. That forces your EMS or RV converter to shut down, leaving 12V parasitic loads to drain your battery."
+    },
+    {
+      "question": "What is a normal parasitic draw on a 12V RV battery?",
+      "answer": "With the main battery disconnect off, draw should be 0.00A. With the disconnect on and appliances idle, expect 0.15A to 0.45A (4Ah to 11Ah per day) from the CO/LP detector, fridge board, and stereo memory."
+    },
+    {
+      "question": "Why is my RV battery dead even though it's plugged into shore power?",
+      "answer": "Check three things first: a tripped 15A/20A converter AC breaker, blown 30A/40A reverse-polarity fuses on the converter, or a tripped GFCI/EMS caused by low voltage on a 15A dogbone adapter."
+    }
+  ]
+}

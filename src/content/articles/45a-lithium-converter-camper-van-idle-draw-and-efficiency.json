@@ -1,0 +1,92 @@
+{
+  "id": 910,
+  "type": "informational",
+  "cluster": "inverters-chargers",
+  "slug": "45a-lithium-converter-camper-van-idle-draw-and-efficiency",
+  "title": "45a Lithium Converter in a Camper Van: Standby Draw & Conversion Efficiency",
+  "metaDescription": "Technical breakdown of a 45A lithium converter in a camper van: AC-to-DC conversion efficiency, 14.6V charging math, DC parasitic idle draw, and thermal derating.",
+  "primaryKeyword": "45a lithium converter camper van idle draw and efficiency",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1168,
+  "directAnswer": "A 45A lithium converter outputs 648W to 657W of DC charging power at 14.4V–14.6V while pulling 730W to 800W from 120V shore power at 82% to 90% conversion efficiency. Unplugged, DC parasitic back-feed is 5mA to 60mA (1.6Wh to 19Wh per day). Plugged in at idle, AC standby draw ranges from 5W to 18W.",
+  "sections": [
+    {
+      "heading": "AC-to-DC Conversion Efficiency at 14.6V Bulk Output",
+      "paragraphs": [
+        "A 45A LiFePO4 converter-charger delivers its rated 45 amps at 14.4V to 14.6V DC during the bulk charging stage, producing 648W to 657W of usable battery power. Because switching-mode power supplies are not lossless, a typical RV lithium converter operates at 85% to 90% conversion efficiency under moderate load. At 87% efficiency, pushing 657W into your battery bank requires 755W of 120V AC input (6.3A at unity power factor), with 98W rejected as waste heat inside your van's electrical bay.",
+        "Power factor correction (PFC) also governs real-world generator and pedestal compatibility. Budget non-PFC converters often exhibit a 0.65 to 0.72 power factor, meaning a 755W real load pulls 1,048VA to 1,161VA (8.7A to 9.7A at 120V). On a 1,000W inverter generator or a shared 15A household extension cord, that extra apparent current can trip breakers or force an eco-throttle generator out of low-idle mode."
+      ]
+    },
+    {
+      "heading": "Unplugged DC Parasitic Draw vs. Plugged-In AC Standby Load",
+      "paragraphs": [
+        "Camper van owners often confuse two distinct idle draws: unplugged DC parasitic back-feed and plugged-in AC standby consumption. When disconnected from shore power, the converter's output stage remains wired across your lithium busbar and draws 5mA to 60mA (0.005A to 0.060A) to power voltage-sensing circuits and reverse-polarity protection. At 13.2V resting voltage, a 45mA parasitic draw wastes 0.59W continuously—equal to 14.3Wh (1.08Ah) per day, or 32.4Ah (428Wh) over a 30-day storage period.",
+        "When plugged into 120V shore power after your LiFePO4 bank reaches 100% State of Charge, the converter drops into float or standby mode. Even with zero DC charging current, internal control boards, status LEDs, and low-speed cooling fans consume 5W to 18W of AC power (120Wh to 432Wh per day). While negligible on a metered campground pedestal, running a converter from a residential inverter or off-grid backup system at idle needlessly drains stored energy."
+      ]
+    },
+    {
+      "heading": "Thermal Derating and Real Camper Van Recharge Times",
+      "paragraphs": [
+        "In a compact camper van, electrical cabinets frequently reach 104°F to 122°F (40°C to 50°C) during summer afternoons. Most 45A converters protect their MOSFETs by thermally derating output to 30A–35A (438W–511W) once internal temperatures climb, which drops conversion efficiency toward 82% and extends bulk charge times. Below are realistic recharge durations and AC energy totals across common van battery banks:"
+      ],
+      "list": {
+        "items": [
+          "100Ah LiFePO4 (85Ah recharge from 15% SoC at 45A): 1.9 hrs bulk + 0.2 hr CV taper = 2.1 hrs total, consuming ~1.48 kWh AC at 87% efficiency.",
+          "200Ah LiFePO4 (160Ah recharge from 20% SoC at 45A): 3.6 hrs bulk + 0.3 hr CV taper = 3.9 hrs total, consuming ~2.78 kWh AC at 87% efficiency.",
+          "300Ah LiFePO4 (240Ah recharge thermally derated to 32A): 7.5 hrs bulk + 0.4 hr CV taper = 7.9 hrs total, consuming ~4.35 kWh AC at 82% efficiency.",
+          "30-Day Storage Loss (45mA DC parasitic draw, no disconnect): 0.045A × 24 hrs × 30 days = 32.4Ah (428Wh) drained from your bank."
+        ]
+      }
+    },
+    {
+      "heading": "DC Cable Voltage Drop and Early Absorption Taper",
+      "paragraphs": [
+        "Efficiency losses do not stop at the converter's chassis. Pushing 45A through undersized or overly long DC wiring creates voltage drop that tricks the converter's voltage sense circuit into tapering current prematurely. For example, a 10-foot round trip (5 feet each way) of 8 AWG copper wire has roughly 0.0064 ohms of resistance, causing a 0.29V drop at 45A and wasting 13.0W in cable heat alone.",
+        "Because a lithium converter transitions from full 45A constant-current bulk into constant-voltage taper as soon as its output terminals hit 14.6V, a 0.29V cable drop means your battery terminals are only at 14.31V when throttling begins. Stepping up to 6 AWG or 4 AWG cable and keeping the converter within 4 feet of the busbar cuts voltage drop below 0.12V (5.4W loss), preserving full 45A output up to roughly 92% State of Charge."
+      ]
+    },
+    {
+      "heading": "Pairing Shore Converters With Alternator and Solar Charging",
+      "paragraphs": [
+        "A 45A lithium converter hits a practical sweet spot for camper vans: its ~6.3A to 9.0A AC draw fits safely on a standard 15A household outlet while still replenishing 45Ah per hour on shore power. However, if you boondock more than you stay at powered RV parks, a shore-only converter sits idle between trips while your engine alternator and roof solar do the heavy lifting.",
+        "To eliminate standby losses completely when parked, install a 15A AC breaker or smart switch on the converter's shore input and wire the DC output behind your main battery disconnect switch. If your primary goal is rapid off-grid recovery while driving and camping away from pedestals, check our guide on the best MPPT DC-DC combo chargers for RVs to combine 30A–50A alternator charging with solar harvesting in one compact unit."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "45A Lithium Converter Efficiency, Input Draw, and Idle Loss Profiles",
+    "headers": ["Operating State", "DC Output", "AC Input Draw", "Efficiency / Loss", "24-Hr Energy Impact"],
+    "rows": [
+      ["Full Bulk (45A @ 14.6V, 87% Eff.)", "657 W (45.0 A)", "755 W (6.3 A PFC)", "87% (98 W heat)", "N/A (2.1 hrs / 100Ah)"],
+      ["Thermally Derated (32A @ 14.6V)", "467 W (32.0 A)", "570 W (4.8 A PFC)", "82% (103 W heat)", "N/A (7.9 hrs / 300Ah)"],
+      ["Plugged-In AC Standby (Float)", "0 W – 4 W", "5 W – 18 W", "100% standby loss", "120 Wh – 432 Wh AC"],
+      ["Unplugged DC Parasitic (5–60 mA)", "-0.07 W to -0.79 W", "0 W (unplugged)", "0.12 Ah – 1.44 Ah/day", "1.6 Wh – 19.0 Wh DC"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top Off-Grid Charging Upgrade",
+    "title": "Renogy 50A DC-DC Battery Charger with MPPT",
+    "subtitle": "Combines alternator and solar charging for 12V LiFePO4 camper van banks without relying on shore power.",
+    "specs": ["50A combined DC-DC + MPPT solar", "14.4V–14.6V LiFePO4 charging profile", "Low standby draw with ignition isolation"],
+    "queryUS": "Renogy 50A DC DC MPPT charger LiFePO4",
+    "queryES": "Renogy 50A cargador DC DC MPPT LiFePO4",
+    "ctaLabel": "Check 50A DC-DC MPPT Price"
+  },
+  "targetTransactionalSlug": "best-mppt-dcdc-combo-charger-rv",
+  "relatedSlugs": ["best-mppt-dcdc-combo-charger-rv"],
+  "faqs": [
+    {
+      "question": "How many AC amps does a 45A lithium converter pull from shore power?",
+      "answer": "At 14.6V DC and 45A output (657W), a 45A converter running at 87% efficiency pulls about 755W from 120V AC—roughly 6.3A with power factor correction, or 8.7A to 9.7A apparent current on non-PFC models."
+    },
+    {
+      "question": "Will a 45A lithium converter drain my camper van battery when unplugged?",
+      "answer": "Yes, slowly. Most converters have a 5mA to 60mA DC parasitic back-feed when wired directly to the battery, draining 0.12Ah to 1.44Ah per day (3.6Ah to 43.2Ah per month) unless isolated with a battery disconnect switch."
+    },
+    {
+      "question": "How long does a 45A converter take to charge a 200Ah LiFePO4 battery?",
+      "answer": "Recharging 160Ah (from 20% to 100% State of Charge) takes roughly 3.6 hours at full 45A bulk plus about 20 minutes of constant-voltage taper, totaling around 3.9 hours and 2.78 kWh of AC energy."
+    }
+  ]
+}

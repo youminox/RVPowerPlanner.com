@@ -1,0 +1,95 @@
+{
+  "id": 656,
+  "type": "informational",
+  "cluster": "portable-power-stations",
+  "slug": "3600wh-power-station-rv-shore-power-runtime-hours-calculation",
+  "title": "3600WH Power Station for Rv Shore Power: Exact Runtime Hours & Overnight Math",
+  "metaDescription": "Calculate exact RV shore power runtime hours on a 3600Wh LiFePO4 power station, including inverter efficiency, converter losses, A/C surge math, and overnight autonomy.",
+  "primaryKeyword": "3600wh power station rv shore power runtime hours calculation",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1245,
+  "directAnswer": "A 3,600Wh LiFePO4 portable power station delivers roughly 2,850Wh to 3,060Wh of usable 120V AC energy at an RV shore power inlet after accounting for 85% to 90% inverter efficiency and 35W to 50W standby draw. That powers an overnight 400W base load for 6.4 hours, or a 1,500W RV air conditioner for about 1.9 hours.",
+  "sections": [
+    {
+      "heading": "Net Usable Watt-Hours at the RV Shore Power Inlet",
+      "paragraphs": [
+        "A 3,600Wh portable power station never delivers 3,600Wh to your RV's 30A TT-30R shore power cord. Inside the unit, LiFePO4 cells typically operate at 51.2V nominal (51.2V × 70.3Ah = 3,600Wh). Most Battery Management Systems reserve 5% to 10% at the bottom to protect cell longevity, leaving 3,240Wh to 3,420Wh of raw DC energy. Converting that DC power to 120V AC via a pure sine wave inverter introduces 85% to 90% efficiency, narrowing AC output to 2,754Wh–3,078Wh before standby losses.",
+        "Every hour the AC inverter stays on, internal electronics burn 35W to 55W of idle self-consumption—consuming 350Wh to 550Wh over a 10-hour night even when appliances cycle off. Use this formula: Runtime Hours = (Nominal Wh × Usable DoD × Inverter Efficiency) ÷ (Average AC Load Watts + Inverter Idle Watts). At 90% usable capacity and 88% inverter efficiency, your net AC budget is 2,851Wh."
+      ]
+    },
+    {
+      "heading": "The Hidden RV Converter Tax on Shore Power",
+      "paragraphs": [
+        "Plugging your RV shore power cord into a 3,600Wh power station automatically wakes up the RV's onboard AC-to-DC converter-charger. If your house battery bank sits at 60% State of Charge, a 55A converter pulls 13.6V × 55A = 748W DC, or 830W to 880W AC from the power station. In just two hours, double conversion (DC to AC to DC, losing ~25% total energy) drains 1,700Wh simply transferring power into your house batteries.",
+        "To maximize overnight runtime, switch off the converter breaker in your RV's 120V distribution panel before connecting shore power, or ensure your house bank is at 100% State of Charge. Turning off the converter forces the 3,600Wh station to feed only true 120V AC circuits—outlets, microwave, or air conditioner—while your 12V house bank handles LED lights, water pumps, and furnace fans directly."
+      ]
+    },
+    {
+      "heading": "Overnight Runtime Math: Base Loads vs. Air Conditioning",
+      "paragraphs": [
+        "With the RV converter breaker off and 2,851Wh of net AC energy available, overnight runtime depends on whether you run an air conditioner or stick to essential cabin loads. A typical overnight base load—combining a 120V residential or absorption fridge (150W average), Starlink (65W), CPAP with humidifier off (40W), and laptop or phone charging (45W)—totals 300W average. Adding 45W of inverter idle draw brings total consumption to 345W, yielding 2,851Wh ÷ 345W = 8.26 hours of quiet overnight power.",
+        "Running a 13,500 BTU or 15,000 BTU rooftop air conditioner changes the math dramatically. At 120V, an RV A/C compressor and fan draw 11.2A to 13.8A, or 1,350W to 1,650W continuous. Combined with 45W of inverter idle draw, continuous cooling pulls 1,545W to 1,695W, exhausting 2,851Wh in 1.68 to 1.84 hours. On a mild 78°F night where the thermostat holds a 50% duty cycle (750W average compressor draw + 45W idle = 795W), runtime stretches to roughly 3.58 hours."
+      ],
+      "list": {
+        "items": [
+          "Minimalist Overnight AC Load (120V fridge + CPAP + chargers, 220W avg + 45W idle = 265W): 10.8 hours.",
+          "Remote-Work Evening Load (residential fridge + Starlink + TV/laptop, 355W avg + 45W idle = 400W): 7.1 hours.",
+          "1,200W Microwave + Coffee Maker Burst (15 min/day = 300Wh): consumes 10.5% of total usable capacity.",
+          "13,500 BTU A/C at 50% Duty Cycle (700W avg + 45W idle = 745W): 3.8 hours.",
+          "15,000 BTU A/C Continuous Cooling (1,550W + 45W idle = 1,595W): 1.8 hours."
+        ]
+      }
+    },
+    {
+      "heading": "30A TT-30R Surge Amps, Soft Starters, and Bonding",
+      "paragraphs": [
+        "Standard 30A RV shore power operates at 120V × 30A = 3,600W continuous maximum, which pairs cleanly with a 3,600Wh power station equipped with a 3,600W continuous (7,200W surge) inverter and a native TT-30R receptacle. However, older RV air conditioners without a soft-start kit generate Locked Rotor Amps (LRA) of 45A to 58A (5,400W to 6,960W) for up to 1.5 seconds on compressor startup. If your power station also feeds a 300W fridge at the same instant, that combined spike can trip the inverter's overload protection.",
+        "Installing an RV A/C soft starter cuts compressor inrush current down to 16A to 22A (1,920W to 2,640W), ensuring reliable starts on a 3,600W inverter. Additionally, most portable power stations feature a floating neutral rather than a bonded neutral-ground. If your RV uses an inline Electrical Management System (EMS) surge protector, it may display an open-ground fault and block power until you insert a simple neutral-ground bonding plug into an unused 120V outlet on the station."
+      ]
+    },
+    {
+      "heading": "Extending Shore Power Runtime with Solar and Weather Protection",
+      "paragraphs": [
+        "Because a 3,600Wh power station depletes in under two hours under heavy A/C use, pairing it with portable solar arrays extends off-grid stays. Most 3,600Wh LiFePO4 stations accept 1,000W to 1,600W of solar input (11V–150V MPPT). In 5.0 peak sun hours, 1,000W of panels at 85% efficiency harvests 4,250Wh daily—offsetting a 400W daytime load (4,000Wh over 10 hours) while keeping the battery at 100% for sunset.",
+        "When placing a portable power station outside near your RV's shore power inlet, moisture protection matters as much as watt-hours. Rain splash or morning dew under an awning can damage unsealed vents, so compare IP-rated enclosures in our guide to the best weatherproof portable power station for camping before running an overnight TT-30R hookup."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "3,600Wh LiFePO4 Power Station RV Shore Power Runtime Estimates (2,851Wh Net AC)",
+    "headers": ["RV Shore Power Scenario", "AC Load (W)", "Inverter Idle (W)", "Total Draw (W)", "Estimated Runtime"],
+    "rows": [
+      ["Minimalist Night (Fridge + CPAP)", "220 W", "45 W", "265 W", "10.8 hrs"],
+      ["Remote-Work Cabin (Fridge + Starlink + Laptop)", "355 W", "45 W", "400 W", "7.1 hrs"],
+      ["Converter Left On (55A Bulk Charging)", "850 W", "45 W", "895 W", "3.2 hrs"],
+      ["13,500 BTU A/C (50% Duty Cycle)", "700 W", "45 W", "745 W", "3.8 hrs"],
+      ["15,000 BTU A/C (Continuous Cooling)", "1,550 W", "45 W", "1,595 W", "1.8 hrs"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top 3,600Wh RV Shore Power Pick",
+    "title": "3,600Wh LiFePO4 Portable Power Station with 30A TT-30R Outlet",
+    "subtitle": "Built-in 30A RV shore power port, 3,600W pure sine wave inverter, and 4,000+ LiFePO4 cycles.",
+    "specs": ["3,600Wh LiFePO4 / ~2,851Wh net AC", "30A TT-30R 120V RV shore power port", "3,600W continuous / 7,200W surge"],
+    "queryUS": "3600Wh LiFePO4 portable power station 30A RV TT-30R",
+    "queryES": "estacion energia portatil 3600Wh LiFePO4 30A caravana",
+    "ctaLabel": "Check 3,600Wh Power Station Price"
+  },
+  "targetTransactionalSlug": "best-weatherproof-portable-power-station-camping",
+  "relatedSlugs": ["best-weatherproof-portable-power-station-camping"],
+  "faqs": [
+    {
+      "question": "How long will a 3,600Wh power station run an RV overnight?",
+      "answer": "With your RV's onboard converter breaker turned off, a 3,600Wh power station provides roughly 2,851Wh of usable AC power. That runs a typical 250W to 400W overnight base load (fridge, CPAP, Starlink, chargers, plus inverter idle) for 6.4 to 10.8 hours."
+    },
+    {
+      "question": "Can a 3,600Wh power station run an RV air conditioner?",
+      "answer": "Yes, provided the station has a 3,600W continuous inverter and a 30A TT-30R outlet. Expect 1.7 to 2.0 hours of continuous cooling on a 1,500W A/C unit, or 3.5 to 4.0 hours at a 50% duty cycle. Adding a soft starter prevents startup overload trips."
+    },
+    {
+      "question": "Should I turn off my RV converter when using a portable power station?",
+      "answer": "Yes. Leaving the 120V converter breaker on forces the power station to recharge your RV's house batteries through double conversion, wasting roughly 25% of your energy and burning 800W+ unnecessarily."
+    }
+  ]
+}

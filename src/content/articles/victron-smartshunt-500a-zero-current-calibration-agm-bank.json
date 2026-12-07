@@ -1,0 +1,122 @@
+{
+  "id": 662,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "victron-smartshunt-500a-zero-current-calibration-agm-bank",
+  "title": "Victron Smartshunt 500a for AGM BANK: Zero-Current Calibration Steps",
+  "metaDescription": "Follow exact zero-current calibration steps for a Victron SmartShunt 500A on an RV AGM battery bank, including isolation checks, Peukert math, and drift fixes.",
+  "primaryKeyword": "victron smartshunt 500a zero current calibration agm bank",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1082,
+  "directAnswer": "To perform zero-current calibration on a Victron SmartShunt 500A for an AGM bank, physically disconnect every cable from the shunt's LOAD terminal so true current is 0.00A while leaving BATT- and the Vbatt+ sense wire connected. In VictronConnect, open Settings > Battery > Zero current calibration and tap Calibrate, then verify Peukert (1.25) and AGM sync parameters.",
+  "sections": [
+    {
+      "heading": "Why 0.1 mΩ Shunt Math Demands Zero-Current Calibration on AGM Banks",
+      "paragraphs": [
+        "The Victron SmartShunt 500A uses a 500A / 50mV precision manganin resistor, which equals an electrical resistance of just 0.1 milliohms (0.0001 Ω). At that scale, every 1.0A of RV battery current produces only 0.1 millivolts (100 microvolts) across the shunt sense terminals. Even a tiny 0.025mV offset caused by cable-lug torque stress, dissimilar metal junctions, or ambient temperature gradients makes the SmartShunt report a phantom 0.25A draw or charge when zero current is flowing.",
+        "On a typical 200Ah 12V AGM RV bank (2,400Wh nominal, but only 1,200Wh or 100Ah usable at a safe 50% Depth of Discharge), a 0.25A phantom offset accumulates 6.0Ah (72Wh) of State-of-Charge (SoC) error every 24 hours. Over a five-day boondocking trip without reaching 100% synchronization, your monitor drifts by 30Ah (360Wh)—a 30% error against your usable AGM reserve that can leave you thinking you have 45% capacity left when your bank is already sitting at 15% usable."
+      ]
+    },
+    {
+      "heading": "Step-by-Step Zero-Current Calibration Procedure in VictronConnect",
+      "paragraphs": [
+        "Never run zero-current calibration with your RV's 12V battery disconnect switch simply turned off unless you have verified that zero parasitic loads bypass the switch. Hardwired safety devices—such as the LP gas detector (0.05A–0.08A / 0.6W–1.0W), carbon monoxide alarm, stereo memory, and solar controller standby circuits—often remain live on the house bus and will permanently bake a false offset into the shunt's baseline. Always isolate the LOAD side of the shunt physically before calibrating:"
+      ],
+      "list": {
+        "items": [
+          "1. Shut down all charging inputs: trip the 120V AC shore-power converter breaker, switch off the PV solar array breaker or pull the MPPT fuse, and confirm the tow-vehicle alternator/DC-DC charger is inactive.",
+          "2. Disconnect the LOAD terminal only: unbolt every negative cable attached to the SmartShunt LOAD/SYSTEM MINUS stud while leaving the BATT- cable connected to the AGM negative post and the red Vbatt+ power wire connected to the AGM positive post.",
+          "3. Stabilize for 3 minutes: let the brass terminal blocks and manganin shunt blade reach uniform temperature so Seebeck thermal voltages settle near 0.000mV.",
+          "4. Execute calibration in VictronConnect: pair via Bluetooth, tap the gear icon (Settings) > Battery > scroll to Zero current calibration, tap Calibrate, and confirm when prompted.",
+          "5. Reconnect and inspect live amps: bolt the LOAD negative cables back onto the shunt stud (torqued to spec) and verify that any remaining reading reflects real parasitic RV loads rather than shunt noise."
+        ]
+      }
+    },
+    {
+      "heading": "Pairing Calibration With Correct AGM Battery Settings",
+      "paragraphs": [
+        "Zero-current calibration fixes coulomb-counting drift at idle, but an AGM bank still drifts rapidly under heavy inverter loads if the SmartShunt retains default lithium or generic settings. Set Battery Capacity to your exact C20 bank rating—for example, 200Ah for two 12V 100Ah AGMs in parallel, or 225Ah for two 6V 225Ah golf-cart AGMs wired in series. Set Charged Voltage to 14.1V (roughly 0.3V below your charger's 14.4V absorption target) so a 13.5V float stage never triggers a false 100% SoC reset.",
+        "Next, change the Peukert exponent from 1.05 (LiFePO4) to 1.25 for AGM, and lower the Charge Efficiency Factor from 99% to 88%. At a 60A (720W) microwave or coffee-maker draw through a 12V inverter, Peukert's law reduces a 200Ah AGM bank's effective capacity far faster than an amp-hour counter alone assumes, while 88% charge efficiency accounts for the 12% of bulk/absorption amp-hours lost as heat during lead-acid recharging."
+      ]
+    },
+    {
+      "heading": "Reading Post-Calibration Current: Shunt Drift vs. Real Parasitic Loads",
+      "paragraphs": [
+        "Once you reconnect the LOAD terminal after a clean zero-current calibration, any negative amperage shown with all RV switches off is a genuine parasitic draw—not a meter error. For instance, a reading of -0.18A at 12.2V equals 2.2W of continuous consumption, which pulls 4.32Ah (52.7Wh) per day. Over a 14-day storage period between trips, that quiet 0.18A draw consumes 60.5Ah (738Wh), dragging a 200Ah AGM bank down to 70% SoC before you even hitch up.",
+        "If your current monitor lacks Bluetooth logging or struggles to resolve sub-amp parasitic draws accurately, compare upgrade options in our guide to the best Bluetooth RV battery monitor. For existing SmartShunt 500A owners, also check the Current Threshold setting (default 0.10A): keeping it at 0.05A–0.10A prevents micro-noise from integrating over weeks of storage while still capturing real 1W+ vampire loads once calibrated."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "200Ah 12V AGM Bank Error Impact from Uncalibrated Shunt Offset vs. Real Parasitic Load",
+    "headers": [
+      "Scenario",
+      "Measured / Phantom Current",
+      "24-Hour Ah Error or Drain",
+      "5-Day Cumulative Ah",
+      "Share of 100Ah Usable AGM Reserve"
+    ],
+    "rows": [
+      [
+        "Clean Zero Calibration (0.00A)",
+        "0.00A (0.0W)",
+        "0.00 Ah",
+        "0.00 Ah",
+        "0.0%"
+      ],
+      [
+        "Small Shunt Offset (Uncalibrated)",
+        "0.15A (1.8W)",
+        "3.60 Ah (43.2Wh)",
+        "18.0 Ah (216Wh)",
+        "18.0%"
+      ],
+      [
+        "Severe Lug/Thermal Offset",
+        "0.30A (3.6W)",
+        "7.20 Ah (86.4Wh)",
+        "36.0 Ah (432Wh)",
+        "36.0%"
+      ],
+      [
+        "Typical RV Parasitic Draw (LP + Board)",
+        "-0.18A (2.2W)",
+        "4.32 Ah (51.8Wh)",
+        "21.6 Ah (259Wh)",
+        "21.6%"
+      ]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top AGM & Lithium Monitor",
+    "title": "Victron Energy SmartShunt 500A/50mV IP65 Battery Monitor",
+    "subtitle": "Measures 0.01A resolution across 6.5V–70V DC banks with built-in Bluetooth VictronConnect app support.",
+    "specs": [
+      "500A continuous / 50mV precision shunt",
+      "0.01A current & 0.01V voltage resolution",
+      "IP65 water-resistant Bluetooth monitor"
+    ],
+    "queryUS": "Victron SmartShunt 500A 50mV battery monitor",
+    "queryES": "Victron SmartShunt 500A monitor bateria",
+    "ctaLabel": "Check SmartShunt 500A Price"
+  },
+  "targetTransactionalSlug": "best-bluetooth-rv-battery-monitor",
+  "relatedSlugs": [
+    "best-bluetooth-rv-battery-monitor"
+  ],
+  "faqs": [
+    {
+      "question": "Can I run zero-current calibration on a Victron SmartShunt 500A using only my RV battery disconnect switch?",
+      "answer": "Only if every single load—including the LP gas detector, inverter, and solar controller—is downstream of that switch and reads 0.00A on a DC clamp meter. In most RVs, safety detectors bypass the main disconnect, so unbolting the shunt's LOAD terminal is the only guaranteed way to achieve true 0.00A."
+    },
+    {
+      "question": "How often should I recalibrate zero current on an AGM battery bank?",
+      "answer": "You normally only need to calibrate once after installation, or anytime you re-torque the main shunt lugs, replace heavy negative cables, or relocate the shunt into a much hotter or colder compartment."
+    },
+    {
+      "question": "Why does my SmartShunt still show -0.1A after zero-current calibration?",
+      "answer": "If it read 0.00A with the LOAD stud disconnected and jumped to -0.1A when reconnected, your RV has a real 1.2W parasitic load—typically an LP detector, fridge control board, or USB outlet—actively drawing power from the AGM bank."
+    }
+  ]
+}

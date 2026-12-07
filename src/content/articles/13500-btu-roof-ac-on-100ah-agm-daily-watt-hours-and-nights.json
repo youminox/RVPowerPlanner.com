@@ -1,0 +1,91 @@
+{
+  "id": 1037,
+  "type": "informational",
+  "cluster": "appliance-runtime",
+  "slug": "13500-btu-roof-ac-on-100ah-agm-daily-watt-hours-and-nights",
+  "title": "Running a 13500 Btu Roof Ac on 100AH AGM: Daily Watt-Hours & Off-Grid Nights",
+  "metaDescription": "Calculate exact daily watt-hours, inverter amp draw, Peukert voltage sag, and off-grid nights when running a 13,500 BTU RV roof AC on a 100Ah AGM battery.",
+  "primaryKeyword": "13500 btu roof ac on 100ah agm daily watt hours and nights",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1061,
+  "directAnswer": "A single 100Ah 12V AGM battery provides 600Wh at a safe 50% Depth of Discharge, which drops to roughly 350Wh–400Wh under heavy inverter load due to Peukert losses. Because a 13,500 BTU roof AC draws ~1,400W AC (~1,590W DC), it delivers zero off-grid nights and shuts down after 14 to 18 minutes of compressor runtime.",
+  "sections": [
+    {
+      "heading": "13,500 BTU Roof AC Wattage vs. 100Ah AGM Capacity",
+      "paragraphs": [
+        "A standard 13,500 BTU RV roof air conditioner pulls 11.5A to 12.5A at 120V AC once the compressor is running—roughly 1,380W to 1,500W continuous—plus a 2,800W to 3,400W locked-rotor startup surge for a fraction of a second. Even if you install a soft starter to trim that startup spike down to ~1,700W, the steady-state cooling draw remains around 1,400W AC. Running that load through an 88% efficient pure sine wave inverter demands 1,591W from your 12V battery bank (1,400W ÷ 0.88), plus roughly 20W of inverter idle overhead for a total DC draw near 1,611W.",
+        "On the storage side, a 100Ah 12V AGM battery holds 1,200Wh nominal (12.0V × 100Ah), and respecting the 50% Depth of Discharge (DoD) rule to prevent sulfation leaves 600Wh of theoretical usable energy. Dividing 600Wh by 1,611W DC gives 0.37 hours—about 22 minutes—even before accounting for high-current AGM losses. In short, a single 100Ah AGM battery is vastly undersized for roof air conditioning."
+      ]
+    },
+    {
+      "heading": "Peukert Losses and Inverter Low-Voltage Cutoff Math",
+      "paragraphs": [
+        "Lead-acid and AGM batteries are rated at the 20-hour discharge rate, meaning a 100Ah AGM delivers 5A for 20 hours. Pulling 1,611W at 12.0V forces 134A out of a single battery—more than 26 times its rated C/20 current. Under Peukert's Law (with a typical AGM exponent of 1.15 to 1.20), that 134A surge slashes effective total capacity from 100Ah down to roughly 58Ah–65Ah, leaving only 29Ah to 33Ah (~350Wh to 400Wh) before reaching a true 50% state of charge.",
+        "Heavy current also causes immediate terminal voltage sag. A resting 100Ah AGM at 12.7V can plunge below 11.2V within minutes of a 134A draw, and most 2,000W–3,000W RV inverters trigger their low-voltage disconnect between 10.5V and 11.0V. As a result, real-world compressor runtime on one 100Ah AGM typically ends in 14 to 18 minutes, long before a 30-minute cooling cycle finishes."
+      ]
+    },
+    {
+      "heading": "Daily Watt-Hours by Compressor Duty Cycle",
+      "paragraphs": [
+        "Because an RV roof AC cycles its compressor on and off based on ambient heat and insulation, daily watt-hours depend on both total run hours and compressor duty cycle. When the compressor pauses, the indoor blower fan still draws roughly 120W AC (~136W DC through an inverter). Here is what real daily energy consumption looks like across common boondocking scenarios:"
+      ],
+      "list": {
+        "items": [
+          "1-Hour Evening Cool-Down (50% duty cycle: 30 min compressor + 30 min fan): 760Wh AC / 864Wh DC = 1.44× a 100Ah AGM's 600Wh limit (0.14 nights).",
+          "4-Hour Afternoon & Bedtime Run (65% duty cycle: 2.6 hr compressor + 1.4 hr fan): 3,808Wh AC / 4,327Wh DC = 7.2× a 100Ah AGM's usable capacity.",
+          "8-Hour Overnight Sleep Cycle (50% duty cycle: 4.0 hr compressor + 4.0 hr fan): 6,080Wh AC / 6,909Wh DC = 11.5× a 100Ah AGM's usable capacity.",
+          "Fan-Only Circulation Mode (120W AC continuous, no compressor): 136W DC/hr = ~4.4 hours on 600Wh nominal (or ~3.5 hours after inverter overhead)."
+        ]
+      }
+    },
+    {
+      "heading": "How Many Batteries or Solar Watts Does One Night Require?",
+      "paragraphs": [
+        "To survive just one 4-hour evening cooling session (4,327Wh DC) without crossing 50% DoD, you would need eight 100Ah 12V AGM batteries wired in parallel (4,800Wh usable), adding roughly 500 to 560 lbs of weight and requiring a massive 80A–100A charger to recover the next day. Running an 8-hour overnight cycle (6,909Wh DC) pushes that requirement to twelve 100Ah AGM batteries—an impractical 750+ lb bank for almost any travel trailer or Class C.",
+        "Solar charging cannot rescue a single 100Ah AGM during peak cooling either. Even 800W of rooftop solar in 5.0 peak sun hours harvests around 3,400Wh DC per day via MPPT—enough to offset roughly 3 hours of afternoon AC, not overnight runtime, and still unable to buffer a 134A surge on a 100Ah AGM. Reserve your 100Ah AGM for low-draw 12V essentials like LED lights, water pump, and a propane fridge, or pair it with efficient galley gear from our best low-wattage coffee maker for RV guide while relying on a 2,200W+ inverter generator or shore power for the roof AC."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "13,500 BTU Roof AC Energy Demand vs. 100Ah 12V AGM Capacity (88% Inverter Efficiency)",
+    "headers": ["Cooling Scenario", "AC Watt-Hours", "DC Watt-Hours Needed", "100Ah AGM Banks Needed (50% DoD)", "Off-Grid Nights on 1× 100Ah AGM"],
+    "rows": [
+      ["Compressor Continuous (1 hr)", "1,400 Wh", "1,591 Wh", "3 banks (1,800 Wh usable)", "0.24 hr (14–18 min real-world)"],
+      ["Evening Cool-Down (1 hr @ 50% duty)", "760 Wh", "864 Wh", "2 banks (1,200 Wh usable)", "0 nights (exceeds 1 battery)"],
+      ["Afternoon/Evening (4 hr @ 65% duty)", "3,808 Wh", "4,327 Wh", "8 banks (4,800 Wh usable)", "0 nights (7.2× over budget)"],
+      ["Overnight Sleep (8 hr @ 50% duty)", "6,080 Wh", "6,909 Wh", "12 banks (7,200 Wh usable)", "0 nights (11.5× over budget)"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "100Ah AGM Replacement",
+    "title": "Renogy 12V 100Ah Deep Cycle AGM RV Battery",
+    "subtitle": "Maintenance-free sealed AGM for 12V RV house loads (600Wh usable at 50% DoD; not for roof AC).",
+    "specs": [
+      "1,200Wh nominal / 600Wh @ 50% DoD",
+      "1,100A max 5-sec discharge rating",
+      "Sealed spill-proof VRLA AGM"
+    ],
+    "queryUS": "Renogy 12V 100Ah Deep Cycle AGM battery RV",
+    "queryES": "Renogy 12V 100Ah bateria AGM ciclo profundo",
+    "ctaLabel": "Check 100Ah AGM Price"
+  },
+  "targetTransactionalSlug": "best-low-wattage-coffee-maker-for-rv",
+  "relatedSlugs": [
+    "best-low-wattage-coffee-maker-for-rv"
+  ],
+  "faqs": [
+    {
+      "question": "Can one 100Ah AGM battery run a 13,500 BTU RV air conditioner?",
+      "answer": "Technically it can start the compressor if paired with a 2,500W–3,000W inverter and a soft starter, but Peukert losses and voltage sag at ~134A DC draw will trip the inverter low-voltage cutoff within 14 to 18 minutes."
+    },
+    {
+      "question": "How many watts does a 13,500 BTU RV roof AC use per day?",
+      "answer": "At ~1,400W AC running load and a 50%–65% compressor duty cycle, 4 hours of cooling uses ~3,808Wh AC (4,327Wh DC), while an 8-hour overnight run consumes ~6,080Wh AC (6,909Wh DC)."
+    },
+    {
+      "question": "Will adding a soft starter make a 13,500 BTU AC last longer on a 100Ah AGM?",
+      "answer": "No. A soft starter lowers the brief startup surge from ~3,000W to ~1,700W, helping prevent inverter overload trips, but it does not reduce the 1,400W continuous running draw or extend battery runtime."
+    }
+  ]
+}

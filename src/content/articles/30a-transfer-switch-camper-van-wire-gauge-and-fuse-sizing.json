@@ -1,0 +1,86 @@
+{
+  "id": 937,
+  "type": "informational",
+  "cluster": "inverters-chargers",
+  "slug": "30a-transfer-switch-camper-van-wire-gauge-and-fuse-sizing",
+  "title": "30a Transfer Switch in a Camper Van: AWG Cable & Fuse Sizing",
+  "metaDescription": "Complete technical guide to 30A transfer switch wire gauge and fuse sizing in a camper van, covering 10 AWG AC feeders, 12V DC inverter cables, and Class T fuses.",
+  "primaryKeyword": "30a transfer switch camper van wire gauge and fuse sizing",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1150,
+  "directAnswer": "A 30A 120V AC automatic transfer switch in a camper van requires 10 AWG stranded copper wire (10/3 SOOW or marine triplex) on both the shore input and panel output, protected by a 30A main breaker. Paired with a 2,000W–3,000W 12V inverter, the DC battery side needs 2/0–4/0 AWG cable with a 250A–350A Class T fuse.",
+  "sections": [
+    {
+      "heading": "120V AC Wire Gauge Math: Why 10 AWG Is Mandatory for 30A",
+      "paragraphs": [
+        "A standard 30A RV shore power connection delivers 120V AC at up to 30 amps, representing 3,600W of peak capacity (120V × 30A) or 2,880W under the 80% continuous-load rule (24A × 120V). To carry 30A safely without overheating terminals or violating ABYC and NEC RV wiring standards, both the shore inlet-to-transfer-switch run and the transfer-switch-to-breaker-panel run must use 10 AWG copper conductors. Stepping down to 12 AWG (rated for 20A) or 14 AWG (rated for 15A) creates a severe fire hazard whenever you run a rooftop air conditioner alongside a battery converter or induction burner.",
+        "Voltage drop across 10 AWG copper in a camper van is minimal because AC runs are short and operate at 120V. Over a 15-foot one-way run (30 feet round-trip), 10 AWG stranded copper (1.018 ohms per 1,000 feet) has 0.0305 ohms of resistance, producing 0.92V of drop at 30A—just 0.76% of 120V, well under the 3% limit. Always use stranded marine-grade 10/3 cable (UL 1426 triplex or 10/3 SOOW) instead of solid-core Romex, which fractures under road vibration."
+      ]
+    },
+    {
+      "heading": "Breaker and Fuse Sizing on the AC Input and Output Sides",
+      "paragraphs": [
+        "Every 30A transfer switch handles two 120V AC inputs: a primary shore power leg and a secondary inverter leg, with a 20–30ms relay prioritizing shore power. The shore leg feeds a 30A main AC breaker inside your distribution panel (or an inline 30A breaker if the panel sits downstream). Meanwhile, the inverter leg is current-limited by the inverter—a 2,000W unit outputs 16.7A AC (2,000W ÷ 120V) with an internal 20A breaker, while a 3,000W unit outputs 25A AC.",
+        "Downstream of the transfer switch, your 10 AWG output feeder lands on the 30A main breaker, splitting power into 15A or 20A branch circuits. Never wire 15A outlets directly to a 30A bus: 12 AWG branch runs need 20A breakers (2,400W max), and 14 AWG runs need 15A breakers (1,800W max). Verify every protection point below:"
+      ],
+      "list": {
+        "items": [
+          "Shore Inlet to Transfer Switch: 10/3 stranded copper with an inline 30A breaker if the run exceeds 10 feet before the main panel.",
+          "Transfer Switch to AC Distribution Panel: 10/3 stranded copper landing on a 30A main AC breaker.",
+          "120V Branch Circuits: 12/2 stranded copper on 20A breakers for microwaves or AC units; 14/2 stranded copper on 15A breakers for general outlets.",
+          "Inverter AC Output to Transfer Switch: 10/3 stranded copper (even for a 2,000W inverter) so the cabling matches the 30A transfer switch terminals cleanly."
+        ]
+      }
+    },
+    {
+      "heading": "Sizing the 12V DC Inverter Cables and Class T Fuse",
+      "paragraphs": [
+        "Van builders frequently size the 10 AWG AC side correctly while dangerously undersizing the 12V DC cables feeding the inverter connected to the transfer switch. Because power equals volts times amps, stepping down from 120V AC to 12V DC multiplies current by ten—plus inverter efficiency losses (typically 88%) and low-voltage battery sag (10.5V under heavy load). A 2,000W inverter pulls roughly 216.5A DC at cutoff (2,000W ÷ 10.5V ÷ 0.88 = 216.5A), whereas a 3,000W inverter pulls 324.7A DC (3,000W ÷ 10.5V ÷ 0.88 = 324.7A).",
+        "To keep DC voltage drop under 3% on a 5-foot one-way battery-to-inverter run (10 feet round-trip), pair a 2,000W 12V inverter with 2/0 AWG pure copper cable (0.0779 ohms per 1,000 feet, yielding 0.17V or 1.3% drop at 216A) and a 250A Class T fuse mounted within 7 inches of the battery positive terminal. For a 3,000W 12V inverter drawing 325A, step up to 4/0 AWG pure copper (0.0490 ohms per 1,000 feet, yielding 0.16V or 1.25% drop) and a 350A to 400A Class T fuse. Avoid ANL or MIDI fuses on LiFePO4 banks: lithium batteries can discharge thousands of amps during a dead short, requiring a Class T fuse's 20,000A interrupt rating."
+      ]
+    },
+    {
+      "heading": "Neutral-Ground Bonding and Real-World Pass-Through Load Math",
+      "paragraphs": [
+        "A properly wired 30A automatic transfer switch breaks both hot (black) and neutral (white) conductors simultaneously while keeping equipment ground (green) continuous, preventing back-feeding onto the shore plug and avoiding double neutral-ground bonding. When plugged in, the campground pedestal supplies the neutral-ground bond; when boondocking, your inverter's bonding relay establishes it—otherwise, campground GFCI pedestals trip at 4–6mA of leakage current.",
+        "Finally, verify your wattage budget across both sources. On 30A shore power (3,600W ceiling), running a 1,200W rooftop AC (10A), a 1,500W induction cooktop (12.5A), and a 40A 12V charger (580W / 4.8A AC) totals 27.3A (3,276W). On a 2,000W inverter (16.7A ceiling), that load exceeds capacity by 10.6A and trips overload. Review our comparison of the best automatic transfer switches for RV inverters to match relay amperage, transfer speed, and lug size to your van."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "30A Transfer Switch Camper Van Wire Gauge & Breaker/Fuse Sizing Matrix",
+    "headers": ["Circuit Segment", "Max Current", "Recommended AWG", "Breaker / Fuse Rating", "Voltage Drop (10 ft Round-Trip)"],
+    "rows": [
+      ["30A Shore Inlet to Transfer Switch (120V AC)", "30A (3,600W)", "10 AWG Stranded (10/3)", "30A Main AC Breaker", "0.31V (0.25%)"],
+      ["Transfer Switch to AC Panel (120V AC)", "30A (3,600W)", "10 AWG Stranded (10/3)", "30A Main + 15A/20A Branches", "0.31V (0.25%)"],
+      ["2,000W Inverter DC Input (12V LiFePO4)", "216.5A DC", "2/0 AWG Pure Copper", "250A Class T Fuse", "0.17V (1.33% @ 12.8V)"],
+      ["3,000W Inverter DC Input (12V LiFePO4)", "324.7A DC", "4/0 AWG Pure Copper", "350A–400A Class T Fuse", "0.16V (1.25% @ 12.8V)"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top 30A Van Transfer Switch",
+    "title": "Go Power! TS-30 30-Amp Automatic Transfer Switch",
+    "subtitle": "Automatically switches between 30A shore power and your inverter with dual-pole hot/neutral isolation.",
+    "specs": ["30A / 120V AC capacity", "Accepts 10 AWG copper leads", "Mechanical interlock relay"],
+    "queryUS": "Go Power TS-30 30 amp automatic transfer switch RV",
+    "queryES": "interruptor transferencia automatico 30A autocaravana",
+    "ctaLabel": "Check TS-30 Price"
+  },
+  "targetTransactionalSlug": "best-automatic-transfer-switch-rv-inverter",
+  "relatedSlugs": ["best-automatic-transfer-switch-rv-inverter"],
+  "faqs": [
+    {
+      "question": "Can I use 12 AWG wire on a 30A RV transfer switch if my inverter is only 2,000W?",
+      "answer": "No. Even if your inverter only outputs 16.7A (2,000W), the transfer switch passes up to 30A from shore power to your distribution panel. Both the shore input and panel output must be 10 AWG stranded copper, and using 10/3 from the inverter as well keeps terminal sizing uniform."
+    },
+    {
+      "question": "Do I need a 30A transfer switch if my inverter/charger already has one built in?",
+      "answer": "No. Inverter/chargers such as the Victron MultiPlus 12/3000/120 or Renogy 2000W/3000W models with built-in transfer relays already handle shore-to-inverter switching internally. An external 30A transfer switch is only needed for standalone inverters without AC pass-through."
+    },
+    {
+      "question": "Where should the 250A or 350A Class T fuse be installed on the DC side?",
+      "answer": "Install the Class T fuse on the positive battery cable within 7 inches of the battery positive terminal (or busbar), protecting the entire 2/0 AWG or 4/0 AWG cable run all the way to the inverter."
+    }
+  ]
+}

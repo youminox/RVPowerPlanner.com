@@ -1,0 +1,97 @@
+{
+  "id": 779,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "dual-bank-monitor-wiring-negative-terminal-dual-inverter-setup",
+  "title": "Dual Bank Monitor for DUAL INVERTER SETUP: Negative Busbar & Shunt Wiring Diagram",
+  "metaDescription": "Step-by-step guide to wiring a dual bank battery monitor on the negative terminal in a dual inverter RV setup, including shunt sizing, busbar math, and ground rules.",
+  "primaryKeyword": "dual bank monitor wiring negative terminal dual inverter setup",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1222,
+  "directAnswer": "In a dual-inverter RV setup, wire the house battery negative terminal exclusively to the shunt's B- (Battery) lug, then connect the shunt's P- (Load) lug to a 600A+ copper negative busbar. Both inverter negatives, solar controllers, and DC loads must land on that load-side busbar, while the secondary bank connects via a fused positive sense wire.",
+  "sections": [
+    {
+      "heading": "Why Negative-Side Shunt Placement Breaks Down in Dual Inverter Rigs",
+      "paragraphs": [
+        "In a single-inverter camper, routing one negative cable through a 500A shunt is straightforward. In a dual-inverter RV—such as two 3,000W 12V inverters wired in parallel for 6,000W AC output or split-phase 240V for a 50A coach—total DC current hits 533A at 12.8V nominal (6,000W / 12.8V / 0.88 inverter efficiency) and surges past 578A if voltage sags to 11.8V. If either inverter's negative cable bolts directly to the house battery negative post or chassis instead of the load-side busbar, the shunt misses half the load—causing State of Charge (SoC) readings to drift by 40% to 50% in one afternoon.",
+        "Every electron leaving the house bank must pass through the shunt before reaching any load or charger. Connect the house battery negative terminal strictly to the shunt's Battery (B-) stud, with zero inverters or chassis ground straps on the battery side. All return currents—both inverters, MPPT controllers, DC-DC chargers, and the 12V fuse panel—must land on a copper negative busbar bolted to the shunt's Load (P-) stud."
+      ]
+    },
+    {
+      "heading": "How Dual-Bank Monitors Track House and Chassis Batteries Together",
+      "paragraphs": [
+        "Most RV dual-bank battery monitors provide full bidirectional coulomb-counting—measuring amps, watts, amp-hours, and SoC—only on Bank 1 (your primary LiFePO4 house bank). Bank 2 (typically the chassis starter battery or an auxiliary bank) is monitored via a fused 18 AWG to 22 AWG positive voltage-sense wire, giving you real-time voltage alerts so a parasitic draw never leaves you stranded.",
+        "One critical rule governs that second sense wire: Bank 1 and Bank 2 must share a common negative ground reference. Because the monitor reads Bank 2's positive voltage relative to the shunt's B- terminal, both battery negatives must tie to the RV chassis ground—with Bank 1's chassis strap placed strictly on the Load (P-) side. If your house bank is a 24V or 48V system isolated from the 12V chassis ground, use a dual-channel Hall-effect monitor instead."
+      ]
+    },
+    {
+      "heading": "Step-by-Step Negative Terminal, Busbar, and Shunt Wiring Sequence",
+      "paragraphs": [
+        "Follow this exact wiring order to prevent arcing, asymmetric inverter current sharing, or bypassed shunt readings on a dual-inverter RV system:"
+      ],
+      "list": {
+        "items": [
+          "Isolate all power sources: open the solar PV disconnect, unplug shore power, switch off both inverters, and open the main house battery disconnect switch.",
+          "Link parallel house batteries first: connect your LiFePO4 house batteries in parallel using equal-length 2/0 AWG or 4/0 AWG cables, then run a single 4/0 AWG negative cable (or dual parallel 2/0 AWG runs) from the final negative post to the shunt's B- lug.",
+          "Mount the load-side negative busbar: bolt a 600A to 1,000A tin-plated copper busbar directly to the shunt's P- lug using a solid copper link bar or a short, matched-length 4/0 AWG jumper.",
+          "Land both inverter negatives symmetrically: run equal-length 2/0 AWG or 4/0 AWG negative cables from Inverter 1 and Inverter 2 to adjacent studs on the load-side negative busbar—never directly to the battery post or separate chassis bolts.",
+          "Connect remaining DC negatives and chassis ground: land the 12V fuse block, MPPT solar controller, shore converter, DC-DC charger, and the main chassis ground bonding strap onto the load-side negative busbar.",
+          "Wire positive sense leads: connect the monitor's fused (1A–3A) B1+ sense wire to the house bank positive busbar and the fused B2+ sense wire to the chassis battery positive terminal."
+        ]
+      }
+    },
+    {
+      "heading": "Shunt Ampacity, Heat Dissipation, and Cable Voltage Drop Math",
+      "paragraphs": [
+        "Standard 500A/50mV resistive shunts have an internal resistance of 0.0001 ohms (0.1 milliohms). Running two 3,000W 12V inverters at 6,000W output pulls 533A continuously, generating I²R heat of 533² × 0.0001 = 28.4W inside the shunt block—enough to cause thermal drift in tight compartments. Upgrading to a 1,000A shunt (0.05 milliohms) halves shunt heat to 14.2W, while stepping up to a 24V (266A) or 48V (133A) bank drops heat to 7.1W or 1.8W.",
+        "Cable symmetry between your negative busbar and both inverters is equally important. If Inverter 1 uses a 3-foot 4/0 AWG negative cable (0.00015 ohms) and Inverter 2 uses a 6-foot 2/0 AWG cable (0.00048 ohms), Inverter 1 carries far more return current during AC surges—triggering premature overload shutdowns. Cut both inverter negative leads to identical lengths and torque every lug to spec."
+      ]
+    },
+    {
+      "heading": "Zero-Current Calibration and Dual-Inverter Load Testing",
+      "paragraphs": [
+        "After torquing every connection, power up the monitor with all inverters and DC breakers still switched off, and run a zero-current calibration. Without zeroing, a tiny 0.2A offset error accumulates 4.8Ah per day—equivalent to 61.4Wh of phantom error every 24 hours on a 12.8V bank, or 245Wh over a four-day boondocking trip.",
+        "Next, test each inverter independently with a known 1,500W AC load such as an electric kettle. At 12.8V and 88% inverter efficiency, the monitor should display roughly 133.2A (1,705W DC) for Inverter 1 alone, and the exact same 133.2A when you switch to Inverter 2 alone. When both run together under a 3,000W combined load, you should see ~266A total; if the reading stays near 133A, one inverter's negative cable is bypassing the shunt via an accidental chassis ground."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Dual-Inverter Negative Busbar & Shunt Sizing by System Voltage (6,000W AC Load, 88% Efficiency)",
+    "headers": ["System Voltage", "Continuous DC Amps", "Surge Amps (Low V)", "Recommended Shunt", "Shunt Heat (I²R)"],
+    "rows": [
+      ["12.8V Nominal", "532.7 A", "577.8 A (at 11.8V)", "1,000A Resistive or Hall-Effect", "14.2 W (1,000A shunt)"],
+      ["25.6V Nominal", "266.3 A", "288.9 A (at 23.6V)", "500A Resistive Shunt", "7.1 W (500A shunt)"],
+      ["51.2V Nominal", "133.2 A", "144.4 A (at 47.2V)", "300A–500A Resistive Shunt", "1.8 W (500A shunt)"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top Dual-Bank Monitor",
+    "title": "Victron Energy SmartShunt 500A / 1000A Dual-Bank Battery Monitor",
+    "subtitle": "Tracks primary house bank SoC, watts, and amp-hours via Bluetooth while monitoring a second starter or auxiliary battery bank.",
+    "specs": [
+      "500A or 1,000A continuous shunt models",
+      "Dedicated Aux input for 2nd battery bank voltage",
+      "6.5V–70V DC wide operating range"
+    ],
+    "queryUS": "Victron SmartShunt 1000A dual bank battery monitor",
+    "queryES": "Victron SmartShunt monitor bateria dual",
+    "ctaLabel": "Check Dual-Bank Monitor Price"
+  },
+  "targetTransactionalSlug": "best-hall-effect-rv-battery-monitor",
+  "relatedSlugs": ["best-hall-effect-rv-battery-monitor"],
+  "faqs": [
+    {
+      "question": "Can I connect both inverter negative cables directly to the shunt P- bolt?",
+      "answer": "Only if the shunt's P- stud is long enough and rated for stacked lugs without losing thread engagement. In practice, bolting a 600A+ copper negative busbar to the P- terminal and landing each inverter on its own dedicated busbar stud prevents loose connections and overheating."
+    },
+    {
+      "question": "What happens if my RV chassis ground is connected to the battery negative before the shunt?",
+      "answer": "Any DC appliance or inverter that grounds through the RV frame will bypass the shunt completely, causing inaccurate SoC readings. Always move the main chassis-to-battery ground strap to the Load (P-) negative busbar."
+    },
+    {
+      "question": "Do I need two separate shunts for a dual-bank RV monitor?",
+      "answer": "If you only need full amp-hour tracking on the house bank and voltage monitoring on the chassis starter battery, one shunt with an auxiliary voltage-sense wire is enough. If you have two independent high-draw house banks, use a dual-channel Hall-effect monitor."
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "id": 997,
+  "type": "informational",
+  "cluster": "appliance-runtime",
+  "slug": "resmed-cpap-on-100ah-agm-daily-watt-hours-and-nights",
+  "title": "Running a Resmed Cpap on 100AH AGM: Daily Watt-Hours & Off-Grid Nights",
+  "metaDescription": "Calculate exact daily watt-hours and off-grid nights for a ResMed CPAP on a 100Ah 12V AGM RV battery across DC cord, inverter, humidifier, and heated tube modes.",
+  "primaryKeyword": "resmed cpap on 100ah agm daily watt hours and nights",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1239,
+  "directAnswer": "A 100Ah 12V AGM RV battery provides 600 watt-hours (Wh) of safe usable energy at a 50% Depth of Discharge. Running a ResMed AirSense 10 or 11 on a 12V-to-24V DC cord without a humidifier uses ~80 Wh per 8-hour night (7.5 nights), while turning on the humidifier and heated tube jumps consumption to 400 Wh/night (1.5 nights).",
+  "sections": [
+    {
+      "heading": "Why a 100Ah AGM Battery Only Gives You 600 Usable Watt-Hours",
+      "paragraphs": [
+        "On paper, a 100Ah 12V AGM deep-cycle battery holds 1,200 watt-hours (12.0V × 100Ah). However, unlike lithium batteries, AGM chemistry suffers rapid plate sulfation and permanent capacity loss if you routinely discharge it below 50% State of Charge (around 12.05V resting). Staying above that 50% Depth of Discharge (DoD) floor limits your safe daily energy budget to 50Ah, or exactly 600Wh, before you need to recharge.",
+        "Voltage sag also plays a critical role when running medical gear overnight. As a 100Ah AGM battery approaches 50% DoD under a 2A to 4A load, terminal voltage dips toward 11.8V–11.9V. If your RV wiring has thin gauge runs or loose fuse-block connections, voltage drop can trigger a low-voltage cutoff on a DC-DC converter even when the battery still shows 55% remaining."
+      ]
+    },
+    {
+      "heading": "ResMed AirSense 10 & 11 Watt-Hour Math by Comfort Setting",
+      "paragraphs": [
+        "ResMed AirSense 10 and AirSense 11 machines operate natively on 24V DC, with power demands dictated primarily by your pressure setting (cmH2O) and whether you enable climate comfort features. Using an official ResMed 12V-to-24V DC converter (~90% efficiency) with the humidifier and heated tube turned off, the blower motor draws roughly 8W to 10W on average at 10 cmH2O—consuming just 80Wh (6.7Ah at 12V) across an 8-hour sleep cycle.",
+        "Activating the heated humidifier and ClimateLineAir heated tubing changes the math dramatically because resistive heating elements dominate the load. Running the humidifier at level 4 without a heated tube averages ~30W (240Wh or 20Ah per 8-hour night), while enabling both the humidifier and heated tube in a cool 58°F RV cabin pushes average draw to ~50W (400Wh or 33.3Ah per night), with brief warm-up peaks reaching 65W to 80W."
+      ],
+      "list": {
+        "items": [
+          "DC Cord, Humidifier & Tube OFF (~10W avg): 80 Wh / 6.7 Ah per 8-hr night = 7.5 nights on 600Wh.",
+          "DC Cord, Humidifier ON, Tube OFF (~30W avg): 240 Wh / 20.0 Ah per 8-hr night = 2.5 nights on 600Wh.",
+          "DC Cord, Humidifier & Heated Tube ON (~50W avg): 400 Wh / 33.3 Ah per 8-hr night = 1.5 nights on 600Wh.",
+          "120V AC Inverter, Humidifier OFF (~24W total with idle): 192 Wh / 16.0 Ah per 8-hr night = 3.1 nights.",
+          "120V AC Inverter, Humidifier & Tube ON (~72W total with idle): 576 Wh / 48.0 Ah per 8-hr night = 1.0 night."
+        ]
+      }
+    },
+    {
+      "heading": "The Hidden Inverter Penalty: 120V AC vs. 24V DC Conversion",
+      "paragraphs": [
+        "Plugging your ResMed AC power brick into a standard RV 120V pure sine wave inverter is the fastest way to drain a 100Ah AGM bank. Every inverter draws standby idle power just to stay awake—typically 10W to 15W on a 300W to 1,000W unit—plus 10% to 12% conversion loss, followed by another 15% loss inside the ResMed AC-to-24V brick. That double conversion turns a 9W blower load into 24W at the battery terminals, burning 192Wh overnight instead of 80Wh.",
+        "Switching to a dedicated 12V-to-24V DC converter cuts out the inverter entirely and more than doubles your off-grid nights without adding a single pound of battery weight. When wiring a dedicated 12V socket near your RV bed, use 10 AWG or 12 AWG copper wire fused at 15A directly to the house battery bus so voltage drop stays under 2% during heater warm-up spikes."
+      ]
+    },
+    {
+      "heading": "Accounting for RV Parasitic Loads and Furnace Cycling",
+      "paragraphs": [
+        "Unless your 100Ah AGM battery sits in a dedicated portable box exclusively for your CPAP, your RV house loads share that same 600Wh pool. Always-on electronics—such as the LP/CO gas detector (1.2W), propane refrigerator control board (2.4W), and USB outlet LEDs—quietly consume 85Wh to 110Wh every 24 hours before you even turn on a cabin light or water pump.",
+        "Cold-weather boondocking compresses your margin even further. An RV propane furnace blower draws 4A to 6A (48W to 72W) while running; if it cycles 25% of the night over 8 hours, that adds another 120Wh to 144Wh. Combined with a CPAP on full humidifier mode (400Wh) and parasitic draw (95Wh), your overnight total hits 615Wh—pushing a single 100Ah AGM past its 50% limit in just one night."
+      ]
+    },
+    {
+      "heading": "Recharging a 100Ah AGM Between Off-Grid Nights",
+      "paragraphs": [
+        "Because AGM batteries charge more slowly during their final 15% absorption stage (14.4V to 14.7V) than lithium banks, sizing solar properly matters if you camp multiple nights without hookups. A 100W solar panel with an MPPT controller harvests roughly 350Wh to 420Wh over 5 peak sun hours, which comfortably replaces an 80Wh dry-CPAP night or a 240Wh humidifier-only night, but falls short if you run full heated tubing plus daytime fridge and lighting loads.",
+        "Stepping up to 200W of solar (700Wh to 840Wh daily harvest) gives you enough headroom to run your CPAP with humidification and still power morning camp routines. Before adding more heavy lead-acid batteries, check how other low-draw appliances fit your daily budget—for example, our guide to the best low-wattage coffee maker for RV rigs shows how to keep morning brews from stealing overnight CPAP reserve."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "ResMed CPAP 8-Hour Nightly Consumption & Autonomy on a 100Ah 12V AGM (600Wh Usable)",
+    "headers": ["Power Setup & Climate Mode", "Avg Draw (12V)", "Energy per 8-Hr Night", "Ah Used per Night", "Max Safe Nights (50% DoD)"],
+    "rows": [
+      ["24V DC Cord — Humidifier & Tube OFF", "10 W", "80 Wh", "6.7 Ah", "7.5 nights"],
+      ["24V DC Cord — Humidifier ON (Lvl 4)", "30 W", "240 Wh", "20.0 Ah", "2.5 nights"],
+      ["24V DC Cord — Humidifier + Heated Tube", "50 W", "400 Wh", "33.3 Ah", "1.5 nights"],
+      ["120V Inverter — Humidifier OFF", "24 W", "192 Wh", "16.0 Ah", "3.1 nights"],
+      ["120V Inverter — Humidifier + Heated Tube", "72 W", "576 Wh", "48.0 Ah", "1.0 night"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Reliable 100Ah AGM",
+    "title": "Renogy Deep Cycle AGM Battery 12V 100Ah for RV & Solar",
+    "subtitle": "Maintenance-free sealed 100Ah AGM delivering 600Wh safe usable capacity at 50% DoD with low self-discharge.",
+    "specs": [
+      "1,200Wh nominal / 600Wh safe 50% DoD",
+      "Max discharge current up to 1,000A (5s)",
+      "Leak-proof sealed AGM construction"
+    ],
+    "queryUS": "Renogy 12V 100Ah Deep Cycle AGM Battery RV",
+    "queryES": "Renogy bateria AGM 12V 100Ah ciclo profundo",
+    "ctaLabel": "Check 100Ah AGM Price"
+  },
+  "targetTransactionalSlug": "best-low-wattage-coffee-maker-for-rv",
+  "relatedSlugs": ["best-low-wattage-coffee-maker-for-rv"],
+  "faqs": [
+    {
+      "question": "How many nights will a 100Ah AGM battery run a ResMed CPAP?",
+      "answer": "At 50% Depth of Discharge (600Wh usable), a 100Ah AGM runs a ResMed CPAP for 7 full nights using a 12V-to-24V DC cord with the humidifier off (~80Wh/night), 2.5 nights with the humidifier on (~240Wh/night), or 1.5 nights with both the humidifier and heated tube active (~400Wh/night)."
+    },
+    {
+      "question": "Can I run my ResMed AirSense 11 directly from an RV 12V outlet?",
+      "answer": "Not with a straight pass-through cable, because the AirSense 11 requires 24V DC. You need a dedicated ResMed 12V-to-24V DC converter rated for at least 65W (or 90W for the AirSense 10) plugged into a 15A-fused 12V socket."
+    },
+    {
+      "question": "Does disabling the humidifier damage a ResMed CPAP?",
+      "answer": "No. You can safely run a ResMed AirSense 10 or 11 in dry pass-over mode or remove the water chamber with a side cover when boondocking, which cuts overnight battery consumption by roughly 65% to 80%."
+    }
+  ]
+}

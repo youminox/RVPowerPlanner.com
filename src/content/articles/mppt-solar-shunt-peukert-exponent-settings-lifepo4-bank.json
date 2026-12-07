@@ -1,0 +1,98 @@
+{
+  "id": 746,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "mppt-solar-shunt-peukert-exponent-settings-lifepo4-bank",
+  "title": "Mppt Solar Shunt for LIFEPO4 BANK: Peukert Exponent & Tail Current Setup",
+  "metaDescription": "Configure your MPPT solar shunt for a 12V LiFePO4 RV bank with exact Peukert exponent (1.05), tail current (4%), charged voltage, and efficiency math.",
+  "primaryKeyword": "mppt solar shunt peukert exponent settings lifepo4 bank",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1145,
+  "directAnswer": "For a 12.8V LiFePO4 RV battery bank, set your MPPT solar shunt Peukert exponent to 1.05, Charge Efficiency Factor to 99%, Tail Current to 4% (8A on a 200Ah bank), Charged Voltage to 14.0V–14.2V (0.2V–0.4V below MPPT absorption), and Charged Detection Time to 3 minutes. These settings eliminate high-draw State of Charge drift.",
+  "sections": [
+    {
+      "heading": "Why Lead-Acid Peukert Defaults Skew LiFePO4 State of Charge",
+      "paragraphs": [
+        "Most RV battery shunts ship with a default Peukert exponent of 1.25, which models the sharp capacity drop lead-acid batteries experience under heavy loads. In Peukert's equation (Cp = I^k × t), that 1.25 exponent penalizes high-amperage draws. On a 200Ah 12.8V LiFePO4 bank (2,560Wh), running a 1,500W microwave through a 90% efficient inverter pulls roughly 132A at 12.6V (0.66C). Against a 20-hour reference rate of 10A, a 1.25 Peukert setting tells the shunt you are consuming 252.5 effective amps—overreporting energy loss by 91% and dropping your displayed State of Charge (SoC) nearly twice as fast as real amp-hours leave the cells.",
+        "Lithium iron phosphate chemistry exhibits minimal Peukert loss because internal resistance stays low at typical RV discharge rates. Changing the Peukert exponent to 1.05 (or 1.02–1.05 for Grade-A prismatic cells) recalculates that 132A draw as 150.7 effective amps, keeping displayed SoC within 1% to 2% of actual remaining capacity."
+      ]
+    },
+    {
+      "heading": "Calculating Tail Current and Charged Voltage for MPPT Sync",
+      "paragraphs": [
+        "A shunt cannot rely on voltage alone to reset to 100% SoC because LiFePO4 voltage sits on a flat 13.1V–13.3V plateau across most of its cycle. Instead, it waits for two conditions simultaneously: battery voltage must exceed Charged Voltage while charge current drops below Tail Current for the full Charged Detection Time. Set Charged Voltage 0.2V to 0.4V below your MPPT solar controller's absorption target—typically 14.0V to 14.2V for a 14.4V absorption profile. That small margin accounts for 0.1V–0.2V of cable voltage drop between the MPPT and battery terminals without triggering false resets during bulk charging.",
+        "Tail Current is programmed as a percentage of total bank capacity (C). LiFePO4 cells finish absorption when acceptance current tapers to roughly 2% to 4% of capacity (0.02C–0.04C). Setting Tail Current to 4% equals 4.0A on a 100Ah bank, 8.0A on a 200Ah bank, or 12.0A on a 300Ah bank. Pairing 4% Tail Current with a 3-minute Charged Detection Time prevents passing clouds from tricking the shunt into a premature 100% sync when solar output dips briefly."
+      ]
+    },
+    {
+      "heading": "Step-by-Step MPPT Shunt Settings for 12V LiFePO4 Banks",
+      "paragraphs": [
+        "Beyond Peukert exponent and tail current, two secondary parameters govern multi-day boondocking accuracy: Charge Efficiency Factor (CEF) and Current Threshold. Flooded and AGM batteries waste 15% of charging energy as heat and gassing (85% CEF), whereas LiFePO4 cells store roughly 99% of every amp-hour delivered by your MPPT controller. Leaving CEF at 85% causes your shunt to undercount solar harvest by 15Ah for every 100Ah of sun collected, making your monitor read 70% when the bank is actually at 85%.",
+        "Use the checklist below to program your shunt's battery settings menu before your next off-grid trip, scaling only Battery Capacity and Tail Current amps to match your specific RV bank:"
+      ],
+      "list": {
+        "items": [
+          "Battery Capacity: Enter your exact parallel total (e.g., 200Ah for two 100Ah 12.8V batteries).",
+          "Charged Voltage: 14.0V–14.2V (always 0.2V–0.4V below your MPPT absorption voltage).",
+          "Tail Current: 4.0% (4.0A per 100Ah of bank capacity).",
+          "Charged Detection Time: 3 minutes to filter out brief cloud-cover solar dips.",
+          "Peukert Exponent: 1.05 (prevents high-draw inverter SoC distortion).",
+          "Charge Efficiency Factor: 99% (matches LiFePO4 coulombic efficiency).",
+          "Current Threshold: 0.10A (ignores tiny parasitic sensor noise without hiding real loads).",
+          "Discharge Floor: 10% to 15% (aligns Time-to-Go estimates with a safe 85%–90% Depth of Discharge)."
+        ]
+      }
+    },
+    {
+      "heading": "Shunt Wiring Math: Avoiding Invisible MPPT Solar Harvest",
+      "paragraphs": [
+        "Even perfect Peukert and tail current settings fail if your MPPT solar controller bypasses the shunt. Every negative conductor in your RV—MPPT negative, shore-power converter, DC-DC alternator charger, inverter, and chassis ground—must connect to the LOAD/CHARGER (SYSTEM-) side of the shunt. Only one heavy cable should land on the BATTERY (BATT-) terminal, running straight to the main negative post of your LiFePO4 bank.",
+        "Consider the math of a single misplaced wire: if a 40A MPPT controller's negative cable is bolted directly to the battery post instead of the shunt's system side, 40A of midday solar charging (200Ah or 2,560Wh over 5 peak sun hours) flows into the battery invisible to the monitor. Meanwhile, the shunt still counts your 12V fridge and Starlink drawing 65Ah per day, causing the display to hit 0% SoC on Day 3 while your bank actually sits at 13.8V and 95% full."
+      ]
+    },
+    {
+      "heading": "Auditing Shunt Drift Against BMS Telemetry and Resting Voltage",
+      "paragraphs": [
+        "During extended cloudy stretches where your MPPT never completes absorption for 10 to 14 days, tiny measurement errors accumulate. A 1% CEF mismatch across 1,000Ah of charge-discharge throughput creates 10Ah of cumulative drift—5% on a 200Ah bank. Because LiFePO4 resting voltage stays between 13.1V and 13.3V from 20% to 80% SoC, you cannot spot that 5% drift mid-cycle with a simple voltmeter.",
+        "Once a month, verify your shunt's remaining amp-hours against your battery's internal Bluetooth BMS readout immediately after a full 14.4V MPPT absorption cycle. If the shunt consistently lags behind the BMS by more than 3% over a week without a 100% sync, adjust Charge Efficiency Factor from 99% to 98% (or 99% if it reads high). If you are still relying on a basic dash voltmeter instead of a coulomb-counting shunt, compare upgrade options in our guide to the best 12V battery voltage gauge for RVs."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Recommended MPPT Shunt Settings by 12.8V LiFePO4 RV Bank Size",
+    "headers": ["Shunt Parameter", "100Ah Bank (1,280Wh)", "200Ah Bank (2,560Wh)", "300Ah Bank (3,840Wh)", "Calibration Purpose"],
+    "rows": [
+      ["Peukert Exponent", "1.05", "1.05", "1.05", "Prevents high-watt inverter SoC over-reporting"],
+      ["Charged Voltage", "14.0V–14.2V", "14.0V–14.2V", "14.0V–14.2V", "Sits 0.2V–0.4V below 14.4V MPPT absorption"],
+      ["Tail Current (4%)", "4.0A", "8.0A", "12.0A", "Confirms absorption taper before 100% reset"],
+      ["Charge Efficiency", "99%", "99%", "99%", "Matches LiFePO4 coulombic efficiency"],
+      ["Detection Time", "3 min", "3 min", "3 min", "Blocks false syncs during brief cloud shadows"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top RV Shunt Monitor",
+    "title": "Victron Energy SmartShunt 500A/50mV Bluetooth Battery Monitor",
+    "subtitle": "Precision coulomb-counting shunt with programmable Peukert exponent, tail current, and VE.Smart MPPT sync.",
+    "specs": ["500A continuous / 0.01A resolution", "Programmable Peukert & tail current", "Bluetooth app + MPPT voltage sense"],
+    "queryUS": "Victron SmartShunt 500A battery monitor RV",
+    "queryES": "Victron SmartShunt 500A monitor bateria",
+    "ctaLabel": "Check SmartShunt Price"
+  },
+  "targetTransactionalSlug": "best-12v-battery-voltage-gauge-rv",
+  "relatedSlugs": ["best-12v-battery-voltage-gauge-rv"],
+  "faqs": [
+    {
+      "question": "What should the Peukert exponent be for a LiFePO4 RV battery?",
+      "answer": "Set the Peukert exponent to 1.05 (or between 1.02 and 1.05) for 12.8V LiFePO4 RV banks. Leaving it at the 1.25 lead-acid default causes the shunt to overreport amp-hour consumption during heavy inverter loads."
+    },
+    {
+      "question": "Why does my battery shunt jump to 100% before my LiFePO4 bank is full?",
+      "answer": "Premature 100% resets happen when Charged Voltage is set too low (such as 13.6V) or Charged Detection Time is too short. Raise Charged Voltage to 14.0V–14.2V and keep Detection Time at 3 minutes."
+    },
+    {
+      "question": "Do I need a separate shunt if my MPPT solar controller already shows battery voltage?",
+      "answer": "Yes. An MPPT controller only measures solar input and terminal voltage, which stays flat between 13.1V and 13.3V for most of a LiFePO4 discharge. Only a shunt tracks net amp-hours in and out of the bank."
+    }
+  ]
+}

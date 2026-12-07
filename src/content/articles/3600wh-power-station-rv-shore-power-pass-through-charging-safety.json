@@ -1,0 +1,93 @@
+{
+  "id": 659,
+  "type": "informational",
+  "cluster": "portable-power-stations",
+  "slug": "3600wh-power-station-rv-shore-power-pass-through-charging-safety",
+  "title": "3600WH Power Station for Rv Shore Power: Pass-Through Charging Limits & Battery Longevity",
+  "metaDescription": "Learn safe pass-through charging limits for a 3600Wh LiFePO4 power station on 30A RV shore power, including solar MPPT math, thermal rules, and cycle life.",
+  "primaryKeyword": "3600wh power station rv shore power pass through charging safety",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1215,
+  "directAnswer": "Using a 3600Wh LiFePO4 power station for 30A RV shore power with solar pass-through charging is safe when net battery current stays below 0.5C (1,800W) and cell temperatures remain under 104°F (40°C). Unlike 15A AC wall bypass, simultaneous DC solar input powers your RV loads first while excess watts gently top off the lithium cells.",
+  "sections": [
+    {
+      "heading": "How Solar Pass-Through Differs From 15A AC Bypass on 30A RV Shore Power",
+      "paragraphs": [
+        "Most 3,600Wh portable power stations feature a 30A TT-30R outlet rated for 120V × 30A = 3,600W continuous output, making them plug-and-play for a 30A RV shore cord. However, pass-through charging behaves differently depending on whether you feed the station from a 120V AC outlet or DC solar panels. On a 15A NEMA 5-15P pedestal, the internal transfer switch enters AC bypass mode, routing grid power directly to the RV and capping pass-through at 1,800W (120V × 15A) while allocating leftover capacity to battery charging.",
+        "By contrast, DC solar pass-through never bypasses the battery bus. Your solar array feeds the MPPT controller (typically 1,200W to 2,400W at 12V–150V DC), which converts panel voltage to the ~51.2V DC bus. The 3,600W inverter draws directly from that bus for your RV's 120V loads. Because LiFePO4 cells only absorb or supply the net difference between solar watts and inverter draw, simultaneous solar charging and shore-power discharging reduces battery stress when solar matches daytime demand."
+      ]
+    },
+    {
+      "heading": "Real Watt-Hour Math: Usable AC Output, Idle Draw, and the RV Converter Trap",
+      "paragraphs": [
+        "A 3,600Wh LiFePO4 station (51.2V nominal × 70.3Ah) does not deliver 3,600Wh at the TT-30R plug. A 10% bottom buffer leaves 3,240Wh of usable DC energy, and 88% inverter efficiency yields ~2,851Wh of usable 120V AC energy. You must also budget for the inverter's standby idle draw—typically 30W to 45W on a 3,600W unit—which consumes 720Wh to 1,080Wh over 24 hours even with every RV appliance off.",
+        "The biggest hidden leak is leaving your RV's onboard AC-to-DC converter breaker on. A 55A converter pulls 750W to 850W AC to charge your 12V house battery, forcing energy through two conversion stages (51.2V DC → 120V AC → 13.6V DC) with 25% to 30% combined losses. Flipping off that breaker saves 200Wh to 350Wh daily."
+      ],
+      "list": {
+        "items": [
+          "13,500 BTU RV Air Conditioner (with soft start): ~1,350W running = ~2.1 hours on battery alone, or 5.5+ hours with 1,000W net solar.",
+          "700W RV Microwave (1,100W input) for 15 minutes/day: 275Wh AC (~313Wh DC from pack).",
+          "Residential Fridge or 120V Coffee Maker + Starlink (via AC): ~1,100Wh/day total AC load.",
+          "Inverter Idle Overhead (35W × 24 hours): 840Wh/day DC consumption if left on overnight."
+        ]
+      }
+    },
+    {
+      "heading": "Thermal Limits, C-Rates, and Protecting LiFePO4 Cycle Life",
+      "paragraphs": [
+        "Pass-through charging threatens longevity only when heavy loads and high-wattage charging trap heat. A 3,600Wh LiFePO4 pack handles 0.5C charge (1,800W) and 1.0C discharge (3,600W) at 77°F (25°C), but running an A/C at 1,500W while pushing 1,600W of solar heats both inverter MOSFETs and MPPT inductors. In an unventilated 100°F RV storage bay, cell temperatures can exceed 113°F (45°C), triggering thermal throttling or a BMS shutdown.",
+        "To preserve 3,500 to 4,000+ cycles, set an 85% to 90% charge cap and a 10% to 15% discharge floor in the app rather than floating at 100%. This keeps cells out of high-voltage stress while leaving 2,520Wh to 2,880Wh of daily cycling headroom. In winter, remember LiFePO4 cells cannot safely accept solar charge below 32°F (0°C) without built-in self-heating."
+      ]
+    },
+    {
+      "heading": "RV EMS Surge Protectors, Floating Neutrals, and Grounding Safety",
+      "paragraphs": [
+        "When you plug an RV with a 30A Electrical Management System (EMS) into a 3,600Wh power station, the EMS often flags an Open Ground fault and blocks power. Portable stations use a floating neutral rather than a bonded neutral-ground connection like campground pedestals, which is normal for standalone use.",
+        "Before inserting a neutral-ground bonding plug into a spare 15A outlet, check your station manual: some models have software-selectable bonding or forbid external plugs during AC charging. Keep your RV's 120V GFCI outlets tested, and use a 10-AWG 30A shore cord to prevent voltage drop under 2,500W+ loads."
+      ]
+    },
+    {
+      "heading": "Sizing Your Solar Array for True Zero-Drain Daytime Pass-Through",
+      "paragraphs": [
+        "To achieve net-positive pass-through charging while running RV shore power, size your solar array to cover both the AC load plus roughly 15% inverter conversion loss and 35W idle draw. For example, powering a 1,200W RV load during midday requires about 1,395W of DC power from the bus (1,200W ÷ 0.88 + 35W). Because flat-mounted RV panels or tilted portable panels average 75% to 85% of their STC nameplate rating in real sun, you need roughly 1,700W to 1,850W of solar panels to break even at noon without touching battery reserve.",
+        "If you camp in smaller rigs or only need overnight shore power for a microwave, CPAP, and Starlink rather than continuous air conditioning, a 3,600Wh unit may be heavier and pricier than necessary. Compare capacities in our guide to the best 1000Wh portable power stations for camping to see whether a lighter mid-size station paired with a 200W–400W folding panel fits your daily watt-hour budget better."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "3600Wh LiFePO4 Power Station RV Shore Power & Pass-Through Operating Limits",
+    "headers": ["Operating Mode", "Typical Input / Output", "Net Battery C-Rate", "Est. 24h Usable AC Wh", "Thermal / Safety Guidance"],
+    "rows": [
+      ["30A RV Shore Output Only (10% Reserve)", "0W Solar / 1,200W AC Load", "0.38C Discharge", "2,850 Wh (incl. 35W idle)", "Turn off RV 12V converter breaker"],
+      ["Solar Pass-Through (Balanced Midday)", "1,400W Solar / 1,200W AC Load", "0.01C–0.05C Charge", "Continuous daytime runtime", "Keep bay ventilated under 95°F"],
+      ["15A AC Pedestal Bypass + Charge", "1,800W Max AC Input", "0.15C–0.25C Charge", "Capped at 1,800W total", "Do not run A/C + microwave together"],
+      ["Cold-Weather Solar Pass-Through", "800W Solar / 400W AC Load", "0.10C Charge", "2,400–2,600 Wh (-10% cold)", "Requires >32°F cell temp or heater"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "High-Capacity 30A RV Pick",
+    "title": "3600Wh LiFePO4 Portable Power Station with TT-30R RV Port",
+    "subtitle": "Delivers 3,600W continuous AC shore power, high-voltage solar MPPT input, and 3,500+ LiFePO4 cycles.",
+    "specs": ["3,600Wh LiFePO4 / 3,600W AC TT-30R", "Up to 2,400W MPPT solar pass-through", "App-configurable 85% charge limit"],
+    "queryUS": "3600Wh LiFePO4 portable power station 30A RV TT-30",
+    "queryES": "estacion energia portatil 3600Wh LiFePO4 autocaravana",
+    "ctaLabel": "Check 3600Wh Power Station Price"
+  },
+  "targetTransactionalSlug": "best-1000wh-portable-power-station-camping",
+  "relatedSlugs": ["best-1000wh-portable-power-station-camping"],
+  "faqs": [
+    {
+      "question": "Can I leave a 3600Wh power station plugged into solar and my RV 24/7?",
+      "answer": "Yes, DC solar pass-through is safe for continuous RV use as long as the battery stays below 104°F (40°C) and you set an 85%–90% charge limit in the app so the LiFePO4 cells do not sit at 100% voltage all day."
+    },
+    {
+      "question": "Why does my RV surge protector show Open Ground on a 3600Wh power station?",
+      "answer": "Most portable power stations have a floating neutral for standalone safety, which RV EMS surge protectors flag as an open ground. Check your station manual before inserting a neutral-ground bonding plug or enabling its built-in bonding mode."
+    },
+    {
+      "question": "Will a 3600Wh power station run a 13,500 BTU RV air conditioner?",
+      "answer": "Yes, a 3,600W inverter with a TT-30R port can start and run a 13,500 BTU RV air conditioner—especially with a soft-start kit—for about 2.1 hours on battery alone, or 5+ hours when paired with 1,000W+ of midday solar."
+    }
+  ]
+}

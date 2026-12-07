@@ -1,0 +1,134 @@
+{
+  "id": 448,
+  "type": "informational",
+  "cluster": "rv-solar-panels",
+  "slug": "1000w-rooftop-rigid-rv-solar-panel-wire-gauge-and-fuse-size",
+  "title": "1000W Rooftop Rigid RV Solar: Correct AWG Wire Gauge & Inline Fuse Rating",
+  "metaDescription": "Calculate the exact AWG wire gauge, voltage drop, and inline fuse size for a 1000W rooftop rigid RV solar array across 12V, 24V, and 48V battery banks.",
+  "primaryKeyword": "1000w rooftop rigid rv solar panel wire gauge and fuse size",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1150,
+  "directAnswer": "For a 1000W rooftop rigid RV solar array wired in series (5S at ~93V, 10.75A), use 10 AWG PV wire with a 20A dual-pole DC breaker to keep roof voltage drop under 1%. Between the MPPT controller and a 12V battery bank (75A–80A output), use 4 AWG copper cable with a 100A fuse (or 8 AWG and 50A at 24V).",
+  "sections": [
+    {
+      "heading": "Why Array Wiring Topology Dictates Your Roof Wire Gauge",
+      "paragraphs": [
+        "A 1000W rooftop rigid RV solar array—typically five 200W monocrystalline panels (18.6V Vmp, 10.75A Imp, 22.8V Voc, 11.4A Isc)—can be wired in series, parallel, or series-parallel. That choice dictates whether your roof-to-controller cable carries 10.75A or 53.75A. Over a 25-foot one-way run (50 feet round-trip) to an MPPT controller, wiring all five panels in parallel (5P at 18.6V, 53.75A) through 10 AWG copper (0.062 ohms) causes a 3.33V drop—a 17.9% loss wasting 179W as heat.",
+        "Wiring those five 200W panels in series (5S) raises operating voltage to 93.0V while holding current at 10.75A. Over the same 50-foot round-trip of 10 AWG PV wire, voltage drop falls to 0.67V, or 0.72% (7.2W lost). Always check cold-weather Voc before choosing 5S: at -4°F (-20°C), a -0.3%/°C temperature coefficient raises 114.0V Voc by 13.5% to 129.4V, safely clearing a 150V MPPT controller (such as a 150/85 or 150/100) while exceeding a 100V unit."
+      ]
+    },
+    {
+      "heading": "Roof-to-MPPT PV Wire Sizing and Voltage Drop Math",
+      "paragraphs": [
+        "Size rooftop home-run cable using ΔV = I × R × 2L (doubling one-way length for positive and negative leads). Stranded copper measures 1.24 ohms per 1,000 feet for 10 AWG, 0.778 ohms for 8 AWG, and 0.491 ohms for 6 AWG. On a 35-foot one-way fifth-wheel run (70 feet round-trip), a 5S array at 10.75A drops 0.93V (1.0%) on 10 AWG. Four 250W panels in 2S2P (62V Vmp, 16.1A Imp) drop 1.40V (2.26%) on 10 AWG, whereas 8 AWG cuts that to 0.88V (1.41%).",
+        "Use sunlight-resistant, 90°C-wet-rated PV wire (UL 4703 or USE-2) rather than automotive wire or indoor THHN. Standard MC4 connectors accept 10 AWG (and select 8 AWG) cable and carry a 30A continuous rating, making 5S (10.75A) or ten 100W panels in 5S2P (~93V, 11A) ideal without needing a rooftop combiner box."
+      ]
+    },
+    {
+      "heading": "PV-Side Inline Fuses and Dual-Pole DC Breakers (NEC 1.56x Rule)",
+      "paragraphs": [
+        "Solar overcurrent protection follows NEC 690.8 and 690.9: multiply panel short-circuit current (Isc) by 1.25 for irradiance spikes and 1.25 for continuous overcurrent rating (1.56× Isc total). Inline MC4 fuses are required whenever three or more parallel strings exist to stop healthy strings from backfeeding 30A–45A into a shorted panel:"
+      ],
+      "list": {
+        "items": [
+          "5S Single Series String (5 × 200W, Isc = 11.4A): No inline string fuses needed (zero parallel backfeed); install a 20A dual-pole DC breaker (11.4A × 1.56 = 17.8A) near the MPPT for safe servicing.",
+          "2S2P or 5S2P Two-String Array (Isc = 11.4A–17.2A per string): Install a 20A or 30A inline MC4 fuse on each positive string lead, plus a 40A–50A dual-pole DC breaker on the combined 8 AWG home run.",
+          "5P All-Parallel Array (5 × 200W, Isc = 57.0A total): Mandatory 20A inline MC4 fuse on every panel positive lead, feeding a rooftop combiner with a 90A–100A breaker and 4 AWG home-run cable."
+        ]
+      }
+    },
+    {
+      "heading": "MPPT-to-Battery Cable Gauge and Main Overcurrent Protection",
+      "paragraphs": [
+        "The highest-current leg sits between your MPPT controller and battery bank. At 96% MPPT efficiency, 1,000W delivers ~960W to the batteries: 72.7A–80A at 12V (13.2V bulk), 36.4A at 24V (26.4V), or 18.2A at 48V (52.8V).",
+        "Multiply maximum controller output by 1.25× for continuous-duty fusing. On a 12V bank with an 80A–85A MPPT, pair 4 AWG 105°C marine copper (up to 6 feet one-way, or 2 AWG for 6–12 feet) with a 100A ANL, MIDI, or Class T fuse within 7 inches of the positive busbar. A 24V bank needs 8 AWG (6 AWG over 8 feet) and a 50A–60A fuse; 48V needs 10 AWG and a 25A–30A fuse."
+      ]
+    },
+    {
+      "heading": "Real-World Output: What 1000W Harvests After Wiring Losses",
+      "paragraphs": [
+        "Flat-mounted rigid RV panels lose 15%–25% of nameplate wattage to sun angle and heat, peaking around 750W–850W at solar noon. Across 5.0 peak sun hours, that yields 3,750Wh–4,250Wh daily—replenishing 290Ah–330Ah of 12.8V LiFePO4 capacity to run a 12V fridge, Starlink, and induction cooking.",
+        "Keeping total wiring losses under 2% (under 80Wh/day) preserves nearly every watt-hour, whereas an undersized parallel setup can waste 600Wh+ daily as heat. Check our guide to the best 800W+ off-grid RV solar kits for matched rigid panels, 150V MPPT controllers, and pre-sized cabling."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "1000W Rigid RV Solar Wire Gauge & Fuse Sizing by Configuration (25 ft Roof Run / 6 ft Battery Run)",
+    "headers": [
+      "System Segment",
+      "Operating Voltage & Current",
+      "Recommended AWG",
+      "Voltage Drop (%)",
+      "Fuse / Breaker Size"
+    ],
+    "rows": [
+      [
+        "Roof PV (5S: 5×200W)",
+        "93.0V Vmp / 10.75A Imp",
+        "10 AWG PV Wire",
+        "0.72% (0.67V)",
+        "20A Dual-Pole DC Breaker"
+      ],
+      [
+        "Roof PV (2S2P: 4×250W)",
+        "62.0V Vmp / 16.1A Imp",
+        "8 AWG PV Wire",
+        "1.01% (0.63V)",
+        "30A String Fuses + 40A Breaker"
+      ],
+      [
+        "MPPT to 12V Battery",
+        "13.2V Bulk / 72.7A–80A",
+        "4 AWG (2 AWG >6 ft)",
+        "1.12% (0.15V)",
+        "100A ANL / Class T Fuse"
+      ],
+      [
+        "MPPT to 24V Battery",
+        "26.4V Bulk / 36.4A–40A",
+        "8 AWG (6 AWG >8 ft)",
+        "1.26% (0.33V)",
+        "50A–60A MIDI / ANL Fuse"
+      ],
+      [
+        "MPPT to 48V Battery",
+        "52.8V Bulk / 18.2A–20A",
+        "10 AWG Copper",
+        "0.56% (0.30V)",
+        "25A–30A MIDI Fuse"
+      ]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top 1000W Rigid RV Solar Pick",
+    "title": "Renogy 1000W (5×200W) 12V Monocrystalline Rigid Solar Panel Kit",
+    "subtitle": "High-efficiency rigid aluminum-frame panels ideal for 5S low-loss 10 AWG rooftop wiring.",
+    "specs": [
+      "5 × 200W rigid monocrystalline panels (1,000W total)",
+      "~18.6V Vmp / ~22.8V Voc per panel for 5S 150V MPPT arrays",
+      "Corrosion-resistant anodized aluminum frames with IP65 junction boxes"
+    ],
+    "queryUS": "1000W rigid solar panel kit RV 200W",
+    "queryES": "kit placa solar rigida 1000W autocaravana",
+    "ctaLabel": "Check 1000W Rigid Solar Price"
+  },
+  "targetTransactionalSlug": "best-800w-rv-solar-kit-off-grid",
+  "relatedSlugs": [
+    "best-800w-rv-solar-kit-off-grid"
+  ],
+  "faqs": [
+    {
+      "question": "Can I use 10 AWG wire for a 1000W RV solar array?",
+      "answer": "Yes, for the roof-to-MPPT run if the panels are wired in series (5S at ~93V, 10.75A) or 5S2P, where 10 AWG keeps voltage drop around 0.7% to 1.0%. Never use 10 AWG between the MPPT and a 12V battery (which needs 4 AWG) or on an all-parallel 1000W roof run."
+    },
+    {
+      "question": "What size fuse do I need between a 1000W solar MPPT and a 12V battery?",
+      "answer": "Use a 100A ANL, MIDI, or Class T fuse within 7 inches of the battery positive terminal. A 1000W array outputs roughly 73A to 80A into a 12V bank, and multiplying by 1.25 for continuous duty (80A × 1.25 = 100A) prevents nuisance trips."
+    },
+    {
+      "question": "Do I need inline MC4 fuses on five 200W panels wired in series?",
+      "answer": "No. In a single 5S series string, there are no parallel strings that can backfeed current into a shorted panel. Instead, install a 20A dual-pole DC disconnect breaker between the roof PV leads and your MPPT controller."
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "id": 678,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "victron-smartshunt-500a-wiring-negative-terminal-24v-rv-system",
+  "title": "Victron Smartshunt 500a for 24V RV SYSTEM: Negative Busbar & Shunt Wiring Diagram",
+  "metaDescription": "Step-by-step wiring negative terminal guide for a Victron SmartShunt 500A on a 24V RV system, including negative busbar layout, cable sizing, and 24V math.",
+  "primaryKeyword": "victron smartshunt 500a wiring negative terminal 24v rv system",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1180,
+  "directAnswer": "To wire a Victron SmartShunt 500A on a 24V RV system, connect the battery bank’s main negative terminal exclusively to the shunt’s BATTERY MINUS bolt using 2/0 AWG cable. Connect the opposite LOADS AND CHARGERS bolt to your main negative busbar, where all inverter, solar, and DC-DC negatives land, and wire the fused VBatt+ lead to 24V positive.",
+  "sections": [
+    {
+      "heading": "Why the 24V Negative Terminal Must Isolate Through the Shunt",
+      "paragraphs": [
+        "A battery monitor only tracks watt-hours accurately if 100% of current passes across its internal 0.1 milliohm (mΩ) brass resistor. The Victron SmartShunt 500A measures the millivolt drop across this resistor—50mV at 500A, or 10mV at 100A—to compute amperage and State of Charge (SoC). If even one MPPT solar controller or DC-DC converter negative lands directly on the battery negative post instead of the negative busbar, that current bypasses the shunt and causes SoC drift of 10% to 25% over a few boondocking days.",
+        "In a 24V RV system (25.6V nominal for 8-cell LiFePO4), a 200Ah bank stores 5,120Wh total, or 4,352Wh usable at 85% Depth of Discharge. Because 24V halves amperage versus 12V, a 3,000W inverter pulling 2,400W AC for a roof A/C draws roughly 106.7A at 25.0V (at 90% efficiency), versus 218A on 12V. At 106.7A, the SmartShunt dissipates just 1.14W of heat (106.7² × 0.0001 Ω)."
+      ]
+    },
+    {
+      "heading": "Step-by-Step Negative Busbar & SmartShunt 500A Wiring Sequence",
+      "paragraphs": [
+        "Turn off your inverter, disconnect shore power, and open the solar breaker before working on your 24V bank. Keep the cable from the battery’s main negative terminal to the shunt’s BATTERY MINUS bolt under 12 inches using 2/0 AWG copper cable (or 4/0 AWG above 250A). Follow this exact sequence:"
+      ],
+      "list": {
+        "items": [
+          "1. Series/Parallel Interconnects: For two 12V 200Ah batteries in series, install the 2/0 AWG jumper between Battery 1 Positive and Battery 2 Negative. Battery 1’s open negative post becomes the bank’s sole main negative terminal.",
+          "2. Battery Negative to BATTERY MINUS: Run one 2/0 AWG cable from the bank’s main negative post to the M10 bolt labeled BATTERY MINUS. Nothing else attaches to the battery negative post.",
+          "3. LOADS AND CHARGERS to Negative Busbar: Run a matching 2/0 AWG cable from the opposite M10 bolt (LOADS AND CHARGERS) to a 500A–600A copper negative busbar.",
+          "4. Land All Returns on Busbar: Connect your 24V inverter negative, MPPT solar negative, 24V-to-12V buck converter negative, shore charger negative, and chassis ground bond to the negative busbar.",
+          "5. Wire VBatt+ and Aux: Connect the red fused VBatt+ lead (1A inline fuse) to 24V positive. Optionally, wire Aux to a 2S bank midpoint or your 12V chassis battery."
+        ]
+      }
+    },
+    {
+      "heading": "24V Cable Sizing, Torque Specs, and Shunt Power Consumption",
+      "paragraphs": [
+        "Torque both M10 brass bolts to 21 Nm (15.5 ft-lbs), placing the copper lug directly against the brass block before the washer and nut. Even 2 mΩ of loose-lug resistance at 140A DC (a 3,000W inverter at full output) generates 39.2W of heat (140² × 0.002 Ω), risking melted insulation.",
+        "Through the fused VBatt+ wire, the SmartShunt 500A draws under 1mA continuously. At 25.6V nominal, 1mA equals 0.0256W, or 0.61Wh per day—less than 0.02% of a 4,352Wh usable 24V 200Ah bank, and only 36.6Wh (1.4Ah) over 60 days of winter storage."
+      ]
+    },
+    {
+      "heading": "Configuring VictronConnect for a 24V LiFePO4 RV Bank",
+      "paragraphs": [
+        "Once your negative busbar and VBatt+ wire are secured, open the VictronConnect app over Bluetooth to program the SmartShunt for 24V lithium chemistry rather than factory lead-acid defaults. Leaving the default Peukert exponent at 1.25 and Charged Voltage at 13.2V will cause the monitor to falsely reset to 100% SoC on a 24V system—even when your 25.6V bank is nearly empty at 24.0V. Use these calibrated 24V LiFePO4 parameters instead:"
+      ],
+      "list": {
+        "items": [
+          "Battery Capacity: Enter your exact 24V bank amp-hours (e.g., 200Ah for a 5,120Wh bank, or 400Ah for two 24V 200Ah batteries in parallel).",
+          "Charged Voltage: Set to 28.4V (0.4V below a 28.8V absorption target) or 27.6V if your MPPT/inverter absorbs at 28.0V.",
+          "Tail Current: Set to 4.0% (8.0A on a 200Ah bank) with a 3-minute charged detection time so solar clouds don’t trigger false 100% resets.",
+          "Peukert Exponent & Charge Efficiency: Set Peukert to 1.05 and Charge Efficiency Factor to 99% to match LiFePO4 coulombic efficiency."
+        ]
+      }
+    },
+    {
+      "heading": "Comparing Dual 12V-in-Series vs. Native 24V Bank Shunt Setups",
+      "paragraphs": [
+        "Whether you wire two 12V 200Ah batteries in series or two native 24V 100Ah batteries in parallel, the SmartShunt 500A sits in the exact same spot between the bank’s final negative post and the negative busbar. However, a series-wired 2S 12V bank benefits enormously from connecting the SmartShunt’s Aux port to the midpoint jumper between Battery 1 Positive and Battery 2 Negative. If one 12V battery drifts to 13.8V while the other sits at 12.8V during absorption, midpoint monitoring alerts you before one BMS trips high-voltage disconnect.",
+        "If you are still deciding which shunt fits a multi-bank RV layout with both a 24V house bank and a 12V chassis battery, read our comparison of the best smart shunt for dual battery banks to see how the SmartShunt 500A stacks up against dedicated display monitors and higher-amperage busbar shunts."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "24V RV System Load & Shunt Performance Benchmarks (Victron SmartShunt 500A)",
+    "headers": ["RV AC/DC Load Scenario", "DC Power @ 90% Inv.", "24V Current (25.0V)", "Shunt Voltage Drop", "Shunt Heat Loss (I²R)"],
+    "rows": [
+      ["12V Fridge + Lights + Starlink (via 24-12V)", "180 W", "7.2 A", "0.72 mV", "0.005 W"],
+      ["Induction Cooktop / Microwave (1,500W AC)", "1,667 W", "66.7 A", "6.67 mV", "0.44 W"],
+      ["15,000 BTU A/C + Converter (2,400W AC)", "2,667 W", "106.7 A", "10.67 mV", "1.14 W"],
+      ["Max 3,000W Inverter Output (3,000W AC)", "3,333 W", "133.3 A", "13.33 mV", "1.78 W"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top 24V Battery Monitor",
+    "title": "Victron Energy SmartShunt 500A/50mV IP65 Battery Monitor",
+    "subtitle": "Monitors 6.5V–70V systems up to 500A continuous with Bluetooth VictronConnect app and Aux voltage/midpoint input.",
+    "specs": ["500A continuous / 6.5V–70V DC range", "M10 brass shunt bolts (21 Nm torque)", "Built-in Bluetooth + VE.Direct port"],
+    "queryUS": "Victron SmartShunt 500A 50mV battery monitor",
+    "queryES": "Victron SmartShunt 500A monitor bateria",
+    "ctaLabel": "Check SmartShunt 500A Price"
+  },
+  "targetTransactionalSlug": "best-smart-shunt-for-dual-battery-banks",
+  "relatedSlugs": ["best-smart-shunt-for-dual-battery-banks"],
+  "faqs": [
+    {
+      "question": "Can the Victron SmartShunt 500A monitor both a 24V house bank and a 12V starter battery?",
+      "answer": "Yes. The main shunt tracks current and State of Charge for your 24V house bank, while the Aux input accepts 6.5V to 70V and can monitor the resting and charging voltage of your 12V RV chassis starter battery simultaneously."
+    },
+    {
+      "question": "What happens if I connect my MPPT solar negative directly to the 24V battery negative post?",
+      "answer": "Solar charging amps will bypass the SmartShunt entirely. The monitor will still record every amp-hour you discharge, but it will miss all solar recharge energy—causing your State of Charge percentage to drop inaccurately until you manually resynchronize."
+    },
+    {
+      "question": "What gauge wire should I use on the Victron SmartShunt 500A for a 24V 3,000W RV inverter?",
+      "answer": "A 3,000W 24V inverter draws roughly 133A to 145A DC at full load. Use 2/0 AWG copper cable from the battery negative terminal to BATTERY MINUS and from LOADS AND CHARGERS to your negative busbar, torquing both M10 bolts to 21 Nm."
+    }
+  ]
+}

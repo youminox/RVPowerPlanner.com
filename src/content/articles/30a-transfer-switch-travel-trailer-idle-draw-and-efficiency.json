@@ -1,0 +1,98 @@
+{
+  "id": 939,
+  "type": "informational",
+  "cluster": "inverters-chargers",
+  "slug": "30a-transfer-switch-travel-trailer-idle-draw-and-efficiency",
+  "title": "30a Transfer Switch in a Travel Trailer: Standby Draw & Conversion Efficiency",
+  "metaDescription": "Calculate the exact standby idle draw, relay coil wattage, contact resistance, and pass-through efficiency of a 30A transfer switch in a travel trailer.",
+  "primaryKeyword": "30a transfer switch travel trailer idle draw and efficiency",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1205,
+  "directAnswer": "A standalone 30A RV transfer switch draws 0W from your battery bank on inverter power when wired to Normally Closed (NC) contacts, and 3W–8W (0.025A–0.067A at 120V AC) when energized by shore power. Pass-through contact efficiency exceeds 99.5% (under 18W loss at 30A), whereas paired 1500W inverters run at 88%–92% conversion efficiency with 12W–22W idle draw.",
+  "sections": [
+    {
+      "heading": "How a 30A Transfer Switch Works in a Travel Trailer",
+      "paragraphs": [
+        "A 30A automatic transfer switch (ATS) is a 120V AC double-pole, double-throw contactor rated for 3,600W continuous (30A × 120V). In a travel trailer, it sits between two AC sources—your 30A shore cord (or generator) and your inverter output—and feeds the main 30A breaker panel. Physically breaking both hot and neutral conductors before closing the alternate path prevents dangerous back-feeding onto the shore pedestal or inverter.",
+        "Most RV 30A transfer switches use an AC-energized solenoid coil on the priority shore/generator input with a 20-to-30-second time-delay relay so generator voltage stabilizes before switching. When shore power disconnects, the coil de-energizes and spring-loaded contacts snap to the Normally Closed (NC) inverter terminals within 20 to 30 milliseconds, keeping Starlink routers or CPAP power bricks online."
+      ]
+    },
+    {
+      "heading": "Standby Idle Draw: Relay Coil Power vs. Inverter Tare Loss",
+      "paragraphs": [
+        "When evaluating off-grid battery drain, you must separate the transfer switch's own coil draw from the idle tare draw of the inverter feeding it. In a properly wired standalone 30A ATS, the inverter connects to the Normally Closed (NC) side: while boondocking, the ATS coil is completely unpowered and consumes 0.0W from your 12V LiFePO4 bank. Only when 120V shore or generator power is present does the coil energize, drawing 3W to 8W of 120V AC power (72Wh to 192Wh per 24 hours—paid by the campground pedestal, not your batteries).",
+        "By contrast, if you use an inverter-charger with an integrated 30A transfer relay, or if you wire an auxiliary inverter to the energized Normally Open (NO) side, the relay coil and sensing board stay active continuously. Combined with an inverter's no-load idle draw, standby losses add up quickly over a 24-hour boondocking day:"
+      ],
+      "list": {
+        "items": [
+          "Standalone 30A ATS (Inverter on NC, Inverter Off): 0.0W total standby draw = 0Wh/day (0Ah at 12.8V).",
+          "Standalone 30A ATS (Shore/Gen Energized): 5W AC coil draw (0.042A at 120V) = 120Wh/day from shore power.",
+          "Standalone 30A ATS + 1500W Inverter Idle (No AC Load): 0W ATS + 18W inverter tare = 432Wh/day (33.8Ah at 12.8V).",
+          "Built-In 30A Pass-Through Inverter-Charger (Search/Idle Mode): 8W to 22W DC draw = 192Wh to 528Wh/day (15.0Ah–41.3Ah at 12.8V)."
+        ]
+      }
+    },
+    {
+      "heading": "Pass-Through Contact Resistance vs. Inverter Conversion Efficiency",
+      "paragraphs": [
+        "A common misconception is that a 30A transfer switch converts power and introduces a 10% efficiency penalty. In reality, an ATS is a mechanical pass-through relay whose only loss comes from resistive heating (P = I²R) across silver-alloy contacts. Typical 30A contactor poles exhibit 10 to 30 milliohms (0.01Ω–0.03Ω) of combined hot-and-neutral resistance. At 15A (1,800W), 0.02Ω loses just 4.5W (15² × 0.02Ω), yielding 99.75% efficiency; at full 30A (3,600W), losses are 18W (99.5% efficiency).",
+        "The real conversion loss happens upstream in your inverter. A 1500W pure sine wave inverter runs at 88% to 92% DC-to-AC efficiency between 300W and 1,200W, dropping to 80%–85% below 100W because tare draw dominates. Brewing coffee with a 1,200W maker for 10 minutes (200Wh AC) pulls 222.2Wh DC at 90% inverter efficiency plus 0.33Wh across the ATS contacts—yet leaving that inverter idling for 24 hours burns 432Wh DC, over double the coffee brew."
+      ]
+    },
+    {
+      "heading": "Preventing the Parasitic Converter Loop and Sub-Panel Wiring",
+      "paragraphs": [
+        "When wiring a 30A transfer switch into a travel trailer's main panel, the biggest efficiency trap is the converter charging loop. If your inverter feeds the entire 30A panel through the ATS, it also powers your trailer's 12V converter/charger. That forces your 12.8V battery to power the inverter (90% efficiency), which powers the converter (85% efficiency), which recharges the same battery—a 76.5% round-trip loop wasting 23.5% as heat.",
+        "Always isolate the converter breaker—along with 120V-only loads like the rooftop A/C and electric water heater—onto a non-inverted sub-panel, or switch those breakers off before boondocking. With a 1500W inverter (12.5A AC continuous max), isolating heavy shore-only circuits also prevents nuisance overload trips."
+      ]
+    },
+    {
+      "heading": "Sizing Wire Gauge and Minimizing Voltage Drop Across the 30A Circuit",
+      "paragraphs": [
+        "Even though a 30A transfer switch wastes under 0.5% of your power, undersized wiring or loose lugs quietly erode efficiency. NEC and RVIA standards require at least 10 AWG copper for 30A 120V circuits. Over a 20-foot round-trip run (40 feet of conductor at ~0.001Ω/ft), 10 AWG wire adds 0.04Ω of resistance—producing a 1.0V drop (25W loss, or 0.83%) at a 25A shore load.",
+        "On the DC side feeding your inverter, voltage drop has an even larger impact because current is ten times higher. A 1,500W AC load at 90% inverter efficiency draws 130.2A from a 12.8V LiFePO4 battery (1,500W ÷ 0.90 ÷ 12.8V). Keeping 2/0 AWG copper cables under 5 feet holds DC voltage drop below 1.5%, whereas 4 AWG cables trigger premature low-voltage shutdowns. Compare compatible units in our guide to the best 1500W inverter for a travel trailer."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "30A Transfer Switch & 1500W Inverter Efficiency and Standby Draw Breakdown",
+    "headers": ["Operating State", "ATS Power Loss", "Inverter Loss / Tare", "Net Efficiency", "24h Battery Drain (12.8V)"],
+    "rows": [
+      ["Off-Grid Standby (ATS on NC, Inverter Off)", "0.0 W", "0.0 W", "N/A (Idle)", "0 Wh (0.0 Ah)"],
+      ["Off-Grid Standby (Inverter On, 0W AC Load)", "0.0 W", "18.0 W DC", "0% (Tare Only)", "432 Wh (33.8 Ah)"],
+      ["1,200W AC Load via 1500W Inverter + ATS", "2.0 W (0.17%)", "133.3 W (10.0%)", "89.8% Net", "N/A (Active Load)"],
+      ["1,800W (15A) Shore Pass-Through via ATS", "4.5 W (0.25%)", "0.0 W (Bypassed)", "99.75% Net", "0 Wh (Shore Powered)"],
+      ["3,600W (30A) Max Shore Pass-Through", "18.0 W (0.50%)", "0.0 W (Bypassed)", "99.50% Net", "0 Wh (Shore Powered)"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top 30A RV Transfer Switch",
+    "title": "Go Power! TS-30 30-Amp Automatic Transfer Switch",
+    "subtitle": "Handles 3,600W 120V AC switching with 0W NC inverter standby draw and a 20–30 second generator delay.",
+    "specs": [
+      "30A / 120V AC (3,600W max) rated contacts",
+      "0W DC battery draw on Normally Closed inverter side",
+      "Built-in 20–30 sec generator stabilization delay"
+    ],
+    "queryUS": "Go Power TS-30 30 amp automatic transfer switch RV",
+    "queryES": "interruptor transferencia automatico 30A autocaravana",
+    "ctaLabel": "Check 30A Transfer Switch Price"
+  },
+  "targetTransactionalSlug": "best-1500w-inverter-for-travel-trailer",
+  "relatedSlugs": ["best-1500w-inverter-for-travel-trailer"],
+  "faqs": [
+    {
+      "question": "Does a 30A RV transfer switch drain the battery when boondocking?",
+      "answer": "No—if your inverter is wired to the Normally Closed (NC) terminals of a standard 30A AC transfer switch, the relay coil is unpowered while boondocking and draws 0.0W from your battery. Only the inverter itself draws standby power (typically 12W–22W) when switched on."
+    },
+    {
+      "question": "How much efficiency do you lose through a 30A transfer switch?",
+      "answer": "You lose less than 0.5% in pass-through mode. At a 15A (1,800W) load, typical 0.02Ω relay contacts dissipate about 4.5W (99.75% efficiency). Almost all off-grid conversion loss—typically 8% to 12%—comes from the inverter converting 12V DC to 120V AC."
+    },
+    {
+      "question": "Can I use a 30A transfer switch with a 1500W inverter?",
+      "answer": "Yes, a 30A transfer switch safely passes the 12.5A continuous output of a 1500W inverter. Just make sure to turn off or isolate your trailer's 12V converter, rooftop A/C, and electric water heater so the 1500W inverter isn't overloaded or trapped in a charging loop."
+    }
+  ]
+}

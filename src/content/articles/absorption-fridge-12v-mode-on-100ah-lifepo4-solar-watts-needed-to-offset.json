@@ -1,0 +1,99 @@
+{
+  "id": 962,
+  "type": "informational",
+  "cluster": "appliance-runtime",
+  "slug": "absorption-fridge-12v-mode-on-100ah-lifepo4-solar-watts-needed-to-offset",
+  "title": "Running a Absorption Fridge 12v Mode on 100AH LIFEPO4: Solar Panel Watts Needed to Run Continuously",
+  "metaDescription": "Calculate the exact solar panel watts needed to offset an RV absorption fridge in 12V mode on a 100Ah LiFePO4 battery, including amp draw, duty cycle, and overnight limits.",
+  "primaryKeyword": "absorption fridge 12v mode on 100ah lifepo4 solar watts needed to offset",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1162,
+  "directAnswer": "To offset an RV absorption fridge in 12V mode (typically 150W, or 2,700Wh to 3,600Wh per day), you need 650W to 1,100W of solar panels in 4 to 5 peak sun hours with an MPPT controller. However, a single 100Ah 12V LiFePO4 battery (1,088Wh usable) cannot survive a 14-hour night on 12V mode without shutting down.",
+  "sections": [
+    {
+      "heading": "Why an Absorption Fridge in 12V Mode Drains 100Ah LiFePO4 So Fast",
+      "paragraphs": [
+        "Unlike a 12V DC compressor refrigerator that cycles at 35W to 55W, an RV 2-way or 3-way absorption fridge uses a resistive heating element to boil an ammonia-water-hydrogen solution. In 12V mode, that element draws 120W to 175W continuously—9.4A to 13.7A at a nominal 12.8V LiFePO4 voltage. Compact 3-way campervan units pull ~110W (8.6A), while 6- to 8-cubic-foot Dometic or Norcold models pull 150W to 180W (11.7A to 14.1A).",
+        "Most absorption fridges have little or no thermostatic cycling on 12V DC because that mode was built for highway alternator charging, not stationary boondocking. Even if a control board cycles a 150W element at a 75% duty cycle (18 hours daily), consumption hits 2,700Wh (210.9Ah at 12.8V). At 100% duty in 90°F+ heat, daily draw reaches 3,600Wh (281.3Ah)—nearly triple a single 100Ah lithium battery."
+      ]
+    },
+    {
+      "heading": "100Ah LiFePO4 Runtime Math Without Solar Support",
+      "paragraphs": [
+        "A 100Ah 12V LiFePO4 battery holds 1,280Wh nominal (12.8V × 100Ah). Using an 85% Depth of Discharge (DoD) to avoid tripping the BMS low-voltage disconnect leaves 1,088Wh usable (1,152Wh at 90% DoD). Dividing 1,088Wh by a 150W heating element reveals how quickly the battery depletes.",
+        "At a continuous 150W (11.7A), 1,088Wh lasts just 7.25 hours. At a 75% duty cycle averaging 112.5W (8.8A), it lasts 9.7 hours. Factor in 150Wh to 250Wh for water pump pulses, LED lights, and a propane detector, and one 100Ah LiFePO4 cannot survive from dusk until breakfast."
+      ],
+      "list": {
+        "items": [
+          "120W element (9.4A @ 12.8V), 100% duty = 2,880Wh/day → 9.1 hours on 1,088Wh usable.",
+          "150W element (11.7A @ 12.8V), 75% duty = 2,700Wh/day → 9.7 hours on 1,088Wh usable.",
+          "150W element (11.7A @ 12.8V), 100% duty = 3,600Wh/day → 7.3 hours on 1,088Wh usable.",
+          "175W element (13.7A @ 12.8V), 100% duty = 4,200Wh/day → 6.2 hours on 1,088Wh usable."
+        ]
+      }
+    },
+    {
+      "heading": "Solar Panel Watts Needed to Offset 2,700Wh to 3,600Wh Daily",
+      "paragraphs": [
+        "To run an absorption fridge continuously on 12V without net battery drain, your solar array must harvest enough watt-hours during peak sun to cover both daytime operation and overnight battery replenishment. Using a realistic 85% system efficiency factor for an MPPT charge controller, wiring losses, and panel heat derating, the sizing formula is: Required Solar Watts = Daily Fridge Wh ÷ (Peak Sun Hours × 0.85).",
+        "In 5.0 peak sun hours (clear Southwest desert), offsetting a 2,700Wh/day fridge load requires 635W of solar (2,700 ÷ 4.25), meaning you need at least 650W to 700W of panels. If the element runs 100% continuously (3,600Wh/day), that requirement jumps to 847W—practically a 900W array. Under 4.0 peak sun hours (typical summer conditions across most US states), you need 794W (800W array) for 75% duty or 1,059W (1,100W array) for 100% duty. In cloudy or shoulder-season weather with 3.0 peak sun hours, you would need 1,060W to 1,415W of solar just to keep pace with the fridge alone."
+      ]
+    },
+    {
+      "heading": "The Overnight 100Ah Battery Bottleneck Even With Big Solar",
+      "paragraphs": [
+        "Between sunset and sunrise—roughly 14 hours with zero solar harvest—a 150W absorption fridge at 75% duty consumes 1,575Wh (150W × 0.75 × 14h), or 2,100Wh at 100% duty.",
+        "Because a single 100Ah 12V LiFePO4 stores only 1,280Wh total (1,088Wh usable), no amount of solar can carry a 150W 12V absorption fridge through a 14-hour night on one battery. Moreover, 800W to 1,000W of solar delivers 48A to 60A at 14.2V—exceeding the 50A (0.5C) max charge rating of many 100Ah batteries. Continuous 24/7 12V operation requires 200Ah to 300Ah of LiFePO4 storage (2,176Wh to 3,264Wh usable) plus an 800W+ solar array."
+      ]
+    },
+    {
+      "heading": "Smarter Alternatives: Propane Night-Switching or a 12V Compressor Fridge",
+      "paragraphs": [
+        "If you already own an absorption fridge and a single 100Ah LiFePO4 battery, the simplest zero-cost fix is to run the fridge on propane overnight and switch to 12V DC only when your solar array is producing surplus power above 13.8V (or when your battery is above 90% State of Charge). A 20-lb propane tank holds roughly 430,000 BTUs and runs an RV absorption fridge for 2 to 3 weeks, reducing your overnight electric fridge draw to under 10Wh for the propane gas valve and control board.",
+        "For campers who want an all-electric, propane-free setup on a single 100Ah LiFePO4 battery, replacing the absorption unit—or supplementing it with one of the best 12V portable fridge freezers for campers—slashes daily energy demand by 80%. A 45W 12V compressor fridge cycling at 35% duty uses only 378Wh to 480Wh per day, allowing a single 100Ah LiFePO4 battery and one 200W solar panel to run continuously for days."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Solar Panel Watts Needed to Offset a 12V Absorption Fridge (MPPT @ 85% Efficiency)",
+    "headers": ["Fridge Draw & Duty Cycle", "Daily Energy (Wh)", "Hours on 100Ah LiFePO4 (1,088Wh)", "Solar @ 5.0 Sun Hrs", "Solar @ 4.0 Sun Hrs"],
+    "rows": [
+      ["120W (9.4A) @ 75% Duty", "2,160 Wh", "12.1 hrs", "508 W (600W array)", "635 W (700W array)"],
+      ["150W (11.7A) @ 75% Duty", "2,700 Wh", "9.7 hrs", "635 W (700W array)", "794 W (800W array)"],
+      ["150W (11.7A) @ 100% Duty", "3,600 Wh", "7.3 hrs", "847 W (900W array)", "1,059 W (1,100W array)"],
+      ["175W (13.7A) @ 100% Duty", "4,200 Wh", "6.2 hrs", "988 W (1,000W array)", "1,235 W (1,300W array)"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Recommended 100Ah Upgrade",
+    "title": "LiTime 12V 100Ah LiFePO4 Deep Cycle RV Battery",
+    "subtitle": "Delivers 1,088Wh usable energy at 85% DoD with a 100A BMS—ideal for solar-assisted RV fridge setups.",
+    "specs": [
+      "1,280Wh nominal / 1,088Wh usable capacity",
+      "100A BMS continuous discharge & 50A max charge",
+      "4,000+ cycles at 80%–100% DoD"
+    ],
+    "queryUS": "LiTime 12V 100Ah LiFePO4 battery RV",
+    "queryES": "LiTime 12V 100Ah LiFePO4 bateria",
+    "ctaLabel": "Check 100Ah LiFePO4 Price"
+  },
+  "targetTransactionalSlug": "best-12v-portable-fridge-freezer-for-campers",
+  "relatedSlugs": [
+    "best-12v-portable-fridge-freezer-for-campers"
+  ],
+  "faqs": [
+    {
+      "question": "Can 400W of solar run an RV absorption fridge on 12V mode?",
+      "answer": "No. Even in 5.0 peak sun hours, 400W of solar with an MPPT controller produces roughly 1,700Wh per day (400W × 5.0 × 0.85). A 150W absorption fridge consumes 2,700Wh to 3,600Wh per day, leaving a 1,000Wh to 1,900Wh daily deficit that will quickly drain a 100Ah LiFePO4 battery."
+    },
+    {
+      "question": "How many amps does an absorption fridge draw on 12V?",
+      "answer": "Most RV 2-way and 3-way absorption refrigerators draw between 9.4A and 14.1A at 12.8V (120W to 180W) while the 12V heating element is active, depending on cabinet size and ambient temperature."
+    },
+    {
+      "question": "Why does my 100Ah LiFePO4 die overnight when my absorption fridge is on 12V?",
+      "answer": "Over a 14-hour night with no solar input, a 150W absorption fridge uses 1,575Wh to 2,100Wh. Because a 100Ah 12V LiFePO4 battery only has 1,088Wh of safe usable capacity (1,280Wh total), the BMS trips its low-voltage cutoff before morning."
+    }
+  ]
+}

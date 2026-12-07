@@ -1,0 +1,97 @@
+{
+  "id": 1170,
+  "type": "informational",
+  "cluster": "boondocking-setups",
+  "slug": "class-a-motorhome-full-time-boondocking-power-setup-heavy-ac-cooking",
+  "title": "Class A Motorhome Power Blueprint for Full Time (Heavy Ac Cooking)",
+  "metaDescription": "Complete battery, inverter, and solar sizing math for full-time Class A motorhome boondocking with heavy AC cooking loads like induction, air fryers, and convection microwaves.",
+  "primaryKeyword": "class a motorhome full time boondocking power setup heavy ac cooking",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1196,
+  "directAnswer": "Full-time boondocking in a Class A motorhome with heavy AC cooking requires 800Ah to 1,200Ah of 12.8V LiFePO4 storage (10,240Wh to 15,360Wh nominal), a 3,000W to 5,000W pure sine wave inverter, and 1,600W to 2,400W of rooftop solar. With 88% inverter efficiency, this supports 4,500Wh to 6,000Wh of daily cooking and house loads.",
+  "sections": [
+    {
+      "heading": "Quantifying Heavy AC Cooking Loads on a Class A Rig",
+      "paragraphs": [
+        "All-electric cooking transforms a Class A motorhome's energy profile from a modest 12V house load into a high-wattage residential demand. An 1,800W single-zone induction cooktop running for 35 minutes consumes 1,050Wh of 120V AC power, while a 1,500W convection microwave or air fryer used for 30 minutes adds another 750Wh AC. Because pure sine wave inverters operate at roughly 88% real-world efficiency under medium-to-heavy loads, those two appliances pull 2,045Wh of DC energy from your battery bank—equivalent to 159.8Ah on a 12.8V system.",
+        "Cooking loads also stack on top of full-time Class A baseline consumption. A residential 18-cubic-foot 120V refrigerator draws 1,500Wh to 1,800Wh AC per day (1,705Wh to 2,045Wh DC), Starlink plus a remote-work laptop setup consumes roughly 950Wh, and DC house essentials—LED lighting, water pump, tank heaters, and vent fans—add 350Wh. Including 720Wh for a 30W inverter idle draw over 24 hours, a realistic full-time heavy-cooking day totals 5,770Wh to 6,110Wh DC."
+      ],
+      "list": {
+        "items": [
+          "Induction Cooktop (1,800W × 35 min): 1,050Wh AC = 1,193Wh DC (93.2Ah @ 12.8V)",
+          "Convection Microwave / Air Fryer (1,500W × 30 min): 750Wh AC = 852Wh DC (66.6Ah @ 12.8V)",
+          "Electric Kettle & Coffee Maker (1,400W × 15 min): 350Wh AC = 398Wh DC (31.1Ah @ 12.8V)",
+          "Residential 120V Refrigerator (24 hrs cycled): 1,600Wh AC = 1,818Wh DC (142.0Ah @ 12.8V)",
+          "Starlink, Laptops, DC House Loads & Inverter Idle: ~1,900Wh DC (148.4Ah @ 12.8V)"
+        ]
+      }
+    },
+    {
+      "heading": "Battery Bank Sizing: 12V, 24V, or 48V Architecture?",
+      "paragraphs": [
+        "To survive two consecutive cloudy days without running a generator, you need roughly 11,500Wh to 12,200Wh of usable storage. Using a conservative 85% daily Depth of Discharge (DoD) to preserve a 15% BMS reserve, that translates to 13,500Wh to 14,400Wh of nominal LiFePO4 capacity—or 1,055Ah to 1,125Ah at 12.8V (typically built as five or six 12V 200Ah batteries in parallel). A 1,200Ah 12.8V bank (15,360Wh nominal, 13,056Wh usable at 85% DoD) gives you 2.1 full days of zero-sun autonomy.",
+        "System voltage becomes critical when multiple AC appliances run simultaneously. Pulling 3,300W AC (induction plus air fryer) at 88% efficiency requires 3,750W DC—a massive 293A draw at 12.8V that demands dual 2/0 AWG or 4/0 AWG copper cables, 400A Class-T fuses, and high-output BMS limits. Stepping up to a 48V (51.2V nominal) bank of 300Ah (15,360Wh nominal) cuts that same 3,750W DC load down to just 73.2A, reducing cable thickness, minimizing voltage drop, and keeping busbars cool."
+      ]
+    },
+    {
+      "heading": "Inverter Capacity, Surge Ratings, and Split-Phase Wiring",
+      "paragraphs": [
+        "A standard 3,000W inverter (around 2,400W to 2,600W continuous at high ambient bay temperatures) is often the bottleneck for heavy AC cooking. If your residential refrigerator compressor kicks on while you boil water at 1,800W and preheat a 1,500W convection oven, total demand hits 3,500W to 3,800W and trips an overload shutdown. Sizing up to a 5,000W inverter—or pairing two 3,000W inverter-chargers in parallel or 120V/240V split-phase—provides 4,800W to 6,000W of continuous headroom.",
+        "Most 35-to-45-foot Class A motorhomes use a 50A shore-power service with two 120V legs (L1 and L2). Installing twin 3,000W split-phase inverters lets you power the entire main breaker panel—including both legs for kitchen outlets and the residential fridge—while automatically shedding heavy rooftop air conditioners via an energy management system or dedicated sub-panel when off-grid."
+      ]
+    },
+    {
+      "heading": "Roof Solar Array Math for a 35-to-45-Foot Class A Roof",
+      "paragraphs": [
+        "Although a Class A coach offers 35 to 45 feet of roof length, rooftop air conditioners, skylights, plumbing vents, and satellite domes break up the open footprint. Using high-efficiency 200W to 400W monocrystalline panels mounted on custom aluminum strut rails, most full-timers fit 1,600W to 2,400W of flat-mounted solar. Applying a realistic 0.78 flat-mount and heat-derate factor across 4.5 peak sun hours yields 7,020Wh per day from a 2,000W array—fully covering a 6,000Wh cooking and living budget with a 1,020Wh buffer.",
+        "Winter boondocking changes the equation sharply: at 2.5 peak sun hours, that same 2,000W array harvests only 3,900Wh per day, leaving a 2,100Wh daily deficit. Higher battery voltage also simplifies your solar charge controllers. A 2,000W array charging a 12V bank at 14.2V outputs up to 140.8A, requiring two 100A MPPT controllers, whereas charging a 48V bank at 56.8V produces only 35.2A and runs cleanly on a single 45A or 60A MPPT unit."
+      ]
+    },
+    {
+      "heading": "Alternator Charging, Generator Backup, and Redundancy",
+      "paragraphs": [
+        "Because multi-day rainstorms will eventually outlast even a 15,360Wh lithium bank, full-time Class A setups pair solar with engine alternator and generator charging. Adding a 60A to 100A DC-to-DC charger (or a dedicated 24V/48V secondary alternator on diesel pushers) recovers 800Wh to 2,500Wh per hour of highway driving. When parked during extended overcast weather, an onboard 5.5kW to 8.0kW generator feeding twin 120A inverter-chargers pushes roughly 3,000W into the battery bank—erasing a 6,000Wh daily deficit in just over two hours of runtime.",
+        "Before ordering individual components, compare complete motorhome lithium and inverter bundles in our guide to the best power setup for Class C and motorhome rigs, or run your exact induction and microwave minutes through the RVPowerPlanner Autonomy Calculator to verify your winter sun margin."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Class A Full-Time Heavy AC Cooking System Sizing by Architecture",
+    "headers": ["System Voltage", "Recommended Bank", "Usable Wh (85% DoD)", "Peak Amps @ 3,750W DC", "Solar Needed (4.5 PSH)"],
+    "rows": [
+      ["12.8V LiFePO4", "1,000Ah–1,200Ah", "10,880–13,056 Wh", "293.0 A", "1,800W–2,200W"],
+      ["25.6V LiFePO4", "500Ah–600Ah", "10,880–13,056 Wh", "146.5 A", "1,800W–2,200W"],
+      ["51.2V LiFePO4", "250Ah–300Ah", "10,880–13,056 Wh", "73.2 A", "1,800W–2,200W"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Heavy-Load Motorhome Bundle",
+    "title": "LiTime 48V 100Ah Server-Rack & RV LiFePO4 Battery + 2,000W Solar Kit",
+    "subtitle": "Scalable 5,120Wh per module architecture designed for 3,000W–5,000W Class A inverter systems.",
+    "specs": [
+      "5,120Wh per 51.2V 100Ah module (stack 3x for 15.36kWh)",
+      "100A–200A BMS continuous discharge for induction & air fryers",
+      "4,000+ cycles at 80%–85% DoD with low-temp protection"
+    ],
+    "queryUS": "LiTime 48V 100Ah LiFePO4 battery RV solar setup",
+    "queryES": "LiTime 48V 100Ah LiFePO4 bateria RV solar",
+    "ctaLabel": "Check Class A LiFePO4 & Solar Prices"
+  },
+  "targetTransactionalSlug": "best-power-setup-for-class-c-motorhome",
+  "relatedSlugs": ["best-power-setup-for-class-c-motorhome"],
+  "faqs": [
+    {
+      "question": "Can a 3,000W inverter run an induction cooktop and microwave at the same time?",
+      "answer": "Usually no. An 1,800W induction burner plus a 1,500W convection microwave draws 3,300W AC—exceeding most 3,000W inverters' continuous rating, especially once a residential fridge compressor cycles on. Use a 5,000W inverter or dual 3,000W split-phase units to avoid overload trips."
+    },
+    {
+      "question": "How much solar fits on a Class A motorhome roof for full-time boondocking?",
+      "answer": "Most 35-to-45-foot Class A roofs accommodate 1,600W to 2,400W of solar panels around existing AC units and vents. In 4.5 peak sun hours, 2,000W harvests roughly 7,020Wh/day—enough to offset 5,800Wh to 6,100Wh of heavy AC cooking and residential fridge loads."
+    },
+    {
+      "question": "Is 12V or 48V better for a Class A motorhome with heavy AC cooking?",
+      "answer": "For loads above 3,000W, 48V (51.2V nominal) is significantly more efficient and safer. At 3,750W DC, a 12V bank pulls 293A requiring massive 4/0 AWG cables, while a 48V bank pulls just 73.2A with thinner wiring and cheaper MPPT solar controllers."
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "id": 686,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "aili-battery-monitor-peukert-exponent-settings-lifepo4-bank",
+  "title": "Aili Battery Monitor for LIFEPO4 BANK: Peukert Exponent & Tail Current Setup",
+  "metaDescription": "Step-by-step Peukert exponent, tail current, HIGH V, and LOW V settings for an Aili battery monitor on a 12V LiFePO4 RV bank, with real amp-hour and watt-hour math.",
+  "primaryKeyword": "aili battery monitor peukert exponent settings lifepo4 bank",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1198,
+  "directAnswer": "For a LiFePO4 RV battery bank, set your Peukert exponent to 1.05 (versus 1.25 for AGM) and target a 2% to 4% tail current (4A to 8A on a 200Ah bank) for full-charge synchronization. On a standard Aili coulomb-counter shunt without a Peukert menu, set CAP to true rated Ah, HIGH V to 14.2V, and LOW V to 11.8V.",
+  "sections": [
+    {
+      "heading": "Peukert Exponent Math: LiFePO4 (1.05) vs. Lead-Acid (1.25)",
+      "paragraphs": [
+        "Peukert's Law describes how usable capacity shrinks as discharge current climbs. On a 200Ah 12V AGM bank (2,400Wh nominal) with a 1.25 Peukert exponent, a 1,500W inverter microwave (~139A DC draw at 12.0V and 90% efficiency) slashes effective capacity to ~122Ah—leaving barely 610Wh usable before 50% Depth of Discharge. A 200Ah 12.8V LiFePO4 bank (2,560Wh nominal) has a 1.02–1.05 Peukert exponent, so that same 139A load delivers ~181Ah (2,317Wh), losing under 10%.",
+        "Standard Aili TR16 coulomb-counter shunts integrate raw current over time (Ah = amps × hours) at an implicit 1.00 Peukert factor, which tracks LiFePO4 within 2% to 5% even under heavy inverter loads. By contrast, a programmable smart shunt left on a 1.25 lead-acid default makes a 100A coffee-maker pull drop reported State of Charge (SoC) to 65% when the bank actually holds 84% (168Ah / 2,150Wh)."
+      ]
+    },
+    {
+      "heading": "Step-by-Step Aili Shunt Programming for a LiFePO4 Bank",
+      "paragraphs": [
+        "Because most Aili monitors lack a Peukert menu, accurate LiFePO4 tracking relies on capacity (CAP), full-charge sync (HIGH V), and low-voltage alarm (LOW V). Set CAP to your exact parallel bank total—200.0Ah for two 100Ah batteries, or 300.0Ah for three. Set HIGH V to 14.1V or 14.2V rather than 14.6V; RV converters and MPPT controllers often taper at 14.4V or float at 13.6V, so 14.6V prevents the Aili from resetting to 100%.",
+        "Set LOW V to 11.8V for an early warning. Under a 50A–100A load, 11.8V equals roughly 10% remaining capacity (256Wh on 200Ah), giving you time to shut off your inverter before the BMS trips near 10.0V–10.5V. Next, turn off all 12V breakers and solar inputs, verify 0.0A, and run zero-current calibration so 0.1A–0.2A drift does not erase 2.4Ah–4.8Ah (31Wh–61Wh) per day."
+      ],
+      "list": {
+        "items": [
+          "CAP (Capacity): Enter exact bank Ah (e.g., 200.0Ah for a 2,560Wh 12.8V LiFePO4 bank).",
+          "HIGH V (100% Sync): Set to 14.1V–14.2V so absorption charging reliably triggers a full reset.",
+          "LOW V (0% Alarm): Set to 11.8V to warn before BMS low-voltage cutoff.",
+          "Zero-Current Calibration: Isolate all loads and chargers, then zero out 0.0A baseline drift.",
+          "Manual Sync: Hold the UP button for 3 seconds at true full charge if float voltage stays below 14.1V."
+        ]
+      }
+    },
+    {
+      "heading": "Tail Current & Absorption Sync: Preventing SoC Drift",
+      "paragraphs": [
+        "Tail current is the amperage where a monitor confirms a bank is full during absorption charging. For LiFePO4, target 2% to 4% of capacity—2A–4A on a 100Ah bank, or 4A–8A on 200Ah. Setting tail current too high (e.g., 15A on 200Ah) triggers false 100% resets when clouds drop solar output, hiding a 30Ah–40Ah (384Wh–512Wh) deficit.",
+        "Because basic Aili monitors sync via HIGH V rather than a tail-current timer, pairing 14.2V HIGH V with a 14.4V–14.6V charger works cleanly: voltage reaches 14.2V only in the final 3%–5% of charge. If your converter floats at 13.6V and misses 14.2V, wait until solar current drops below 2% of CAP at 14.2V+, then hold UP for 3 seconds to force a 100% sync."
+      ]
+    },
+    {
+      "heading": "Shunt Sizing, Voltage Drop, and Inverter Surge Math",
+      "paragraphs": [
+        "Choosing the right Aili shunt rating (100A, 350A, or 500A) prevents overheating and measurement drift. A 2,000W inverter at 12.0V and 88% efficiency pulls 2,000W ÷ (12.0V × 0.88) = 189.4A DC. Adding 15A–20A for a 12V fridge and lights pushes total draw past 205A, overloading a 100A shunt. Any rig with a 1,500W+ inverter needs the 350A or 500A model.",
+        "Every negative return—chassis ground, MPPT solar, converter, and inverter—must land on the shunt's P- terminal, leaving only one 2/0 AWG or 4/0 AWG cable from B- to the battery negative post. If a 15A DC-DC charger or fridge negative bypasses the shunt, the Aili misses 180Wh–360Wh daily and drifts 15% out of sync within two days."
+      ]
+    },
+    {
+      "heading": "Real-World RV Calibration Test: Verifying Watt-Hour Accuracy",
+      "paragraphs": [
+        "Before trusting your monitor on a multi-day off-grid trip, run a controlled 50Ah shakedown test. Charge your 200Ah LiFePO4 bank until current tapers below 4A at 14.2V–14.6V and confirm the Aili reads 100% (200.0Ah). Next, run a steady load—such as a 600W inverter load (~52A DC) for 1 hour or a 10A DC load for 5 hours—to pull exactly 50Ah (640Wh). Your display should read 75% SoC and 150.0Ah remaining, with less than 2Ah (25.6Wh) of variance.",
+        "If your reading drifts by more than 5% (10Ah or 128Wh on a 200Ah bank) over five boondocking days without a full-charge reset, inspect your negative busbar for bypassed grounds or small <0.1A parasitic loads like propane detectors and USB outlets that fall below the shunt's current floor. If you prefer a monitor with automated Peukert compensation, programmable tail-current timers, and Bluetooth app logging, compare top shunt-based options in our guide to the best 12V battery voltage gauges for RVs."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Recommended Monitor Settings for 12V (12.8V) LiFePO4 RV Banks",
+    "headers": [
+      "Bank Size (12.8V)",
+      "Nominal Wh (85% Usable)",
+      "Peukert Exponent",
+      "Tail Current (2%–4%)",
+      "Aili HIGH V / LOW V"
+    ],
+    "rows": [
+      ["100Ah (1x 100Ah)", "1,280Wh (1,088Wh)", "1.05 (1.00 on Aili)", "2A – 4A", "14.2V / 11.8V"],
+      ["200Ah (2x 100Ah)", "2,560Wh (2,176Wh)", "1.05 (1.00 on Aili)", "4A – 8A", "14.2V / 11.8V"],
+      ["300Ah (3x 100Ah)", "3,840Wh (3,264Wh)", "1.05 (1.00 on Aili)", "6A – 12A", "14.2V / 11.8V"],
+      ["400Ah (4x 100Ah)", "5,120Wh (4,352Wh)", "1.05 (1.00 on Aili)", "8A – 16A", "14.2V / 11.8V"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Budget Shunt Monitor",
+    "title": "AiLi 350A Battery Monitor & Shunt Meter (80V DC)",
+    "subtitle": "Tracks real-time amps, watts, voltage, and amp-hours for 12V–48V LiFePO4 RV banks up to 999Ah.",
+    "specs": [
+      "350A continuous shunt handles 2,000W+ inverters",
+      "±1% voltage & current accuracy with 0.1A resolution",
+      "Programmable CAP, HIGH V, and LOW V sync thresholds"
+    ],
+    "queryUS": "AiLi battery monitor 350A shunt LiFePO4 RV",
+    "queryES": "AiLi monitor bateria 350A shunt LiFePO4",
+    "ctaLabel": "Check AiLi Monitor Price"
+  },
+  "targetTransactionalSlug": "best-12v-battery-voltage-gauge-rv",
+  "relatedSlugs": [
+    "best-12v-battery-voltage-gauge-rv"
+  ],
+  "faqs": [
+    {
+      "question": "Does the Aili battery monitor have a Peukert exponent setting?",
+      "answer": "Most standard Aili TR16 coulomb-counter monitors do not have a user-editable Peukert exponent menu—they count raw amp-hours at an implicit 1.00 factor, which actually tracks LiFePO4 (true Peukert ~1.05) far more accurately than lead-acid monitors set to 1.25. If you use a programmable smart shunt, set Peukert to 1.05."
+    },
+    {
+      "question": "What HIGH V voltage should I set on an Aili monitor for LiFePO4?",
+      "answer": "Set HIGH V to 14.1V or 14.2V on a 12V (12.8V) LiFePO4 bank. Many RV converters and MPPT solar controllers peak at 14.4V or drop to a 13.6V float before reaching 14.6V, so a 14.6V HIGH V setting often prevents the Aili from ever resetting to 100%."
+    },
+    {
+      "question": "Why does my Aili battery monitor still show 15% when my BMS shuts off?",
+      "answer": "That 15% gap (30Ah or 384Wh on a 200Ah bank) usually comes from bypassed negative grounds—such as a solar controller or chassis ground wired directly to the battery post instead of the shunt's P- terminal—or small <0.1A parasitic draws accumulating over several days without a 100% sync."
+    }
+  ]
+}

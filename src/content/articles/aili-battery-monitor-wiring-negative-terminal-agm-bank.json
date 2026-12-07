@@ -1,0 +1,130 @@
+{
+  "id": 697,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "aili-battery-monitor-wiring-negative-terminal-agm-bank",
+  "title": "Aili Battery Monitor for AGM BANK: Negative Busbar & Shunt Wiring Diagram",
+  "metaDescription": "Step-by-step guide to wiring an AiLi battery monitor shunt and negative busbar on a 12V RV AGM bank, including cable sizing, amp math, and setup.",
+  "primaryKeyword": "aili battery monitor wiring negative terminal agm bank",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1135,
+  "directAnswer": "To wire an AiLi battery monitor to an AGM bank, connect the shunt's B- terminal directly to the battery bank's main negative post with zero other wires attached. Connect the shunt's P- terminal to a dedicated negative busbar, and land every RV load, charger, solar controller, and chassis ground on that busbar so every amp is counted.",
+  "sections": [
+    {
+      "heading": "Why Every Negative Wire Must Pass Through the AiLi Shunt",
+      "paragraphs": [
+        "An AiLi battery monitor is a coulomb-counting ammeter that measures current by reading the tiny millivolt drop (typically 75mV at full rated current) across a precision brass shunt. Because electricity must complete a circuit back to the battery negative post, placing the shunt as the sole bridge between your AGM bank and the rest of the RV guarantees that every watt-hour entering or leaving the batteries is recorded.",
+        "If even one negative wire bypasses the shunt and lands on the AGM negative terminal, your State of Charge (SoC) percentage drifts out of sync. On a 200Ah 12V AGM bank (2,400Wh nominal, 1,200Wh usable at 50% Depth of Discharge), a bypassed 2.5A load pulls 30Ah (360Wh) over 12 hours—consuming 30% of your usable AGM reserve while the screen still shows 80% SoC."
+      ]
+    },
+    {
+      "heading": "Step-by-Step Negative Terminal, Shunt, and Busbar Wiring Order",
+      "paragraphs": [
+        "Before loosening any battery lugs, disconnect shore power, turn off your solar breaker, and switch off the main 12V disconnect. In a parallel 12V AGM bank (e.g., two 100Ah batteries wired positive-to-positive and negative-to-negative), pull the main positive feed from Battery 1 and the main negative feed to the shunt from Battery 2 for balanced current sharing.",
+        "Mount the AiLi shunt near the AGM bank in a dry compartment, with an insulated negative busbar immediately downstream. Follow this wiring sequence:"
+      ],
+      "list": {
+        "items": [
+          "1. AGM Negative Post to Shunt B-: Run one short heavy-gauge cable (1/0 to 4/0 AWG) from the bank's negative post to the shunt bolt labeled B-. Leave no other wires on that post.",
+          "2. Shunt P- to Negative Busbar: Run an identical jumper cable from the shunt bolt labeled P- to your negative busbar's main stud.",
+          "3. Land All RV Negatives on the Busbar: Connect your 12V fuse panel, inverter, MPPT solar controller, shore converter, and chassis ground negatives to the busbar.",
+          "4. Wire the B+ Sense Lead: Run the thin red sense wire from B+ on the shunt to the AGM positive post with a 1A–5A inline fuse.",
+          "5. Connect the Display Cable: Plug the shielded data harness between the shunt and AiLi LCD head, routed away from high-current inverter cables."
+        ]
+      }
+    },
+    {
+      "heading": "Sizing Cables, Busbars, and Shunt Ratings for AGM Banks",
+      "paragraphs": [
+        "Your AiLi shunt and negative busbar must be sized for your peak combined 12V DC draw—not just your average boondocking load. Suppose your RV runs a 2,000W pure sine wave inverter to power a microwave or coffee maker. At 12.0V under heavy AGM sag and 88% inverter efficiency, that single AC appliance draws 2,000W / (12.0V × 0.88) = 189.4A DC. Adding 15A for your 12V furnace blower, water pump, and LED lights pushes total shunt current to 204.4A.",
+        "Because continuous loads should stay under 75% to 80% of a shunt's rating to avoid thermal drift, a 100A AiLi shunt is only safe without large inverters (under 1,000W / ~95A DC). For a 2,000W inverter, use a 350A or 500A AiLi shunt, a 300A negative busbar, and 2/0 AWG copper cable."
+      ]
+    },
+    {
+      "heading": "Programming Your AiLi Monitor for AGM Capacity and Peukert Reality",
+      "paragraphs": [
+        "Once wired, press and hold the AiLi setup button to enter your bank's rated amp-hour capacity (CAP). If you have two 100Ah 12V AGM batteries in parallel, or two 6V 200Ah AGM golf-cart batteries in series, enter 200.0Ah. Remember that AGM chemistry requires stopping at 50% Depth of Discharge to avoid rapid sulfation—meaning 50% SoC (100Ah / 1,200Wh remaining) on your AiLi screen is your practical empty line for daily camping.",
+        "To sync the monitor to 100% accurately, fully charge your AGM bank using a multi-stage shore converter or MPPT solar controller until it completes its 14.4V to 14.7V absorption phase and drops to 13.5V float with tail current under 2A to 4A (roughly 1% to 2% of bank capacity). Hold the up arrow on the AiLi display for three seconds to lock 100% SoC, then zero out any phantom 0.1A offset when all breakers are switched off."
+      ]
+    },
+    {
+      "heading": "Troubleshooting Reversed Readings and Voltage Drop Checks",
+      "paragraphs": [
+        "The most common mistake is swapping the B- and P- shunt terminals. If turning on a 120W (10A) 12V load makes the AiLi show +10.0A instead of -10.0A, power down and swap the two heavy shunt cables. Also check that your chassis ground is on the negative busbar, not the battery negative post.",
+        "Verify the install using a known 15A (180W) 12V load: confirm the AiLi reads roughly -15.0A and check with a multimeter that voltage across B- and P- is only a few millivolts. To track 120V AC shore power too, see our guide on the best RV power usage monitors for 30A and 50A rigs."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "AiLi Shunt & Negative Busbar Sizing for 12V AGM RV Banks",
+    "headers": [
+      "AGM Bank & Max Load",
+      "Peak DC Amps (12V)",
+      "Recommended AiLi Shunt",
+      "Min. Cable & Busbar",
+      "Safe 50% Usable Wh"
+    ],
+    "rows": [
+      [
+        "100Ah AGM (No Inverter / Lights & Fridge)",
+        "15A – 35A",
+        "100A or 350A Shunt",
+        "4 AWG / 150A Busbar",
+        "600 Wh (50Ah)"
+      ],
+      [
+        "200Ah AGM (1,000W Inverter + 12V Loads)",
+        "95A – 115A",
+        "350A Shunt",
+        "1/0 AWG / 250A Busbar",
+        "1,200 Wh (100Ah)"
+      ],
+      [
+        "300Ah AGM (2,000W Inverter + Microwave)",
+        "185A – 215A",
+        "350A or 500A Shunt",
+        "2/0 AWG / 300A Busbar",
+        "1,800 Wh (150Ah)"
+      ],
+      [
+        "400Ah AGM (3,000W Inverter + A/C Soft Start)",
+        "270A – 300A",
+        "500A Shunt",
+        "4/0 AWG / 400A Busbar",
+        "2,400 Wh (200Ah)"
+      ]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top Shunt Monitor for AGM",
+    "title": "AiLi 350A / 500A RV Battery Monitor with Brass Shunt",
+    "subtitle": "Tracks real-time 12V AGM amps, watts, remaining Ah, and State of Charge down to 0.1A.",
+    "specs": [
+      "8V–80V DC range (12V/24V/48V)",
+      "350A or 500A resistive brass shunt",
+      "Backlit LCD with +/- amp & Wh readout"
+    ],
+    "queryUS": "AiLi battery monitor 350A 500A shunt RV",
+    "queryES": "AiLi monitor bateria 350A shunt caravana",
+    "ctaLabel": "Check AiLi Battery Monitor Price"
+  },
+  "targetTransactionalSlug": "best-rv-power-usage-monitor-30a-50a",
+  "relatedSlugs": [
+    "best-rv-power-usage-monitor-30a-50a"
+  ],
+  "faqs": [
+    {
+      "question": "Can I connect my RV chassis ground directly to the AGM negative terminal instead of the busbar?",
+      "answer": "No. Your chassis ground must connect to the negative busbar on the P- side of the AiLi shunt. If it stays on the battery negative post, any frame-grounded loads or alternator charging currents will bypass the shunt and corrupt your SoC reading."
+    },
+    {
+      "question": "What happens if my AiLi monitor shows positive amps when appliances are running?",
+      "answer": "Positive amps during discharge mean the B- and P- shunt cables are reversed. Disconnect power, swap the battery negative cable to B- and the busbar cable to P-, and the monitor will correctly display negative (-) amps on discharge and positive (+) amps when charging."
+    },
+    {
+      "question": "Should I set my AiLi monitor capacity to 50% or 100% of my AGM bank's rating?",
+      "answer": "Enter 100% of your AGM bank's rated amp-hours (for example, 200Ah for a 200Ah bank) in the CAP setting. Then treat 50% State of Charge on the screen as your daily recharge threshold so you never over-discharge the AGM plates."
+    }
+  ]
+}

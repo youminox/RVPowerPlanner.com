@@ -1,0 +1,86 @@
+{
+  "id": 227,
+  "type": "informational",
+  "cluster": "rv-batteries",
+  "slug": "400ah-24v-lifepo4-rv-battery-parallel-and-series-wiring",
+  "title": "400AH 24V LIFEPO4 RV Battery: Series vs. Parallel Wiring & Terminal Balancing",
+  "metaDescription": "Learn how to wire a 400Ah 24V LiFePO4 RV battery bank using series-parallel (2S2P/2S4P) or pure parallel layouts, balance terminals, and size cables and busbars.",
+  "primaryKeyword": "400ah 24v lifepo4 rv battery parallel and series wiring",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1203,
+  "directAnswer": "A 400Ah 24V LiFePO4 RV battery bank stores 10,240Wh nominal (25.6V × 400Ah), delivering 8,704Wh usable at 85% DoD. You can wire it as 4P using four 24V 100Ah batteries or 2S2P using four 12V 200Ah batteries. Always use equal-length cables to a central busbar and a 24V equalizer on series strings to prevent current imbalance.",
+  "sections": [
+    {
+      "heading": "25.6V Nominal Math: Why a 400Ah 24V Bank Halves Your RV Current",
+      "paragraphs": [
+        "A 400Ah 24V lithium iron phosphate (LiFePO4) bank is built from eight 3.2V cells in series, giving a true nominal voltage of 25.6V rather than 24.0V. Multiplying 25.6V by 400Ah yields 10,240Wh (10.24kWh) of total capacity. Using a conservative 85% Depth of Discharge (DoD) for daily boondocking preserves a 15% reserve and delivers 8,704Wh of usable DC energy—roughly equivalent to eight 100Ah 12V LiFePO4 batteries, or sixteen 100Ah AGM batteries limited to 50% DoD.",
+        "Moving from 12.8V to 25.6V cuts amperage in half for the same wattage, which transforms heavy RV inverter wiring. Running a 3,000W induction cooktop or rooftop air conditioner through a 90% efficient inverter pulls 3,333W from the battery bank. At 12.8V, that equals 260.4A continuous (peaking near 300A at low state of charge), demanding dual 4/0 AWG cables. At 25.6V, the exact same 3,333W load draws just 130.2A, which runs safely on single 1/0 AWG or 2/0 AWG copper cables with a fraction of the voltage drop and heat."
+      ]
+    },
+    {
+      "heading": "Series-Parallel (2S2P / 2S4P) vs. Native 24V Parallel Wiring",
+      "paragraphs": [
+        "RV builders typically reach 24V 400Ah in one of two ways: wiring native 24V batteries in parallel (such as four 24V 100Ah batteries in 4P, or two 24V 200Ah units in 2P), or wiring 12V batteries in series-parallel (such as four 12V 200Ah batteries in 2S2P, or eight 12V 100Ah batteries in 2S4P). Native 24V parallel banks are electrically simpler because every battery shares a single 25.6V bus, eliminating series midpoint drift and allowing you to add capacity later without matching internal cell resistance across series pairs.",
+        "By contrast, a 2S2P or 2S4P layout using 12V batteries requires strict attention to Battery Management System (BMS) ratings. Before wiring two 12V batteries in series, confirm the manufacturer explicitly approves 2S (29.2V charging) so the internal MOSFETs can withstand combined series voltage during a disconnect event. Most 12V 100Ah and 200Ah LiFePO4 batteries support up to 4S or 4P, making 2S2P (four 12V 200Ah units) a clean fit—whereas 2S4P with eight 12V 100Ah units doubles the number of terminal lugs and potential failure points."
+      ],
+      "list": {
+        "items": [
+          "4P Native (4 × 24V 100Ah): 8 main lugs to busbars, zero series midpoint drift, easiest to expand or service one unit.",
+          "2P Native (2 × 24V 200Ah): 4 main lugs, lowest wiring resistance, but each 200Ah module weighs ~90–100 lbs.",
+          "2S2P Hybrid (4 × 12V 200Ah): 2 series jumpers + 4 busbar leads; requires pre-balancing and a 24V active balancer.",
+          "2S4P Hybrid (8 × 12V 100Ah): 4 series jumpers + 8 busbar leads; highest connection count and tightest torque maintenance."
+        ]
+      }
+    },
+    {
+      "heading": "Terminal Balancing, Busbar Topology, and Cable Resistance",
+      "paragraphs": [
+        "In any multi-string parallel bank, unequal cable resistance causes one battery to carry far more load and charge current than its neighbors. If string A has 2 milliohms (mΩ) of resistance and string B has 4 mΩ, a 200A inverter surge will pull roughly 133A from string A and only 67A from string B. That imbalance can trip a single 100A or 150A BMS into over-current protection, immediately dumping the entire 200A load onto the remaining strings and shutting down your RV.",
+        "Avoid daisy-chaining all positive and negative loads off one end battery. For a two-battery 2P bank, you can use diagonal wiring (positive feed from Battery 1, negative feed from Battery 2), but for three or four parallel strings (4P or 2S4P), always use a dedicated positive and negative copper busbar rated for at least 300A to 400A. Cut every battery-to-busbar cable to the exact same length—even if one battery sits 12 inches closer—using identical gauge (2 AWG or 1/0 AWG per 100A–150A string), hydraulic-crimped lugs, and a calibrated torque wrench set to the manufacturer's spec (typically 8–12 Nm)."
+      ]
+    },
+    {
+      "heading": "Pre-Charging and Active Balancing for 24V Series Strings",
+      "paragraphs": [
+        "When building a 2S2P or 2S4P 400Ah bank from 12V batteries, never connect series pairs straight out of the shipping box. One battery may arrive at 45% state of charge (13.1V) while its partner sits at 60% (13.25V)—a seemingly tiny 0.15V gap that represents 30Ah of capacity offset on a 200Ah module. During bulk charging at 28.8V, the fuller battery hits its 14.6V over-voltage cutoff first while the lagging battery is only at 14.2V, locking the entire series string out of full charge.",
+        "Before assembling any series jumper, charge every 12V battery individually to 14.4V–14.6V with a 12V lithium charger until current tapers below 2A, then let them rest in parallel for 12 to 24 hours so terminal voltages equalize within 0.02V. Once wired in 2S2P, install a 24V active battery equalizer (capable of 5A–10A transfer current) across the 12V midpoint of each series pair, and verify your RV still uses a 24V-to-12V DC-DC converter (40A–70A) to power existing 12V slide-outs, hydraulic jacks, water pumps, and furnace blowers."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "400Ah 24V LiFePO4 Wiring Configurations & Cable Sizing Comparison",
+    "headers": ["Configuration", "Batteries Used", "Usable Wh (85% DoD)", "3,000W Inv. Draw", "Min. Main Cable & Fuse"],
+    "rows": [
+      ["4P Native 24V", "4 × 24V 100Ah", "8,704 Wh", "130.2A @ 25.6V", "2/0 AWG + 250A Class T"],
+      ["2P Native 24V", "2 × 24V 200Ah", "8,704 Wh", "130.2A @ 25.6V", "2/0 AWG + 250A Class T"],
+      ["2S2P Series-Parallel", "4 × 12V 200Ah", "8,704 Wh", "130.2A @ 25.6V", "2/0 AWG + 250A Class T"],
+      ["12V Equivalent (4P)", "4 × 12V 100Ah (5.12kWh)", "4,352 Wh", "260.4A @ 12.8V", "4/0 AWG + 350A Class T"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Recommended 24V Building Block",
+    "title": "LiTime 24V 100Ah LiFePO4 Deep Cycle RV Battery",
+    "subtitle": "Four units in 4P deliver 400Ah (8,704Wh usable) with 100A BMS per module and zero series drift.",
+    "specs": ["2,560Wh per unit (10,240Wh for 4P)", "100A BMS (400A combined parallel)", "4,000+ cycles at 80%–100% DoD"],
+    "queryUS": "LiTime 24V 100Ah LiFePO4 battery RV",
+    "queryES": "LiTime 24V 100Ah LiFePO4 bateria",
+    "ctaLabel": "Check 24V 100Ah LiFePO4 Price"
+  },
+  "targetTransactionalSlug": "best-12v-100ah-lifepo4-rv-battery",
+  "relatedSlugs": ["best-12v-100ah-lifepo4-rv-battery"],
+  "faqs": [
+    {
+      "question": "Is it better to wire a 400Ah 24V RV bank in 4P or 2S2P?",
+      "answer": "Wiring four 24V 100Ah batteries in pure parallel (4P) is generally better and more reliable because each BMS operates independently at 25.6V without series midpoint drift. Use 2S2P only if you already own 12V 200Ah batteries and pair them with a 24V active balancer."
+    },
+    {
+      "question": "What fuse should I use on a 400Ah 24V LiFePO4 battery bank?",
+      "answer": "Always install a Class T fuse rated between 250A and 350A within 7 inches of the positive busbar or battery terminal. Unlike ANL fuses, Class T fuses have a 20,000A interrupt rating required to safely break massive lithium short-circuit currents."
+    },
+    {
+      "question": "Can I run 12V RV appliances directly from a 24V 400Ah battery bank?",
+      "answer": "No. Tapping a single 12V midpoint on a 2S2P bank for 12V loads creates severe state-of-charge imbalance and will trip your BMS. Instead, wire a dedicated 24V-to-12V DC-DC step-down converter (typically 40A to 70A) to feed your RV's 12V fuse panel."
+    }
+  ]
+}

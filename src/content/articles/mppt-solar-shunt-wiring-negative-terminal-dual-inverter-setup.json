@@ -1,0 +1,88 @@
+{
+  "id": 759,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "mppt-solar-shunt-wiring-negative-terminal-dual-inverter-setup",
+  "title": "Mppt Solar Shunt for DUAL INVERTER SETUP: Negative Busbar & Shunt Wiring Diagram",
+  "metaDescription": "Step-by-step guide to wiring the negative terminal, 500A shunt, negative busbar, and MPPT solar charge controller in a dual-inverter RV electrical system.",
+  "primaryKeyword": "mppt solar shunt wiring negative terminal dual inverter setup",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1209,
+  "directAnswer": "In a dual-inverter RV setup, connect ONLY the battery bank's main negative cable to the shunt's B- (Battery Minus) terminal. Connect the shunt's P- (Load/Charger Minus) terminal to a high-amp negative busbar, then land both inverters' negative cables, the MPPT solar controller negative, the 12V DC fuse block, and the chassis ground onto that busbar.",
+  "sections": [
+    {
+      "heading": "Why Every Amp Must Cross the Shunt in a Dual-Inverter RV",
+      "paragraphs": [
+        "A battery shunt is a precision resistor—typically 500A / 50mV (0.0001 ohms)—that measures millivolt drop to calculate current entering and leaving your battery bank. For State of Charge (SoC) tracking to stay accurate, 100% of charge and discharge current must cross this single point. In a dual-inverter RV with MPPT solar, placing the shunt between the battery negative terminal and a central negative busbar ensures your monitor reads true net current.",
+        "Consider a peak afternoon boondocking load. Suppose Inverter 1 runs a 13,500 BTU rooftop A/C (1,450W AC, or ~1,611W DC at 90% efficiency = 125.9A at 12.8V) while Inverter 2 runs a 1,200W microwave (1,333W DC = 104.2A), plus 15A of 12V DC house loads—totaling 245.1A leaving the bank. Simultaneously, a 60A MPPT controller harvests 768W (60.0A at 12.8V). With proper busbar wiring, the shunt measures -185.1A net. If the MPPT negative bypassed the shunt directly to the battery post, the monitor would log -245.1A and drift SoC by 60Ah (768Wh) per sun-hour."
+      ]
+    },
+    {
+      "heading": "Step-by-Step Negative Terminal, Shunt, and Busbar Wiring Order",
+      "paragraphs": [
+        "Isolate your PV array with a dual-pole DC breaker, shut off both inverters, and disconnect the main battery positive switch before wiring. For a 12V dual-inverter bank pulling 300A to 400A combined (3,840W to 5,120W at 12.8V), use 4/0 AWG pure copper cable (0.049 ohms per 1,000 ft) between the battery bank, shunt, and a 600A negative busbar. Keeping that path under 2 feet holds resistance near 0.0001 ohms, limiting 350A voltage drop to 0.035V (12.25W heat) versus 0.14V (49W) on 2 AWG wire.",
+        "If you run parallel 12V LiFePO4 batteries—such as two 200Ah units (400Ah / 5,120Wh)—wire the bank diagonally before hitting the shunt. Land the main positive cable on Battery 1's positive post and pull the single negative lead to the shunt's B- stud from Battery 2's negative post. Diagonal wiring equalizes cable resistance so both batteries share a 300A dual-inverter surge within 1% to 2%."
+      ],
+      "list": {
+        "items": [
+          "Step 1 (Battery to Shunt B-): Run one 4/0 AWG negative cable from the battery bank's final negative terminal directly to the shunt stud labeled B- (Battery Minus). Leave zero other lugs on this terminal.",
+          "Step 2 (Shunt P- to Negative Busbar): Run a matching 4/0 AWG cable (ideally under 12 inches) from the shunt stud labeled P- (Load/System Minus) to a 600A multi-stud negative busbar.",
+          "Step 3 (Dual Inverter Negatives): Land Inverter 1's negative cable and Inverter 2's negative cable on separate studs of the 600A negative busbar—never stack multiple heavy lugs on the shunt's single P- bolt.",
+          "Step 4 (MPPT Solar & DC Chargers): Connect the MPPT charge controller's BATT- terminal, any DC-DC alternator charger negative, and your RV shore converter negative to the same negative busbar.",
+          "Step 5 (House Loads & Chassis Ground): Terminate the 12V DC distribution fuse block negative and a single 4 AWG or 6 AWG chassis ground bond onto the negative busbar.",
+          "Step 6 (Shunt Voltage Sense B+): Connect the shunt's thin red B+ sense wire (with its inline 1A fuse) directly to the main battery positive terminal so the monitor reads true pack voltage."
+        ]
+      }
+    },
+    {
+      "heading": "Avoiding Stacking Lugs, Ghost Loads, and MPPT Sync Errors",
+      "paragraphs": [
+        "Stacking two inverter negatives, an MPPT negative, and a DC fuse block lug onto the shunt's P- stud is one of the most common DIY RV wiring mistakes. Beyond mechanical strain, stacked lugs create uneven clamping pressure and micro-resistance at the contact faces. At 250A continuous draw, even 0.0005 ohms of extra contact resistance generates 31.25W of localized heat (I²R = 250² × 0.0005)—enough to melt nearby heat shrink or trigger false millivolt readings across the shunt.",
+        "Landing the MPPT negative on the negative busbar also solves the 'stuck SoC' problem during solar absorption. When a 150/60 MPPT controller tapers from 60A bulk down to 6A tail current at 14.4V (86.4W), the shunt needs to observe that exact 6A taper entering the battery to trigger an automatic 100% SoC reset. If the MPPT negative is wired to the battery post instead of the busbar, the shunt sees 0A of solar charge, never resets to 100%, and progressively underreports your remaining watt-hours over multi-day boondocking trips."
+      ]
+    },
+    {
+      "heading": "Shunt Sizing and Monitor Calibration for 12V vs. 24V Dual Inverters",
+      "paragraphs": [
+        "Size your shunt using the 80% continuous rule: a 500A shunt handles 400A continuous (5,120W at 12.8V), covering two 2,000W inverters (~347A DC combined at 90% efficiency). Dual 3,000W inverters at full 6,000W AC load (~521A DC at 12.8V) require a 1,000A shunt—or stepping up to a 24V (25.6V) bank, which halves current to ~260A and cuts I²R losses by 75%.",
+        "Program your monitor for LiFePO4 instead of lead-acid defaults: set Charged Voltage to 14.0V–14.2V (0.2V below MPPT 14.4V absorption), Tail Current to 2%–4% (8A–16A on 400Ah), Peukert Exponent to 1.05, and Charge Efficiency to 99%. If breaking into 4/0 AWG cabling isn't practical, check our guide to the best Hall-effect RV battery monitors."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Dual-Inverter + MPPT Solar Current & Shunt Sizing Matrix (12.8V vs. 25.6V Nominal)",
+    "headers": ["System Configuration", "Max Combined AC Load", "DC Current (90% Inv. Eff.)", "60A MPPT Net Current", "Recommended Shunt & Cable"],
+    "rows": [
+      ["Dual 2,000W Inverters (12V)", "4,000W AC", "347.2A DC", "287.2A Net Draw", "500A Shunt / 4/0 AWG"],
+      ["Dual 3,000W Inverters (12V)", "6,000W AC", "520.8A DC", "460.8A Net Draw", "1,000A Shunt / Dual 4/0 AWG"],
+      ["Dual 3,000W Inverters (24V)", "6,000W AC", "260.4A DC", "200.4A Net Draw", "500A Shunt / 2/0 AWG"],
+      ["Dual 2,000W Inverters (24V)", "4,000W AC", "173.6A DC", "113.6A Net Draw", "500A Shunt / 1/0 AWG"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top 500A RV Shunt Monitor",
+    "title": "Victron Energy SmartShunt 500A/50mV IP65 Battery Monitor",
+    "subtitle": "Measures up to 500A continuous across dual-inverter and MPPT solar setups with Bluetooth SoC tracking.",
+    "specs": ["500A continuous / 50mV precision shunt", "M10 brass terminals for 4/0 AWG lugs", "Bluetooth app + VE.Direct port"],
+    "queryUS": "Victron SmartShunt 500A battery monitor RV",
+    "queryES": "Victron SmartShunt 500A monitor bateria",
+    "ctaLabel": "Check 500A SmartShunt Price"
+  },
+  "targetTransactionalSlug": "best-hall-effect-rv-battery-monitor",
+  "relatedSlugs": ["best-hall-effect-rv-battery-monitor"],
+  "faqs": [
+    {
+      "question": "Can I connect my MPPT solar negative directly to the battery negative terminal?",
+      "answer": "No. If the MPPT negative bypasses the shunt and lands directly on the battery terminal, your battery monitor will not count incoming solar amps. Your State of Charge will drift downward every day and fail to reset to 100%."
+    },
+    {
+      "question": "Should both inverters connect directly to the shunt P- stud or a negative busbar?",
+      "answer": "Always land both inverters on a dedicated 600A negative busbar fed by a single 4/0 AWG jumper from the shunt's P- stud. Stacking heavy inverter lugs onto one shunt bolt causes uneven torque and high-resistance heating."
+    },
+    {
+      "question": "Is a 500A shunt big enough for two 3,000W inverters at 12V?",
+      "answer": "Not at full load. Two 3,000W inverters at 12.8V draw roughly 521A DC at 90% efficiency, exceeding a 500A shunt's 400A continuous rating. Use a 1,000A shunt at 12V or step up to a 24V battery bank."
+    }
+  ]
+}

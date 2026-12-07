@@ -1,0 +1,87 @@
+{
+  "id": 757,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "mppt-solar-shunt-wiring-negative-terminal-agm-bank",
+  "title": "Mppt Solar Shunt for AGM BANK: Negative Busbar & Shunt Wiring Diagram",
+  "metaDescription": "Step-by-step guide to wiring an MPPT solar shunt and negative busbar to an AGM RV battery bank, including cable sizing, voltage drop math, and monitor settings.",
+  "primaryKeyword": "mppt solar shunt wiring negative terminal agm bank",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1208,
+  "directAnswer": "To wire an MPPT solar shunt on an AGM RV battery bank, the shunt's B- (Battery Minus) stud must be the sole connection on the bank's negative terminal. Route the shunt's P- (Load Minus) stud to a negative busbar, then land the MPPT negative, inverter, RV fuse panel, and chassis ground on that busbar so every amp is counted.",
+  "sections": [
+    {
+      "heading": "Why Every AGM Negative Path Must Cross the Shunt",
+      "paragraphs": [
+        "A battery monitor shunt is a precision low-resistance resistor—typically 500A rated at 50mV (0.0001 ohms)—that measures voltage drop across its brass blocks to calculate bidirectional current in real time. If your MPPT solar charge controller negative bypasses the shunt and lands directly on the AGM negative post, the monitor never sees incoming solar amps. For example, a 40A MPPT pushing 544W at 13.6V into your bank over 4 peak sun hours delivers 160Ah (2,176Wh) of uncounted energy, causing your State of Charge (SoC) readout to drift downward into false low-battery alarms.",
+        "Accurate shunt tracking matters even more on an AGM bank than on lithium because AGM batteries suffer from Peukert's Law and strict Depth of Discharge limits. A pair of 12V 100Ah AGM batteries wired in parallel stores 2,400Wh nominal, yet only 1,200Wh (100Ah) is safely usable down to 50% SoC (~12.05V resting). Under a heavy 100A inverter load (1,200W AC), an AGM bank's Peukert exponent of roughly 1.20 shrinks effective capacity from 200Ah at a 10A rate down to ~145Ah—making true coulomb counting essential to prevent permanent plate sulfation."
+      ]
+    },
+    {
+      "heading": "Step-by-Step Negative Terminal, Shunt, and Busbar Topology",
+      "paragraphs": [
+        "Start by linking your AGM batteries properly before touching the shunt. On a two-battery 12V parallel bank (200Ah total) or two 6V GC2 AGM batteries in series (225Ah at 12V), join the bank using equal-length 2/0 AWG or 4/0 AWG interconnects, and pull your main positive and main negative from opposite ends of the bank to balance resistance across both batteries. Next, run a single short jumper from the bank's final negative terminal to the shunt's B- (Battery Minus) bolt; size this jumper for your largest continuous load, such as 2/0 AWG for a 2,000W inverter drawing up to 185A DC at 11.8V under load.",
+        "From the shunt's opposite P- (Load/System Minus) bolt, run another short 2/0 AWG jumper to a 250A–500A rated negative busbar. Land every system negative—the MPPT controller negative, inverter negative, 12V RV distribution panel, shore-power converter, DC-DC charger, and chassis ground bond—on the negative busbar instead of stacking multiple ring terminals on the shunt stud. Follow this exact sequence to wire the circuit safely:"
+      ],
+      "list": {
+        "items": [
+          "Disconnect solar PV input via the two-pole PV breaker, unplug shore power, and switch off the main battery disconnect.",
+          "Install battery-to-battery interconnects (parallel 12V or series 6V) and torque terminals to manufacturer spec (typically 8–10 Nm).",
+          "Connect one heavy-gauge jumper from the AGM bank's final negative terminal exclusively to the shunt's B- stud.",
+          "Connect the shunt's P- stud to the main negative busbar, then terminate the MPPT negative, inverter negative, converter, and chassis ground onto the busbar.",
+          "Attach the shunt's fused B+ voltage-sense wire (1A inline fuse) directly to the AGM positive terminal and plug in the monitor's data cable."
+        ]
+      }
+    },
+    {
+      "heading": "MPPT Solar Current, Cable Sizing, and Voltage Drop Math",
+      "paragraphs": [
+        "Sizing the negative cable between your MPPT solar controller and the negative busbar prevents voltage drop that distorts AGM charging stages. Consider a 600W rooftop solar array feeding a 50A MPPT controller into a 12V AGM bank. At 14.4V absorption voltage and 96% MPPT efficiency, continuous charging current is 40.0A (600W × 0.96 ÷ 14.4V), with cloud-edge peaks near 50A. Using 6 AWG copper (0.395 ohms per 1,000 ft) on a 6-foot round-trip run (3 feet positive, 3 feet negative to the busbar) yields 0.00237 ohms of wire resistance and just 0.095V drop (0.66%) at 40A.",
+        "By contrast, running undersized 10 AWG wire (0.999 ohms per 1,000 ft) on that same 6-foot round-trip path creates 0.006 ohms of resistance and 0.24V drop (1.67%) at 40A. Without a dedicated battery voltage sensor, the MPPT sees 14.40V at its terminals when the AGM bank is actually sitting at 14.16V, causing it to exit absorption early and leave 192Wh to 288Wh (8%–12% capacity) unrecovered. Always land the shunt's B+ sense wire directly on the AGM positive post so the monitor reads true battery voltage regardless of load."
+      ]
+    },
+    {
+      "heading": "Programming Your Shunt Monitor for an AGM Bank",
+      "paragraphs": [
+        "Once wired, configure the monitor's battery parameters specifically for AGM chemistry rather than leaving factory defaults. For a 200Ah 12V AGM bank, enter 200Ah capacity, set the Peukert Exponent to 1.20 (most AGM manufacturers fall between 1.15 and 1.25), and set the Charge Efficiency Factor to 88%—reflecting the ~12% energy lost to internal recombination and heat during AGM absorption. Set Charged Voltage to 14.2V (0.2V below your MPPT's 14.4V–14.5V absorption setpoint), Tail Current to 2.0% (4.0A on 200Ah), and Charged Detection Time to 3 minutes.",
+        "Before closing the main disconnect, perform a zero-current calibration with the P- side isolated or all loads and the MPPT PV breaker switched off; eliminating even a 0.3A zero-offset error prevents 7.2Ah (86Wh) of phantom daily drift. Finally, run a full absorption cycle until current tapers below 4A so the monitor syncs cleanly to 100% SoC. If you also want to track 120V shore-power converter draw alongside your DC solar harvest, compare whole-rig options in our guide to the best RV power usage monitors for 30A and 50A rigs."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "200Ah 12V AGM Bank: MPPT Wiring Voltage Drop & Shunt Calibration Benchmarks",
+    "headers": ["Circuit / Parameter", "Typical RV Value", "Math / Spec Basis", "Impact on 200Ah AGM Bank"],
+    "rows": [
+      ["Shunt Rating & Resistance", "500A / 50mV", "0.0001 ohms across shunt", "0.01V drop at 100A load (1.0W loss)"],
+      ["600W MPPT (6 AWG, 6 ft RT)", "40.0A @ 14.4V", "0.00237 ohms = 0.095V drop", "0.66% drop; full 14.4V absorption"],
+      ["600W MPPT (10 AWG, 6 ft RT)", "40.0A @ 14.4V", "0.00600 ohms = 0.240V drop", "1.67% drop; ~240Wh undercharge"],
+      ["AGM Peukert & Efficiency", "1.20 / 88% CEF", "100A load = ~145Ah effective", "Prevents false 100% SoC & sulfation"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top MPPT-Ready Shunt",
+    "title": "Victron Energy SmartShunt 500A/50mV IP65 Battery Monitor",
+    "subtitle": "Bluetooth 500A shunt that pairs seamlessly with MPPT solar controllers and tracks AGM Peukert losses.",
+    "specs": ["500A continuous / 50mV shunt", "Bluetooth app + VE.Direct port", "0.001A–500A bidirectional accuracy"],
+    "queryUS": "Victron SmartShunt 500A battery monitor RV",
+    "queryES": "Victron SmartShunt 500A monitor bateria",
+    "ctaLabel": "Check 500A SmartShunt Price"
+  },
+  "targetTransactionalSlug": "best-rv-power-usage-monitor-30a-50a",
+  "relatedSlugs": ["best-rv-power-usage-monitor-30a-50a"],
+  "faqs": [
+    {
+      "question": "Can I connect my MPPT negative directly to the AGM negative terminal instead of the busbar?",
+      "answer": "No. Anything connected directly to the AGM negative post bypasses the shunt, so your monitor will not count solar charging amps and your State of Charge reading will become inaccurate."
+    },
+    {
+      "question": "Where does the RV chassis ground go when using a battery shunt?",
+      "answer": "The RV chassis ground bond must land on the negative busbar connected to the shunt's P- (Load Minus) stud—never on the battery's B- post—so frame-grounded DC loads are measured."
+    },
+    {
+      "question": "What happens if I wire the shunt backward (P- to the battery)?",
+      "answer": "Reversing B- and P- causes the monitor to show negative amps while charging and positive amps while discharging, inverting your State of Charge calculation until the leads are swapped."
+    }
+  ]
+}

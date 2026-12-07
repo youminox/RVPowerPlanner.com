@@ -1,0 +1,122 @@
+{
+  "id": 818,
+  "type": "informational",
+  "cluster": "inverters-chargers",
+  "slug": "1500w-pure-sine-inverter-class-c-rv-wire-gauge-and-fuse-sizing",
+  "title": "1500w Pure Sine Inverter in a Class C Rv: AWG Cable & Fuse Sizing",
+  "metaDescription": "Calculate exact DC amperage, AWG cable gauge, voltage drop, and Class T fuse sizing for a 1500W pure sine inverter in a Class C RV, plus LiFePO4 BMS limits.",
+  "primaryKeyword": "1500w pure sine inverter class c rv wire gauge and fuse sizing",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1038,
+  "directAnswer": "A 1500W pure sine inverter in a 12V Class C RV draws 142A at 12.0V (88% efficiency) and up to 168A at a 10.5V low-voltage cutoff. Use 1/0 AWG copper cabling for runs up to 6 feet one-way or 2/0 AWG up to 10 feet, protected by a 200A Class T fuse within 7 inches of the battery.",
+  "sections": [
+    {
+      "heading": "Calculating Real DC Amperage at 12V Under Load",
+      "paragraphs": [
+        "Dividing 1,500 watts by 12 volts gives 125 amps, but sizing Class C RV cabling to 125A is a common fire hazard. Pure sine wave inverters lose 10% to 15% of input power as heat during DC-to-AC conversion. At 88% efficiency, delivering 1,500W at the AC outlet requires 1,705W from your house batteries (1,500W ÷ 0.88 = 1,705W). Dividing 1,705W by a loaded 12.0V terminal voltage equals 142.1A continuous draw.",
+        "Battery voltage also sags as State of Charge drops or high-wattage appliances cycle on. Near a typical 10.5V inverter low-voltage cutoff and 85% worst-case efficiency, input power climbs to 1,765W and current reaches 168.1A. Inductive loads like a 1,000W RV microwave or Keurig brewer add brief 2,400W to 3,000W startup surges, pulling 220A to 260A for one to two seconds before settling."
+      ]
+    },
+    {
+      "heading": "AWG Cable Sizing for Class C RV Run Lengths",
+      "paragraphs": [
+        "In most 24-to-31-foot Class C motorhomes, the house battery bank sits under the entry steps or in a side skirt bay, while the inverter mounts inside an adjacent dinette bench or pass-through compartment. Measure the full round-trip cable length—positive plus negative—because voltage drop accumulates across both conductors. Keeping voltage drop under 3% (0.38V on a 12.8V LiFePO4 bank) prevents premature inverter low-voltage alarms.",
+        "Using 105°C-rated marine tinned copper wire, 1/0 AWG (0.098 ohms per 1,000 feet) drops just 0.15V at 150A over a 5-foot one-way run (10 feet round-trip), or 1.15%. Extending the inverter 8 feet from the batteries (16 feet round-trip) raises 1/0 AWG drop to 0.24V (1.84%), whereas stepping up to 2/0 AWG (0.078 ohms per 1,000 feet) trims that loss to 0.19V (1.46%) and keeps cable temperatures lower in unventilated Class C bays."
+      ],
+      "list": {
+        "items": [
+          "1–6 ft one-way (2–12 ft round-trip): 1/0 AWG 105°C copper (245A–285A ampacity, 0.3%–1.4% drop at 150A).",
+          "7–10 ft one-way (14–20 ft round-trip): 2/0 AWG 105°C copper (285A–330A ampacity, 1.3%–1.8% drop at 150A).",
+          "11–15 ft one-way (22–30 ft round-trip): 4/0 AWG 105°C copper (385A–445A ampacity, 1.3%–1.7% drop at 150A).",
+          "Never use 4 AWG or 2 AWG on a 200A fuse: 4 AWG overheats above 135A–160A, violating overcurrent protection rules."
+        ]
+      }
+    },
+    {
+      "heading": "Choosing a 200A Class T Fuse Over Standard ANL",
+      "paragraphs": [
+        "Your main DC fuse protects the cable, not the inverter. Multiplying the 142.1A nominal draw by the standard 125% continuous-duty factor yields 177.6A, and accounting for 168.1A at low voltage puts the ideal rating at a 200A fuse. Mount the fuse holder on the positive cable within 7 inches of the battery terminal (or immediately off the positive busbar) so no unfused wire passes through metal Class C frame rails.",
+        "If your rig uses LiFePO4 batteries, install a 200A Class T fuse rather than a standard ANL or MIDI fuse. Lithium iron phosphate banks have ultra-low internal resistance and can dump 3,000A to 5,000A during a dead short—enough to weld an ANL fuse element closed. Class T fuses carry a 20,000A DC interrupt rating and clear faults in milliseconds while tolerating brief 250A microwave startup surges."
+      ]
+    },
+    {
+      "heading": "LiFePO4 BMS Limits and Recharging After Heavy Inverter Use",
+      "paragraphs": [
+        "Even with 1/0 AWG cable and a 200A Class T fuse, a single 100Ah 12V LiFePO4 battery with a 100A Battery Management System (BMS) cannot power a 1500W inverter at full output—the BMS will trip on overcurrent around 105A to 110A (roughly 1,150W AC). Plan on at least two 100Ah batteries in parallel (200A combined BMS) or a single 200Ah–300Ah LiFePO4 battery rated for 200A continuous discharge.",
+        "Heavy 120V loads also drain house banks quickly: running a 1,500W load for 20 minutes consumes roughly 568Wh of DC energy (44.4Ah at 12.8V), which takes over an hour to replace with a stock 45A RV converter. When boondocking with a generator or plugging into limited shore power, pairing your bank with one of the best portable LiFePO4 battery chargers for RV use restores depleted amp-hours cleanly at 14.4V–14.6V without overheating factory lead-acid converters."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "1500W Pure Sine Inverter (12V System) Wire Gauge, Voltage Drop, and Fuse Matrix",
+    "headers": [
+      "One-Way Run (Round-Trip)",
+      "Recommended Copper AWG (105°C)",
+      "Voltage Drop at 150A",
+      "Max Fuse Rating",
+      "Recommended Fuse Type"
+    ],
+    "rows": [
+      [
+        "3 ft (6 ft)",
+        "1/0 AWG",
+        "0.09V (0.69%)",
+        "200A",
+        "Class T (LiFePO4) / ANL (AGM)"
+      ],
+      [
+        "5 ft (10 ft)",
+        "1/0 AWG",
+        "0.15V (1.15%)",
+        "200A",
+        "Class T (LiFePO4) / ANL (AGM)"
+      ],
+      [
+        "8 ft (16 ft)",
+        "2/0 AWG",
+        "0.19V (1.46%)",
+        "200A",
+        "Class T (LiFePO4) / ANL (AGM)"
+      ],
+      [
+        "12 ft (24 ft)",
+        "4/0 AWG",
+        "0.18V (1.38%)",
+        "200A",
+        "Class T (LiFePO4) / ANL (AGM)"
+      ]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top 1500W Pure Sine Pick",
+    "title": "GIANDEL 1500W Pure Sine Wave Power Inverter 12V DC to 120V AC",
+    "subtitle": "Delivers 1,500W continuous and 3,000W surge with dual AC outlets, remote switch, and 90% peak efficiency.",
+    "specs": [
+      "1,500W continuous / 3,000W surge",
+      "Soft-start pure sine wave output",
+      "10.0V–15.5V DC input range"
+    ],
+    "queryUS": "1500W pure sine wave inverter 12V RV",
+    "queryES": "inversor onda pura 1500W 12V autocaravana",
+    "ctaLabel": "Check 1500W Inverter Price"
+  },
+  "targetTransactionalSlug": "best-portable-lifepo4-battery-charger-rv",
+  "relatedSlugs": [
+    "best-portable-lifepo4-battery-charger-rv"
+  ],
+  "faqs": [
+    {
+      "question": "Can I use 2 AWG wire for a 1500W inverter in a Class C RV?",
+      "answer": "Only on ultra-short runs under 4 feet if paired with a 175A fuse and 105°C-rated marine copper wire. For most Class C installations, 1/0 AWG with a 200A Class T fuse provides safer thermal margin and lower voltage drop."
+    },
+    {
+      "question": "What size fuse do I need for a 1500W 12V pure sine inverter?",
+      "answer": "Use a 200A fuse mounted within 7 inches of the positive battery terminal. At 88% inverter efficiency, 1,500W draws 142A at 12.0V and up to 168A at 10.5V, making 200A ideal for avoiding nuisance trips."
+    },
+    {
+      "question": "Will a single 100Ah LiFePO4 battery run a 1500W inverter?",
+      "answer": "Not at full 1,500W output. Most 100Ah LiFePO4 batteries have a 100A BMS that trips around 1,150W AC. You need two 100Ah batteries in parallel (200A total BMS) or a 200Ah battery with a 200A BMS."
+    }
+  ]
+}

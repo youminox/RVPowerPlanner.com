@@ -1,0 +1,86 @@
+{
+  "id": 652,
+  "type": "informational",
+  "cluster": "portable-power-stations",
+  "slug": "3600wh-power-station-starlink-internet-solar-recharge-time",
+  "title": "3600WH Power Station for Starlink Internet: How Fast Does It Recharge With 200W–400W Solar?",
+  "metaDescription": "Calculate real-world solar recharge times for a 3600Wh LiFePO4 power station running Starlink in an RV using 200W to 400W solar panels and MPPT pass-through math.",
+  "primaryKeyword": "3600wh power station starlink internet solar recharge time",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1060,
+  "directAnswer": "Recharging a depleted 3,600Wh LiFePO4 power station takes roughly 21.8 peak sun hours (4.4 days at 5 sun hours/day) with a 200W solar panel, or 10.9 peak sun hours (2.2 days) with 400W of solar. When running Starlink continuously on AC (~85W), only 400W solar yields a meaningful +245W daytime charging surplus.",
+  "sections": [
+    {
+      "heading": "Real Usable Capacity of a 3,600Wh Power Station for Starlink",
+      "paragraphs": [
+        "A 3,600Wh portable power station typically uses an internal 51.2V, 70.3Ah LiFePO4 battery pack (51.2V × 70.3Ah = 3,599Wh). While the Battery Management System (BMS) lets you cycle deeper than lead-acid banks, reserving 10% at the bottom protects cell longevity and prevents abrupt shutdowns during video calls, leaving about 3,240Wh of usable DC energy. If you plug the Starlink router into the station's 120V AC outlet, you also pay an inverter conversion tax of roughly 10% to 12% plus 20W to 25W of continuous inverter idle draw—bringing real AC-side capacity down to approximately 2,850Wh.",
+        "That distinction matters immediately for Starlink math. A Starlink Standard (Gen 3) dish and router pull around 60W on average during active browsing and Zoom calls, which climbs to 85W total battery drain once AC inverter overhead is included. At 85W, a full 3,600Wh unit supports roughly 33.5 hours of continuous 24/7 AC operation without solar, or four full 8-hour remote workdays (680Wh per day) before hitting the 10% reserve floor."
+      ]
+    },
+    {
+      "heading": "200W vs. 400W Solar Recharge Math: Peak Sun Hours Explained",
+      "paragraphs": [
+        "Solar panels rarely produce their full sticker wattage in an RV campsite due to panel heat derating, flat mounting angles, and MPPT charge controller losses. Expect roughly 82% real-world efficiency on a clear day: a 200W panel averages about 165W at midday, while a 400W array delivers around 330W. Factoring in roughly 90% charging efficiency into the 3,600Wh LiFePO4 pack, replacing a full 3,240Wh discharge requires approximately 3,600Wh of raw solar harvest at the MPPT input.",
+        "Dividing 3,600Wh by 165W shows that a single 200W panel needs 21.8 peak sun hours to bring a depleted 3,600Wh station back to 100%—translating to 4.4 sunny days in the Southwest (5.0 peak sun hours/day) or over 6 days in cloudier northern forests (3.5 peak sun hours/day). Doubling your array to 400W (330W real output) cuts that full-recovery window in half to 10.9 peak sun hours, or roughly 2.2 days at 5.0 sun hours per day."
+      ]
+    },
+    {
+      "heading": "Pass-Through Charging: Running Starlink While Recharging",
+      "paragraphs": [
+        "Most RV remote workers do not wait until their power station is empty before plugging in solar; they run Starlink simultaneously during the day via pass-through charging. Because Starlink's 85W AC load draws straight from incoming solar before excess watts reach the battery, net recharge speed drops sharply on smaller arrays. With a 200W panel producing 165W, subtracting 85W leaves just +80W flowing into the cells—recovering only 400Wh over 5.0 peak sun hours, which cannot keep up with 24/7 Starlink use (2,040Wh/day) or even an 8-hour workday plus evening streaming.",
+        "Stepping up to 400W of solar transforms your daily energy budget. Subtracting Starlink's 85W AC load from 330W of real solar input still banks +245W into the 3,600Wh battery, adding 1,225Wh over 5.0 peak sun hours. Below is how different daily Starlink schedules balance against 200W and 400W solar arrays:"
+      ],
+      "list": {
+        "items": [
+          "8-Hour Workday on AC (680Wh/day) + 200W Solar (~825Wh/day): +145Wh net daily surplus (maintains charge indefinitely with zero extra appliances).",
+          "8-Hour Workday on AC (680Wh/day) + 400W Solar (~1,650Wh/day): +970Wh net daily surplus (runs Starlink plus a 12V fridge and laptop charging).",
+          "24/7 Always-On AC (2,040Wh/day) + 400W Solar (~1,650Wh/day): -390Wh net daily deficit (3,600Wh buffer lasts ~7.3 days before needing shore or alternator top-off).",
+          "8-Hour Workday on DC Boost Converter (~464Wh/day) + 200W Solar (~825Wh/day): +361Wh net daily surplus without inverter losses."
+        ]
+      }
+    },
+    {
+      "heading": "Series Wiring, MPPT Voltage Limits, and DC Starlink Savings",
+      "paragraphs": [
+        "How you wire 400W of solar also dictates whether your 3,600Wh power station actually captures all 330W. Many 3,600Wh units feature a 15A to 25A solar input current limit alongside an open-circuit voltage (Voc) ceiling between 60V and 150V. Two 200W 12V-nominal panels wired in parallel (~22V Voc, ~20A Isc) will clip against a 15A port, capping you near 270W. Wiring those same two 200W panels in series doubles voltage to ~44V Voc while keeping current around 10A—staying safely under amperage caps and maximizing MPPT harvest.",
+        "If you want faster net recharge times without buying more solar panels, bypass the AC inverter altogether using a 12V-to-48V/56V DC boost converter for Starlink Standard (or a direct 12V/24V cable for Starlink Mini). Eliminating the 25W inverter idle draw drops Starlink's average consumption from 85W down to roughly 55W–58W, saving 216Wh over an 8-hour workday and giving a 200W solar panel enough breathing room for sustainable off-grid remote work. For specific unit comparisons, see our guide to the best portable power station for Starlink in an RV."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "3,600Wh Power Station Solar Recharge Times & Starlink Net Balance (at 5.0 Peak Sun Hours/Day)",
+    "headers": ["Solar Array", "Real Output (82%)", "Full Recharge (No Load)", "Net Gain (85W Starlink On)", "Days to Refill From 10% (8h Workday)"],
+    "rows": [
+      ["200W Portable Panel", "~165W (825Wh/day)", "21.8 sun hrs (4.4 days)", "+80W (+400Wh/day)", "22.3 days (+145Wh/day net)"],
+      ["300W Dual Array", "~246W (1,230Wh/day)", "14.6 sun hrs (2.9 days)", "+161W (+805Wh/day)", "5.9 days (+550Wh/day net)"],
+      ["400W Series Array", "~330W (1,650Wh/day)", "10.9 sun hrs (2.2 days)", "+245W (+1,225Wh/day)", "3.3 days (+970Wh/day net)"],
+      ["600W Rooftop/Portable", "~492W (2,460Wh/day)", "7.3 sun hrs (1.5 days)", "+407W (+2,035Wh/day)", "1.8 days (+1,780Wh/day net)"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top 3600Wh Starlink Pick",
+    "title": "EcoFlow DELTA Pro 3,600Wh LiFePO4 Portable Power Station",
+    "subtitle": "Pairs a 3,600Wh LFP battery with a 150V/15A (1,600W max) MPPT solar input for fast series-wired 400W+ recharging.",
+    "specs": ["3,600Wh LiFePO4 (3,500+ cycles)", "1,600W max solar input (11–150V, 15A)", "3,600W pure sine wave AC output"],
+    "queryUS": "3600Wh LiFePO4 portable power station",
+    "queryES": "estacion energia portatil 3600Wh LiFePO4",
+    "ctaLabel": "Check 3600Wh Power Station Price"
+  },
+  "targetTransactionalSlug": "best-portable-power-station-for-starlink-rv",
+  "relatedSlugs": ["best-portable-power-station-for-starlink-rv"],
+  "faqs": [
+    {
+      "question": "Can a 200W solar panel recharge a 3,600Wh power station while running Starlink?",
+      "answer": "Only if you limit Starlink to roughly 6 to 8 hours per day. At 85W on AC, Starlink consumes 680Wh over 8 hours while a 200W panel harvests about 825Wh in 5 peak sun hours—leaving just 145Wh/day surplus and taking weeks to refill a deeply discharged 3,600Wh unit."
+    },
+    {
+      "question": "How long does 400W of solar take to charge a 3,600Wh power station?",
+      "answer": "With no appliances running, 400W of solar (~330W real-world output) takes about 10.9 peak sun hours, or roughly 2.2 sunny days at 5 peak sun hours per day, to recharge a 3,600Wh station from 10% to 100%."
+    },
+    {
+      "question": "Does running Starlink on DC instead of AC speed up solar recharging?",
+      "answer": "Yes. Bypassing the power station's AC inverter with a DC boost converter eliminates 20W to 25W of inverter idle draw and conversion loss, dropping Starlink Standard from ~85W to ~58W and freeing up roughly 216Wh per 8-hour workday for battery recharging."
+    }
+  ]
+}

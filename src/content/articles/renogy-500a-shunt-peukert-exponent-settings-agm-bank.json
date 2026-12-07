@@ -1,0 +1,92 @@
+{
+  "id": 707,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "renogy-500a-shunt-peukert-exponent-settings-agm-bank",
+  "title": "Renogy 500a Shunt for AGM BANK: Peukert Exponent & Tail Current Setup",
+  "metaDescription": "Configure your Renogy 500A shunt for an AGM RV battery bank with exact Peukert exponent math, tail current absorption targets, and voltage sync settings.",
+  "primaryKeyword": "renogy 500a shunt peukert exponent settings agm bank",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1205,
+  "directAnswer": "For a 12V AGM RV battery bank, the true Peukert exponent is 1.15 and tail current is 2% to 3% of rated capacity (4A to 6A on a 200Ah bank). Because the Renogy 500A shunt lacks a dedicated Peukert menu, compensate by derating programmed CAP by 10% to 15% for inverter loads and setting HIGH V to 14.3V.",
+  "sections": [
+    {
+      "heading": "Why AGM Banks Need Peukert and Tail Current Math",
+      "paragraphs": [
+        "Unlike lithium iron phosphate batteries, absorbed glass mat (AGM) RV batteries lose usable capacity as discharge current rises. Manufacturers rate AGM capacity at a slow 20-hour discharge rate (C20). For a 200Ah 12V AGM bank, C20 equals a steady 10A draw (120W DC) over 20 hours, yielding 2,400Wh total or 1,200Wh usable down to a safe 50% Depth of Discharge (DoD). If you run a 1,200W microwave through an inverter (roughly 114A DC at 88% inverter efficiency), Peukert's Law shrinks that 200Ah bank's effective capacity to roughly 139Ah before voltage sags.",
+        "Mathematically, Peukert's equation is t = H × (C / (I × H))^k, where H is 20 hours, C is 200Ah, I is your amp draw, and k is the Peukert exponent (1.10 to 1.25 for AGM, with 1.15 as the standard midpoint). Without accounting for Peukert loss and tail current—the final 2% to 3% trickle of amps absorbed at 14.4V—a basic coulomb counter overestimates remaining amp-hours and resets to 100% State of Charge (SoC) before your AGM plates are actually desulfated."
+      ]
+    },
+    {
+      "heading": "How the Renogy 500A Shunt Handles Peukert and Syncing",
+      "paragraphs": [
+        "The Renogy 500A Battery Monitor with Shunt (RBM500) is a precision bidirectional coulomb counter, but its firmware does not expose a direct Peukert exponent or tail-current percentage menu like higher-priced Bluetooth shunts. Instead, it tracks raw amp-hours in and out, relies on a user-set total capacity (CAP), and auto-resets to 100% SoC whenever bank voltage reaches your programmed High Voltage (HIGH V) threshold.",
+        "If you leave CAP at 200Ah on an AGM bank that regularly powers a 1,000W–2,000W inverter, the Renogy display may read 60% SoC while resting voltage has already fallen to 12.10V (true 50% SoC). To build Peukert compensation directly into the Renogy 500A shunt, derate CAP to 175Ah–180Ah for heavy-inverter rigs, or keep CAP at 200Ah for low-draw 12V-only rigs (furnace fan, LED lights, 12V fridge) where average draw stays near 8A to 15A."
+      ]
+    },
+    {
+      "heading": "Step-by-Step Renogy 500A Shunt Settings for a 200Ah AGM Bank",
+      "paragraphs": [
+        "Before programming, charge your AGM bank completely with a multi-stage converter or MPPT solar controller until charging current at 14.4V absorption drops to 4A–6A (2% to 3% tail current). Disconnect all loads and chargers, press and hold the Down button to zero out any phantom 0.1A shunt drift, then enter the setup menu (hold SET for 3 seconds) using these values for a 200Ah 12V AGM bank:"
+      ],
+      "list": {
+        "items": [
+          "CAP (Battery Capacity): Set to 200.0 Ah for light DC loads (under 20A), or derate to 175.0 Ah if you pull 80A–150A through an inverter daily.",
+          "HIGH V (Full-Charge Sync Voltage): Set to 14.3V (just below a 14.4V–14.6V AGM absorption target) so the monitor only resets to 100% SoC near full saturation.",
+          "LOW V (Low-Voltage Alarm): Set to 12.0V to warn you when heavy loads or resting voltage approach the 50% AGM sulfation threshold (12.05V resting).",
+          "Manual Tail-Current Sync: Watch the Renogy screen during solar or shore absorption; once amps drop below 5.0A at 14.4V for 15 minutes, hold the Up arrow for 3 seconds to lock 100% SoC."
+        ]
+      }
+    },
+    {
+      "heading": "Real-World RV Load Math: 200Ah AGM With Peukert Loss",
+      "paragraphs": [
+        "Understanding how Peukert's exponent alters your daily watt-hour budget prevents unexpected low-voltage inverter shutdowns. Suppose you boondock with two 100Ah 12V AGM batteries wired in parallel (200Ah total, 1,200Wh safe 50% budget at C20). Running a 12V compressor fridge (4.5A average, 50% duty cycle = 54Ah/day or ~648Wh) plus LED lights and water pump (12Ah/day or ~144Wh) keeps your draw under 10A, so Peukert loss is negligible at roughly 1% to 3%.",
+        "However, add 20 minutes of a 1,500W induction cooktop or hair dryer via a 2,000W inverter (roughly 142A DC at 12.0V and 88% efficiency). Those 20 minutes consume 47.3Ah on a raw coulomb counter, yet at k = 1.15, Peukert's Law imposes an effective drain closer to 69Ah of your 200Ah bank's C20 rating—eating 69% of your entire 100Ah safe AGM reserve in a single meal prep."
+      ]
+    },
+    {
+      "heading": "Keeping Your Shunt Accurate Over Multi-Day Trips",
+      "paragraphs": [
+        "Even with a properly derated CAP and 14.3V HIGH V threshold, coulomb counters drift by 1% to 2% per day if your RV solar array never finishes the absorption stage. Cloudy mornings or late-afternoon shade often push an AGM bank to 14.1V without holding absorption long enough for tail current to fall below 2% to 3% (4A–6A). When that happens, your Renogy 500A shunt may read 94% SoC at dusk when the bank is closer to 86% true capacity.",
+        "Make it a habit to verify resting voltage after 30 minutes with minimal loads: 12.65V–12.75V confirms 100% full, while 12.05V–12.10V signals 50% DoD regardless of what the Ah readout says. If you frequently compare shunt accuracy against shore-power pedestal draw, review our guide to the best RV power usage monitor 30A and 50A options to pair DC shunt tracking with AC pedestal protection."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "200Ah 12V AGM Bank Effective Capacity by Load (Peukert Exponent k = 1.15)",
+    "headers": ["RV Load Scenario", "DC Current (A)", "Effective Bank Ah", "Safe 50% Usable Ah", "Safe Usable Wh (12.0V)"],
+    "rows": [
+      ["12V Fridge & Lights (C20 Rate)", "10 A", "200.0 Ah", "100.0 Ah", "1,200 Wh"],
+      ["Starlink + Laptop + Furnace Fan", "25 A", "174.3 Ah", "87.2 Ah", "1,046 Wh"],
+      ["700W Microwave via Inverter", "66 A", "150.7 Ah", "75.3 Ah", "904 Wh"],
+      ["1,500W Cooktop / Hair Dryer", "142 A", "134.3 Ah", "67.2 Ah", "806 Wh"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top AGM Shunt Pick",
+    "title": "Renogy 500A Battery Monitor with Shunt",
+    "subtitle": "Tracks bidirectional DC amps, voltage, and amp-hours up to 500A for 12V–120V AGM and lithium RV banks.",
+    "specs": ["10V–120V DC operating range", "500A brass shunt with 20ft shielded wire", "Programmable CAP, HIGH V & LOW V alarms"],
+    "queryUS": "Renogy 500A battery monitor with shunt",
+    "queryES": "Renogy monitor bateria 500A shunt",
+    "ctaLabel": "Check Renogy 500A Shunt Price"
+  },
+  "targetTransactionalSlug": "best-rv-power-usage-monitor-30a-50a",
+  "relatedSlugs": ["best-rv-power-usage-monitor-30a-50a"],
+  "faqs": [
+    {
+      "question": "What Peukert exponent should I use for an AGM RV battery bank?",
+      "answer": "Most deep-cycle AGM RV batteries have a Peukert exponent between 1.10 and 1.25, with 1.15 being the standard default. Because the Renogy 500A shunt has no Peukert setting, derate your programmed CAP by 10% to 15% if you run heavy inverter loads."
+    },
+    {
+      "question": "What should HIGH V and LOW V be set to on a Renogy 500A shunt for 12V AGM?",
+      "answer": "Set HIGH V to 14.3V so the monitor only resets to 100% State of Charge during the final absorption stage, and set LOW V to 12.0V to alert you before your AGM bank drops below a safe 50% Depth of Discharge."
+    },
+    {
+      "question": "What is the correct tail current for a 200Ah AGM battery bank?",
+      "answer": "A healthy AGM bank reaches full saturation when charging current drops to 2% to 3% of its 20-hour capacity at absorption voltage (14.4V). For a 200Ah AGM bank, wait until amps taper to 4A–6A before manually syncing your shunt to 100%."
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "id": 773,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "dual-bank-monitor-soc-drift-troubleshooting-24v-rv-system",
+  "title": "Dual Bank Monitor for 24V RV SYSTEM: Fixing State-of-Charge (SoC) Drift",
+  "metaDescription": "Fix State-of-Charge (SoC) drift on a dual bank monitor in a 24V RV system. Step-by-step shunt wiring, 28.2V sync math, Peukert settings, and zero-current calibration.",
+  "primaryKeyword": "dual bank monitor soc drift troubleshooting 24v rv system",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1165,
+  "directAnswer": "State-of-Charge (SoC) drift on a 24V RV dual bank monitor stems from shunt bypasses, wrong Peukert/efficiency settings, or mismatched 28.2V sync thresholds. Fix it by running a zero-current calibration, moving all 24V/12V negatives to the shunt load side, setting LiFePO4 Charge Efficiency to 99% (Peukert 1.03), and setting Charged Voltage 0.2V below absorption.",
+  "sections": [
+    {
+      "heading": "Why 24V Dual-Bank Monitors Accumulate SoC Drift",
+      "paragraphs": [
+        "A shunt-based dual bank monitor tracks your 24V house bank (Bank 1) by integrating current over time while reading your 12V chassis bank (Bank 2) via a voltage sense lead. On a 24V 200Ah LiFePO4 bank (25.6V nominal, 5,120Wh), even a 0.08A zero-current offset equals 1.92Ah/day (49.2Wh/day). Over 14 boondocking days without a full-charge reset, that minor offset creates 26.9Ah (688Wh) of drift—showing 86.5% SoC when your true reserve is 73%.",
+        "Lead-acid defaults compound that error. Standard AGM profiles use a 1.25 Peukert exponent and 85% Charge Efficiency Factor (CEF). Leaving a 24V LiFePO4 bank at 85% CEF credits only 85Ah for every 100Ah recharged, creating a 15Ah (384Wh) under-reporting error per cycle. Because LiFePO4 holds a flat 26.0V–26.8V curve across 20%–80% SoC, resting voltage won't warn you before the BMS trips."
+      ]
+    },
+    {
+      "heading": "Shunt Bypass Paths in Split 24V/12V RV Wiring",
+      "paragraphs": [
+        "Many 24V RVs retain a 12V chassis battery and 12V distribution panel fed by a 24V-to-12V DC-DC buck converter. If that buck converter negative, inverter ground, or solar return lands on the battery negative post (B-) or frame instead of the shunt load side (P-), current bypasses the shunt. A 40A 12V buck converter draws ~21A at 25.6V (538W); running it for three hours pulls 63Ah (1,613Wh) unseen by the monitor.",
+        "Over three days, a bypassed 21A load silently drains 189Ah (4,838Wh) while the monitor still shows 90%+ SoC—until your 24V BMS disconnects at 22.0V. Similarly, tapping the Bank 2 (12V starter) sense wire into a switched fuse block instead of directly onto the 12V starter positive post causes voltage sag and false charging triggers."
+      ]
+    },
+    {
+      "heading": "Calibrating 24V Charged Voltage, Tail Current, and Peukert Math",
+      "paragraphs": [
+        "Shunt monitors erase accumulated drift through automatic 100% synchronization at the top of each charge cycle. On an 8S 24V LiFePO4 bank, absorption runs 28.4V–28.8V (3.55V–3.60V/cell) and float sits at 27.0V–27.2V. If Charged Voltage is set to 27.0V, morning solar or float prematurely resets SoC to 100% when the bank is only 85% full—hiding 30Ah (768Wh) on a 200Ah bank.",
+        "Setting Charged Voltage too high—like 29.0V when your MPPT caps absorption at 28.4V—prevents auto-syncing altogether, letting drift accumulate indefinitely. For 24V LiFePO4, set Charged Voltage 0.2V–0.3V below absorption (28.2V for a 28.4V–28.6V profile), Tail Current to 2%–4% of capacity (4A–8A for 200Ah), Charged Detection Time to 3 minutes, Peukert to 1.03, and Charge Efficiency to 99%."
+      ]
+    },
+    {
+      "heading": "Step-by-Step SoC Drift Troubleshooting Sequence",
+      "paragraphs": [
+        "Before replacing a shunt or blaming your lithium BMS, work through a structured diagnostic sequence under controlled load and charge conditions. Testing with a handheld DC clamp meter lets you compare real-time amperage against the monitor's display at both zero load and a steady 500W–1,000W draw (roughly 19.5A to 39A at 25.6V), immediately separating wiring bypasses from software calibration errors.",
+        "Follow these five steps in order whenever your 24V dual bank monitor drifts more than 3% to 5% between full charges:"
+      ],
+      "list": {
+        "items": [
+          "Perform a Zero-Current Calibration: Switch off your 24V main disconnect, inverter, solar array breaker, and DC-DC converter so zero amps flow through the shunt. If the display reads anything outside ±0.03A, run the monitor's zero-current calibration routine.",
+          "Run a Clamp-Meter Bypass Check: Turn on a known 24V load—such as a 1,000W inverter load drawing ~43A at 25.6V (including 90% inverter efficiency)—and clamp both the B- cable and P- cable. If the clamp meter reads 43A on B- but the monitor shows 25A, move the missing negative return from the battery post or frame to the shunt's P- stud.",
+          "Audit 24V Chemistry & Capacity Parameters: Confirm Bank 1 capacity matches your exact 24V parallel total (e.g., two 24V 100Ah batteries in parallel = 200Ah, not 400Ah), Peukert is 1.02–1.05, and Charge Efficiency is 98%–99%.",
+          "Align Sync Voltage and Tail Current: Program Charged Voltage to 28.2V (0.2V below a 28.4V absorption setpoint) and Tail Current to 3% (6A on a 200Ah bank) with a 3-minute detection delay so the monitor only resets to 100% when cells are genuinely full.",
+          "Verify Bank 2 Sense & Shunt Grounding: Confirm the 12V starter sense lead connects directly to the 12V battery positive via a 1A–2A inline fuse and that the 12V chassis negative bonds to the 24V shunt P- busbar rather than bypassing it."
+        ]
+      }
+    }
+  ],
+  "dataTable": {
+    "caption": "24V Dual-Bank Monitor SoC Drift Causes, Error Math, and Recommended Fixes",
+    "headers": ["Drift Cause", "Typical Fault / Setting", "Resulting Error (200Ah 24V Bank)", "Recommended Fix"],
+    "rows": [
+      ["Zero-Current Offset", "+0.08A phantom reading at rest", "1.92Ah/day (49Wh/day) drift", "Disconnect all loads/chargers and run zero-current calibration"],
+      ["Lead-Acid CEF Default", "85% Charge Efficiency vs. 99% LiFePO4", "15Ah (384Wh) under-reported per 100Ah", "Set Charge Efficiency to 98%–99% and Peukert to 1.03"],
+      ["Bypassed 12V Buck Converter", "40A 12V load (~21A at 25.6V) on B- post", "63Ah (1,613Wh) uncounted in 3 hrs", "Move all DC-DC, solar, and inverter negatives to shunt P- stud"],
+      ["Charged Voltage Too Low", "Set at 27.0V instead of 28.2V", "Premature 100% sync at ~85% true SoC", "Set Charged Voltage 0.2V below absorption (28.2V) & 3% tail current"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top Dual-Bank Shunt Pick",
+    "title": "Victron Energy SmartShunt 500A/50mV Battery Monitor",
+    "subtitle": "Supports 6.5V–70V systems (ideal for 24V RV banks) with a dedicated Aux input for monitoring a second 12V starter battery.",
+    "specs": [
+      "6.5V–70V DC range (12V, 24V, 48V)",
+      "500A continuous shunt + Aux Bank 2 voltage input",
+      "Bluetooth VictronConnect app for Peukert, CEF & 28.2V sync"
+    ],
+    "queryUS": "Victron SmartShunt 500A battery monitor 24V",
+    "queryES": "Victron SmartShunt 500A monitor bateria 24V",
+    "ctaLabel": "Check 24V Dual-Bank Monitor Price"
+  },
+  "targetTransactionalSlug": "best-wired-panel-rv-battery-monitor",
+  "relatedSlugs": ["best-wired-panel-rv-battery-monitor"],
+  "faqs": [
+    {
+      "question": "Can one dual bank monitor track both a 24V house bank and a 12V starter battery?",
+      "answer": "Yes. Monitors with an auxiliary voltage input (like the Victron SmartShunt or BMV-712) track full amp-hours and SoC on the 24V house bank via the main shunt while simultaneously reading voltage on the 12V starter bank through the Aux sense lead, provided both banks share a common negative ground on the load side of the shunt."
+    },
+    {
+      "question": "What should Charged Voltage be set to on a 24V LiFePO4 RV battery monitor?",
+      "answer": "Set Charged Voltage 0.2V to 0.3V below your charger's absorption setpoint—typically 28.2V if your MPPT or inverter-charger absorbs at 28.4V to 28.6V. Pairing that with a 2%–4% tail current (4A–8A for a 200Ah bank) prevents premature 100% resets during float or morning solar."
+    },
+    {
+      "question": "Why does my 24V battery monitor show 100% SoC even though my inverter shuts off early?",
+      "answer": "This usually happens when Charged Voltage is set too low (resetting SoC to 100% around 27.0V) or when a heavy DC-DC converter or inverter negative bypasses the shunt on the B- side. Verify every negative return lands on the shunt P- stud and raise Charged Voltage to 28.2V."
+    }
+  ]
+}

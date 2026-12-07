@@ -1,0 +1,105 @@
+{
+  "id": 1070,
+  "type": "informational",
+  "cluster": "appliance-runtime",
+  "slug": "propane-furnace-blower-on-1000wh-power-station-solar-watts-needed-to-offset",
+  "title": "Running a Propane Furnace Blower on 1000WH POWER STATION: Solar Panel Watts Needed to Run Continuously",
+  "metaDescription": "Calculate the exact solar panel watts needed to offset a propane furnace blower on a 1000Wh power station using real 12V RV amp, duty-cycle, and winter sun math.",
+  "primaryKeyword": "propane furnace blower on 1000wh power station solar watts needed to offset",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1156,
+  "directAnswer": "To run a typical 70W (5.5A at 12.8V) RV propane furnace blower continuously on a 1000Wh power station, you need 200W of solar in mild 40°F weather (420Wh/day) and 400W to 600W of solar in freezing winter conditions (750Wh to 1,150Wh/day) assuming 2.5 to 3.5 winter peak sun hours and 80% MPPT harvest efficiency.",
+  "sections": [
+    {
+      "heading": "How Many Watts Does an RV Propane Furnace Blower Actually Pull?",
+      "paragraphs": [
+        "Although propane provides the heat, your RV furnace relies on 12V DC electricity to spin the blower, open the gas valve, and power the control board. A 20,000 to 30,000 BTU Suburban or Dometic furnace draws 5.0A to 6.0A at 12.8V while firing (64W to 77W). Larger 35,000 to 40,000 BTU ducted units pull 7.5A to 9.5A (96W to 122W), with brief 10A–12A startup spikes.",
+        "To size your solar array, multiply running wattage by daily duty cycle rather than 24 hours. At 40°F, a furnace cycling 25% of the time (6.0 hours/day) consumes 420Wh at 70W. At 25°F (45% duty cycle, 10.8 hours), demand rises to 756Wh/day. At 10°F (65% duty cycle, 15.6 hours), it burns 1,092Wh/day—exceeding a 1000Wh station's single-charge capacity."
+      ]
+    },
+    {
+      "heading": "1000Wh Power Station Usable Capacity: Direct 12V DC vs. Shore-Power Converter",
+      "paragraphs": [
+        "Most 1000Wh LiFePO4 stations store 1,024Wh nominally, but wiring method dictates usable furnace energy. Connecting directly to the station's regulated 12V DC output yields 90%–92% buck-converter efficiency. After a 5%–10% BMS reserve, you get 850Wh to 900Wh of usable 12V energy—about 12 hours of actual 70W blower runtime.",
+        "Plugging your RV's 30A shore cord into the station's 120V AC outlet causes double-conversion losses. The inverter loses ~12% efficiency plus 15W–20W of continuous idle draw (360Wh–480Wh/day), and the RV's AC-to-DC converter loses another 15%–20%. That leaves only 680Wh to 720Wh of net furnace power and forces you to oversize solar by 25% to 35%."
+      ]
+    },
+    {
+      "heading": "Calculating Solar Panel Watts Needed for Continuous Furnace Operation",
+      "paragraphs": [
+        "To offset daily furnace consumption indefinitely, your solar array must replace every watt-hour consumed within the available winter sunlight window. Unlike summer boondocking at 5.5 Peak Sun Hours (PSH), cold-weather camping typically delivers only 2.5 to 3.5 PSH, and flat roof-mounted panels lose additional output to low winter sun angles. Applying a realistic 0.80 system factor (accounting for MPPT efficiency, wiring loss, and light haze), the formula is: Required Solar Watts = Daily Furnace Wh ÷ (Winter PSH × 0.80).",
+        "Using that formula for a 70W furnace on direct 12V DC power reveals how fast panel requirements scale as temperatures drop:"
+      ],
+      "list": {
+        "items": [
+          "Mild Shoulder Season (40°F, 25% duty cycle = 420Wh/day at 3.5 PSH): 420Wh ÷ (3.5 × 0.80) = 150W minimum; a 200W panel harvests ~560Wh/day for a comfortable surplus.",
+          "Freezing Nights (25°F, 45% duty cycle = 756Wh/day at 3.0 PSH): 756Wh ÷ (3.0 × 0.80) = 315W minimum; a 400W solar array harvests ~960Wh/day.",
+          "Deep Winter Freeze (10°F, 65% duty cycle = 1,092Wh/day at 2.5 PSH): 1,092Wh ÷ (2.5 × 0.80) = 546W minimum; a 600W array (or 500W tilted) is required to break even.",
+          "AC Shore-Plug Setup (45% duty cycle + inverter/converter losses = ~1,080Wh/day at 3.0 PSH): 1,080Wh ÷ 2.4 = 450W minimum; plan on 500W of solar just to match a 400W DC-wired rig."
+        ]
+      }
+    },
+    {
+      "heading": "Solar Input Limits and Cold-Charging Bottlenecks on 1000Wh Stations",
+      "paragraphs": [
+        "Even with 600W of solar panels, check your 1000Wh power station's maximum MPPT input rating. Most 1000Wh units cap solar input at 400W to 500W (11V–60V DC, 15A max). Over-paneling to 600W boosts cloudy-day harvest, but midday output still clips at 500W, yielding ~1,000Wh to 1,100Wh in 2.5 peak sun hours.",
+        "Battery temperature also dictates whether solar charging works at all. Standard LiFePO4 cells trigger a low-temperature cutoff around 32°F (0°C) to prevent lithium plating. Keep the station inside your heated RV cabin rather than an uninsulated pass-through bay so ambient warmth maintains cells above 40°F for reliable morning MPPT charging."
+      ]
+    },
+    {
+      "heading": "Cutting Blower Wattage and Extending Off-Grid Heat",
+      "paragraphs": [
+        "If shade or roof space limits you to 200W–300W of solar, cutting electrical load is cheaper than adding panels. Bypassing the AC inverter and RV converter saves 300Wh+ daily. Sealing slide-out drafts, insulating windows, and lowering the overnight thermostat from 68°F to 58°F drops furnace duty cycle from 45% to 25% (756Wh down to 420Wh).",
+        "For frequent winter boondockers seeking multi-day autonomy on a 1000Wh station and 200W panel, consider a 12V diesel air heater. Unlike a 70W–95W propane furnace, a diesel heater draws only 10W to 35W (0.8A–2.7A at 12.8V) steady-state, cutting solar requirements in half—check our guide to the best 12V diesel air heaters for RVs for full comparisons."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Solar Panel Watts Needed to Offset a 70W RV Propane Furnace on a 1000Wh Power Station",
+    "headers": [
+      "Outdoor Temp & Duty Cycle",
+      "Daily Furnace Runtime",
+      "Daily Energy (12V DC / AC Shore Plug)",
+      "Winter Peak Sun Hours",
+      "Recommended Solar Array (12V DC)"
+    ],
+    "rows": [
+      ["40°F / 25% Duty Cycle", "6.0 hrs", "420Wh / 690Wh", "3.5 PSH", "200W (harvests ~560Wh)"],
+      ["30°F / 35% Duty Cycle", "8.4 hrs", "588Wh / 900Wh", "3.0 PSH", "300W (harvests ~720Wh)"],
+      ["25°F / 45% Duty Cycle", "10.8 hrs", "756Wh / 1,110Wh", "3.0 PSH", "400W (harvests ~960Wh)"],
+      ["10°F / 65% Duty Cycle", "15.6 hrs", "1,092Wh / 1,530Wh", "2.5 PSH", "600W (harvests ~1,200Wh*)"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top 1000Wh Solar-Ready Station",
+    "title": "EcoFlow DELTA 2 1024Wh LiFePO4 Portable Power Station",
+    "subtitle": "500W MPPT solar input, 1,024Wh LiFePO4 battery, and 12.6V/10A DC output for off-grid RV furnace backup.",
+    "specs": [
+      "1,024Wh LiFePO4 (3,000+ cycles)",
+      "500W max MPPT solar input (11–60V, 15A)",
+      "1,800W AC + 126W regulated 12V DC output"
+    ],
+    "queryUS": "EcoFlow DELTA 2 1024Wh LiFePO4 portable power station",
+    "queryES": "EcoFlow DELTA 2 1024Wh estacion de energia portatil",
+    "ctaLabel": "Check 1000Wh Power Station Price"
+  },
+  "targetTransactionalSlug": "best-12v-diesel-air-heater-for-rv",
+  "relatedSlugs": [
+    "best-12v-diesel-air-heater-for-rv"
+  ],
+  "faqs": [
+    {
+      "question": "How long will a 1000Wh power station run an RV propane furnace without solar?",
+      "answer": "On direct 12V DC power (~850Wh–900Wh usable), a 1000Wh station runs a 70W propane furnace blower for about 12 hours of actual burn time—roughly 24 to 30 hours of real-world cycling at a 40%–45% duty cycle. If you plug the RV shore cord into the station's AC outlet, inverter and converter losses cut runtime to roughly 14 to 18 hours total."
+    },
+    {
+      "question": "Can a 1000Wh power station's 12V cigarette port handle an RV furnace blower?",
+      "answer": "Most 1000Wh stations rate their 12V socket at 10A (120W–126W), which handles a 5A–7A (65W–85W) furnace blower during steady operation. However, larger 35,000+ BTU furnaces can spike to 10A–12A on startup and trip overcurrent protection, so check your station's DC port amp limit or choose a model with a 25A–30A 12V Anderson/XT60 port."
+    },
+    {
+      "question": "Is 200W of solar enough to keep up with an RV furnace in winter?",
+      "answer": "A 200W solar panel is only enough in mild weather (35°F–45°F) when the furnace runs 6 hours or less per day (~420Wh) and you get at least 3.0–3.5 peak sun hours. In freezing 20°F–25°F temperatures, you need 400W of solar to reliably offset a 750Wh+ daily furnace load."
+    }
+  ]
+}

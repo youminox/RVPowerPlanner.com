@@ -1,0 +1,91 @@
+{
+  "id": 1178,
+  "type": "informational",
+  "cluster": "boondocking-setups",
+  "slug": "class-b-camper-van-4-nights-boondocking-power-setup-heavy-ac-cooking",
+  "title": "Class B Camper Van Power Blueprint for 4 Nights (Heavy Ac Cooking)",
+  "metaDescription": "Calculate exact battery bank, inverter, and rooftop solar sizing for a Class B camper van boondocking 4 nights with heavy 120V AC induction and kettle cooking.",
+  "primaryKeyword": "class b camper van 4 nights boondocking power setup heavy ac cooking",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1100,
+  "directAnswer": "For 4 nights of Class B boondocking with heavy 120V AC cooking, expect ~2,560Wh/day of total DC demand (10,240Wh over 4 days). Pairing a 400Ah 12V LiFePO4 bank (4,352Wh usable at 85% DoD) with 400W of rooftop solar (~1,476Wh/day harvest) and a 2,000W–3,000W pure sine wave inverter covers all cooking and DC house loads.",
+  "sections": [
+    {
+      "heading": "Breaking Down Heavy AC Cooking + 12V Van Loads",
+      "paragraphs": [
+        "All-electric cooking inside a Class B camper van changes your power budget dramatically because high-wattage heating appliances run through a 12V-to-120V inverter. Assuming 88% inverter efficiency plus a 20W standby draw during meal prep, 35 minutes of daily 1,500W induction cooking consumes 875Wh AC (994Wh DC). Add 12 minutes on a 1,200W electric kettle (240Wh AC / 273Wh DC) and 15 minutes on a 1,100W air fryer or microwave (275Wh AC / 313Wh DC), plus 80Wh of inverter idle loss, and cooking alone pulls 1,660Wh/day from your battery bank.",
+        "Your baseline 12V DC house loads sit on top of that culinary draw. A 12V compressor refrigerator averaging 45W at a 35% duty cycle uses ~380Wh/day, a MaxxAir roof vent fan running 8 hours at 25W takes 200Wh/day, LED lighting, water pump, and laptop/USB charging add ~180Wh/day, and a diesel or propane heater blower running 4 hours in shoulder-season cold adds ~140Wh/day. Combined, your total daily consumption reaches 2,560Wh/day—or 200Ah per day at 12.8V nominal—totaling 10,240Wh across four off-grid nights."
+      ]
+    },
+    {
+      "heading": "Why 400Ah LiFePO4 + 400W Solar Hits the Class B Sweet Spot",
+      "paragraphs": [
+        "Storing 10,240Wh in batteries alone with zero recharging would require roughly 940Ah to 1,000Ah of 12V LiFePO4 at an 85% Depth of Discharge (DoD). That much lithium consumes valuable under-bench wheel-well space and adds roughly 240 lbs to a Sprinter, Transit, or ProMaster payload. Instead, mounting 400W of rigid monocrystalline solar panels around your roof fan and air conditioner dramatically shrinks the required battery bank.",
+        "In 4.5 peak sun hours with an 82% real-world MPPT and heat-derating factor, a 400W rooftop array harvests 1,476Wh/day (400W × 4.5h × 0.82). Subtracting that 1,476Wh harvest from your 2,560Wh daily demand leaves a net daily battery deficit of 1,084Wh/day, or 4,336Wh over 4 nights. Dividing 4,336Wh by 0.85 DoD gives 5,101Wh nominal—which maps directly to a 400Ah 12V LiFePO4 bank (5,120Wh nominal, 4,352Wh usable) with 16Wh to spare, or a 500Ah–600Ah bank if you want extra cloudy-day margin."
+      ],
+      "list": {
+        "items": [
+          "Daily Heavy AC Cooking (1,500W induction + 1,200W kettle + 1,100W air fryer at 88% inverter efficiency): 1,660Wh/day (130Ah at 12.8V).",
+          "Daily 12V DC House Loads (compressor fridge, roof fan, lights, water pump, heater blower, USB): 900Wh/day (70Ah at 12.8V).",
+          "4-Night Gross Energy Demand: 10,240Wh DC total (800Ah at 12.8V).",
+          "400W Rooftop Solar Harvest (4.5 peak sun hours × 82% MPPT efficiency): 1,476Wh/day (5,904Wh over 4 days).",
+          "Net 4-Night Battery Draw: 4,336Wh DC, safely covered by 400Ah LiFePO4 (4,352Wh usable at 85% DoD)."
+        ]
+      }
+    },
+    {
+      "heading": "Inverter Sizing, BMS Surge Limits, and Cable Gauge Math",
+      "paragraphs": [
+        "Watt-hours tell only half the story; heavy AC cooking also demands high continuous amperage. Running a 1,500W induction burner alongside a 60W fridge compressor through an 88%-efficient inverter pulls 1,773W on the DC side. Under load, battery terminal voltage sags closer to 12.0V–12.4V, meaning your bank must deliver 143A to 148A continuously. If you boil water with a 1,200W kettle at the same time (2,700W AC / 0.88 = 3,068W DC), current spikes past 250A—instantly tripping a 100A or 150A Battery Management System (BMS).",
+        "To prevent mid-dinner shutdowns, pair a 2,000W to 3,000W pure sine wave inverter with either a single high-output 460Ah/560Ah battery sporting a 250A+ BMS or four 100Ah LiFePO4 batteries wired in parallel (400A combined BMS capacity). Keep inverter DC cables under 5 feet using 2/0 AWG or 4/0 AWG marine-grade copper protected by a 250A–300A Class-T fuse to limit voltage drop below 2% and handle fault currents safely."
+      ]
+    },
+    {
+      "heading": "Cloudy-Day Insurance: DC-DC Alternator Charging and Load Shifting",
+      "paragraphs": [
+        "Relying exclusively on rooftop solar leaves you vulnerable if storms or dense tree cover cut peak sun to 2.0 hours (656Wh/day harvest), pushing your 4-night deficit to 7,616Wh. Adding a 50A or 60A DC-DC alternator charger turns your camper van engine into a silent backup generator: at 14.4V charging voltage, a 60A DC-DC unit pushes ~768Wh per hour of driving or high-idle, recovering nearly half of a full day's cooking energy during a 60-minute grocery or trailhead transfer.",
+        "If you want a step-by-step comparison of pre-built lithium banks, inverter-chargers, and MPPT kits scaled for larger rigs as well, review our buyer's guide to the best power setup for a Class C motorhome or adjust your exact appliance minutes in the RVPowerPlanner Autonomy Calculator before finalizing your van's electrical bay."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "4-Night Class B Boondocking Power Configurations (2,560Wh/Day Load)",
+    "headers": ["Setup Tier", "LiFePO4 Bank", "Solar + DC-DC", "Usable Wh (85% DoD)", "4-Night Margin"],
+    "rows": [
+      ["Sunny-Weather Baseline", "400Ah 12V (5,120Wh)", "400W Solar (1,476Wh/day)", "4,352 Wh", "+16 Wh (4.0 nights)"],
+      ["All-Weather Balanced", "400Ah 12V (5,120Wh)", "400W Solar + 60A DC-DC (1 hr/day)", "4,352 Wh", "+3,088 Wh (6.8 nights)"],
+      ["Heavy Shade / Off-Grid", "600Ah 12V (7,680Wh)", "600W Solar (2,214Wh/day)", "6,528 Wh", "+5,144 Wh (18+ nights)"],
+      ["Zero-Solar Battery Only", "1,000Ah 12V (12,800Wh)", "None (0 Wh/day)", "10,880 Wh", "+640 Wh (4.2 nights)"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Class B Van Power Pick",
+    "title": "LiTime 12V 400Ah / Dual 200Ah LiFePO4 + 400W MPPT Solar Kit",
+    "subtitle": "Delivers 4,352Wh usable at 85% DoD with high-amp BMS support for 2,000W+ induction cooking.",
+    "specs": [
+      "5,120Wh nominal / 4,352Wh usable DC",
+      "200A–250A+ parallel BMS discharge",
+      "400W monocrystalline MPPT solar harvest"
+    ],
+    "queryUS": "LiFePO4 12V 200Ah battery 400W solar kit RV",
+    "queryES": "bateria LiFePO4 12V 200Ah kit solar 400W camper",
+    "ctaLabel": "Check Class B LiFePO4 & Solar Prices"
+  },
+  "targetTransactionalSlug": "best-power-setup-for-class-c-motorhome",
+  "relatedSlugs": ["best-power-setup-for-class-c-motorhome"],
+  "faqs": [
+    {
+      "question": "Can a 200Ah LiFePO4 battery run an induction cooktop for 4 nights in a Class B van?",
+      "answer": "Only if you have strong solar or daily driving. A 200Ah 12V bank holds 2,176Wh usable at 85% DoD, which covers less than one full day of heavy AC cooking plus a 12V fridge (2,560Wh/day) without substantial recharging."
+    },
+    {
+      "question": "What size inverter do I need for heavy AC cooking in a camper van?",
+      "answer": "A 2,000W pure sine wave inverter handles a single 1,500W induction burner or electric kettle cleanly. Upgrade to a 3,000W inverter if you want to run an induction cooktop and coffee maker or microwave simultaneously without tripping overload protection."
+    },
+    {
+      "question": "How much rooftop solar fits on a standard Class B camper van?",
+      "answer": "Most 144-inch to 170-inch wheelbase Sprinter, Transit, and ProMaster vans fit 400W to 600W of rigid solar panels around a roof vent fan and 12V air conditioner, yielding roughly 1,450Wh to 2,200Wh per sunny day."
+    }
+  ]
+}

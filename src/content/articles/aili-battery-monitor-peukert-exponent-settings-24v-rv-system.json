@@ -1,0 +1,93 @@
+{
+  "id": 688,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "aili-battery-monitor-peukert-exponent-settings-24v-rv-system",
+  "title": "Aili Battery Monitor for 24V RV SYSTEM: Peukert Exponent & Tail Current Setup",
+  "metaDescription": "Configure your Aili battery monitor for a 24V RV system. Learn how to compensate for Peukert exponent, calibrate tail current sync, and program accurate CAP and voltage thresholds.",
+  "primaryKeyword": "aili battery monitor peukert exponent settings 24v rv system",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1205,
+  "directAnswer": "Standard Aili battery monitors do not include a programmable Peukert exponent or tail current menu—they count amp-hours linearly at a 1.00 exponent. On a 24V RV system, compensate by entering a derated CAP value for AGM banks (1.15–1.25 Peukert) or full nominal Ah for LiFePO4 (1.02–1.05), and set Full V to 28.4V–28.6V.",
+  "sections": [
+    {
+      "heading": "Why Aili Monitors Lack a Native Peukert Exponent Menu",
+      "paragraphs": [
+        "RV owners upgrading to 24V systems often search for Peukert exponent and tail current settings on their Aili TR16 or 500A shunt monitor after reading Victron SmartShunt manuals. In reality, Aili coulomb counters run simplified firmware with a fixed 1.00 linear Peukert factor. Every amp-hour flowing through the brass shunt is subtracted 1:1 from your programmed CAP value, whether you draw 3A (76.8W at 25.6V) for LED lights or 110A (2,816W) for an air conditioner.",
+        "For 24V LiFePO4 banks, a 1.00 linear count is accurate because lithium iron phosphate exhibits a Peukert exponent of just 1.02 to 1.05. Even under a 100A continuous inverter load—pulling 2,560W DC for 2,300W AC at 90% efficiency—a 24V 200Ah LiFePO4 battery (5,120Wh nominal) yields 194Ah to 196Ah. Conversely, a 24V 200Ah AGM bank (4,800Wh at 24.0V nominal) carries a 1.15–1.25 Peukert exponent, slashing effective capacity at 100A down to roughly 135Ah."
+      ]
+    },
+    {
+      "heading": "Calculating Your Peukert-Adjusted CAP Value for 24V Banks",
+      "paragraphs": [
+        "Because you cannot type 1.05 or 1.20 into an Aili monitor, compensate for Peukert losses by adjusting the CAP (amp-hour capacity) setting to match your rig's realistic discharge rate. Using Peukert's equation, effective capacity equals rated capacity multiplied by (20-hour rate current / actual current) raised to (k - 1). On a 24V 200Ah bank, the 20-hour reference current is 10A (240W–256W).",
+        "If your 24V RV runs a compressor fridge, Starlink, and induction cooking averaging 40A (1,024W), a 200Ah LiFePO4 bank (k = 1.03) loses only 4% capacity, so setting CAP to 192Ah–200Ah keeps SoC within 2%. On a 200Ah 24V AGM bank (k = 1.20) at 40A, effective capacity drops 24% to 152Ah—and with a 50% Depth of Discharge limit (76Ah usable, ~1,824Wh), setting CAP to 150Ah prevents a false 75% reserve reading."
+      ]
+    },
+    {
+      "heading": "Step-by-Step Aili 24V Calibration and Voltage Thresholds",
+      "paragraphs": [
+        "Before entering numbers into the Aili display, ensure the shunt is wired correctly on the main negative bus so every 24V DC load, solar charge controller, and DC-DC charger passes through the B- and P- terminals. A single bypassed chassis ground or inverter negative cable will cause silent SoC drift within two days of boondocking. Once wired, charge the 24V bank completely and program the core parameters below:"
+      ],
+      "list": {
+        "items": [
+          "Zero-Current Calibration: With all 24V loads and chargers turned off (0.0A flow), hold the down arrow for 3 seconds to zero out phantom shunt millivolt offsets.",
+          "CAP (Capacity): Enter 200Ah (or 195Ah for strict buffer) for a 200Ah 24V LiFePO4 bank; enter 150Ah–160Ah for a 200Ah 24V AGM bank under moderate inverter loads.",
+          "Full V (100% Sync Voltage): Set to 28.4V–28.6V for 8S LiFePO4 (3.55V–3.575V per cell) or 28.8V for 24V AGM. Avoid setting Full V at float voltage (27.0V–27.2V), which triggers premature 100% resets.",
+          "Low V Alarm: Set to 24.4V–24.8V for 24V LiFePO4 (roughly 10%–15% reserve under load) or 23.8V–24.0V for AGM to protect cells from over-discharge.",
+          "Manual 100% Sync: Hold the up arrow for 3 seconds once charging finishes and resting voltage settles above 27.2V (LiFePO4) or 25.6V (AGM)."
+        ]
+      }
+    },
+    {
+      "heading": "Emulating Tail Current Sync Without a Tail Current Setting",
+      "paragraphs": [
+        "On higher-end smart shunts, tail current defines the amperage threshold—typically 2% to 4% of rated Ah capacity—that a battery must drop below while held at absorption voltage before the monitor declares 100% SoC. For a 200Ah 24V bank, a 3% tail current equals 6A (roughly 172W at 28.8V). Because the Aili monitor lacks a tail current timer, it relies strictly on hitting your programmed Full V threshold.",
+        "This voltage-only trigger creates a common 24V RV trap: when a 1,200W rooftop solar array or a 50A alternator charger pushes 45A (1,280W) into a half-empty LiFePO4 bank, internal cell resistance pushes terminal voltage up to 28.4V when the battery is only 82% to 88% full. If Full V is set to 28.0V, the Aili jumps straight to 100% SoC prematurely, overstating your overnight reserve by 600Wh to 900Wh. Raising Full V to 28.6V—just 0.2V below a typical 28.8V LiFePO4 absorption target—forces the monitor to wait until charge current tapers near the true 4A–6A tail current zone before resetting to 100%."
+      ]
+    },
+    {
+      "heading": "Eliminating SoC Drift and Knowing When to Upgrade",
+      "paragraphs": [
+        "Even with dialed-in CAP and Full V values, Aili monitors drift 3% to 5% per week if your RV has continuous parasitic draws under 0.2A (5W at 25.6V), such as a propane detector or MPPT standby LED. A 500A shunt measures tiny millivolt drops, making sub-200mA currents hard to resolve. Over five cloudy days without hitting 28.6V, an uncounted 0.15A draw equals 18Ah (460Wh) of invisible loss.",
+        "If you run dual 24V battery banks, 3,000W inverters, or frequent partial-state-of-charge solar cycles where Full V is rarely reached, an Aili requires weekly manual resets. Stepping up to a Bluetooth shunt with programmable Peukert exponents and tail-current detection—covered in our guide to the best smart shunt for dual battery banks—eliminates manual calibration and tracks sub-100mA loads reliably."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Recommended Aili 24V RV Settings by Battery Chemistry (200Ah Nominal Bank)",
+    "headers": ["24V Battery Bank (200Ah)", "True Peukert Exponent", "Effective Ah at 100A Load", "Recommended Aili CAP", "Full V / Low V Settings"],
+    "rows": [
+      ["24V 200Ah LiFePO4 (5,120Wh)", "1.02–1.05", "194–196 Ah", "195–200 Ah", "28.6V / 24.4V"],
+      ["24V 200Ah AGM (4,800Wh)", "1.15–1.22", "135–152 Ah", "150–160 Ah", "28.8V / 24.0V"],
+      ["24V 200Ah Gel (4,800Wh)", "1.18–1.25", "128–145 Ah", "145–155 Ah", "28.2V / 24.0V"],
+      ["24V 200Ah Flooded Lead-Acid", "1.20–1.30", "118–138 Ah", "140–150 Ah", "29.2V / 23.8V"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Budget 24V Shunt Monitor",
+    "title": "AiLi 8V–80V 500A Battery Monitor with Brass Shunt",
+    "subtitle": "Tracks 24V RV voltage, amperage, amp-hours, and SoC with 1.0% accuracy and shielded 20ft cable.",
+    "specs": ["8V–80V DC range (12V/24V/48V)", "500A continuous brass shunt", "Backlit LCD with programmable CAP & Full V"],
+    "queryUS": "AiLi battery monitor 500A voltmeter ammeter",
+    "queryES": "AiLi monitor bateria 500A amperimetro",
+    "ctaLabel": "Check Aili 500A Monitor Price"
+  },
+  "targetTransactionalSlug": "best-smart-shunt-for-dual-battery-banks",
+  "relatedSlugs": ["best-smart-shunt-for-dual-battery-banks"],
+  "faqs": [
+    {
+      "question": "Does the Aili battery monitor have a Peukert exponent setting?",
+      "answer": "No. Standard Aili TR16 and 500A battery monitors use a fixed 1.00 linear coulomb counter without a Peukert menu. For 24V LiFePO4 banks (1.02–1.05 Peukert), this is already very accurate; for 24V AGM banks, lower the programmed CAP setting by 20% to 25% to reflect high-amp inverter losses."
+    },
+    {
+      "question": "What should Full V be set to on a 24V LiFePO4 RV system?",
+      "answer": "Set Full V to 28.4V–28.6V for an 8S 24V LiFePO4 battery bank, assuming your solar controller or converter charges to 28.8V. Setting Full V too low (such as 27.6V) causes the monitor to reset to 100% SoC while the battery is still in bulk charging."
+    },
+    {
+      "question": "How do I account for tail current on an Aili battery monitor?",
+      "answer": "Because Aili monitors lack a programmable tail current threshold, set Full V just 0.2V below your charger's absorption voltage (28.6V for a 28.8V LiFePO4 profile) so 100% sync only triggers near the end of absorption when charge current naturally tapers below 4A–6A."
+    }
+  ]
+}

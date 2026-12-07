@@ -1,0 +1,122 @@
+{
+  "id": 790,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "bluetooth-shunt-peukert-exponent-settings-cold-weather-camping",
+  "title": "Bluetooth Shunt for COLD WEATHER CAMPING: Peukert Exponent & Tail Current Setup",
+  "metaDescription": "Configure your RV Bluetooth shunt for cold weather camping with exact Peukert exponent, tail current, and charge efficiency settings for LiFePO4 and AGM banks.",
+  "primaryKeyword": "bluetooth shunt peukert exponent settings cold weather camping",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1096,
+  "directAnswer": "For cold weather RV camping below 35°F (2°C), set a Bluetooth shunt's Peukert exponent to 1.07–1.10 for LiFePO4 (up from 1.05) or 1.30–1.35 for AGM (up from 1.25). Pair this with a 2.0% tail current, 95%–96% charge efficiency for lithium, and a charged voltage 0.2V below absorption to prevent false 100% resets.",
+  "sections": [
+    {
+      "heading": "Why Cold Weather Breaks Default Shunt State-of-Charge Math",
+      "paragraphs": [
+        "Most Bluetooth battery shunts ship from the factory calibrated for flooded lead-acid batteries at 77°F (25°C), using a default Peukert exponent of 1.25. Peukert's law models how higher discharge currents reduce effective battery capacity according to the formula I_eff = I_rated × (I / I_rated)^n. On a 200Ah 12V AGM bank (2,400Wh nominal, 1,200Wh usable at 50% DoD), a 25A combined draw from a furnace blower, 12V fridge, and inverter is logged by a 1.25 Peukert setting as 31.4A effective—shaving 20% off your runtime estimate.",
+        "When ambient temperatures drop to 20°F–35°F (-6°C to 2°C), electrolyte viscosity increases and internal cell resistance climbs in both AGM and LiFePO4 banks. Even though lithium iron phosphate handles high-amp draws far better than lead-acid, a cold 200Ah 12V LiFePO4 bank (2,560Wh nominal) typically loses 10% to 15% of its deliverable capacity near freezing. Leaving your shunt at a room-temperature 1.05 Peukert exponent causes the app to report 22% State of Charge (563Wh remaining) right before the Battery Management System triggers a sudden low-voltage disconnect."
+      ]
+    },
+    {
+      "heading": "Step-by-Step Peukert & Charge Efficiency Settings for Winter Trips",
+      "paragraphs": [
+        "Dialing in your Bluetooth shunt before a freezing boondocking weekend keeps your overnight furnace math honest. On a typical 25°F night, a 30,000 BTU RV propane furnace blower pulls 7.5A (96W at 12.8V) for 4.5 hours of total runtime (33.75Ah / 432Wh), a 12V compressor fridge averages 45W (42Ah / 538Wh over 12 hours), and holding-tank heat pads add 60W for 4 hours (18.8Ah / 240Wh)—totaling 94.55Ah (1,210Wh) before sunrise. Use the following baseline settings in your shunt app:",
+        "Lowering the Charge Efficiency Factor (CEF) from 99% to 95%–96% for cold LiFePO4 accounts for the extra watt-hours burned by internal resistance and self-heating pads before the cells actually gain usable amp-hours. For AGM banks in sub-freezing compartments, raising the Peukert exponent to 1.30–1.35 and setting CEF to 85% prevents optimistic SoC drift across consecutive cloudy winter days."
+      ],
+      "list": {
+        "items": [
+          "LiFePO4 (32°F–50°F): Peukert Exponent 1.05–1.07 | Charge Efficiency 98% | Low-SoC Alarm 15% (384Wh reserve on 200Ah).",
+          "LiFePO4 (Below 32°F / Self-Heating): Peukert Exponent 1.08–1.10 | Charge Efficiency 95%–96% | Low-SoC Alarm 20% (512Wh reserve on 200Ah).",
+          "AGM / Gel (32°F–50°F): Peukert Exponent 1.25–1.28 | Charge Efficiency 88% | Low-SoC Alarm 50% (1,200Wh reserve on 200Ah).",
+          "AGM / Gel (Below 32°F): Peukert Exponent 1.30–1.35 | Charge Efficiency 85% | Low-SoC Alarm 55% (to protect cold cranking/furnace voltage)."
+        ]
+      }
+    },
+    {
+      "heading": "Dialing In Tail Current & Charged Voltage to Stop False 100% Resets",
+      "paragraphs": [
+        "Tail current tells your Bluetooth shunt when the battery bank is truly full by watching for charging amps to taper below a set percentage of total amp-hour capacity while voltage sits above the Charged Voltage threshold. In winter, low sun angles and passing clouds cause MPPT solar controllers to briefly hit 14.2V–14.4V absorption voltage while your bank is still only 75% to 80% full. If your tail current is left at a loose 4% factory default (8.0A on a 200Ah bank), any brief cloud dip or converter taper above 14.0V tricks the shunt into resetting to 100% SoC.",
+        "To eliminate premature 100% syncs, set Tail Current to 2.0% for LiFePO4 (4.0A on a 200Ah bank, or 2.0A on a 100Ah battery) and 1.5%–2.0% for AGM, with a Charged Detection Time of 3 to 5 minutes. Set Charged Voltage exactly 0.2V below your charger's bulk/absorption target—for example, 14.0V for a 14.2V lithium profile, or 14.2V for a 14.4V absorption profile—and ensure your shore-power converter or MPPT controller actually reaches that voltage rather than floating at 13.6V."
+      ]
+    },
+    {
+      "heading": "Accounting for Self-Heating Battery Draw & Telemetry Calibration",
+      "paragraphs": [
+        "If you camp with internally heated 12V LiFePO4 batteries, remember that the shunt measures all current crossing the main negative bus—including the 50W to 100W (4A to 8A at 13.2V) consumed by internal heating pads. When morning solar hits a frozen battery at 20°F, the BMS routes the first 15 to 45 minutes of solar power exclusively to the heating pads until cell temperatures rise above 32°F (0°C). Without a 95%–96% Charge Efficiency Factor, the shunt mistakenly credits those 3Ah–6Ah of heater power as stored battery energy.",
+        "Whenever possible, connect a dedicated temperature sensor to your shunt's auxiliary port so the monitor can log live battery-bay temperatures alongside voltage and current. If you run multiple solar controllers, DC-DC alternator chargers, and a smart inverter in freezing conditions, centralizing your shunt data with a unified monitor—covered in our guide to the best solar system telemetry hub for RVs—lets you verify real-time net watt-hours and catch voltage sag before your furnace shuts down overnight."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Recommended Cold-Weather Bluetooth Shunt Settings (200Ah 12V Bank)",
+    "headers": [
+      "Battery & Temp",
+      "Peukert Exponent",
+      "Tail Current (% / Amps)",
+      "Charged Voltage",
+      "Charge Efficiency"
+    ],
+    "rows": [
+      [
+        "LiFePO4 (32°F–50°F)",
+        "1.06",
+        "2.0% (4.0A)",
+        "14.0V–14.2V",
+        "98%"
+      ],
+      [
+        "LiFePO4 (< 32°F Heated)",
+        "1.09",
+        "2.0% (4.0A)",
+        "14.0V–14.2V",
+        "95%"
+      ],
+      [
+        "AGM (32°F–50°F)",
+        "1.26",
+        "1.5% (3.0A)",
+        "14.2V–14.4V",
+        "88%"
+      ],
+      [
+        "AGM (< 32°F)",
+        "1.32",
+        "1.5% (3.0A)",
+        "14.4V–14.6V",
+        "85%"
+      ]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Best Cold-Weather Shunt",
+    "title": "Victron Energy SmartShunt 500A/50mV Bluetooth Battery Monitor",
+    "subtitle": "Granular Peukert, tail current, and temperature-sensor support with 0.01A resolution.",
+    "specs": [
+      "Adjustable Peukert (1.00–1.50) & tail current",
+      "500A continuous / 1mA–10mA idle draw",
+      "Aux port for battery temperature sensor"
+    ],
+    "queryUS": "Victron SmartShunt 500A Bluetooth battery monitor",
+    "queryES": "Victron SmartShunt 500A monitor bateria bluetooth",
+    "ctaLabel": "Check SmartShunt Price"
+  },
+  "targetTransactionalSlug": "best-solar-system-telemetry-hub-rv",
+  "relatedSlugs": [
+    "best-solar-system-telemetry-hub-rv"
+  ],
+  "faqs": [
+    {
+      "question": "What Peukert exponent should I use for LiFePO4 in cold weather?",
+      "answer": "At room temperature, LiFePO4 uses a Peukert exponent of 1.02 to 1.05. In cold weather camping below 35°F (2°C), increase it to 1.07–1.10 so your Bluetooth shunt reflects the 10%–15% drop in usable capacity caused by higher internal cell resistance."
+    },
+    {
+      "question": "Why does my Bluetooth shunt jump to 100% before my RV batteries are full?",
+      "answer": "A premature 100% reset happens when Charged Voltage is set too low or Tail Current is set too high (such as 4% or 8A on a 200Ah bank). Lower Tail Current to 2.0%, set Charged Detection Time to 3–5 minutes, and set Charged Voltage 0.2V below absorption."
+    },
+    {
+      "question": "Should I adjust Peukert exponent if I have a self-heating LiFePO4 battery?",
+      "answer": "Yes. Set Peukert to 1.08–1.10 for cold-weather discharges and lower Charge Efficiency to 95%–96% so the 50W–100W consumed by internal heating pads during morning solar charging is not counted as stored amp-hours."
+    }
+  ]
+}

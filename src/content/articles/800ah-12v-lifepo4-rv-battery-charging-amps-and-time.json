@@ -1,0 +1,101 @@
+{
+  "id": 284,
+  "type": "informational",
+  "cluster": "rv-batteries",
+  "slug": "800ah-12v-lifepo4-rv-battery-charging-amps-and-time",
+  "title": "800AH 12V LIFEPO4 RV Battery: Recommended Charge Rate & Shore/Solar Recharge Time",
+  "metaDescription": "Calculate exact shore, generator, solar, and DC-DC recharge times for an 800Ah 12V LiFePO4 RV battery bank, including recommended 0.2C charge amps and 30A/50A shore limits.",
+  "primaryKeyword": "800ah 12v lifepo4 rv battery charging amps and time",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1153,
+  "directAnswer": "An 800Ah 12V LiFePO4 RV battery bank charges optimally at 160A (0.2C), with a safe continuous range of 80A to 400A depending on BMS limits. Recovering an 85% discharge (680Ah / 8,704Wh) takes about 6.0 hours on a 120A inverter-charger, 4.5 hours at 160A, or 1.4 days with 1,600W of solar in 5 peak sun hours.",
+  "sections": [
+    {
+      "heading": "Recommended Charge Amps for an 800Ah 12V LiFePO4 Bank (0.2C vs. 0.5C)",
+      "paragraphs": [
+        "An 800Ah 12V LiFePO4 bank—most commonly built by wiring four 12V 200Ah batteries in parallel—stores 10,240Wh nominally (12.8V × 800Ah). Using a safe daily 85% Depth of Discharge (DoD), you have 680Ah (8,704Wh) of usable energy to replenish each cycle. For maximum cell longevity and minimal heat buildup, lithium manufacturers recommend a standard 0.2C charge rate, which equals 160A DC (800Ah × 0.2). At a 14.4V bulk charging voltage, 160A delivers 2,304W directly into the bank.",
+        "Most modern 200Ah LiFePO4 BMS units allow up to 0.5C continuous charging (100A per battery, or 400A across four parallel units), though pushing 300A–400A at 12V requires massive 4/0 AWG cabling and dual 50A-class inverter-chargers. On the low end, avoid sizing your primary shore charger below 0.1C (80A); a stock 45A RV converter can safely trickle-charge lithium, but it turns a routine overnight recharge into a 15-hour wait."
+      ]
+    },
+    {
+      "heading": "Shore Power & Generator Recharge Times by Charger Size",
+      "paragraphs": [
+        "Unlike AGM batteries that slow to a crawl at 80% State of Charge, LiFePO4 cells accept full rated charger amperage up to roughly 95%–98% full, followed by a brief 15- to 25-minute constant-voltage absorption tail at 14.2V–14.6V. Assuming a realistic 98% coulombic efficiency and a 0.3-hour absorption finish, you can calculate recharge time from 85% DoD (680Ah depleted) as (680Ah ÷ Charger Amps) + 0.3 hours.",
+        "When choosing a charger, check your AC shore pedestal or generator capacity. Converting 120V AC to 14.4V DC runs around 88% efficiency: a 120A inverter-charger pulls roughly 1,960W (16.3A at 120V), fitting comfortably on a 30A RV pedestal while leaving ~13A for other loads. Stepping up to 200A DC pulls ~3,270W (27.3A at 120V), which requires a 50A shore hookup or a 4,000W+ generator."
+      ],
+      "list": {
+        "items": [
+          "45A Factory Converter (~735W AC / 6.1A): 680Ah ÷ 45A + 0.3h = 15.4 hours.",
+          "80A Lithium Converter (~1,310W AC / 10.9A): 680Ah ÷ 80A + 0.3h = 8.8 hours.",
+          "120A Inverter-Charger (~1,960W AC / 16.3A): 680Ah ÷ 120A + 0.3h = 6.0 hours.",
+          "160A Optimal 0.2C Setup (~2,620W AC / 21.8A): 680Ah ÷ 160A + 0.3h = 4.6 hours.",
+          "200A Dual-Charger / 50A Rig (~3,270W AC / 27.3A): 680Ah ÷ 200A + 0.3h = 3.7 hours."
+        ]
+      }
+    },
+    {
+      "heading": "Solar Array Sizing & Peak Sun Hour Math for 800Ah",
+      "paragraphs": [
+        "Recharging 8,704Wh of depleted capacity solely with rooftop solar requires substantial panel wattage because flat-mounted RV panels and MPPT controllers typically yield about 85% of rated nameplate output under real summer conditions. In a sunny Southwest location averaging 5.0 peak sun hours per day, an 800W solar array produces roughly 3,400Wh daily (800W × 5.0h × 0.85), or ~240Ah at 14.2V—meaning a full 680Ah recharge takes 2.8 days with zero daytime loads.",
+        "If you boondock full-time with a 12V compressor fridge, Starlink, and inverter loads totaling 2,500Wh–3,500Wh per day, aim for 1,400W to 2,000W of solar on an 800Ah bank. A 1,600W array harvests ~6,800Wh (~479Ah) in 5.0 peak sun hours, recovering an 85% discharge in 1.4 days, while a 2,000W array generates ~8,500Wh (~599Ah) to replenish nearly the entire usable bank in a single sunny afternoon."
+      ]
+    },
+    {
+      "heading": "Alternator DC-DC Charging While Driving",
+      "paragraphs": [
+        "On travel days between campsites, a DC-DC battery-to-battery charger safely harvests excess alternator power without overheating your tow vehicle or motorhome alternator. A single 60A DC-DC charger delivers 60Ah per driving hour (~864W at 14.4V), replenishing 300Ah during a 5-hour highway leg or taking 11.3 hours to refill all 680Ah from 15% State of Charge.",
+        "Class A diesel pushers and trucks equipped with dual or high-output 250A+ alternators can run two 60A DC-DC chargers in parallel for 120A total (~1,728W continuous load), cutting full 680Ah recovery time down to roughly 5.7 driving hours. Pairing 120A of alternator charging with 1,200W of rooftop solar lets you recover 500Ah+ during a single 3-hour morning drive."
+      ]
+    },
+    {
+      "heading": "Wiring, Parallel Busbars, and Cold-Weather Charge Limits",
+      "paragraphs": [
+        "Because 800Ah at 12V is almost always built from four 200Ah batteries in parallel, balanced wiring is critical when charging at 120A to 200A. Connect each battery to positive and negative copper busbars using identical-length cables (2/0 AWG per battery branch and 4/0 AWG for the main charger/inverter trunk) so internal resistance stays equal and one battery does not trip its BMS over-current limit by absorbing disproportionate charge amps.",
+        "Finally, verify both voltage profile and cell temperature before expecting rated recharge speeds. Factory lead-acid converters that float at 13.6V leave LiFePO4 banks stranded around 80%–85% full; upgrade to a dedicated 14.4V–14.6V lithium charger. In winter conditions, standard LiFePO4 cells cannot accept charge current below 32°F (0°C) without risking permanent lithium plating, so mount your 800Ah bank inside a heated basement bay or select self-heating 200Ah units."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "800Ah 12V LiFePO4 Recharge Time (Recovering 85% DoD = 680Ah / 8,704Wh)",
+    "headers": ["Charging Source", "Charge Rate (Amps / Watts)", "120V AC Draw", "Est. Time to Full"],
+    "rows": [
+      ["45A RV Converter", "45A / ~650W DC", "6.1A (15A/30A OK)", "15.4 hours"],
+      ["80A Lithium Converter", "80A / ~1,150W DC", "10.9A (30A OK)", "8.8 hours"],
+      ["120A Inverter-Charger", "120A / ~1,730W DC", "16.3A (30A OK)", "6.0 hours"],
+      ["160A Dual Charger (0.2C)", "160A / ~2,304W DC", "21.8A (30A/50A)", "4.6 hours"],
+      ["1,600W Solar (5 Peak Sun Hrs)", "~96A peak / 6,800Wh/day", "0A (Off-Grid)", "1.4 sunny days"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Best 4x200Ah Parallel Building Block",
+    "title": "LiTime 12V 200Ah Plus LiFePO4 RV Battery (200A BMS)",
+    "subtitle": "Four units in parallel build an 800Ah (10,240Wh) 12V bank capable of 200A+ fast charging.",
+    "specs": [
+      "2,560Wh per unit (10,240Wh x4)",
+      "200A BMS continuous charge/discharge",
+      "4,000+ deep cycles at 80% DoD"
+    ],
+    "queryUS": "LiTime 12V 200Ah Plus LiFePO4 battery",
+    "queryES": "LiTime 12V 200Ah LiFePO4 bateria",
+    "ctaLabel": "Check 200Ah LiFePO4 Price"
+  },
+  "targetTransactionalSlug": "best-200ah-lifepo4-rv-battery",
+  "relatedSlugs": [
+    "best-200ah-lifepo4-rv-battery"
+  ],
+  "faqs": [
+    {
+      "question": "How many amps should I charge an 800Ah 12V LiFePO4 battery?",
+      "answer": "The ideal charge rate is 160A (0.2C), which balances fast 4.6-hour recovery with minimal cell heat. Most parallel 800Ah banks safely accept anywhere from 80A up to 400A (0.5C), depending on each battery's BMS rating."
+    },
+    {
+      "question": "Can a 30-amp RV shore power hookup charge an 800Ah lithium bank?",
+      "answer": "Yes. A 120A 12V inverter-charger draws about 16.3A at 120V AC, leaving roughly 13.7A of headroom on a 30A pedestal while recharging 680Ah in 6.0 hours. For 160A–200A charging alongside an air conditioner, use a 50A hookup."
+    },
+    {
+      "question": "How much solar do I need to recharge an 800Ah 12V RV battery?",
+      "answer": "To recover a full 85% discharge (8,704Wh) in 1 to 1.5 sunny days (5.0 peak sun hours at 85% efficiency), plan on 1,600W to 2,000W of solar panels, which harvest 6,800Wh to 8,500Wh per day."
+    }
+  ]
+}

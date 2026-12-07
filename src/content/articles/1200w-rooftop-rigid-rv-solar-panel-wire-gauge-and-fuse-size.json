@@ -1,0 +1,86 @@
+{
+  "id": 468,
+  "type": "informational",
+  "cluster": "rv-solar-panels",
+  "slug": "1200w-rooftop-rigid-rv-solar-panel-wire-gauge-and-fuse-size",
+  "title": "1200W Rooftop Rigid RV Solar: Correct AWG Wire Gauge & Inline Fuse Rating",
+  "metaDescription": "Calculate the exact AWG wire gauge, voltage drop, and inline fuse ratings for a 1200W rooftop rigid RV solar array on both 12V and 24V battery banks.",
+  "primaryKeyword": "1200w rooftop rigid rv solar panel wire gauge and fuse size",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1154,
+  "directAnswer": "For a 1200W rooftop rigid RV solar array wired in 3S2P (~61.2V Vmp, 19.6A Imp), use 10 AWG PV wire for a 25-foot roof-to-controller run (under 2% voltage drop) with a 35A–40A DC PV breaker. Between a 100A MPPT controller and a 12V battery bank, step up to 2 AWG copper cable with a 125A inline fuse.",
+  "sections": [
+    {
+      "heading": "Why Array Wiring Topology Dictates Your Rooftop AWG Gauge",
+      "paragraphs": [
+        "A 1200W rooftop rigid RV solar setup—typically built from six 200W monocrystalline panels (20.4V Vmp, 9.8A Imp, 24.3V Voc, 10.4A Isc each)—behaves very differently depending on how you combine the panels. Wiring all six panels in parallel keeps voltage at 20.4V but pushes current to 58.8A Imp and 62.4A Isc, which instantly melts standard 30A-rated MC4 connectors and forces heavy 4 AWG cable down your refrigerator vent or cable gland.",
+        "Switching to a 3S2P configuration (two parallel strings of three panels in series) triples array voltage to 61.2V Vmp and 72.9V Voc while cutting current to 19.6A Imp and 20.8A Isc. Even on a 14°F (-10°C) winter morning, a -0.3%/°C temperature coefficient raises Voc by roughly 10.5% to 80.6V, staying safely below a 100V MPPT controller ceiling while letting thin 10 AWG PV wire carry the full 1,200W."
+      ]
+    },
+    {
+      "heading": "Calculating Voltage Drop from Roof to MPPT Controller",
+      "paragraphs": [
+        "Using the standard round-trip voltage drop formula—Vdrop = (2 × One-Way Feet × Amps × Ohms per 1,000 ft) / 1,000—with uncoated copper resistance at 75°C (1.24 Ω for 10 AWG, 0.778 Ω for 8 AWG, and 0.491 Ω for 6 AWG), you can pinpoint exact losses over a typical 25-foot RV roof-to-bay run (50 feet round-trip). In 3S2P at 19.6A and 61.2V, 10 AWG wire drops 1.22V, which is 1.99% voltage drop and only 23.8W lost.",
+        "By contrast, wiring the same 1200W array in 2S3P (40.8V Vmp, 29.4A Imp) over that 25-foot run pushes 10 AWG to a 1.82V drop (4.47%), wasting 53.6W of harvestable solar power. Upgrading to 8 AWG reduces the 2S3P drop to 1.14V (2.80%, or 33.6W lost), while 6 AWG trims it further to 0.72V (1.77%). Keeping PV voltage drop under 2% preserves roughly 150Wh to 200Wh of daily energy across a 5-hour sun window."
+      ]
+    },
+    {
+      "heading": "Sizing Inline MC4 Fuses, PV Disconnects, and Battery Cables",
+      "paragraphs": [
+        "Overcurrent protection on a 1200W solar system requires two distinct calculations: the high-voltage PV side and the high-amperage battery-charging side. On the PV side, NEC 690.8 and ABYC standards apply a 1.56× multiplier to short-circuit current (1.25× for continuous load and 1.25× for cloud-edge irradiance spikes above 1,000 W/m²). For 2S3P (three parallel strings at 10.4A Isc each), each string needs a 20A inline MC4 fuse (10.4A × 1.56 = 16.2A) so two healthy strings cannot backfeed 20.8A into one faulted panel.",
+        "Between the MPPT charge controller and the battery bank, current jumps dramatically because power stays constant as voltage drops. A 1200W array feeding a 12.8V LiFePO4 bank delivers up to 93.8A (1,200W / 12.8V), requiring a 100A MPPT controller or dual 50A controllers, whereas a 25.6V system cuts output to 46.9A. Follow these exact fuse and cable pairings for a 6-foot controller-to-busbar run:"
+      ],
+      "list": {
+        "items": [
+          "3S2P PV Main Disconnect (20.8A Isc × 1.56 = 32.4A): Use a 35A or 40A dual-pole DC PV breaker rated for 150V DC.",
+          "2S3P PV Main Disconnect (31.2A Isc × 1.56 = 48.7A): Use a 50A dual-pole DC PV breaker plus 20A inline MC4 fuses per string.",
+          "12V Bank Battery Side (93.8A max via 100A MPPT): Use 2 AWG marine-grade copper (0.22V drop, 1.6%) with a 125A Class T or ANL fuse.",
+          "24V Bank Battery Side (46.9A max via 50A MPPT): Use 6 AWG marine-grade copper (0.28V drop, 1.0%) with a 60A or 70A inline fuse."
+        ]
+      }
+    },
+    {
+      "heading": "12V vs. 24V Battery Banks and Real-World Daily Harvest",
+      "paragraphs": [
+        "Stepping up from a 12V to a 24V LiFePO4 battery bank cuts your MPPT-to-battery amperage in half, saving money on thick 2 AWG copper lugs and allowing a single 50A charge controller instead of a 100A unit. With 5.0 peak sun hours and an 85% system efficiency factor (accounting for roof heat derating and 97% MPPT conversion), a 1200W rigid array generates roughly 5,100Wh per day—enough to replenish 398Ah at 12.8V or 199Ah at 25.6V.",
+        "That 5,100Wh daily harvest comfortably runs a 12V compressor fridge (600Wh), Starlink (350Wh), laptops (250Wh), and 3 to 4 hours of high-efficiency 12V DC rooftop air conditioning (3,600Wh) with zero generator noise. If your roof lacks space for six rigid panels, pairing a smaller rooftop array with portable panels from our best 300W portable solar panel for RV guide lets you chase afternoon sun while keeping your main rig parked in the shade."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "1200W Rooftop Rigid RV Solar Wire Gauge & Fuse Matrix (25 ft PV / 6 ft Battery)",
+    "headers": ["Circuit Segment", "Array / Bank Config", "Max Current", "Recommended AWG", "Voltage Drop (%)", "Fuse / Breaker"],
+    "rows": [
+      ["Roof to MPPT (25 ft)", "3S2P (61.2V Vmp)", "19.6A Imp / 20.8A Isc", "10 AWG PV Wire", "1.22V (1.99%)", "40A DC Breaker"],
+      ["Roof to MPPT (25 ft)", "2S3P (40.8V Vmp)", "29.4A Imp / 31.2A Isc", "6 AWG Copper", "0.72V (1.77%)", "50A Breaker + 20A String Fuses"],
+      ["MPPT to 12V Bank (6 ft)", "12.8V LiFePO4 (100A MPPT)", "93.8A Max Charge", "2 AWG Marine Copper", "0.22V (1.60%)", "125A ANL / Class T Fuse"],
+      ["MPPT to 24V Bank (6 ft)", "25.6V LiFePO4 (50A MPPT)", "46.9A Max Charge", "6 AWG Marine Copper", "0.28V (1.02%)", "60A–70A Midi / ANL Fuse"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Recommended 1200W Wiring Essential",
+    "title": "TEMCo 10 AWG Solar PV Wire & 20A Inline MC4 Fuse Kit",
+    "subtitle": "XLPE-insulated 10 AWG copper handles 3S2P 1200W rooftop runs under 2% voltage drop.",
+    "specs": ["10 AWG tinned copper XLPE (UL 4703)", "Rated 600V–1,500V DC & 90°C wet", "Includes 20A waterproof MC4 fuses"],
+    "queryUS": "10 AWG solar PV wire UL 4703 20A MC4 inline fuse",
+    "queryES": "cable solar 10 AWG 6mm2 fusible MC4 20A",
+    "ctaLabel": "Check 10 AWG Solar Wire & Fuse Price"
+  },
+  "targetTransactionalSlug": "best-300w-portable-solar-panel-rv",
+  "relatedSlugs": ["best-300w-portable-solar-panel-rv"],
+  "faqs": [
+    {
+      "question": "Can I use 10 AWG wire for a 1200W RV solar array?",
+      "answer": "Yes, if you wire your panels in 3S2P (around 61V Vmp and 19.6A Imp). At 19.6A over a 25-foot one-way run, 10 AWG produces a 1.99% voltage drop and stays well within its 30A–40A ampacity. Never use 10 AWG for an all-parallel 1200W array."
+    },
+    {
+      "question": "What size fuse goes between a 1200W solar controller and a 12V battery?",
+      "answer": "A 1200W array outputs up to 93.8A at 12.8V, requiring a 100A MPPT controller. Multiply the 100A rating by 1.25 to get a 125A inline ANL, Mega, or Class T fuse paired with 2 AWG copper cable."
+    },
+    {
+      "question": "Do I need inline MC4 fuses on every solar panel string?",
+      "answer": "You need inline MC4 fuses (typically 15A or 20A) whenever three or more strings are wired in parallel, such as 2S3P or 6P. With only two parallel strings (3S2P), one string cannot backfeed enough current to exceed the other string's wire or module fuse rating."
+    }
+  ]
+}

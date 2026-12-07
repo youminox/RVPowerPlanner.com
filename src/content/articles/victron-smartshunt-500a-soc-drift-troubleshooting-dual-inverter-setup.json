@@ -1,0 +1,87 @@
+{
+  "id": 674,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "victron-smartshunt-500a-soc-drift-troubleshooting-dual-inverter-setup",
+  "title": "Victron Smartshunt 500a for DUAL INVERTER SETUP: Fixing State-of-Charge (SoC) Drift",
+  "metaDescription": "Troubleshoot Victron SmartShunt 500A State-of-Charge (SoC) drift in dual-inverter RV systems. Fix bypassed grounds, Peukert settings, tail current, and 100% sync traps.",
+  "primaryKeyword": "victron smartshunt 500a soc drift troubleshooting dual inverter setup",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1150,
+  "directAnswer": "To fix State-of-Charge (SoC) drift on a Victron SmartShunt 500A in a dual-inverter RV, ensure every negative cable—including both inverter chassis grounds—connects to the SYSTEM MINUS side, leaving only battery negatives on BATTERY MINUS. Then set Peukert Exponent to 1.05, Charge Efficiency to 99%, Charged Voltage 0.2V below absorption (14.2V for 12V; 28.4V for 24V), and run zero-current calibration.",
+  "sections": [
+    {
+      "heading": "Why Dual-Inverter RV Systems Cause SmartShunt SoC Drift",
+      "paragraphs": [
+        "A Victron SmartShunt 500A calculates State of Charge by counting amp-hours (Ah) flowing across a precision 50mV brass shunt, not by reading resting voltage. Running two 3,000W inverters in parallel or split-phase 240V pushes DC currents to 250A–450A at 12.8V (125A–225A at 25.6V). If any negative return path bypasses the shunt—such as a secondary inverter negative lug or a chassis ground strap—the SmartShunt misses that current. When Inverter B draws 140A (1,792W at 12.8V) through an unshunted frame bond for two hours, your battery loses 280Ah (3,584Wh) while the monitor only counts Inverter A, leaving displayed SoC 35% higher than reality on an 800Ah bank.",
+        "Dual-inverter setups also magnify errors from idle tare draw. Two 3,000W inverters idling in standby pull 25W–35W each, totaling 50W–70W (4.0A–5.5A at 12.8V). Over 16 overnight hours, that equals 64Ah–88Ah (819Wh–1,126Wh) of real drain. A small zero-current offset or misconfigured Peukert exponent compounds this error every day you miss a 100% full-charge sync."
+      ]
+    },
+    {
+      "heading": "Wiring Audit: Isolating Shunt Return Paths and Chassis Grounds",
+      "paragraphs": [
+        "Before changing settings in VictronConnect, audit your negative busbars. On a 500A SmartShunt, the BATTERY MINUS stud must connect exclusively to your LiFePO4 bank negative. Every other DC negative—Inverter 1, Inverter 2, MPPT solar controllers, DC-DC chargers, and the RV chassis ground bond—must land on the SYSTEM MINUS (LOAD/CHARGER) side.",
+        "A common dual-inverter mistake is bonding both inverter cases to the RV steel frame while keeping a battery-to-frame ground strap on the wrong side of the shunt. During a 300A surge (two 13,500 BTU rooftop A/Cs at 3,840W DC), current splits across the lowest-resistance path. Even a 10% leak through the frame hides 30A (384W), creating a 30Ah error per hour. Compare a DC clamp meter on the battery negative cable against VictronConnect; any gap over 1%–2% confirms a bypassed return path."
+      ],
+      "list": {
+        "items": [
+          "Verify BATTERY MINUS has only battery bank negative cable(s) attached—zero chassis grounds, zero charger leads.",
+          "Check dual-inverter parallel busbars: both 2/0 AWG or 4/0 AWG inverter negatives must terminate on the SYSTEM MINUS busbar.",
+          "Inspect chassis ground bonding: move any frame ground strap from the battery negative post to the SYSTEM MINUS busbar.",
+          "Clamp-meter test: run a known 1,500W space heater (~130A DC at 12.8V including 90% inverter efficiency) and confirm VictronConnect matches within ±2A."
+        ]
+      }
+    },
+    {
+      "heading": "LiFePO4 Calibration: Fixing Charged Voltage, Tail Current, and Peukert",
+      "paragraphs": [
+        "Factory Victron SmartShunt defaults are tuned for lead-acid batteries, which ruins SoC accuracy on LiFePO4 dual-inverter banks. Specifically, the default Peukert exponent of 1.25 assumes heavy capacity loss under high-amp loads. On a 600Ah 12V LiFePO4 bank (7,680Wh nominal) powering two inverters at 300A (0.5C rate), a 1.25 Peukert setting artificially inflates the counted discharge by roughly 18% to 22%, making the monitor read 35% SoC when the batteries still hold 50% real capacity. Changing Peukert Exponent to 1.05 and Charge Efficiency Factor to 99% aligns coulomb counting with actual lithium chemistry.",
+        "Equally critical is preventing premature 100% resets. The default Charged Voltage (13.2V for 12V banks) sits right inside LiFePO4's flat charging plateau. When morning solar pushes 40A into a half-empty bank, terminal voltage quickly climbs above 13.3V; if clouds pass and current dips briefly below the 4% Tail Current threshold (24A on a 600Ah bank) for three minutes, the SmartShunt falsely snaps to 100% SoC. Set Charged Voltage to 0.2V–0.3V below your absorption target (14.2V for a 14.4V–14.6V 12V profile, or 28.4V for a 28.8V–29.2V 24V profile) and tighten Tail Current to 2.0% (12A on 600Ah) with a 3-to-5-minute Charged Detection Time."
+      ]
+    },
+    {
+      "heading": "Step-by-Step Zero-Current Calibration and Full Sync Procedure",
+      "paragraphs": [
+        "Over months of vibration and thermal cycling from 400A inverter surges, the SmartShunt's analog-to-digital converter can develop a small zero-point offset of 0.3A to 1.2A. At 12.8V, a 1.0A offset adds 24Ah (307Wh) of phantom error every 24 hours. To eliminate it, switch off both inverters at their DC breakers, disconnect solar PV input, and turn off your 12V house disconnect so zero real current flows through the shunt. Open VictronConnect, go to Settings > Misc, and tap Zero Current Calibration while confirming the live current drops to 0.00A.",
+        "Once zeroed, confirm your Battery Capacity parameter matches the exact parallel Ah sum (for example, three 12V 200Ah batteries equal 600Ah, whereas two 24V 200Ah batteries in parallel equal 400Ah at 25.6V). Next, run a full shore-power or generator absorption charge until both inverter-chargers finish bulk and hold 14.4V (or 28.8V) until charge current tapers below 2% of bank capacity. Wait for the SmartShunt to naturally trigger 100% sync rather than tapping Synchronize SoC Manually at partial charge, which locks in an unknown baseline error. If you also want to compare dual-shunt or inline monitoring options, check our guide on the best DC watt meter for RV solar."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Recommended Victron SmartShunt 500A Settings for Dual-Inverter LiFePO4 RV Banks",
+    "headers": ["Parameter", "Factory Default (Lead-Acid)", "12V LiFePO4 Dual-Inverter", "24V LiFePO4 Dual-Inverter", "Why It Prevents Drift"],
+    "rows": [
+      ["Charged Voltage", "13.2V (12V)", "14.2V (for 14.4V–14.6V Abs.)", "28.4V (for 28.8V–29.2V Abs.)", "Blocks false 100% sync during mid-charge solar"],
+      ["Tail Current", "4.0%", "2.0% (e.g., 12A on 600Ah)", "2.0% (e.g., 8A on 400Ah)", "Ensures cells reach true top-balance before 100%"],
+      ["Charged Detection Time", "3 min", "4 min", "4 min", "Ignores brief cloud or load-switching dips"],
+      ["Peukert Exponent", "1.25", "1.05", "1.05", "Stops 18%+ over-counting during 250A–400A surges"],
+      ["Charge Efficiency Factor", "95%", "99%", "99%", "Matches LiFePO4 coulombic efficiency"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Precision Shunt Monitor",
+    "title": "Victron Energy SmartShunt 500A/50mV Battery Monitor",
+    "subtitle": "Bluetooth-enabled 500A shunt with ±0.4% current accuracy and Aux input for starter battery or midpoint voltage monitoring.",
+    "specs": ["500A continuous / 50mV precision shunt", "6.5V–70V DC input (12V, 24V, 48V)", "Bluetooth VictronConnect + VE.Direct port"],
+    "queryUS": "Victron SmartShunt 500A 50mV battery monitor",
+    "queryES": "Victron SmartShunt 500A monitor bateria",
+    "ctaLabel": "Check Victron SmartShunt 500A Price"
+  },
+  "targetTransactionalSlug": "best-dc-watt-meter-for-rv-solar",
+  "relatedSlugs": ["best-dc-watt-meter-for-rv-solar"],
+  "faqs": [
+    {
+      "question": "Can a single Victron SmartShunt 500A handle two 3,000W inverters?",
+      "answer": "At 24V or 48V, yes—two 3,000W inverters (6,000W AC / ~6,667W DC at 90% efficiency) draw roughly 260A at 25.6V, well under the 500A limit. At 12.8V, 6,667W pulls 521A continuous, which exceeds the 500A rating and requires upgrading to the 1000A SmartShunt."
+    },
+    {
+      "question": "Why does my SmartShunt jump straight from 82% to 100% SoC?",
+      "answer": "Your Charged Voltage is set too low (often the 13.2V default) or your Tail Current is too high (4%). Raising Charged Voltage to 14.2V (12V) or 28.4V (24V) and lowering Tail Current to 2.0% stops premature 100% resets."
+    },
+    {
+      "question": "Should I enable Synchronize SoC to 100% on Power-Up?",
+      "answer": "No. Enabling that setting resets your State of Charge to 100% every time you cycle your main battery disconnect, even if the bank is actually at 35% SoC. Keep it disabled so the shunt retains its last known Ah count."
+    }
+  ]
+}

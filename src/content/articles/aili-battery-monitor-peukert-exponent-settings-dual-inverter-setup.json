@@ -1,0 +1,87 @@
+{
+  "id": 689,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "aili-battery-monitor-peukert-exponent-settings-dual-inverter-setup",
+  "title": "Aili Battery Monitor for DUAL INVERTER SETUP: Peukert Exponent & Tail Current Setup",
+  "metaDescription": "Step-by-step Peukert exponent, tail current, and shunt calibration settings for an Aili battery monitor on a dual-inverter RV lithium or AGM bank with real amp math.",
+  "primaryKeyword": "aili battery monitor peukert exponent settings dual inverter setup",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1038,
+  "directAnswer": "For an Aili battery monitor on a dual-inverter RV LiFePO4 bank, set your Peukert exponent to 1.05 (1.20 for AGM), tail current to 2% to 4% of total amp-hours (12A to 24A on a 600Ah bank), and charged voltage to 14.2V. Wire both inverter negative cables strictly to the P- load side of a 500A shunt.",
+  "sections": [
+    {
+      "heading": "Why Dual Inverters Break Default Battery Monitor Settings",
+      "paragraphs": [
+        "Running two inverters in an RV—such as a 3,000W unit for a 15,000 BTU rooftop air conditioner and a second 2,000W inverter for microwave, induction, and outlet circuits—creates massive DC current swings that expose sloppy monitor settings. At 12.8V nominal, a 1,800W AC cooling load plus a 1,500W AC kitchen load pulls 3,300W AC, which equals 3,750W DC (293A) after 88% inverter efficiency. If battery voltage sags to 12.0V under surge, current climbs to 312.5A.",
+        "Without proper Peukert compensation and full-bank shunt wiring, your State of Charge (SoC) readout drifts by 15% to 30% within a single boondocking weekend. Worse, if one inverter negative cable lands directly on the battery terminal instead of the shunt P- lug, the Aili monitor misses half your watt-hour drain completely."
+      ]
+    },
+    {
+      "heading": "Peukert Exponent Math for LiFePO4 vs. AGM Dual-Inverter Banks",
+      "paragraphs": [
+        "Peukert's Law (Cp = I^k × t) models how high discharge rates reduce effective battery capacity. On a 600Ah 12V LiFePO4 bank (7,680Wh nominal, 6,528Wh usable at 85% DoD), the C20 reference rate is 30A (600Ah ÷ 20 hours). When dual inverters pull 293A (nearly 0.5C), leaving a lead-acid Peukert exponent of 1.25 causes the monitor to calculate 600 × (30 ÷ 293)^0.25 = 339Ah—falsely hiding 261Ah (3,340Wh) of real lithium capacity.",
+        "Changing the Peukert exponent to 1.05 for LiFePO4 yields 600 × (30 ÷ 293)^0.05 = 535Ah under continuous 293A draw, closely matching real-world cell resistance and voltage-sag losses. Note that classic TR16 Aili monitors track pure coulomb counting (effective Peukert 1.00) via CAP, full-voltage, and zero-voltage calibration, whereas programmable shunt monitors with Peukert menus should be locked to 1.05 for LiFePO4 or 1.18–1.22 for AGM."
+      ]
+    },
+    {
+      "heading": "Step-by-Step Aili Calibration & Tail Current Configuration",
+      "paragraphs": [
+        "Tail current tells your battery monitor when charging is genuinely finished so it can reset to 100% SoC without premature resets from passing clouds or converter surges. Because dual inverters left in standby pull 30W to 50W combined (2.3A to 3.9A at 12.8V), setting tail current too low—like 0.5% or 3A on a 600Ah bank—prevents net shunt current from ever dipping below the threshold while inverters idle.",
+        "Follow this exact sequence to dial in your Aili monitor and dual-inverter shunt parameters:"
+      ],
+      "list": {
+        "items": [
+          "Size the Shunt Correctly: Use a 500A shunt (not 100A or 350A) when combined dual-inverter surge exceeds 250A DC to prevent thermal drift and shunt heating.",
+          "Combine Grounds on P-: Route both inverter negative cables, DC fuse blocks, and solar charge controller negatives to a heavy busbar wired to the shunt P- terminal; keep B- exclusively wired to the battery bank negative.",
+          "Program Total Bank Capacity (CAP): Enter your summed parallel amp-hours (for example, 600Ah for three 200Ah 12V LiFePO4 batteries, or 300Ah for a 24V 7,680Wh bank).",
+          "Set Full & Empty Voltages: Set 100% charged voltage to 14.2V (28.4V on 24V systems) and 0% low-voltage alarm to 11.8V (23.6V on 24V) so the monitor syncs reliably at absorption end.",
+          "Dial In Tail Current & Peukert: Set tail current to 2% to 4% of bank Ah (12A–24A for 600Ah) with a 3-minute detection delay, Peukert exponent to 1.05 (LiFePO4), and Charge Efficiency Factor to 99%."
+        ]
+      }
+    },
+    {
+      "heading": "12V vs. 24V Dual-Inverter Shunt Current & Watt-Hour Budgeting",
+      "paragraphs": [
+        "Stepping up a dual-inverter RV bank from 12.8V to 25.6V cuts DC amperage in half for the exact same watt-hour output. At 3,750W DC inverter demand, a 12.8V bank pushes 293A through the shunt, generating significant I²R heat across 4/0 AWG cables, while a 25.6V bank draws just 146.5A—easily handled by 2/0 AWG wiring and running cooler inside tight RV battery compartments.",
+        "If you camp off-grid with both inverters active for 4 hours of air conditioning and cooking (3,750W × 4 = 15,000Wh), even a 600Ah 12V bank (6,528Wh usable) will deplete in 1.74 hours without generator or heavy solar support. Check our guide on the best Hall-effect and shunt RV battery monitors if you want dual-channel monitoring or wireless telemetry without running long shielded data cables across your coach."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Recommended Battery Monitor Settings for Dual-Inverter RV Setups (600Ah 12V / 300Ah 24V, 7,680Wh Bank)",
+    "headers": ["Chemistry & Voltage", "Peukert Exponent", "Tail Current (2–4%)", "Charged Voltage", "Peak Dual-Inv. Draw (3,750W DC)"],
+    "rows": [
+      ["12V LiFePO4 (600Ah)", "1.05", "12A – 24A", "14.2V", "293A @ 12.8V"],
+      ["24V LiFePO4 (300Ah)", "1.05", "6A – 12A", "28.4V", "146.5A @ 25.6V"],
+      ["12V AGM (600Ah)", "1.20", "6A – 12A (1–2%)", "14.4V", "312.5A @ 12.0V sag"],
+      ["12V Flooded Lead-Acid (600Ah)", "1.22", "6A – 12A (1–2%)", "14.6V", "312.5A @ 12.0V sag"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top Dual-Inverter Monitor",
+    "title": "AiLi 500A Digital RV Battery Monitor & Shunt Kit",
+    "subtitle": "Tracks up to 500A continuous dual-inverter DC loads, real-time watts, voltage, and amp-hours.",
+    "specs": ["0–500A bidirectional shunt", "8V–100V DC compatible (12V/24V/48V)", "Programmable Ah & voltage alarms"],
+    "queryUS": "AiLi 500A battery monitor shunt RV",
+    "queryES": "AiLi monitor bateria 500A shunt RV",
+    "ctaLabel": "Check AiLi 500A Monitor Price"
+  },
+  "targetTransactionalSlug": "best-hall-effect-rv-battery-monitor",
+  "relatedSlugs": ["best-hall-effect-rv-battery-monitor"],
+  "faqs": [
+    {
+      "question": "Does the standard Aili TR16 battery monitor have a Peukert exponent setting?",
+      "answer": "Basic Aili TR16 volt-ammeters use pure coulomb counting (1.00 Peukert) with manual CAP, full-voltage, and low-voltage calibration. For LiFePO4 dual-inverter banks, pure coulomb counting is within 2%–5% of a 1.05 Peukert curve, whereas AGM banks need a monitor with a programmable 1.20 Peukert setting."
+    },
+    {
+      "question": "Why does my Aili monitor jump to 100% before my batteries are actually full?",
+      "answer": "Premature 100% resets happen when the charged-voltage threshold is set too low (such as 13.6V on 12V LiFePO4) or tail current is too high. Raise charged voltage to 14.2V so the monitor only resets near true absorption completion."
+    },
+    {
+      "question": "Can I wire two inverters to two separate Aili shunts on one battery bank?",
+      "answer": "No. Splitting inverter negatives across separate shunts prevents any single monitor from calculating true bank State of Charge. Instead, land both inverter negatives on one common load busbar connected to the P- side of a single 500A shunt."
+    }
+  ]
+}

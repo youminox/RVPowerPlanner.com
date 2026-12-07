@@ -1,0 +1,94 @@
+{
+  "id": 658,
+  "type": "informational",
+  "cluster": "portable-power-stations",
+  "slug": "3600wh-power-station-rv-shore-power-ac-inverter-idle-drain",
+  "title": "3600WH Power Station for Rv Shore Power: Inverter Idle Consumption & Usable Capacity Loss",
+  "metaDescription": "Calculate how AC inverter idle drain (35W–55W) and conversion losses shrink a 3600Wh power station's usable RV shore power capacity over 24 to 48 hours.",
+  "primaryKeyword": "3600wh power station rv shore power ac inverter idle drain",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1194,
+  "directAnswer": "A 3600Wh LiFePO4 power station running an RV via shore power loses 35W to 55W continuously to AC inverter idle drain—burning 840Wh to 1,320Wh every 24 hours even with zero appliances running. Combined with a 90% usable BMS limit (3,240Wh) and 88% inverter efficiency, your real-world 24-hour usable AC output drops to roughly 1,900Wh–2,100Wh.",
+  "sections": [
+    {
+      "heading": "Why 3,600Wh on the Spec Sheet Shrinks at Your RV Shore Inlet",
+      "paragraphs": [
+        "A 3,600Wh portable power station typically houses a 48V or 51.2V LiFePO4 battery pack (for example, 51.2V × 70.3Ah = 3,600Wh nominal). However, the Battery Management System (BMS) reserves roughly 8% to 10% at the bottom and top of the voltage curve to protect cell longevity, leaving 3,240Wh to 3,312Wh of actual usable DC energy before low-voltage shutdown.",
+        "When you plug your RV's 30-amp shore power cord into the station's TT-30R or 120V AC outlet, you also trigger two distinct AC losses: conversion efficiency and inverter tare loss. A high-output 3,000W–3,600W pure sine wave inverter typically operates at 86% to 90% efficiency under moderate RV loads (300W to 1,500W), meaning 3,240Wh of DC energy yields only 2,786Wh to 2,916Wh at the 120V receptacle before accounting for standby power."
+      ]
+    },
+    {
+      "heading": "Quantifying 24-Hour AC Inverter Idle Drain (Tare Loss)",
+      "paragraphs": [
+        "Unlike a small 12V DC fuse block, a 3,600W AC inverter requires constant power just to keep its MOSFET switching bridge, step-up transformer, internal cooling fans, and Wi-Fi/BMS telemetry energized. Across popular 3,600Wh LiFePO4 stations, measured no-load AC inverter idle consumption ranges from 35W to 55W—even when every breaker inside your RV is switched off.",
+        "Multiply a realistic 42W idle draw by 24 hours and the station burns 1,008Wh per day simply keeping the 120V shore outlet live. Over a single 24-hour boondocking day, subtracting 1,008Wh of tare loss from 3,240Wh of usable DC capacity leaves 2,232Wh; at 88% active conversion efficiency, your appliances only receive 1,964Wh of useful work. Stretch that same setup across a 48-hour weekend without recharging, and inverter idle drain alone consumes 2,016Wh—leaving just 1,077Wh of active AC energy."
+      ]
+    },
+    {
+      "heading": "The RV Shore-Power Converter Double-Conversion Trap",
+      "paragraphs": [
+        "Plugging a 3600Wh power station into your RV's exterior shore inlet introduces a hidden multiplier: your RV's built-in AC-to-DC converter (commonly a 45A or 55A unit). By default, that converter turns on the moment it senses 120V shore power, drawing 120V AC from your power station to charge your RV's 12V house battery and run 12V lights, water pump, and furnace blower.",
+        "This creates an inefficient DC-to-AC-to-DC loop. Even after your RV's house battery reaches float voltage (13.6V), a typical 55A converter draws 15W to 25W of quiescent AC power plus another 10W to 15W for parasitic 12V loads (CO/LP detector, fridge control board, USB ports). Combined with the power station's 42W inverter idle draw, your baseline overnight drain jumps to 67W–82W (1,608Wh to 1,968Wh per 24 hours) before you brew a single cup of coffee."
+      ],
+      "list": {
+        "items": [
+          "42W Power Station Inverter Idle × 24h = 1,008Wh/day lost to keeping 120V AC active.",
+          "25W RV Converter Quiescent + Parasitic 12V Draw × 24h = 600Wh/day wasted in double conversion.",
+          "Combined Baseline Standby Drain (67W × 24h) = 1,608Wh/day (49.6% of 3,240Wh usable capacity).",
+          "Active 1,200W Microwave (10 mins = 200Wh AC) consumes ~227Wh DC after 88% inverter efficiency.",
+          "13,500 BTU Rooftop A/C (1,450W AC × 1.5 hrs = 2,175Wh AC) pulls ~2,472Wh DC, exhausting the pack alongside 12h of idle drain."
+        ]
+      }
+    },
+    {
+      "heading": "How to Cut Standby Drain on a 3600Wh Station in Half",
+      "paragraphs": [
+        "The single highest-impact fix when using a 3600Wh power station as RV shore power is flipping off your RV's main AC converter breaker at the distribution panel. Let your RV's dedicated 12V house battery—or a direct 12V/30A DC connection from the power station—handle 12V lights, water pump, and propane fridge electronics without passing through the 120V inverter.",
+        "Next, treat the 120V AC inverter button like a generator switch rather than an always-on utility hookup. Turning off the station's AC output during a 9-hour sleep window saves roughly 378Wh per night (42W × 9h). If you need overnight 120V power for a residential refrigerator or Starlink router, check whether your station supports AC Eco/Auto-Standby thresholds, and pair the unit with at least 400W of solar panels (harvesting ~1,700Wh/day in 5.0 peak sun hours) to fully offset daily tare losses."
+      ]
+    },
+    {
+      "heading": "Sizing Your 3600Wh Power Station for Multi-Day Off-Grid Trips",
+      "paragraphs": [
+        "When budgeting an off-grid weekend, calculate your net usable energy using the formula: Usable AC Wh = [(3,600Wh × 0.90 BMS) − (Inverter Idle W × Total Hours)] × 0.88 Efficiency. For a 24-hour stay with the AC inverter left on continuously, you have roughly 1,964Wh of active AC budget—enough for a coffee maker (150Wh), Starlink for 8 hours (400Wh), laptop charging (180Wh), and an induction cooktop for 30 minutes (750Wh), with 484Wh to spare.",
+        "If you want to run a 13,500 BTU RV air conditioner (1,400W–1,600W continuous) or stretch beyond 48 hours without a gas generator, compare expansion-battery-ready units in our guide to the best 2000Wh+ portable power stations for RV use. Adding a second 3,600Wh expansion battery doubles storage to 7,200Wh while keeping the same single-inverter idle draw, raising your 24-hour usable AC ceiling to roughly 4,815Wh."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "3600Wh Power Station Real-World Usable RV Shore Power by Runtime (42W Idle, 88% Efficiency)",
+    "headers": ["Operating Window", "Usable DC (90% DoD)", "Inverter Idle Loss (42W)", "RV Converter Loss (25W)", "Net Active AC Energy"],
+    "rows": [
+      ["12 Hours (Daytime Use)", "3,240 Wh", "504 Wh", "0 Wh (Breaker Off)", "2,408 Wh"],
+      ["24 Hours (Converter Off)", "3,240 Wh", "1,008 Wh", "0 Wh (Breaker Off)", "1,964 Wh"],
+      ["24 Hours (Converter On)", "3,240 Wh", "1,008 Wh", "600 Wh", "1,436 Wh"],
+      ["48 Hours (Converter Off)", "3,240 Wh", "2,016 Wh", "0 Wh (Breaker Off)", "1,077 Wh"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "High-Capacity 3600Wh RV Pick",
+    "title": "EcoFlow DELTA Pro 3600Wh LiFePO4 Portable Power Station",
+    "subtitle": "Built-in 30A RV TT-30R port, 3,600W pure sine wave inverter, and expandable up to 10.8kWh.",
+    "specs": ["3,600Wh LiFePO4 (3,500+ cycles)", "3,600W AC output / 30A TT-30R", "Up to 1,600W solar MPPT input"],
+    "queryUS": "3600Wh LiFePO4 portable power station 30A RV",
+    "queryES": "estacion energia portatil 3600Wh LiFePO4 autocaravana",
+    "ctaLabel": "Check 3600Wh Power Station Price"
+  },
+  "targetTransactionalSlug": "best-2000wh-portable-power-station-rv",
+  "relatedSlugs": ["best-2000wh-portable-power-station-rv"],
+  "faqs": [
+    {
+      "question": "How much power does a 3600Wh power station inverter use at idle?",
+      "answer": "Most 3,000W–3,600W pure sine wave inverters in 3600Wh power stations draw 35W to 55W at idle when the AC output is turned on. Over 24 hours, a 42W idle draw consumes 1,008Wh—roughly 31% of your usable 3,240Wh DC capacity."
+    },
+    {
+      "question": "Should I turn off my RV converter when using a portable power station?",
+      "answer": "Yes. Leaving your RV's AC-to-DC converter breaker on forces your power station to convert DC to 120V AC and back to 12V DC, wasting 25%–30% in conversion losses plus 15W–25W of continuous converter standby draw."
+    },
+    {
+      "question": "How long will a 3600Wh power station run an RV air conditioner?",
+      "answer": "A 13,500 BTU RV A/C draws 1,400W to 1,600W continuous (roughly 1,600W–1,820W from the battery after 88% inverter efficiency). From 3,240Wh usable DC capacity, expect about 1.8 to 2.0 hours of continuous compressor runtime, or 2.5 to 3.5 hours if the compressor cycles."
+    }
+  ]
+}

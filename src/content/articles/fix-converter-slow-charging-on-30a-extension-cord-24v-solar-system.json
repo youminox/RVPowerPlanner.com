@@ -1,0 +1,97 @@
+{
+  "id": 1569,
+  "type": "informational",
+  "cluster": "electrical-troubleshooting",
+  "slug": "fix-converter-slow-charging-on-30a-extension-cord-24v-solar-system",
+  "title": "How to Fix Converter Slow Charging On 30a Extension Cord (24V SOLAR SYSTEM)",
+  "metaDescription": "Fix converter slow charging on a 30A extension cord in a 24V RV solar system. Diagnose AC cord voltage drop, charger throttling, and DC cable losses.",
+  "primaryKeyword": "fix converter slow charging on 30a extension cord 24v solar system",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1248,
+  "directAnswer": "Converter slow charging on a 30A extension cord in a 24V RV solar system usually stems from AC voltage drop across the cord, inverter/charger input current limiting, or DC cable resistance causing early absorption. Measure pedestal-to-panel AC voltage, check DC lug voltage drop, and verify net amps on a 500A shunt to restore full charging.",
+  "sections": [
+    {
+      "heading": "How a 30A Extension Cord Bottlenecks a 24V Converter",
+      "paragraphs": [
+        "A standard 30A 120V RV shore pedestal supplies up to 3,600W, which should easily power a 24V 50A converter/charger drawing roughly 1,680W AC (28.8V × 50A = 1,440W DC at 86% efficiency, or 14.0A at 120V). However, adding a 50-foot or 100-foot 30A extension cord introduces measurable line resistance. A 50-foot 10 AWG copper cord has a round-trip resistance near 0.10 Ω, dropping 2.4V at 24A total load. If the campground pedestal already sags to 112V, your RV breaker panel sees 109.6V.",
+        "If someone uses a thinner 12 AWG 50-foot cord (0.159 Ω round-trip) or plugs into a 15A household adapter, voltage at the RV inlet can plummet below 106V under load. Most modern 24V inverter/chargers and smart converters automatically derate AC current draw when input voltage dips under 108V to protect internal MOSFETs, slashing your DC charge rate from 50A (1,440W) down to 15A–20A (430W–575W) without throwing a visible fault."
+      ]
+    },
+    {
+      "heading": "AC Input Current Limiting and 24V Power-Sharing Math",
+      "paragraphs": [
+        "Even when shore voltage stays above 115V, your 24V inverter/charger may intentionally throttle battery charging to keep from tripping the 30A pedestal breaker. Inverter/chargers with AC input current limiting (often set to 15A, 20A, or 30A in the setup menu) prioritize pass-through 120V house loads first and allocate only leftover amperage to the 24V battery bank.",
+        "For example, if your 30A breaker limit is dialed back to 20A (2,400W) for a shared extension cord and your 13,500 BTU rooftop air conditioner pulls 13.5A (1,620W), only 6.5A AC (780W) remains for the converter. After 86% conversion efficiency, 780W AC yields 670W DC—just 23.3A at 28.8V. On a 24V 200Ah LiFePO4 bank (5,120Wh), charging at 23A instead of 60A stretches a 20%-to-100% recharge from 2.4 hours to over 6.3 hours."
+      ]
+    },
+    {
+      "heading": "DC Cable Voltage Drop Tricking 24V Bulk-to-Absorption",
+      "paragraphs": [
+        "Slow charging frequently happens on the DC side between the converter and your 24V solar battery busbar. Because a 24V LiFePO4 bank holds a flat voltage plateau around 26.6V–27.0V during most of bulk charging, even a small voltage drop across undersized DC cables fools the converter's voltage sensor into reading 28.8V prematurely. Once the charger thinks the bank reached 28.8V, it switches from full-current bulk into constant-voltage absorption and tapers amps sharply.",
+        "Consider a 24V 60A converter connected with 14 feet of round-trip 8 AWG wire (0.628 Ω per 1,000 ft = 0.0088 Ω). At 60A, the cable drops 0.53V (60A × 0.0088 Ω), plus another 0.15V across a loose fuse holder or oxidized lug. While the converter terminals read 28.8V, the 24V battery sits at only 28.12V—causing charge current to fall to 12A–18A hours before the bank is full. Upgrading to 4 AWG or 2 AWG tinned copper runs cuts that drop below 0.15V; see our guide on best AWG battery cables and lugs for RV builds to size your exact run."
+      ]
+    },
+    {
+      "heading": "Step-by-Step Diagnostic Checklist for 24V Shore Charging",
+      "paragraphs": [
+        "Follow these five measurements in order with a true-RMS multimeter, your 500A battery shunt display, and an Electrical Management System (EMS) to isolate whether the bottleneck is the 30A extension cord, AC load sharing, or DC wiring:"
+      ],
+      "list": {
+        "items": [
+          "Test AC voltage under load: Compare pedestal voltage to your RV main panel while running a 1,500W load. A drop greater than 4.5V (nearly 4%) confirms the 30A extension cord is too long, undersized, or has corroded NEMA TT-30 blades.",
+          "Inspect the converter's AC input limit: Verify your inverter/charger isn't locked to a 15A or 20A shore limit from a previous campsite, and temporarily switch off high-draw AC appliances like the electric water heater element (1,440W / 12A).",
+          "Measure DC voltage drop under full charge: Probe directly across the converter DC output lugs and compare to the 24V battery terminals. Any difference above 0.25V at 40A–60A indicates undersized DC wire, a warm ANL/Mega fuse, or a weak crimp.",
+          "Check converter absorption profile: Confirm the charger is set to 28.4V–28.8V bulk/absorption for 24V LiFePO4 rather than a 27.2V lead-acid float setting that stalls charging near 75% State of Charge.",
+          "Verify net amps on a 500A shunt: Subtract 24V-to-12V step-down converter loads (fridge, fans, inverter idle) from total charger output so you know true net amps entering the battery bank."
+        ]
+      }
+    },
+    {
+      "heading": "Coordinating Solar MPPT and 24V-to-12V Loads While Plugged In",
+      "paragraphs": [
+        "In a 24V RV solar system, your shore converter, MPPT solar charge controller, and 24V-to-12V DC-DC converter all share the same DC bus. If your MPPT controller is set to a 27.6V float while your shore converter targets 28.6V—or if your 24V-to-12V step-down converter is feeding a 12V compressor fridge, Starlink dish, and furnace blower drawing 180W (7.0A at 25.6V)—a 30A converter only nets 23A into the batteries.",
+        "Installing a 500A battery shunt on the main negative busbar gives you exact net current, Watt-hours remaining, and real-time voltage at the battery bank rather than at the converter. Combined with a 30A EMS surge protector at the pedestal to catch low-voltage brownouts before your converter derates, you can pinpoint cord losses or DC wiring resistance in under five minutes."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "30A Extension Cord & 24V DC Cable Voltage Drop Impact on Charging",
+    "headers": ["Cable / Cord Setup", "Current Load", "Round-Trip Length", "Voltage Drop", "Charging Impact on 24V Bank"],
+    "rows": [
+      ["12 AWG 30A Extension Cord (120V AC)", "24A AC", "100 ft (50 ft cord)", "3.82V AC", "Risk of <108V converter derating"],
+      ["10 AWG 30A Extension Cord (120V AC)", "24A AC", "100 ft (50 ft cord)", "2.40V AC", "Stable >115V if pedestal >=118V"],
+      ["8 AWG DC Charger Lead (24V DC)", "60A DC", "14 ft (7 ft run)", "0.53V DC", "Early absorption taper at ~75% SoC"],
+      ["4 AWG DC Charger Lead (24V DC)", "60A DC", "14 ft (7 ft run)", "0.21V DC", "Full 60A bulk until ~92% SoC"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Diagnostic Must-Have",
+    "title": "Victron SmartShunt 500A + 30A RV EMS Surge Protector",
+    "subtitle": "Track exact 24V net charging amps via Bluetooth while monitoring 30A extension cord AC voltage drop in real time.",
+    "specs": [
+      "500A continuous shunt for 12V/24V/48V banks",
+      "Real-time pedestal AC voltage & amperage readout",
+      "Low-voltage brownout protection below 104V AC"
+    ],
+    "queryUS": "Victron SmartShunt 500A 30A RV EMS surge protector",
+    "queryES": "Victron SmartShunt 500A protector sobretension 30A RV",
+    "ctaLabel": "Check 500A Shunt & EMS Prices"
+  },
+  "targetTransactionalSlug": "best-awg-battery-cables-and-lugs-for-rv",
+  "relatedSlugs": ["best-awg-battery-cables-and-lugs-for-rv"],
+  "faqs": [
+    {
+      "question": "Why does my 24V RV converter charge slower on a 30A extension cord than at home?",
+      "answer": "Long 30A extension cords (especially 12 AWG or 50+ foot 10 AWG runs) drop 2.4V to 4V+ under load. When AC input at the RV falls below 108V–110V, smart converters throttle charging amps to avoid overheating."
+    },
+    {
+      "question": "What wire gauge should I use between a 24V converter and battery bank?",
+      "answer": "For a 40A to 60A 24V converter over a 10–14 foot round trip, use at least 4 AWG tinned copper wire (or 2 AWG for 80A+ inverter/chargers) to keep DC voltage drop under 0.25V and prevent premature absorption."
+    },
+    {
+      "question": "Can a 24V solar MPPT controller slow down my shore power converter?",
+      "answer": "No, an MPPT controller does not block shore charging, but if both share the busbar with mismatched voltage settings or poor wiring, the converter may enter float early. A 500A shunt reveals true combined charging amps."
+    }
+  ]
+}

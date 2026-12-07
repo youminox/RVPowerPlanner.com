@@ -1,0 +1,86 @@
+{
+  "id": 1048,
+  "type": "informational",
+  "cluster": "appliance-runtime",
+  "slug": "15000-btu-roof-ac-on-100ah-agm-solar-watts-needed-to-offset",
+  "title": "Running a 15000 Btu Roof Ac on 100AH AGM: Solar Panel Watts Needed to Run Continuously",
+  "metaDescription": "Calculate the exact solar panel watts needed to offset a 15,000 BTU RV roof AC on a 100Ah AGM battery, including inverter losses, Peukert voltage sag, and duty-cycle math.",
+  "primaryKeyword": "15000 btu roof ac on 100ah agm solar watts needed to offset",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1213,
+  "directAnswer": "To run a 15,000 BTU RV roof AC continuously off solar while using a 100Ah AGM battery only as a buffer, you need 2,200W to 2,400W of solar panels. A 15,000 BTU AC draws roughly 1,600W AC (1,818W DC after 88% inverter efficiency), and flat RV roof panels typically deliver 75% to 80% of rated watts in summer heat.",
+  "sections": [
+    {
+      "heading": "Real DC Wattage of a 15,000 BTU RV Roof Air Conditioner",
+      "paragraphs": [
+        "A standard non-inverter 15,000 BTU RV rooftop air conditioner draws between 1,500W and 1,800W of 120V AC power whenever the compressor is running, with 1,600W (13.3A at 120V) being a realistic steady-state average in 90°F ambient heat. Because your battery and solar charge controller operate on a 12V DC bus, you must divide the AC load by your pure sine wave inverter's conversion efficiency—typically 88% under heavy load. That pushes the real DC demand to 1,818W (1,600W ÷ 0.88), plus another 15W to 25W for inverter idle overhead.",
+        "On a 12V system, 1,818W translates to 151.5A at 12.0V, or 158A if battery voltage sags to 11.5V. Fortunately, most RV rooftop compressors do not run at 100% duty cycle all afternoon. In moderate 85°F to 90°F weather, the thermostat cycles the compressor roughly 65% to 75% of the time. At a 70% duty cycle, your average hourly consumption drops to 1,120W AC (1,273W DC), though your solar and inverter system still has to survive the full 1,818W DC peak whenever the compressor kicks on."
+      ]
+    },
+    {
+      "heading": "Why a Single 100Ah AGM Battery Cannot Carry the Load Alone",
+      "paragraphs": [
+        "A 100Ah 12V AGM battery holds 1,200Wh of nominal energy (12.0V × 100Ah), and limiting discharge to the recommended 50% Depth of Discharge leaves just 600Wh of usable capacity at a slow 20-hour (5A) drain. Pulling 151.5A from a single 100Ah AGM triggers severe Peukert's Law losses—the chemical reaction inside lead-acid plates cannot keep up with a 1.5C discharge rate. Terminal voltage rapidly sags below 10.8V, tripping most 2,000W–3,000W inverter low-voltage alarms within 10 to 15 minutes.",
+        "Even with massive solar overhead, a single 100Ah AGM battery faces two additional limits: startup surge and maximum charge rate. Without an aftermarket soft starter, a 15,000 BTU compressor pulls 2,800W to 3,400W (235A to 285A DC) for a fraction of a second, which easily overwhelms one AGM battery. Furthermore, AGM batteries safely accept only 20A to 30A (250W to 400W) of charging current, so the battery should only serve as a short-term voltage buffer while solar feeds the inverter busbar directly."
+      ],
+      "list": {
+        "items": [
+          "Nominal 100Ah AGM Capacity: 1,200Wh total (600Wh usable at 50% DoD and 5A draw).",
+          "Peak Compressor Draw (DC): 1,818W / ~151.5A at 12.0V through an 88% efficient inverter.",
+          "Locked-Rotor Startup Surge: 2,800W–3,400W AC without a soft starter (~1,950W with soft start).",
+          "Solo 100Ah AGM Runtime: ~10–15 minutes before Peukert voltage sag trips the inverter."
+        ]
+      }
+    },
+    {
+      "heading": "Calculating the Solar Panel Watts Needed to Offset Continuous Runtime",
+      "paragraphs": [
+        "To run the air conditioner continuously without draining your 100Ah AGM past 50% DoD, your solar array must match the 1,818W DC load in real time—not just on paper. Flat-mounted RV roof panels rarely hit 100% of their Standard Test Conditions (STC) label. High summer roof temperatures (135°F+ cell temps reduce silicon efficiency by 12% to 16%), flat mounting angles, and MPPT wiring losses typically cap real-world midday output at 75% to 80% of rated nameplate watts.",
+        "Using a realistic 80% midday derating factor, offsetting a continuous 1,818W DC compressor draw requires 2,273W of solar panels (1,818W ÷ 0.80). Rounding to standard panel sizes, you need a 2,200W to 2,400W solar array (eleven or twelve 200W panels) to break even while the compressor runs nonstop. If you size only for the 70% duty-cycle average (1,273W DC ÷ 0.80 = 1,591W, or a 1,600W array), your 100Ah AGM will still absorb a ~545W DC (~45A) deficit every time the compressor is engaged and slowly recover during the 18 minutes per hour the compressor rests."
+      ]
+    },
+    {
+      "heading": "Roof Space Reality and Load Management on a 100Ah AGM Bank",
+      "paragraphs": [
+        "Fitting 2,200W to 2,400W of solar on an RV is physically challenging. A typical 200W rigid monocrystalline panel measures roughly 58 by 27 inches (10.9 sq ft), meaning twelve panels require over 130 sq ft of unobstructed roof area—realistic only on large 36-to-42-foot Class A motorhomes or fifth wheels, or by combining 1,200W on the roof with 1,000W of portable ground-deployed solar blankets. Upgrading to a 24V or 48V battery bus also cuts DC amperage in half or a quarter, reducing copper cable thickness and MPPT controller costs.",
+        "If you build a 2,000W+ solar and 3,000W inverter system for midday cooling, you also gain enough surplus power to run other high-wattage galley gear during peak sun—such as a single-burner RV induction cooktop (~1,300W to 1,500W). Just never run both at once on a 100Ah AGM bank: even with 2,400W of solar, running a 1,600W AC and a 1,400W cooktop simultaneously demands 3,400W+ DC (~285A), which will instantly collapse AGM voltage."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Solar Array Sizing to Offset a 15,000 BTU Roof AC (88% Inverter, 80% Midday Solar Derating)",
+    "headers": ["Operating Mode", "AC Load (W)", "DC Load After Inverter", "Solar Watts Needed (80% Derate)", "Net 100Ah AGM Buffer Stress"],
+    "rows": [
+      ["Continuous Compressor (100% Duty)", "1,600 W", "1,818 W (151.5A @ 12V)", "2,273 W (2,200–2,400W array)", "Minimal (zero net drain at solar noon)"],
+      ["Cycling Compressor (70% Duty Avg.)", "1,120 W", "1,273 W (106.1A @ 12V)", "1,591 W (1,600W array)", "Moderate (~45A deficit when compressor ON)"],
+      ["Fan-Only Circulation Mode", "180 W", "205 W (17.1A @ 12V)", "256 W (300W array)", "Very Low (easily offset by small array)"],
+      ["Inverter-Driven 15K BTU Eco Mode", "1,100 W", "1,250 W (104.2A @ 12V)", "1,563 W (1,600W array)", "Low (steady draw avoids 150A+ spikes)"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Reliable 100Ah AGM Buffer",
+    "title": "Renogy 12V 100Ah Deep Cycle AGM Battery",
+    "subtitle": "Sealed maintenance-free 100Ah AGM battery providing 600Wh safe usable energy at 50% DoD.",
+    "specs": ["1,200Wh nominal / 600Wh usable (50% DoD)", "1,000A max 5-second surge rating", "Sealed spill-proof VRLA AGM construction"],
+    "queryUS": "Renogy 12V 100Ah Deep Cycle AGM battery",
+    "queryES": "Renogy 12V 100Ah bateria AGM ciclo profundo",
+    "ctaLabel": "Check 100Ah AGM Price"
+  },
+  "targetTransactionalSlug": "best-single-burner-induction-cooktop-rv",
+  "relatedSlugs": ["best-single-burner-induction-cooktop-rv"],
+  "faqs": [
+    {
+      "question": "Can 400W of solar run a 15,000 BTU RV AC on a 100Ah AGM battery?",
+      "answer": "No. In midday sun, 400W of flat RV panels produces roughly 300W to 320W DC—less than one-fifth of the 1,818W DC required by a 15,000 BTU AC compressor. Your 100Ah AGM battery would still take a ~1,500W (~125A) hit and trip the inverter's low-voltage cutoff within 15 minutes."
+    },
+    {
+      "question": "Does adding a soft starter reduce the solar watts needed to offset a 15,000 BTU AC?",
+      "answer": "A soft starter cuts the brief 2,800W–3,400W startup surge by 40% to 60% so your inverter and 100Ah AGM don't trip when the compressor kicks on, but it does not reduce the 1,500W–1,800W continuous running wattage—so you still need 2,200W–2,400W of solar to offset continuous runtime."
+    },
+    {
+      "question": "Why is a 100Ah LiFePO4 battery better than a 100Ah AGM for solar AC buffering?",
+      "answer": "A 100Ah AGM suffers severe Peukert voltage sag above 50A and can only absorb ~25A–30A of solar charge safely, whereas a 100Ah LiFePO4 holds 12.8V+ under a 100A load, offers 1,088Wh usable (85% DoD), and accepts 50A–100A of solar recharge."
+    }
+  ]
+}

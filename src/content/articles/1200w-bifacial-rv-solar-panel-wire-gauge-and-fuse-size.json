@@ -1,0 +1,93 @@
+{
+  "id": 478,
+  "type": "informational",
+  "cluster": "rv-solar-panels",
+  "slug": "1200w-bifacial-rv-solar-panel-wire-gauge-and-fuse-size",
+  "title": "1200W Bifacial RV Solar: Correct AWG Wire Gauge & Inline Fuse Rating",
+  "metaDescription": "Calculate the exact AWG wire gauge and inline fuse rating for a 1200W bifacial RV solar array, including 20% rear-side albedo gain and MPPT-to-battery sizing.",
+  "primaryKeyword": "1200w bifacial rv solar panel wire gauge and fuse size",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1150,
+  "directAnswer": "For a 1200W bifacial RV solar array wired in 3S2P (~60V Vmp, 24A–26A with 20% rear albedo gain), use 10 AWG copper PV wire for runs under 50 feet round-trip, 20A inline MC4 fuses per string, and a 40A DC MPPT input breaker. On the MPPT-to-battery side, a 12V bank requires 2 AWG wire with a 125A fuse.",
+  "sections": [
+    {
+      "heading": "Why Bifacial Gain Changes Your 1200W Wire and Fuse Math",
+      "paragraphs": [
+        "Standard monofacial solar formulas assume a 1,200W array never exceeds its Standard Test Conditions (STC) rating. Bifacial RV panels capture reflected light on their rear glass, adding 10% to 25% bonus wattage over bright surfaces like white TPO roofs, desert sand, concrete, or snow. At 20% albedo gain, a 1,200W array outputs 1,440W at solar noon—pushing both operating current (Imp) and short-circuit current (Isc) 20% higher than front-side specs suggest.",
+        "Take six 200W bifacial panels rated at 19.8V Vmp, 10.1A Imp, 23.6V Voc, and 10.8A Isc. In a 20% albedo environment, each panel's Imp climbs to 12.1A and Isc reaches 13.0A. Because NEC 690.8 rules require sizing conductors at 125% of Isc and overcurrent protection at 156% (1.25 × 1.25) of Isc, ignoring bifacial gain causes nuisance fuse blows or overheated roof glands."
+      ]
+    },
+    {
+      "heading": "Series vs. Parallel Wiring: Choosing the Best 1200W Array Topology",
+      "paragraphs": [
+        "Wiring all six 200W bifacial panels in parallel (1S6P) keeps array voltage around 19.8V Vmp, but drives combined current to 72.7A Imp (77.8A Isc with 20% gain). Standard 10 AWG solar cable is only rated for 30A to 40A in free air, meaning a 1S6P layout forces you into bulky 4 AWG homerun cables and a 125A combiner breaker just to stay under a 3% voltage drop over a 30-foot round-trip.",
+        "Raising array voltage by wiring panels in series-parallel cuts amperage dramatically and lets you use standard 10 AWG or 8 AWG solar extension cables. Below is how a 1,200W bifacial array (six 200W panels with 20% rear gain) behaves across common RV configurations:"
+      ],
+      "list": {
+        "items": [
+          "1S6P (All Parallel, 19.8V Vmp / 72.7A Imp): Requires 4 AWG homerun wire (2.7% drop at 30 ft round-trip) and a 125A combiner breaker; impractical for most RV roof glands.",
+          "2S3P (Two in Series, Three Strings, 39.6V Vmp / 36.4A Imp): Exceeds 10 AWG limits; use 8 AWG homerun wire (2.3% drop at 40 ft round-trip), 20A inline fuse per string, and a 60A MPPT input breaker.",
+          "3S2P (Three in Series, Two Strings, 59.4V Vmp / 24.2A Imp): The 100V MPPT sweet spot; 10 AWG wire drops just 2.04% over 50 ft round-trip with 20A string fuses and a 40A input breaker.",
+          "6S1P (All Series, 118.8V Vmp / 12.1A Imp): Minimal 0.61% drop on 10 AWG over 60 ft, but cold-weather Voc (~157V at 32°F) exceeds 150V controllers and requires a 200V or 250V MPPT."
+        ]
+      }
+    },
+    {
+      "heading": "Voltage Drop Calculations for Roof and Portable Ground Runs",
+      "paragraphs": [
+        "DC voltage drop is calculated with the round-trip formula Vdrop = 2 × One-Way Distance × Current × Wire Resistance per Foot. In a 3S2P setup running 24.2A Imp at 59.4V over a 25-foot roof-to-controller run (50 feet round-trip), 10 AWG copper wire (1.00 ohm per 1,000 ft) loses 50 × 0.001 × 24.2 = 1.21V. That equals a 2.04% loss, or roughly 29W dissipated as heat—well within the 3% maximum target for efficient RV charging.",
+        "Portable 1,200W bifacial ground arrays parked in sunny clearings while your RV sits in the shade often require 50-foot one-way extension cables (100 feet round-trip). At 100 feet total, 10 AWG on a 3S2P array loses 2.42V (4.07%, or 59W), so stepping up to 8 AWG (0.628 ohms per 1,000 ft) cuts the drop to 1.52V (2.56%). Always verify your exact cable length before buying pre-terminated MC4 extensions."
+      ]
+    },
+    {
+      "heading": "Inline MC4 Fuses, Breakers, and Combiner Protection",
+      "paragraphs": [
+        "Any time you connect three or more parallel strings—such as 2S3P—each string needs an inline MC4 fuse rated between 1.56 × Isc and the panel's maximum series fuse rating (typically 15A to 20A). If one string shorts, the other two strings can back-feed 26A into the faulted panels, exceeding their 15A–20A conductor limit.",
+        "Even in a 3S2P array, adding a 20A inline MC4 fuse on each positive lead protects against ground faults. At the MPPT input, install a dual-pole DC breaker rated for 156% of combined bifacial Isc—40A for 3S2P (25.9A × 1.56 = 40.4A) or 60A for 2S3P (38.9A × 1.56 = 60.7A)—for safe isolation."
+      ]
+    },
+    {
+      "heading": "Don't Overlook the MPPT-to-Battery Cable and Fuse",
+      "paragraphs": [
+        "A common mistake is sizing roof solar wires carefully while leaving undersized cables between the MPPT controller and battery bank. An MPPT controller steps array voltage down to battery voltage, multiplying amperage. At 1,440W bifacial peak, it pushes 101.4A into a 12V LiFePO4 bank at 14.2V—requiring 2 AWG marine copper (or 1/0 AWG over 6 feet) and a 125A Class-T or ANL fuse within 7 inches of the positive terminal.",
+        "Upgrading to a 24V or 48V house bank drastically reduces MPPT output wiring cost. At 28.4V charging voltage, 1,440W drops to 50.7A, running safely on 6 AWG wire with a 60A or 70A fuse. At 56.8V (48V nominal), peak current falls to 25.4A, allowing 10 AWG wire and a 35A fuse."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "1200W Bifacial RV Solar Wiring & Fuse Matrix (20% Albedo Gain Included)",
+    "headers": ["Array Topology", "Vmp / Peak Imp", "PV Wire (≤50 ft RT)", "String Fuse", "MPPT Input Breaker"],
+    "rows": [
+      ["1S6P (12V Nominal)", "19.8V / 72.7A", "4 AWG (30 ft max)", "20A per panel", "125A DC Breaker"],
+      ["2S3P (24V Nominal)", "39.6V / 36.4A", "8 AWG", "20A per string", "60A DC Breaker"],
+      ["3S2P (36V Nominal)", "59.4V / 24.2A", "10 AWG", "20A per string", "40A DC Breaker"],
+      ["6S1P (72V Nominal)", "118.8V / 12.1A", "10 AWG (to 120 ft)", "Not required", "20A DC Breaker (200V+ MPPT)"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top 10 AWG Solar Cable",
+    "title": "TEMCo 10 AWG Solar Panel Extension Cable with MC4 Connectors",
+    "subtitle": "UL-listed 10 AWG tinned copper PV wire rated for 600V and 40A, ideal for 3S2P 1200W bifacial RV runs.",
+    "specs": ["10 AWG tinned copper UV-resistant", "Pre-installed waterproof MC4 ends", "Rated 600V DC / 40A continuous"],
+    "queryUS": "10 AWG solar extension cable MC4 RV 30 ft",
+    "queryES": "cable extension solar 10 AWG MC4 autocaravana",
+    "ctaLabel": "Check 10 AWG Solar Cable Price"
+  },
+  "targetTransactionalSlug": "best-solar-extension-cables-for-portable-rv-panels",
+  "relatedSlugs": ["best-solar-extension-cables-for-portable-rv-panels"],
+  "faqs": [
+    {
+      "question": "Can I use 10 AWG wire for a 1200W bifacial RV solar array?",
+      "answer": "Yes, if you wire the panels in 3S2P (~59.4V Vmp, 24.2A Imp with 20% bifacial gain) or higher voltage. In 1S6P or 2S3P, current exceeds 36A–72A, which overheats 10 AWG cable and requires 8 AWG or 4 AWG wire."
+    },
+    {
+      "question": "What size inline fuse do I need for 1200W of bifacial solar panels?",
+      "answer": "Use a 20A inline MC4 fuse on each parallel string (for 200W panels with ~10.8A–13.0A bifacial Isc), paired with a 40A DC breaker at the MPPT input for 3S2P or a 60A breaker for 2S3P."
+    },
+    {
+      "question": "What wire gauge goes between the MPPT controller and battery for 1200W solar?",
+      "answer": "For a 12V LiFePO4 battery bank (up to 101.4A at 1,440W bifacial peak), use 2 AWG copper wire and a 125A fuse. A 24V bank needs 6 AWG with a 60A–70A fuse, and a 48V bank needs 10 AWG with a 35A fuse."
+    }
+  ]
+}

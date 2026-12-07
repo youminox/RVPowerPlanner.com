@@ -1,0 +1,96 @@
+{
+  "id": 943,
+  "type": "informational",
+  "cluster": "inverters-chargers",
+  "slug": "30a-transfer-switch-camper-van-battery-bank-minimum-ah",
+  "title": "30a Transfer Switch in a Camper Van: Minimum Battery Bank Ah Required",
+  "metaDescription": "Calculate the minimum battery bank Ah for a 30A transfer switch in a camper van. Compare 100Ah, 200Ah, and 300Ah LiFePO4 vs. AGM sizing for 1,000W–3,000W inverters.",
+  "primaryKeyword": "30a transfer switch camper van battery bank minimum ah",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1225,
+  "directAnswer": "A 30A transfer switch itself draws negligible power, so your minimum battery bank depends on the inverter feeding it. For a 1,000W pure sine wave inverter on a 30A switch, 100Ah 12V LiFePO4 (1,088Wh usable) is the bare minimum for light loads, while 200Ah LiFePO4 (2,176Wh usable) is the practical minimum to handle 90A+ DC surge draws safely.",
+  "sections": [
+    {
+      "heading": "How a 30A Transfer Switch Interacts With Your Battery Bank",
+      "paragraphs": [
+        "A 30A automatic transfer switch (ATS) does not pull 30 amps from your camper van battery bank. Instead, it acts as a 120V AC selector between your 30A shore power inlet (3,600W max) and your inverter's AC output. Off-grid, the switch rests on the inverter input using zero coil power; on shore power, its relay coil draws only 2W to 5W of AC power (under 0.05A), leaving your 12V batteries undisturbed.",
+        "Your minimum battery bank amp-hours (Ah) depend on the DC current demanded by the inverter feeding the ATS. A 1,000W pure sine wave inverter at 88% efficiency pulls roughly 1,136W from a 12.8V LiFePO4 bank. Dividing 1,136W by 12.8V yields 88.8A DC—and under voltage sag at 12.2V, draw climbs to 93.1A DC, plus 10W–15W (~1.0A) of inverter idle draw."
+      ]
+    },
+    {
+      "heading": "Minimum Ah Math: 1,000W, 2,000W, and 3,000W Inverters on a 30A Switch",
+      "paragraphs": [
+        "Most 100Ah 12V LiFePO4 batteries use a 100A Battery Management System (BMS), capping continuous discharge at 1C (100A). Running a 1,000W inverter at full output pushes a single 100Ah battery to 89%–93% of its BMS limit, leaving almost no headroom for a 12V fridge or fan. Paralleling a second 100Ah battery (200Ah total, 200A BMS) halves per-battery draw to ~45A and provides 2,176Wh usable at 85% Depth of Discharge (DoD).",
+        "If you install a 2,000W or 3,000W inverter behind a 30A transfer switch, a 100Ah bank will trip its BMS immediately. A 2,000W inverter at 88% efficiency draws 177.6A DC at 12.8V (requiring 200Ah LiFePO4), while a 3,000W inverter pulls 266.4A DC (requiring 300Ah 12V LiFePO4 or a 24V 150Ah bank). With a 100Ah AGM battery, Peukert's law at 90A slashes usable capacity from 50Ah down to ~32Ah, collapsing voltage below 10.5V in about 20 minutes."
+      ]
+    },
+    {
+      "heading": "Practical Camper Van Sizing Scenarios and Runtime Budgets",
+      "paragraphs": [
+        "To size your bank accurately, pair your inverter's peak amp draw with your daily watt-hour budget. Remember that an inverter left switched on consumes 12W to 20W at idle—adding 288Wh to 480Wh (22.5Ah to 37.5Ah at 12.8V) per 24 hours even with nothing plugged in. Below is how different battery bank sizes pair with a 30A transfer switch in real camper van builds:"
+      ],
+      "list": {
+        "items": [
+          "100Ah 12V LiFePO4 (1,088Wh usable) + 1,000W Inverter: Bare minimum for light AC loads under 700W (laptops, camera chargers, Starlink); supports ~1 hour at 900W continuous or 1 off-grid night of light mixed use.",
+          "200Ah 12V LiFePO4 (2,176Wh usable) + 1,000W Inverter: Practical sweet spot for full 1,000W AC output plus 12V fridge and diesel heater; delivers ~2.2 hours at max inverter load or 2+ days of remote-work autonomy.",
+          "200Ah 12V LiFePO4 (2,176Wh usable) + 2,000W Inverter: Minimum viable bank for a 2,000W inverter (178A DC draw); handles a 1,500W kettle or 1,200W microwave for short 10-minute bursts without tripping a 200A combined BMS.",
+          "300Ah 12V LiFePO4 (3,264Wh usable) + 3,000W Inverter: Required when utilizing up to 25A (3,000W) of your 30A transfer switch off-grid for heavy appliances like a 120V rooftop air conditioner or induction range."
+        ]
+      }
+    },
+    {
+      "heading": "Wiring, Breakers, and Neutral-Ground Bonding on a 30A ATS",
+      "paragraphs": [
+        "Because a 30A transfer switch bridges high-current shore power and high-amperage DC inverter circuits, proper wire gauge and fusing are mandatory. Wire the 30A AC shore inlet, ATS, and main panel with 10 AWG copper rated for 30A (3,600W) and a 30A main breaker. On the DC side, a 1,000W inverter pulling 90A–105A needs 2 AWG or 1/0 AWG cable (under 6 feet round-trip) with a 125A–150A Class-T or ANL fuse within 7 inches of the battery positive; 2,000W–3,000W inverters require 2/0 AWG to 4/0 AWG cables and 250A–350A Class-T fuses.",
+        "Also plan for transfer delay and load isolation. A 30A ATS has a 20ms to 30ms mechanical transfer delay—fast enough for laptops, though sensitive desktop PCs may need a small UPS. If your van has a 1,500W rooftop A/C or electric water heater meant strictly for 30A shore power, isolate those circuits on a shore-only sub-panel upstream of the inverter feed so unplugging shore power does not dump 1,500W+ onto a 1,000W inverter."
+      ]
+    },
+    {
+      "heading": "When 100Ah Is Enough vs. When You Need 200Ah or More",
+      "paragraphs": [
+        "A single 100Ah 12V LiFePO4 battery is only enough behind a 30A transfer switch if you pair it with a 1,000W pure sine wave inverter, cap AC loads under 600W–800W (52A–70A DC), and recharge daily with 200W–400W of solar or a 30A–40A DC-DC charger.",
+        "For most vanlifers running a 12V compressor fridge, Starlink, and occasional 1,000W appliances, 200Ah of 12V LiFePO4 is the safest minimum. It prevents BMS overcurrent trips, handles motor startup surge, and doubles off-grid runtime. Compare inverter options in our guide to the best 1000W pure sine inverter for a camper van to match surge rating and BMS capacity."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Minimum Camper Van Battery Bank Sizing by Inverter Size on a 30A Transfer Switch",
+    "headers": ["Inverter Size (120V AC)", "Max DC Draw (12.8V, 88% Eff.)", "Minimum 12V LiFePO4 Bank", "Practical Recommended Bank", "DC Fuse & Cable Size (<6 ft)"],
+    "rows": [
+      ["1,000W (8.3A AC)", "88.8A (95A+ surge)", "100Ah (1,088Wh usable)", "200Ah (2,176Wh usable)", "125A–150A / 2 AWG–1/0 AWG"],
+      ["1,500W (12.5A AC)", "133.2A (145A+ surge)", "200Ah (2,176Wh usable)", "200Ah–300Ah LiFePO4", "200A / 1/0 AWG–2/0 AWG"],
+      ["2,000W (16.7A AC)", "177.6A (195A+ surge)", "200Ah (2,176Wh usable)", "300Ah (3,264Wh usable)", "250A / 2/0 AWG–3/0 AWG"],
+      ["3,000W (25.0A AC)", "266.4A (290A+ surge)", "300Ah (3,264Wh usable)", "400Ah 12V or 200Ah 24V", "350A Class-T / 4/0 AWG"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Reliable 30A ATS Choice",
+    "title": "Progressive Dynamics PD5110010V 30A Automatic Transfer Switch",
+    "subtitle": "Automatically switches between 30A shore power and inverter AC with built-in time delay.",
+    "specs": [
+      "30A / 120V AC (3,600W max pass-through)",
+      "20–30ms relay transfer with generator/shore delay",
+      "Prevents simultaneous shore-to-inverter backfeed"
+    ],
+    "queryUS": "30A automatic transfer switch RV camper van",
+    "queryES": "interruptor de transferencia automatico 30A autocaravana",
+    "ctaLabel": "Check 30A Transfer Switch Price"
+  },
+  "targetTransactionalSlug": "best-1000w-pure-sine-inverter-camper-van",
+  "relatedSlugs": ["best-1000w-pure-sine-inverter-camper-van"],
+  "faqs": [
+    {
+      "question": "Does a 30A transfer switch draw 30 amps from my camper van battery?",
+      "answer": "No. The 30A rating is the maximum 120V AC current (3,600W) the switch can safely pass through from shore power or a generator. Its internal relay only uses 2W to 5W when shore power is connected; your battery draw comes solely from the inverter and DC loads."
+    },
+    {
+      "question": "Can I run a 30A transfer switch with a 100Ah 12V LiFePO4 battery?",
+      "answer": "Yes, if your inverter is 1,000W or smaller and your battery has a 100A BMS. However, a 1,000W load draws nearly 90A DC, leaving minimal headroom for 12V appliances—making 200Ah LiFePO4 a much safer practical minimum."
+    },
+    {
+      "question": "What happens if I plug in a 1,500W appliance when using a 1,000W inverter on a 30A switch?",
+      "answer": "On shore power, the 30A transfer switch passes up to 3,600W without issue. Once unplugged, the switch shifts that 1,500W load to your 1,000W inverter, which will trip its overload protection unless that heavy circuit is isolated on a shore-only sub-panel."
+    }
+  ]
+}

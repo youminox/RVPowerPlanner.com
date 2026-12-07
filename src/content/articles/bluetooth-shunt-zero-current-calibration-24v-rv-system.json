@@ -1,0 +1,99 @@
+{
+  "id": 783,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "bluetooth-shunt-zero-current-calibration-24v-rv-system",
+  "title": "Bluetooth Shunt for 24V RV SYSTEM: Zero-Current Calibration Steps",
+  "metaDescription": "Follow step-by-step zero-current calibration for a Bluetooth shunt on a 24V RV system to eliminate phantom amp-hour drift, fix State of Charge errors, and isolate 24V-to-12V loads.",
+  "primaryKeyword": "bluetooth shunt zero current calibration 24v rv system",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1233,
+  "directAnswer": "To zero-calibrate a Bluetooth shunt on a 24V RV system, disconnect every DC load and charging source—including solar MPPT controllers, 24V-to-12V buck converters, and inverter standby—so true battery current equals 0.00A. Verify zero current with a DC clamp meter, then trigger Zero Current Calibration in your shunt app before reconnecting loads and syncing 100% State of Charge at 28.4V–28.8V.",
+  "sections": [
+    {
+      "heading": "Why Zero-Current Drift Wrecks 24V RV State of Charge Math",
+      "paragraphs": [
+        "A 500A Bluetooth battery shunt measures current by reading microvolt drops across a precision 50mV/500A manganin resistor (0.0001 ohms, or 100 micro-ohms). At that sensitivity, a tiny 15-microvolt thermal or electromagnetic offset registers as 0.15A of phantom current. On a 24V LiFePO4 bank (25.6V nominal), a 0.15A zero-point error equals 3.84W of continuous ghost power—accumulating 3.6Ah (92.16Wh) of false drain every 24 hours.",
+        "Over a 10-day boondocking trip on a 24V 200Ah LiFePO4 bank (5,120Wh nominal, 4,352Wh usable at 85% DoD), that 0.15A offset creates a 36Ah (921.6Wh) State of Charge discrepancy—an 18% SoC error that makes your Bluetooth app read 22% remaining when the batteries still hold 40% (2,048Wh). Because 24V systems run twice the voltage of 12V rigs, every phantom amp represents double the watt-hours, making zero-current calibration essential after initial installation or cable re-torquing."
+      ]
+    },
+    {
+      "heading": "Step-by-Step Zero-Current Calibration Procedure for 24V RVs",
+      "paragraphs": [
+        "Performing an accurate zero-current calibration requires true physical isolation of the negative busbar downstream of the shunt's 'Load/Charger' terminal. Simply turning off your 24V inverter's rocker switch or flipping cabin light breakers is not enough, because hardwired 24V-to-12V step-down converters, MPPT solar charge controllers, and chassis bonding straps still draw or inject milliamp-level currents that will bake a permanent bias into the shunt's baseline.",
+        "Follow this sequence while your 24V battery bank rests at ambient temperature (60°F–80°F) to lock in a true 0.00A reference:"
+      ],
+      "list": {
+        "items": [
+          "1. Disable Charging Sources: Switch off the 24V solar PV breaker first, then disconnect shore power or your 24V alternator DC-DC charger so 0W enters the bank.",
+          "2. Isolate All 24V & 12V Loads: Open the main 24V DC disconnect, shut off the 24V inverter/charger, and pull the fuse feeding your 24V-to-12V buck converter (which idles at 0.03A–0.10A, or 0.8W–2.6W).",
+          "3. Disconnect the Shunt Load-Side Lug: Unbolt the negative cable(s) from the 'SYSTEM/LOAD' side of the shunt—leaving only the battery-negative cable on 'BATT-' and the positive B+ sense wire on 25.6V.",
+          "4. Verify 0.00A Independently: Zero a true-RMS DC clamp meter away from busbars and clamp the battery negative cable to confirm 0.00A flow.",
+          "5. Run App Zero Calibration: Open your Bluetooth shunt app (such as VictronConnect), go to Settings > Misc > Zero Current Calibration, tap Calibrate, and wait 5 seconds for 0.00A (0W).",
+          "6. Reconnect & Torque to Spec: Reattach the load-side negative lug, torque 3/8-inch (M10) bolts to 14–18 ft-lbs (19–24 Nm) to prevent contact heating, and restore solar and DC breakers."
+        ]
+      }
+    },
+    {
+      "heading": "Common 24V Parasitic Loads That Ruin Calibration",
+      "paragraphs": [
+        "If you try to calibrate without physically lifting the load-side negative cable, hidden 24V parasitic draws will distort your zero point. For example, a 24V-to-12V 40A buck converter powering your RV's propane detector, water pump relay, and USB outlets typically pulls 40mA to 80mA at 25.6V (1.0W to 2.0W) even with every 12V switch turned off. Baking a 0.08A draw into your zero point subtracts 1.92Ah (49.15Wh) per day from your actual consumption tracking.",
+        "Similarly, a 3,000W 24V pure sine wave inverter left in search or standby mode draws 12W to 25W (0.47A to 0.98A at 25.6V), while an MPPT solar controller overnight can draw 15mA to 30mA (0.38W to 0.77W) from the battery side to keep its Bluetooth radio and display alive. Physically disconnecting the shunt's load-side terminal eliminates every one of these pathways in one step."
+      ]
+    },
+    {
+      "heading": "Post-Zero Setup: 24V Voltage & Tail Current Parameters",
+      "paragraphs": [
+        "Once your zero point reads 0.00A, configure your 24V LiFePO4 battery parameters so the shunt resets to 100% State of Charge accurately at the top of each charge cycle. Set the Charged Voltage threshold to 28.2V–28.4V (0.2V–0.4V below a standard 28.8V 8-cell absorption voltage) and set Tail Current to 2.0%–3.0% of bank capacity—meaning 4.0A to 6.0A on a 24V 200Ah bank—with a Charged Detection Time of 3 minutes.",
+        "Keep Peukert Exponent at 1.05 for LiFePO4 (compared to 1.25 for AGM) and Charge Efficiency Factor at 99% (1,000Wh in yields 990Wh stored). If your rig uses a wired panel display alongside Bluetooth, or if you want a dedicated helm readout without opening your phone, compare hardware options in our guide to the best wired panel RV battery monitor."
+      ]
+    },
+    {
+      "heading": "Verifying Shunt Accuracy Under Real 24V RV Loads",
+      "paragraphs": [
+        "After reconnecting your system, test calibration accuracy across both light and heavy 24V loads. Turn on a single known load—such as a 120W 24V DC compressor fridge or a 1,500W induction cooktop running through your 24V inverter (roughly 1,685W DC draw at 89% efficiency, or 65.8A at 25.6V). Your Bluetooth shunt reading should match your DC clamp meter within ±0.5% to ±1.0% (within 0.3A–0.65A at 65.8A).",
+        "If the shunt reads within tolerance at 65A and returns to 0.00A when loads are off, your zero-current calibration is locked in. Re-check zero current annually or after relocating the shunt, as thermal cycling can loosen copper lug torque and shift microvolt readings."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "24V RV Shunt Zero-Point Offset Error Impact (25.6V Nominal LiFePO4 Bank)",
+    "headers": ["Zero-Offset Error", "Phantom Watts (at 25.6V)", "Daily Drift (Ah / Wh)", "10-Day Error (Ah / Wh)", "SoC Error on 200Ah (5,120Wh) Bank"],
+    "rows": [
+      ["0.00A (Calibrated)", "0.00 W", "0.00 Ah / 0.0 Wh", "0.0 Ah / 0.0 Wh", "0.0%"],
+      ["0.05A (Uncalibrated Buck)", "1.28 W", "1.20 Ah / 30.7 Wh", "12.0 Ah / 307.2 Wh", "6.0%"],
+      ["0.15A (Thermal / Cable Offset)", "3.84 W", "3.60 Ah / 92.2 Wh", "36.0 Ah / 921.6 Wh", "18.0%"],
+      ["0.50A (Inverter Idle Baked In)", "12.80 W", "12.00 Ah / 307.2 Wh", "120.0 Ah / 3,072.0 Wh", "60.0%"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top 24V Bluetooth Shunt",
+    "title": "Victron Energy SmartShunt 500A/50mV Bluetooth Battery Monitor",
+    "subtitle": "Supports 6.5V–70V DC banks (ideal for 24V RV systems) with one-tap Zero Current Calibration in VictronConnect.",
+    "specs": [
+      "6.5V–70V DC input (12V, 24V, 48V)",
+      "500A continuous / 50mV precision shunt",
+      "±0.4% current accuracy & 1mA standby draw"
+    ],
+    "queryUS": "Victron SmartShunt 500A Bluetooth battery monitor 24V",
+    "queryES": "Victron SmartShunt 500A monitor bateria bluetooth",
+    "ctaLabel": "Check SmartShunt 500A Price"
+  },
+  "targetTransactionalSlug": "best-wired-panel-rv-battery-monitor",
+  "relatedSlugs": ["best-wired-panel-rv-battery-monitor"],
+  "faqs": [
+    {
+      "question": "Can I zero-calibrate a Bluetooth shunt on a 24V RV without disconnecting the negative cable?",
+      "answer": "You can only skip disconnecting the load-side negative cable if your RV has a master 24V DC disconnect switch that isolates 100% of loads, including the 24V-to-12V converter and MPPT solar controller. Otherwise, even a 0.05A parasitic draw (1.28W at 25.6V) will introduce a 6% SoC error over 10 days."
+    },
+    {
+      "question": "How often should I run zero-current calibration on my 24V RV shunt?",
+      "answer": "Run zero-current calibration once during initial installation, again after re-torquing battery or shunt lugs, and any time you notice the shunt reading ±0.1A to ±0.3A when all 24V breakers and charging sources are completely off."
+    },
+    {
+      "question": "Why does my 24V Bluetooth shunt still show 0.02A after zeroing?",
+      "answer": "A tiny 0.01A–0.02A flicker (0.25W–0.51W at 25.6V) is usually normal ADC noise or the shunt's own 1mA–2mA internal draw if a load-side sense wire is connected. Anything over 0.05A with all breakers off indicates a missed parasitic load or loose shunt bolt."
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "id": 789,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "bluetooth-shunt-peukert-exponent-settings-dual-inverter-setup",
+  "title": "Bluetooth Shunt for DUAL INVERTER SETUP: Peukert Exponent & Tail Current Setup",
+  "metaDescription": "Step-by-step Bluetooth shunt Peukert exponent, tail current, and charged voltage settings for a dual-inverter RV battery bank to prevent false SoC drift.",
+  "primaryKeyword": "bluetooth shunt peukert exponent settings dual inverter setup",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1172,
+  "directAnswer": "For a dual-inverter RV LiFePO4 bank, set your Bluetooth shunt Peukert exponent to 1.05, charge efficiency to 99%, tail current to 2.0%–3.0% of total bank Ah (12A–18A on 600Ah), and charged voltage 0.2V below absorption (14.2V on 12V, 28.4V on 24V, 56.8V on 48V) with a 3–5 minute detection timer.",
+  "sections": [
+    {
+      "heading": "Why Dual-Inverter Surge Loads Break Default Shunt Math",
+      "paragraphs": [
+        "Running two 3,000W inverters simultaneously—such as powering a 15,000 BTU rooftop air conditioner on Inverter A while running a 1,500W induction cooktop and 1,200W microwave on Inverter B—pulls 4,500W to 5,500W of AC power. At 90% conversion efficiency, that translates to 5,000W to 6,111W of continuous DC draw. On a 12.8V LiFePO4 bank, your shunt sees 390A to 477A; on a 25.6V bank, 195A to 239A; and on a 51.2V bank, 98A to 119A.",
+        "Most Bluetooth shunts ship with a factory Peukert exponent of 1.25 calibrated for lead-acid batteries. Under Peukert's Law, high C-rate discharges exponentially reduce effective capacity. When a 600Ah 12V LiFePO4 bank (7,680Wh nominal) delivers 400A—twenty times faster than its 30A 20-hour rate—a 1.25 exponent tells the shunt that effective capacity has collapsed by over 40%, dropping your displayed State of Charge (SoC) to 25% when the cells still hold over 55% real energy."
+      ]
+    },
+    {
+      "heading": "Dialing In the Peukert Exponent for LiFePO4 vs. AGM",
+      "paragraphs": [
+        "Lithium iron phosphate cells experience minimal Peukert loss even under heavy dual-inverter loads. Setting the Peukert exponent to 1.05 (or 1.03 on high-C-rate prismatic cells) aligns your Bluetooth shunt with real-world discharge curves. On that same 600Ah 12V LiFePO4 bank pulling 300A (0.5C), a 1.05 exponent calculates roughly 535Ah (6,848Wh) of effective capacity—within 2% of actual BMS coulomb counts—versus just 338Ah (4,326Wh) under the 1.25 default, eliminating a 2,522Wh phantom error.",
+        "If your dual-inverter RV still relies on a large AGM or flooded lead-acid bank, keep the Peukert exponent between 1.22 and 1.28 based on the battery datasheet's 20-hour versus 1-hour capacity ratings. Because a 600Ah AGM bank (7,200Wh nominal, 3,600Wh usable at 50% DoD) suffers severe voltage sag at 400A, an accurate 1.25 Peukert setting is essential to warn you before inverter low-voltage cutouts trip at 10.5V."
+      ]
+    },
+    {
+      "heading": "Tail Current, Charged Voltage, and Detection Time Calibration",
+      "paragraphs": [
+        "Incorrect tail current and charged voltage settings cause the most common dual-inverter monitoring headache: premature 100% SoC resets. If you leave tail current at 4.0% on an 800Ah bank (32A) and set charged voltage to 13.8V on a 12V system, a passing cloud over your 1,600W solar array or a brief reduction in DC-DC alternator output can drop net charge current below 32A while bank voltage sits at 13.9V—tricking the shunt into resetting to 100% when the bank is only 88% full (9,011Wh out of 10,240Wh).",
+        "To guarantee true full-charge synchronization, set Charged Voltage 0.2V to 0.3V below your lowest charger's absorption setpoint, tighten Tail Current to 2.0%–3.0% of total bank Ah, and set Charged Detection Time to 3–5 minutes. Use these baseline values in your Bluetooth shunt app:"
+      ],
+      "list": {
+        "items": [
+          "12V LiFePO4 (14.4V–14.6V absorption): Peukert 1.05, Charged Voltage 14.1V–14.2V, Tail Current 2.0%–3.0%, Charge Efficiency 99%.",
+          "24V LiFePO4 (28.8V–29.2V absorption): Peukert 1.05, Charged Voltage 28.2V–28.4V, Tail Current 2.0%–3.0%, Charge Efficiency 99%.",
+          "48V LiFePO4 (57.6V–58.4V absorption): Peukert 1.05, Charged Voltage 56.4V–56.8V, Tail Current 2.0%–3.0%, Charge Efficiency 99%.",
+          "12V AGM (14.4V–14.7V absorption): Peukert 1.25, Charged Voltage 14.2V–14.4V, Tail Current 1.0%–2.0%, Charge Efficiency 85%–90%."
+        ]
+      }
+    },
+    {
+      "heading": "Dual-Inverter Shunt Wiring and Parasitic Idle Draw",
+      "paragraphs": [
+        "Even perfect Peukert math fails if one inverter bypasses the shunt. Every negative cable from your battery bank must land on a single main negative busbar connected exclusively to the shunt's B- (Battery Minus) terminal. Both Inverter A and Inverter B negatives, along with MPPT solar controllers, DC-DC chargers, and the RV chassis ground, must land on the P- (Load/Charger Minus) busbar on the opposite side of the shunt. Missing one inverter on the P- side hides 150A–250A (1,920W–3,200W) of draw and ruins SoC tracking.",
+        "Also verify your shunt's current threshold and voltage-sense wire placement. Two 3,000W inverters idling in standby mode draw 25W to 60W combined (2.0A to 4.7A at 12.8V), consuming 600Wh to 1,440Wh over 24 hours; set the shunt's zero-current threshold to 0.0A–0.1A so standby draw is always counted. Land the shunt's B+ voltage-sense wire directly on the battery bank's main positive terminal rather than an inverter busbar to avoid a 0.15V–0.40V voltage sag reading error during 400A surges."
+      ]
+    },
+    {
+      "heading": "Shunt Amp Rating Limits and First-Cycle Verification",
+      "paragraphs": [
+        "Check your shunt's continuous current headroom before running both inverters at full tilt. A standard 500A resistive shunt handles 6,400W DC at 12.8V (roughly 5,760W AC), meaning sustained dual-3,000W inverter operation on 12V pushes it to 80%–95% of its thermal rating. Upgrading to a 1000A shunt on 12V, stepping the battery bank up to 24V (12,800W at 500A) or 48V (25,600W at 500A), or comparing options in our best hall-effect RV battery monitor guide eliminates resistive shunt heating at high amperage.",
+        "After saving your settings, charge the bank until your chargers hold absorption and tail current drops below 2.5% for 3 minutes, confirming the shunt syncs to 100%. Next, run a measured 2,500Wh AC load (such as a 1,500W space heater for 100 minutes) and compare the shunt's Consumed Ah against your lithium BMS app. If they diverge by more than 2%, fine-tune Charge Efficiency between 98% and 99% or re-zero the shunt with all loads disconnected."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Dual-Inverter Bluetooth Shunt Settings by RV Battery Bank",
+    "headers": ["Battery Bank Spec", "Dual-Inverter Peak DC", "Peukert Exponent", "Tail Current (2–3%)", "Charged Voltage"],
+    "rows": [
+      ["12V 600Ah LiFePO4 (7,680Wh)", "390A–470A (5,000W–6,000W)", "1.05", "12A–18A (2%–3%)", "14.1V–14.2V"],
+      ["24V 400Ah LiFePO4 (10,240Wh)", "195A–235A (5,000W–6,000W)", "1.05", "8A–12A (2%–3%)", "28.2V–28.4V"],
+      ["48V 200Ah LiFePO4 (10,240Wh)", "98A–118A (5,000W–6,000W)", "1.05", "4A–6A (2%–3%)", "56.4V–56.8V"],
+      ["12V 600Ah AGM (7,200Wh)", "415A–500A (5,000W–6,000W)", "1.25", "6A–12A (1%–2%)", "14.2V–14.4V"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top Bluetooth Shunt Pick",
+    "title": "Victron Energy SmartShunt 500A/50mV Bluetooth Battery Monitor",
+    "subtitle": "500A continuous shunt with programmable Peukert exponent, tail current, and VictronConnect app.",
+    "specs": [
+      "500A continuous / 6.5V–70V DC range",
+      "Programmable Peukert (1.00–1.50) & tail current",
+      "Bluetooth app with auxiliary midpoint/temp input"
+    ],
+    "queryUS": "Victron SmartShunt 500A Bluetooth battery monitor",
+    "queryES": "Victron SmartShunt 500A monitor bateria Bluetooth",
+    "ctaLabel": "Check SmartShunt 500A Price"
+  },
+  "targetTransactionalSlug": "best-hall-effect-rv-battery-monitor",
+  "relatedSlugs": ["best-hall-effect-rv-battery-monitor"],
+  "faqs": [
+    {
+      "question": "What should the Peukert exponent be on a LiFePO4 dual-inverter setup?",
+      "answer": "Set the Peukert exponent to 1.05 (or 1.03 for high-rate cells) on a LiFePO4 dual-inverter bank. Leaving it at the 1.25 lead-acid default causes the shunt to over-penalize 300A–450A inverter surges and report an artificially low State of Charge."
+    },
+    {
+      "question": "Why does my Bluetooth shunt jump to 100% before my dual-inverter bank is full?",
+      "answer": "Premature 100% resets happen when Charged Voltage is set too low or Tail Current is too high (such as 4% or 32A on an 800Ah bank). Set Charged Voltage 0.2V below absorption, Tail Current to 2.0%–3.0%, and Charged Detection Time to 3–5 minutes."
+    },
+    {
+      "question": "Do I need two shunts for a dual-inverter RV setup?",
+      "answer": "No. Use a single properly rated shunt (500A or 1000A) with the battery bank on the B- side and both inverters, solar controllers, and DC loads landed on a common P- negative busbar."
+    }
+  ]
+}

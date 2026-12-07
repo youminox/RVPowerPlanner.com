@@ -1,0 +1,98 @@
+{
+  "id": 862,
+  "type": "informational",
+  "cluster": "inverters-chargers",
+  "slug": "20a-dc-dc-charger-camper-van-wire-gauge-and-fuse-sizing",
+  "title": "20a Dc Dc Charger in a Camper Van: AWG Cable & Fuse Sizing",
+  "metaDescription": "Calculate exact AWG wire gauge, voltage drop, and fuse ratings for a 20A DC-DC charger in a camper van. Avoid smart-alternator cutouts with proper 8 AWG and 6 AWG sizing.",
+  "primaryKeyword": "20a dc dc charger camper van wire gauge and fuse sizing",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1069,
+  "directAnswer": "A 20A DC-DC charger pulls up to 25A–27A on the input side during low alternator voltage, so 10 AWG wire often causes excessive voltage drop. Use 8 AWG cable for one-way runs up to 12 feet and 6 AWG for 13–20 feet, paired with a 30A–40A input fuse and 25A–30A output fuse.",
+  "sections": [
+    {
+      "heading": "Why a 20A DC-DC Charger Pulls More Than 20 Amps on the Input",
+      "paragraphs": [
+        "The most common wiring mistake in a camper van build is sizing the starter-battery cable for 20 amps just because the charger is rated at 20A. A DC-DC battery-to-battery charger regulates its output to 20A at 14.4V for a LiFePO4 house bank, which equals 288W of charging power (20A × 14.4V). Because DC-DC conversion is roughly 92% efficient, the unit must draw approximately 313W from your van's electrical system (288W ÷ 0.92).",
+        "When a modern Euro 6, Ford Transit, or Mercedes Sprinter smart alternator coasts or drops voltage to 12.4V, that 313W input demand jumps to 25.2A (313W ÷ 12.4V). If voltage dips near the charger's 11.8V under-voltage cutoff, input current climbs to 26.5A. Sizing wire and fuses for 20A instead of 26A–27A leads to hot terminals, nuisance fuse blows, and premature charging cutouts."
+      ]
+    },
+    {
+      "heading": "Voltage Drop Math: 10 AWG vs. 8 AWG vs. 6 AWG Cable Runs",
+      "paragraphs": [
+        "Charging circuits should stay at or below a 3% voltage drop per ABYC marine and RV standards, calculated across the full round-trip wire length (positive feed plus negative return). Using standard copper resistance of 1.02 ohms per 1,000 feet for 10 AWG, 0.641 ohms for 8 AWG, and 0.403 ohms for 6 AWG, a 12-foot one-way run (24 feet round-trip) at 26A loses 0.64V on 10 AWG—a 5.1% drop at 12.6V that starves the charger.",
+        "Upgrading that same 12-foot run to 8 AWG cuts voltage loss to 0.40V (3.1%), while moving to 6 AWG drops it to just 0.25V (2.0%). Preventing input voltage sag is critical because if your starter battery rests at 12.4V and thin 10 AWG wire drops another 0.64V under load, the charger's input terminals see 11.76V and immediately shut off to protect the starter battery."
+      ],
+      "list": {
+        "items": [
+          "1–8 ft one-way (2–16 ft round-trip): 8 AWG minimum on both input and output (0.27V max drop at 26A).",
+          "9–15 ft one-way (18–30 ft round-trip): 6 AWG on the input side and 8 AWG on the output side.",
+          "16–22 ft one-way (32–44 ft round-trip, rear-garage builds): 6 AWG on both input and output (0.46V max drop at 26A).",
+          "Dedicated Negative Return vs. Chassis Ground: Run a matching-gauge negative cable back to the starter battery or verify a bare-metal chassis ground with under 0.05V measured drop."
+        ]
+      }
+    },
+    {
+      "heading": "Input and Output Fuse Sizing and Terminal Placement",
+      "paragraphs": [
+        "Fuses exist to protect the copper cable from melting during a dead short—not to protect the internal electronics of the DC-DC charger. Applying the standard 125% continuous-duty multiplier to our 26.5A worst-case input current yields 33.1A, which puts you right between a 30A and 40A MIDI or ANL fuse. Because 8 AWG marine-grade 105°C cable is rated for 55A–80A and 6 AWG handles 75A–105A, a 35A or 40A input fuse protects the wire safely without nuisance tripping during hot engine-bay drives.",
+        "On the output side, current is strictly capped at 20A continuous (20A × 1.25 = 25A), making a 25A or 30A MIDI, Maxi, or ANL fuse ideal. Install each fuse within 7 inches (18 cm) of its respective battery positive post—one right at the starter battery or van under-seat junction block, and one right at the house LiFePO4 positive busbar—so no unfused cable passes through sheet-metal bulkheads."
+      ]
+    },
+    {
+      "heading": "Real-World Recharge Math: What 20A Buys on a Camper Van Road Trip",
+      "paragraphs": [
+        "At 288W of steady output (14.4V × 20A), every hour of highway driving puts roughly 288Wh—or 22.5Ah at 12.8V—back into your lithium house battery. A 3-hour drive between trailheads replenishes 864Wh (67.5Ah), which easily offsets a 12V compressor fridge drawing 550Wh per day plus LED lighting and water pump usage.",
+        "If your van also relies on shore power or runs high-wattage induction cooktops, coffee makers, or air conditioners off-grid, a 20A DC-DC charger handles alternator replenishment while an inverter-charger manages 120V AC loads. You can compare high-capacity AC/DC charging options in our guide to the best 3000W pure sine inverter charger for RV setups."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "20A DC-DC Charger Cable & Fuse Sizing by One-Way Run Length (26A Max Input / 20A Output)",
+    "headers": [
+      "One-Way Length",
+      "Round-Trip Wire",
+      "Recommended Input AWG",
+      "Input Voltage Drop (26A)",
+      "Input / Output Fuse"
+    ],
+    "rows": [
+      ["Up to 8 ft (2.4 m)", "16 ft", "8 AWG", "0.27V (2.1%)", "35A–40A / 25A–30A"],
+      ["9–15 ft (2.7–4.5 m)", "18–30 ft", "6 AWG", "0.31V (2.5% at 15 ft)", "35A–40A / 25A–30A"],
+      ["16–22 ft (4.9–6.7 m)", "32–44 ft", "6 AWG (4 AWG for <2%)", "0.46V (3.6% at 22 ft)", "40A / 25A–30A"],
+      ["12 ft on 10 AWG (Avoid)", "24 ft", "10 AWG (Undersized)", "0.64V (5.1% — Cutouts)", "Not Recommended"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Reliable 20A DC-DC Charger",
+    "title": "Renogy 12V 20A DC-to-DC On-Board Battery Charger",
+    "subtitle": "Delivers 288W of multi-stage LiFePO4 charging with smart alternator compatibility and compact 3.1 lb chassis.",
+    "specs": [
+      "20A continuous output (14.4V LiFePO4)",
+      "Smart alternator & traditional D+ ignition trigger",
+      "Over-voltage, reverse-polarity & thermal protection"
+    ],
+    "queryUS": "20a dc dc charger camper van lifepo4",
+    "queryES": "cargador dc dc 20a camper lifepo4",
+    "ctaLabel": "Check 20A DC-DC Charger Price"
+  },
+  "targetTransactionalSlug": "best-3000w-pure-sine-inverter-charger-rv",
+  "relatedSlugs": [
+    "best-3000w-pure-sine-inverter-charger-rv"
+  ],
+  "faqs": [
+    {
+      "question": "Can I use 10 AWG wire for a 20A DC-DC charger in a camper van?",
+      "answer": "Only on extremely short runs under 5 feet one-way. Because a 20A DC-DC charger draws up to 26A on the input side, 10 AWG over a typical 12-foot van run drops over 0.64V (5.1%), which often triggers premature low-voltage shutoffs."
+    },
+    {
+      "question": "What size fuse do I need for a 20A DC-DC charger?",
+      "answer": "Install a 35A or 40A fuse within 7 inches of the starter battery on the input wire, and a 25A or 30A fuse within 7 inches of the house battery on the output wire. MIDI or ANL fuses offer lower resistance than standard blade fuses."
+    },
+    {
+      "question": "Do I need an ignition trigger wire for a 20A DC-DC charger?",
+      "answer": "If your camper van has a smart alternator (most 2015+ Sprinters, Transits, and ProMasters), yes—connecting the D+ or ignition-switched trigger wire ensures the charger runs when alternator voltage fluctuates below 12.8V and turns off when parked."
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "id": 1038,
+  "type": "informational",
+  "cluster": "appliance-runtime",
+  "slug": "13500-btu-roof-ac-on-100ah-agm-solar-watts-needed-to-offset",
+  "title": "Running a 13500 Btu Roof Ac on 100AH AGM: Solar Panel Watts Needed to Run Continuously",
+  "metaDescription": "Calculate the exact solar panel watts needed to offset a 13,500 BTU RV roof A/C on a 100Ah AGM battery, including inverter losses, Peukert sag, and duty-cycle math.",
+  "primaryKeyword": "13500 btu roof ac on 100ah agm solar watts needed to offset",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1240,
+  "directAnswer": "To run a 13,500 BTU RV roof A/C continuously without draining a 100Ah 12V AGM battery, you need 2,000W to 2,200W of solar panels. Because a 13,500 BTU unit pulls roughly 1,400W AC (1,610W DC after 88% inverter efficiency) and flat roof panels yield about 75% to 80% in summer heat, 1,610W ÷ 0.78 equals ~2,064W of solar.",
+  "sections": [
+    {
+      "heading": "Real-World Watt and Amp Draw of a 13,500 BTU RV Roof A/C",
+      "paragraphs": [
+        "A standard non-inverter 13,500 BTU RV roof air conditioner draws between 1,350W and 1,550W at 120V AC (11.2A to 12.9A) once the compressor is running, with a brief startup surge of 2,800W to 3,500W unless you install a soft-starter. Using 1,400W AC as a realistic cruising load in 90°F weather, powering that unit off-grid requires a pure sine wave inverter—typically 2,000W to 3,000W continuous—connected to your 12V battery bank.",
+        "Inverter conversion is never free. At 88% typical efficiency plus a 20W inverter idle draw, 1,400W AC demands roughly 1,611W DC from the 12V bus (1,400W ÷ 0.88 + 20W). At 12.2V under heavy load, that equals 132A DC continuously; if battery voltage sags to 11.8V, current climbs to 136.5A DC. Every watt your solar array fails to supply in real time comes straight out of your 100Ah AGM battery at over 130 amps."
+      ]
+    },
+    {
+      "heading": "Why a Single 100Ah AGM Battery Collapses Under A/C Loads",
+      "paragraphs": [
+        "On paper, a 100Ah 12V AGM battery holds 1,200Wh of nominal energy (12V × 100Ah), and respecting the 50% Depth of Discharge (DoD) ceiling gives you 600Wh of usable DC power—or about 528Wh AC after inverter losses. Divided by a 1,400W A/C load, 528Wh looks like 22.6 minutes of runtime. In practice, you will get far less because AGM lead-acid batteries suffer severely from Peukert's Law at high discharge rates.",
+        "AGM capacity is rated at a gentle 20-hour rate (5A draw). Pulling 132A—more than 26 times the rated current—causes internal resistance losses and rapid voltage sag. Effective usable capacity shrinks by 35% to 45%, and terminal voltage typically drops below an inverter's 10.5V to 11.0V low-voltage cutoff within 10 to 15 minutes. That means a single 100Ah AGM cannot act as a deep energy reservoir for air conditioning; it can only serve as a brief buffer while solar carries the load."
+      ]
+    },
+    {
+      "heading": "Solar Panel Watts Needed for Continuous Daytime Offset",
+      "paragraphs": [
+        "To run the 13,500 BTU A/C continuously without net battery drain, your solar array must generate at least 1,611W DC after charge controller and thermal losses. Rooftop RV panels lie flat rather than tilted toward the sun, and dark roof surfaces push cell temperatures past 130°F (55°C), cutting output by 15% to 20% below nameplate STC ratings. Factoring in 96% MPPT efficiency and wiring drop, expect 75% to 80% real-world peak output at solar noon:",
+        "If your rig's insulation and shade allow the compressor to cycle at a 75% duty cycle (45 minutes on, 15 minutes off per hour), average power drops to 1,050W AC (1,213W DC). However, a single 100Ah AGM still struggles to buffer that cycle because AGM charge acceptance tapers sharply above 20A to 30A, preventing it from recovering the 132A deficit during short 15-minute compressor-off windows."
+      ],
+      "list": {
+        "items": [
+          "100% Continuous Compressor-On (1,611W DC): 1,611W ÷ 0.80 = 2,014W nameplate solar (2,148W at 75% summer heat derating).",
+          "75% Duty-Cycle Average (1,213W DC): 1,213W ÷ 0.80 = 1,516W nameplate solar, though a 100Ah AGM will still voltage-sag during on-cycles.",
+          "Roof Space Reality Check: Ten 200W rigid panels (2,000W) require ~108 sq ft of unshaded roof area, fitting only on large Class A motorhomes or fifth wheels.",
+          "With a Soft-Starter Installed: Reduces startup surge to ~1,800W AC, allowing a 2,000W inverter to start the compressor without tripping overload protection."
+        ]
+      }
+    },
+    {
+      "heading": "Peak Sun Hours vs. Multi-Hour Afternoon Runtime Math",
+      "paragraphs": [
+        "Even with 2,000W of solar on the roof, continuous zero-deficit A/C operation only works during the 4 to 5 peak midday hours when sun angle is highest. Outside the 10:30 AM to 3:30 PM window, solar harvest tapers to 40%–65% of peak output. Running the A/C from 3:30 PM to 6:00 PM with only 900W of incoming solar leaves a 711W DC shortfall—pulling 58A from the 100Ah AGM and hitting its 50% DoD limit in roughly 30 minutes.",
+        "If you plan to run high-wattage kitchen gear during the same afternoon—such as a 1,500W portable induction cooktop—you must stagger loads carefully. Running a 1,400W A/C and a 1,500W cooktop together demands 2,900W AC (~3,315W DC, or 272A at 12.2V), which will instantly trip a 2,000W inverter and overwhelm a 100Ah AGM bank. Check our guide to the best single-burner induction cooktop for RVs to pick a model with stepped 300W–900W power settings that coexist with solar budgets."
+      ]
+    },
+    {
+      "heading": "Practical Upgrades If You Don't Have Room for 2,000W of Solar",
+      "paragraphs": [
+        "Most travel trailers and camper vans top out at 600W to 1,000W of roof solar. With 800W of solar (producing ~640W DC at noon), you still face a 971W DC deficit while a 13,500 BTU compressor runs. Replacing the single 100Ah AGM with 300Ah to 400Ah of 12V LiFePO4 (3,840Wh to 5,120Wh nominal, ~3,450Wh to 4,600Wh usable) solves the Peukert collapse and provides 3.5 to 4.5 hours of afternoon cooling alongside 800W of solar.",
+        "Another high-impact fix is swapping a fixed-speed 13,500 BTU unit for a variable-speed 12V DC or inverter RV air conditioner. In eco mode, variable-speed compressors throttle down to 450W–750W once the cabin cools, slashing the continuous solar offset requirement from 2,000W down to a much more achievable 700W to 1,000W."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Solar Watts & Runtime Breakdown for a 13,500 BTU Roof A/C on 100Ah 12V AGM",
+    "headers": ["Operating Scenario", "AC Load", "DC Draw (88% Inv.)", "Solar Needed (80% Yield)", "Net 100Ah AGM Buffer"],
+    "rows": [
+      ["Compressor Continuous (95°F+)", "1,400 W", "1,611 W (132 A)", "2,014 W", "~12 min w/o solar"],
+      ["75% Duty Cycle Average", "1,050 W", "1,213 W (99 A)", "1,516 W", "Voltage sag during on-cycles"],
+      ["800W Solar + Continuous A/C", "1,400 W", "1,611 W (132 A)", "971 W Deficit (80 A)", "~25 min before 50% DoD"],
+      ["Eco-Mode Inverter A/C (Ref.)", "650 W", "759 W (62 A)", "949 W", "~45 min w/o solar"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "100Ah AGM Baseline",
+    "title": "Renogy 12V 100Ah Deep Cycle AGM Battery",
+    "subtitle": "Reliable sealed lead-acid baseline (600Wh usable at 50% DoD) for auxiliary loads and inverter buffering.",
+    "specs": [
+      "1,200Wh nominal / 600Wh usable at 50% DoD",
+      "Sealed maintenance-free AGM construction",
+      "Best paired with 200W–400W solar for light loads"
+    ],
+    "queryUS": "Renogy 12V 100Ah Deep Cycle AGM battery RV",
+    "queryES": "Renogy 12V 100Ah AGM bateria ciclo profundo",
+    "ctaLabel": "Check 100Ah AGM Price"
+  },
+  "targetTransactionalSlug": "best-single-burner-induction-cooktop-rv",
+  "relatedSlugs": ["best-single-burner-induction-cooktop-rv"],
+  "faqs": [
+    {
+      "question": "Can a 100Ah AGM battery run a 13,500 BTU RV A/C without solar?",
+      "answer": "Only for about 10 to 15 minutes. Pulling 130A+ triggers heavy Peukert losses and voltage sag in a 100Ah AGM, tripping most inverter low-voltage alarms well before the theoretical 22-minute 50% DoD mark."
+    },
+    {
+      "question": "Will 1,000W of solar run a 13,500 BTU RV A/C continuously?",
+      "answer": "No. In summer heat, 1,000W of flat roof panels typically yields 750W to 800W DC at noon, leaving an 800W+ DC deficit against a 1,400W A/C. You need roughly 2,000W to 2,200W of solar for true continuous offset."
+    },
+    {
+      "question": "Do I need a soft-starter to run a 13,500 BTU A/C on an inverter?",
+      "answer": "Yes, in almost all cases. Without a soft-starter, a 13,500 BTU compressor surges to 2,800W–3,500W at startup, which trips 2,000W inverters and causes severe voltage drop on small battery banks."
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "id": 987,
+  "type": "informational",
+  "cluster": "appliance-runtime",
+  "slug": "starlink-mini-on-100ah-agm-daily-watt-hours-and-nights",
+  "title": "Running a Starlink Mini on 100AH AGM: Daily Watt-Hours & Off-Grid Nights",
+  "metaDescription": "Calculate exact daily watt-hours and off-grid nights when running a Starlink Mini on a 100Ah 12V AGM RV battery, comparing DC-to-DC power versus an inverter.",
+  "primaryKeyword": "starlink mini on 100ah agm daily watt hours and nights",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1208,
+  "directAnswer": "A 100Ah 12V AGM battery provides 600Wh of safe usable energy at a 50% Depth of Discharge. On native 12V DC power, a Starlink Mini averages 28W—consuming 224Wh over an 8-hour workday for 2.6 nights of dish-only runtime, or 1.1 nights alongside a 300Wh RV base load. Using an AC inverter cuts that to 1.8 dish-only nights.",
+  "sections": [
+    {
+      "heading": "100Ah AGM Usable Capacity: The 600Wh Ceiling",
+      "paragraphs": [
+        "A 100Ah 12V AGM (Absorbent Glass Mat) battery holds 1,200 watt-hours of nominal energy (12.0V × 100Ah). Unlike lithium iron phosphate cells, lead-acid AGM chemistry suffers rapid sulfation if drained near zero. To preserve its 400 to 600 cycle lifespan, RV standards cap daily Depth of Discharge (DoD) at 50%—leaving 50Ah, or 600Wh, of safe usable energy.",
+        "In real boondocking conditions, voltage sag also limits usable runtime. A healthy 100Ah AGM rests at 12.70V–12.80V when full and drops to 12.06V–12.10V at 50% state of charge. Because a Starlink Mini needs at least 12V input (and prefers 24V–48V over long runs), simultaneous loads like a furnace blower can dip bank voltage below 11.8V and trigger dish reboots."
+      ]
+    },
+    {
+      "heading": "Starlink Mini Power Draw: Native DC vs. 120V Inverter",
+      "paragraphs": [
+        "Because the Starlink Mini integrates its Wi-Fi router directly inside the dish chassis, it draws less than half the power of older Standard actuated kits. During normal clear-sky operation on DC power, the Mini idles around 20W–25W (1.67A–2.08A at 12V) and averages 28W–35W (2.33A–2.92A) during video calls or HD streaming. Expect a brief 45W–60W (3.75A–5.0A) boot spike for 3 to 5 minutes during startup, and keep the snow-melt heater disabled unless plugged into shore power, as heating pushes draw past 60W continuously.",
+        "How you wire the dish dramatically changes your daily watt-hour total. Powering the Starlink Mini directly from your 12V RV bus using a 12V-to-30V or 12V-to-48V DC step-up converter (roughly 93% efficient) keeps average battery draw near 28W. By contrast, plugging the stock 120V AC power brick into a pure sine wave inverter adds a 10W–12W inverter standby tare plus 12% conversion loss—raising total battery draw from 28W to roughly 40W, a 43% energy penalty every hour the dish stays on."
+      ]
+    },
+    {
+      "heading": "Daily Watt-Hours and Off-Grid Nights by Usage Profile",
+      "paragraphs": [
+        "Using the 600Wh AGM ceiling and a realistic 28W blended DC average (or 40W via a 120V inverter), you can calculate your exact autonomy by multiplying daily hours by wattage. Below are four common RV boondocking schedules showing Starlink-only runtime alongside combined runtime with a modest 300Wh/day RV base load (LED lights, propane fridge board, water pump, and phone charging):"
+      ],
+      "list": {
+        "items": [
+          "4 Hours/Day (Evening Check-In & Streaming): 112Wh/day on DC (9.3Ah) = 5.3 nights dish-only, or 1.45 nights with a 300Wh RV base load (412Wh total). Via inverter: 160Wh/day = 3.75 nights dish-only.",
+          "8 Hours/Day (Full Remote Workday): 224Wh/day on DC (18.7Ah) = 2.68 nights dish-only, or 1.14 nights with a 300Wh RV base load (524Wh total). Via inverter: 320Wh/day = 1.87 nights dish-only.",
+          "12 Hours/Day (Workday + Evening): 336Wh/day on DC (28.0Ah) = 1.78 nights dish-only, or 0.94 nights with a 300Wh RV base load (636Wh total). Via inverter: 480Wh/day = 1.25 nights dish-only.",
+          "24 Hours/Day (Always-On Connection): ~600Wh/day on DC at 25W blended average (50.0Ah) = 1.0 night dish-only, leaving zero reserve for lights, furnace fans, or water pumps."
+        ]
+      }
+    },
+    {
+      "heading": "Combining Starlink Mini With Other RV Loads on One 100Ah AGM",
+      "paragraphs": [
+        "On a single 100Ah AGM battery, Starlink Mini runtime rarely fails alone—it fails when stacked on background RV draws. A 12V compressor fridge uses 450Wh to 650Wh daily in warm weather, exhausting a 600Wh AGM budget before you boot the dish. Running a propane fridge (~60Wh–100Wh/day for its control board) and limiting furnace fan runtime is essential to preserve headroom for 6 to 8 hours of Starlink connectivity.",
+        "Morning kitchen appliances also eat into remaining amp-hours. Brewing with a 1,200W drip machine pulls 100A+ through an inverter—causing severe AGM Peukert sag—and uses ~120Wh in 6 minutes. Switching to a 300W–600W travel brewer (see our guide to the best low-wattage coffee maker for RV use) keeps surge low and uses ~60Wh–80Wh, leaving over 500Wh for Starlink and cabin loads."
+      ]
+    },
+    {
+      "heading": "Solar Sizing and Voltage-Drop Safeguards for AGM",
+      "paragraphs": [
+        "To stay off-grid longer than one or two nights while working 8 hours a day on Starlink Mini (224Wh DC + 300Wh base load = 524Wh/day), you need at least 150W to 200W of solar panels with an MPPT charge controller. In 4.5 peak sun hours, a 200W array harvests roughly 720Wh/day after 80% real-world derating—enough to replace your 524Wh daily consumption and push the AGM through its critical 14.4V–14.7V absorption stage so the plates do not gradually sulfate.",
+        "Finally, mind your DC wiring between the 100Ah AGM battery and the Starlink Mini barrel jack. At 12V, voltage drop across thin 18 AWG or 20 AWG cable over a 15-foot run can starve the dish during its 5A boot spike. Keep the 12V-to-30V/48V step-up converter within 3 feet of your fuse block using 12 AWG or 14 AWG copper wire, and run the higher-voltage output (30V–48V) out to the dish where amperage is cut by more than half."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Starlink Mini Daily Watt-Hours & Runtime on a 100Ah 12V AGM Battery (600Wh Usable at 50% DoD)",
+    "headers": ["Daily Usage", "DC Power (28W Avg)", "DC Nights (Dish Only)", "Inverter Power (40W Avg)", "Inverter Nights (Dish Only)"],
+    "rows": [
+      ["4 hrs/day", "112 Wh (9.3 Ah)", "5.3 nights", "160 Wh (13.3 Ah)", "3.75 nights"],
+      ["8 hrs/day", "224 Wh (18.7 Ah)", "2.68 nights", "320 Wh (26.7 Ah)", "1.87 nights"],
+      ["12 hrs/day", "336 Wh (28.0 Ah)", "1.78 nights", "480 Wh (40.0 Ah)", "1.25 nights"],
+      ["24 hrs/day (25W avg)", "600 Wh (50.0 Ah)", "1.0 night", "888 Wh (74.0 Ah)", "0.67 nights (exceeds 50% DoD)"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Reliable 100Ah AGM Bank",
+    "title": "Renogy 12V 100Ah Deep Cycle AGM Battery",
+    "subtitle": "Spill-proof sealed lead-acid RV battery delivering 600Wh usable energy at 50% DoD with low self-discharge.",
+    "specs": [
+      "1,200Wh nominal / 600Wh safe at 50% DoD",
+      "Maintenance-free sealed AGM construction",
+      "Up to 1,100A max discharge for inverter surges"
+    ],
+    "queryUS": "Renogy 12V 100Ah Deep Cycle AGM Battery RV",
+    "queryES": "Bateria AGM 12V 100Ah ciclo profundo autocaravana",
+    "ctaLabel": "Check 100Ah AGM Battery Price"
+  },
+  "targetTransactionalSlug": "best-low-wattage-coffee-maker-for-rv",
+  "relatedSlugs": ["best-low-wattage-coffee-maker-for-rv"],
+  "faqs": [
+    {
+      "question": "How many hours will a Starlink Mini run on a 100Ah AGM battery?",
+      "answer": "At a 50% safe Depth of Discharge (600Wh usable), a Starlink Mini drawing 28W on native 12V DC power will run for about 21.4 hours continuously—roughly two 10-hour days—with no other RV loads. Through a 120V inverter (~40W total draw), runtime drops to about 15 hours."
+    },
+    {
+      "question": "Can I run a Starlink Mini directly off a 12V AGM battery without an inverter?",
+      "answer": "Yes, using a 12V-to-30V or 12V-to-48V DC step-up converter rated for at least 100W is the best way to power a Starlink Mini. It eliminates inverter idle draw and conversion losses, saving roughly 10W to 14W every hour compared to using the stock AC power brick."
+    },
+    {
+      "question": "Will running a Starlink Mini overnight damage a 100Ah AGM battery?",
+      "answer": "Leaving it on for 8 to 10 hours overnight consumes 224Wh to 280Wh on DC, which is safe if your AGM started at 100% and has minimal other loads. However, running it 24/7 alongside a 12V fridge or furnace will push an AGM past 50% DoD and accelerate sulfation."
+    }
+  ]
+}

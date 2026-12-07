@@ -1,0 +1,99 @@
+{
+  "id": 940,
+  "type": "informational",
+  "cluster": "inverters-chargers",
+  "slug": "30a-transfer-switch-camper-van-idle-draw-and-efficiency",
+  "title": "30a Transfer Switch in a Camper Van: Standby Draw & Conversion Efficiency",
+  "metaDescription": "Measure the exact standby draw, relay coil watts, and AC pass-through efficiency of a 30A transfer switch in a camper van—plus how inverter tare impacts battery math.",
+  "primaryKeyword": "30a transfer switch camper van idle draw and efficiency",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1160,
+  "directAnswer": "A standalone 30A automatic transfer switch (ATS) in a camper van draws 0W of battery power while boondocking on inverter power because its contactor rests on normally closed contacts. On shore power, its energizing coil consumes 3W to 8W (72Wh–192Wh/day) and achieves 99.7% to 99.9% AC pass-through efficiency, leaving your inverter's 12W–25W standby draw as the real off-grid drain.",
+  "sections": [
+    {
+      "heading": "How a 30A Transfer Switch Draws Power Off-Grid vs. on Shore",
+      "paragraphs": [
+        "Most standalone 30A camper van transfer switches—including relay-based units rated for 120V AC / 3,600W—use a shore-priority electromechanical contactor. When boondocking without a pedestal, the internal relay coil is de-energized. Your inverter feeds 120V AC straight through the normally closed (NC) contacts to the breaker panel, so the transfer switch consumes 0.0W (0mA) from your 12.8V LiFePO4 battery bank.",
+        "When you plug into a 30A shore pedestal or start a generator, the ATS senses 120V AC, runs a 20- to 30-second stabilization timer, and energizes its solenoid coil to pull the contacts to shore power. That coil draws 3W to 8W continuously—about 0.03A to 0.07A at 120V AC, or 72Wh to 192Wh per day—supplied by the shore pedestal rather than your house batteries."
+      ],
+      "list": {
+        "items": [
+          "Standalone 30A ATS (Boondocking / Inverter Leg): 0.0W coil draw; 99.8%+ mechanical contact pass-through.",
+          "Standalone 30A ATS (Shore / Generator Leg): 3W to 8W AC coil draw (72Wh–192Wh/day from pedestal).",
+          "Integrated Inverter/Charger 30A Relay (Pass-Through Mode): 8W to 15W control board draw while monitoring AC.",
+          "Integrated Inverter/Charger (No-Load Invert Mode): 12W to 25W DC standby tare (0.94A–1.95A at 12.8V)."
+        ]
+      }
+    },
+    {
+      "heading": "Pass-Through Efficiency vs. Inverter Conversion Math in a Camper Van",
+      "paragraphs": [
+        "Because a 30A transfer switch does not convert DC to AC or step voltage up or down, its own electrical efficiency is governed strictly by contact resistance across its hot and neutral poles. Quality silver-cadmium oxide or silver-tin oxide relay contacts exhibit roughly 2 to 5 milliohms (0.002Ω to 0.005Ω) per pole, or up to 10 milliohms total across both switched conductors. Using P = I²R, passing a 15A (1,800W) induction cooktop load produces only 2.25W of heat (15² × 0.010Ω), yielding 99.87% pass-through efficiency. Even at the full 30A (3,600W) continuous rating, heat dissipation is roughly 9.0W—an impressive 99.75% efficiency.",
+        "Where camper van owners lose real energy is upstream at the inverter. If your 2,000W pure sine wave inverter operates at 89% conversion efficiency and carries a 15W no-load idle draw, running a 150W Starlink and laptop setup through the 30A ATS actually pulls (150W ÷ 0.89) + 15W = 183.5W from your 12.8V battery bank (14.3A DC). Over an 8-hour workday, the transfer switch loses less than 0.2Wh, while the inverter's conversion overhead and standby tare consume 268Wh of extra battery capacity."
+      ]
+    },
+    {
+      "heading": "Hidden Standby Losses: Integrated Inverter/Chargers vs. Standalone Relays",
+      "paragraphs": [
+        "Many camper van builds skip a separate 30A transfer switch and use an all-in-one 2,000W or 3,000W inverter/charger with an internal 30A transfer relay. While this saves cabinet space and simplifies neutral-to-ground bonding, the inverter's microprocessor, cooling fans, and AC-sensing circuitry stay awake whenever powered on. At an 18W standby draw (1.41A at 12.8V), idling 24 hours burns 432Wh—nearly 40% of a 100Ah 12V LiFePO4 battery's 1,088Wh usable capacity.",
+        "Enabling Search Mode (AES) drops idle draw to 2W–5W (48Wh–120Wh/day) by pulsing AC output every one to two seconds to detect loads above 15W–30W. However, low-wattage parasitic loads like a 120V mini-fridge board or router keep Search Mode awake, forcing the inverter back to its full 15W–25W idle draw overnight."
+      ]
+    },
+    {
+      "heading": "Voltage Drop, Contact Resistance, and Inductive Load Surge Behavior",
+      "paragraphs": [
+        "Although a 30A ATS wastes almost no wattage on resistive loads, loose terminal lugs or undersized 10 AWG/8 AWG shore wiring inside a tight camper van electrical bay can quickly degrade efficiency and create heat hazards. A single oxidized screw terminal adding 0.05Ω of resistance at 25A (3,000W) generates 31.25W of localized heat (25² × 0.05Ω) and drops 1.25V AC—enough to trip an air conditioner compressor's low-voltage protection or melt a plastic housing.",
+        "Inductive loads such as a 13,500 BTU rooftop air conditioner (drawing 12A–14A running, 45A+ locked-rotor surge) or a 1,000W microwave also test the ATS contacts during transfer. Never hot-switch a heavy AC load by unplugging shore power while the compressor is running; the 20- to 30-second built-in delay timer on a quality 30A ATS prevents out-of-phase back-feeding and gives compressor head pressure time to bleed down before the inverter picks up the circuit."
+      ]
+    },
+    {
+      "heading": "Offsetting Daily Standby Tare With Solar and Alternator Charging",
+      "paragraphs": [
+        "Even with a zero-draw standalone 30A transfer switch, keeping an inverter active for 12 hours a day adds 180Wh to 300Wh of pure standby overhead on top of your actual AC appliances. On a 200Ah 12V LiFePO4 bank (2,176Wh usable at 85% DoD), that idle tax trims roughly 10% to 14% off your off-grid autonomy before you brew a single cup of coffee.",
+        "The cleanest way to offset inverter and transfer-system standby losses in a camper van is pairing your house bank with a dual-input solar and alternator charger. A 40A to 60A DC-DC + MPPT combo charger harvests 500W to 750W from your alternator while driving—replacing a full day's 240Wh inverter idle loss in under 30 minutes—while 200W–400W of rooftop solar charges at camp. Check our guide to the best MPPT DC-DC combo chargers for RVs to size your setup."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "30A Transfer Switch & Camper Van AC System Efficiency Breakdown (12.8V LiFePO4 Bank)",
+    "headers": ["Operating Mode / Component", "Idle Draw (W)", "24h Energy Loss", "Conversion / Pass-Through Efficiency", "Primary Power Source"],
+    "rows": [
+      ["Standalone 30A ATS (Inverter Leg)", "0.0 W", "0 Wh", "99.75%–99.87% (contacts)", "120V Inverter Output"],
+      ["Standalone 30A ATS (Shore Leg)", "3–8 W (coil)", "72–192 Wh", "99.75%–99.87% (contacts)", "30A Shore Pedestal"],
+      ["2,000W Pure Sine Inverter (Idle)", "12–25 W", "288–600 Wh", "86%–92% (under 300W–1,500W load)", "12.8V LiFePO4 Bank"],
+      ["Inverter/Charger (Search / AES Mode)", "2–5 W", "48–120 Wh", "88%–93% (when awake)", "12.8V LiFePO4 Bank"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Recommended 30A ATS",
+    "title": "Go Power! TS-30 30 Amp Automatic Transfer Switch",
+    "subtitle": "Heavy-duty 30A 120V AC shore-priority relay with 0W battery draw on inverter leg and built-in surge delay.",
+    "specs": [
+      "30A / 3,600W continuous 120V AC capacity",
+      "0W DC idle draw on inverter pass-through",
+      "20–30 second shore-power stabilization delay"
+    ],
+    "queryUS": "Go Power TS-30 30 amp automatic transfer switch RV",
+    "queryES": "interruptor de transferencia automatico 30A caravana",
+    "ctaLabel": "Check 30A Transfer Switch Price"
+  },
+  "targetTransactionalSlug": "best-mppt-dcdc-combo-charger-rv",
+  "relatedSlugs": [
+    "best-mppt-dcdc-combo-charger-rv"
+  ],
+  "faqs": [
+    {
+      "question": "Does a 30A transfer switch drain my camper van battery when boondocking?",
+      "answer": "No. A standalone 30A shore-priority transfer switch rests on normally closed contacts when no shore power is present, drawing 0W from your battery. Any off-grid drain comes from your inverter's 12W–25W standby tare, not the transfer switch."
+    },
+    {
+      "question": "How much power does a 30A transfer switch use when plugged into shore power?",
+      "answer": "Its internal 120V AC relay coil draws roughly 3W to 8W (0.03A–0.07A at 120V AC) to stay latched to the shore leg, which equals 72Wh to 192Wh per day supplied directly by the campground pedestal."
+    },
+    {
+      "question": "Is a standalone 30A transfer switch more efficient than an inverter/charger's built-in relay?",
+      "answer": "Both pass 120V AC at roughly 99.7% to 99.9% contact efficiency. However, a standalone ATS lets you power off your inverter completely while on shore power or when no AC appliances are needed, eliminating 288Wh–600Wh of daily inverter standby loss."
+    }
+  ]
+}

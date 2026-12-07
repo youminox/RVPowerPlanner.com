@@ -1,0 +1,86 @@
+{
+  "id": 957,
+  "type": "informational",
+  "cluster": "appliance-runtime",
+  "slug": "12v-compressor-fridge-on-100ah-agm-daily-watt-hours-and-nights",
+  "title": "Running a 12v Compressor Fridge on 100AH AGM: Daily Watt-Hours & Off-Grid Nights",
+  "metaDescription": "Calculate exact daily watt-hours and off-grid nights when running a 12V compressor fridge on a 100Ah AGM RV battery, including duty cycle, voltage sag, and solar math.",
+  "primaryKeyword": "12v compressor fridge on 100ah agm daily watt hours and nights",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1126,
+  "directAnswer": "A 100Ah 12V AGM battery provides 600Wh of safe usable energy at a 50% Depth of Discharge (12V × 100Ah × 0.50). A typical RV 12V compressor fridge consumes 360Wh to 864Wh per day depending on ambient temperature, meaning a single 100Ah AGM battery supports roughly 0.7 to 1.6 off-grid days (about 1 night) without solar or alternator recharging.",
+  "sections": [
+    {
+      "heading": "Why a 100Ah AGM Battery Only Gives You 600 Usable Watt-Hours",
+      "paragraphs": [
+        "On paper, a 12V 100Ah AGM battery holds 1,200 watt-hours (12.0V × 100Ah). However, absorbent glass mat (AGM) lead-acid chemistry cannot be routinely drained to zero without causing irreversible plate sulfation and slashing cycle life from ~500 cycles down to under 150. To protect the battery, RV power planners enforce a strict 50% maximum Depth of Discharge (DoD), which caps your daily usable budget at 50Ah or 600Wh.",
+        "Real-world voltage behavior narrows that margin even further. A fully charged AGM rests around 12.7V to 12.8V, but under a continuous 5A compressor load it sags toward 12.1V by the time it reaches 50% state of charge. Because Peukert's law slightly reduces effective amp-hour capacity under sustained loads, treating 580Wh to 600Wh as your hard ceiling keeps your fridge running reliably without damaging the bank."
+      ]
+    },
+    {
+      "heading": "Daily Watt-Hour Math for a 12V RV Compressor Fridge",
+      "paragraphs": [
+        "Unlike a propane absorption refrigerator that only sips ~150Wh to 200Wh per day for its control board, a 12V DC compressor fridge relies entirely on battery power to drive its cooling cycle. Most 8 to 10 cubic-foot RV compressor fridges (and larger 50L–75L portable dual-zone units) draw 4.0A to 5.5A while the compressor is actively running—roughly 50W to 66W at 12.0V to 12.5V, with a brief 10A to 15A startup surge lasting one to two seconds.",
+        "Because the compressor cycles on and off based on thermostat demand, ambient cabin temperature dictates your true 24-hour watt-hour consumption. Using a 60W average running draw plus 1.2W (29Wh/day) for the digital control board, here is how daily consumption scales across camping climates:"
+      ],
+      "list": {
+        "items": [
+          "Cool Mountain Weather (65°F cabin, ~25% duty cycle): 60W × 24h × 0.25 = 360Wh/day (about 30Ah).",
+          "Moderate Spring/Fall Weather (78°F cabin, ~42% duty cycle): 60W × 24h × 0.42 = 605Wh/day (about 50Ah).",
+          "Hot Summer Boondocking (92°F cabin, ~60% duty cycle): 60W × 24h × 0.60 = 864Wh/day (about 72Ah).",
+          "Frequent Door Openings or Warm Groceries: Adds 15% to 25% runtime (+90Wh to +150Wh/day) until food reaches 36°F–38°F."
+        ]
+      }
+    },
+    {
+      "heading": "Off-Grid Nights: How Long 600Wh Actually Lasts",
+      "paragraphs": [
+        "Dividing your 600Wh usable AGM reserve by the fridge's daily draw reveals why a single 100Ah AGM battery is rarely enough for multi-night boondocking. In cool 65°F weather (360Wh/day), the fridge alone lasts 1.67 days—meaning you make it through one full night and hit 50% DoD the following afternoon. In moderate 78°F weather (605Wh/day), the fridge consumes your entire 600Wh budget in just 23.8 hours, barely surviving a single night.",
+        "In a real RV, the fridge never runs in isolation. Adding minimal evening loads—LED interior lights (40Wh), water pump pulses (20Wh), USB phone charging (25Wh), and a 12V roof vent fan on low for 4 hours (48Wh)—adds 133Wh/day. That pushes moderate-weather demand to 738Wh/day, reducing a 100Ah AGM bank to 0.81 days (19.5 hours) before crossing 50% DoD. Even worse, brewing a single pot of coffee with an inverter-powered low-wattage RV coffee maker (600W for 8 minutes = 80Wh AC, or ~91Wh DC at 88% inverter efficiency) consumes 15% of your entire AGM reserve in one morning."
+      ]
+    },
+    {
+      "heading": "Voltage Drop, Low-Voltage Cutoffs, and Extending Runtime",
+      "paragraphs": [
+        "Many RVers are surprised when their 12V fridge shuts off with an error code even though their battery monitor still shows 60% state of charge. The culprit is usually voltage drop across undersized factory wiring during the compressor's 12A startup surge. Over a 15-foot one-way run (30 feet round trip) of 14 AWG wire, a 12A surge drops roughly 0.91V; if the AGM battery is already sagging to 12.1V, the fridge sees only 11.19V at its terminals and trips its 11.5V low-voltage protection. Rewiring the dedicated fridge circuit with 10 AWG copper cuts that surge drop to ~0.36V and recovers hours of usable runtime.",
+        "To stretch a single 100Ah AGM battery beyond one off-grid night, pair it with at least 200W of solar and an MPPT charge controller. In 4.5 peak sun hours, a 200W panel harvests roughly 765Wh/day after an 85% system efficiency factor—enough to offset a 605Wh fridge plus 133Wh of basic cabin loads (738Wh total) with a small daytime buffer. Pre-chilling the fridge on shore power before departure, keeping condenser coils dust-free, and parking the fridge-side wall in shade can also shave 10% to 15% off daily compressor watt-hours."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "12V Compressor Fridge Runtime on One 100Ah AGM Battery (600Wh Usable at 50% DoD)",
+    "headers": ["Ambient Temp & Duty Cycle", "Fridge Daily Wh", "Fridge + 133Wh Basic Loads", "Runtime (Fridge Only)", "Runtime (With Basic Loads)"],
+    "rows": [
+      ["65°F Cabin (25% Duty Cycle)", "360 Wh/day", "493 Wh/day", "40.0 hrs (1.7 days)", "29.2 hrs (1.2 days)"],
+      ["78°F Cabin (42% Duty Cycle)", "605 Wh/day", "738 Wh/day", "23.8 hrs (1.0 day)", "19.5 hrs (0.8 days)"],
+      ["92°F Cabin (60% Duty Cycle)", "864 Wh/day", "997 Wh/day", "16.7 hrs (0.7 days)", "14.4 hrs (0.6 days)"],
+      ["78°F + 200W Solar (4.5 Sun Hrs)", "605 Wh/day", "738 Wh/day (+765Wh solar)", "Indefinite (net +160Wh)", "Indefinite (net +27Wh)"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Reliable 100Ah AGM Replacement",
+    "title": "Renogy 12V 100Ah Deep Cycle AGM Battery",
+    "subtitle": "Sealed maintenance-free AGM design with 600Wh usable capacity at 50% DoD and low self-discharge.",
+    "specs": ["1,200Wh total / 600Wh at 50% DoD", "1,100A max 5-sec surge current", "Leak-proof sealed VRLA construction"],
+    "queryUS": "Renogy 12V 100Ah Deep Cycle AGM Battery",
+    "queryES": "Renogy 12V 100Ah AGM Bateria Ciclo Profundo",
+    "ctaLabel": "Check 100Ah AGM Price"
+  },
+  "targetTransactionalSlug": "best-low-wattage-coffee-maker-for-rv",
+  "relatedSlugs": ["best-low-wattage-coffee-maker-for-rv"],
+  "faqs": [
+    {
+      "question": "Can one 100Ah AGM battery run a 12V fridge overnight?",
+      "answer": "Yes, a healthy 100Ah AGM battery (600Wh usable) can run a 12V compressor fridge for one 10- to 12-hour overnight period, typically using 180Wh to 350Wh overnight depending on cabin temperature. However, without solar or alternator recharging the next morning, it will hit 50% DoD within 16 to 24 hours in warm weather."
+    },
+    {
+      "question": "How many amps per hour does a 12V RV compressor fridge use?",
+      "answer": "While the compressor is running, it draws about 4.0A to 5.5A. Averaged over 24 hours at a 35% to 45% duty cycle, that equals roughly 1.5A to 2.5A per hour (36Ah to 60Ah per day)."
+    },
+    {
+      "question": "Why does my 12V fridge shut off before my AGM battery is dead?",
+      "answer": "Most 12V fridges have a built-in low-voltage cutoff around 11.4V to 11.8V. Under a 12A compressor startup surge, voltage sag in the AGM battery combined with voltage drop in thin 14 AWG wiring can momentarily push terminal voltage below that threshold."
+    }
+  ]
+}

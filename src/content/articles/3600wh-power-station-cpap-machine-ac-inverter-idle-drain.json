@@ -1,0 +1,94 @@
+{
+  "id": 648,
+  "type": "informational",
+  "cluster": "portable-power-stations",
+  "slug": "3600wh-power-station-cpap-machine-ac-inverter-idle-drain",
+  "title": "3600WH Power Station for Cpap Machine: Inverter Idle Consumption & Usable Capacity Loss",
+  "metaDescription": "Calculate how AC inverter idle drain cuts usable capacity on a 3,600Wh LiFePO4 power station running a CPAP machine, and compare 120V AC vs. 12V DC runtime.",
+  "primaryKeyword": "3600wh power station cpap machine ac inverter idle drain",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1085,
+  "directAnswer": "A 3,600Wh LiFePO4 power station holds roughly 3,240Wh of usable DC energy at 90% Depth of Discharge, but its 3,000W–3,600W AC inverter burns 35W to 45W in standby idle drain. Running a 12W CPAP via AC wastes 320Wh to 360Wh overnight, cutting autonomy from 31 nights on 12V DC down to just 7 nights.",
+  "sections": [
+    {
+      "heading": "Why a 3,600Wh Inverter Loses 320Wh to 960Wh Daily to Idle Tare",
+      "paragraphs": [
+        "Most 3,600Wh portable power stations pair a 48V or 51.2V LiFePO4 battery bank (51.2V × 70.3Ah = 3,600Wh nominal) with a massive 3,000W to 3,600W pure sine wave inverter capable of starting an RV rooftop air conditioner. Keeping those high-amperage MOSFETs, transformers, and cooling circuits energized requires continuous standby power—commonly called idle drain or tare loss—ranging from 35W to 45W even when almost nothing is plugged into the 120V AC outlets.",
+        "Over an 8-hour sleep window, a 40W AC inverter idle draw consumes 320Wh before your CPAP machine uses a single watt. Worse, if you leave the 120V AC inverter switched on 24 hours a day to feed your RV shore inlet, that 40W tare load silently burns 960Wh every day—wasting 29.6% of your 3,240Wh usable capacity (90% DoD) strictly on inverter overhead."
+      ]
+    },
+    {
+      "heading": "CPAP Draw Math: 120V AC Conversion Loss vs. 12V DC Efficiency",
+      "paragraphs": [
+        "A modern CPAP machine (such as a ResMed AirSense 11 at 10 cmH2O pressure) draws roughly 12W average without heated humidification, or about 55W average with both the heated humidifier and heated tubing active. When you plug the factory 120V AC power brick into your 3,600Wh power station, you pay two penalties: DC-to-AC inverter conversion inefficiency (typically 88%, turning a 12W load into 13.6W from the battery) plus the 40W inverter standby load, totaling 53.6W continuous draw—or 429Wh over an 8-hour night.",
+        "By contrast, using a dedicated 12V or 24V DC-to-DC CPAP power cable bypasses the 3,600W AC inverter entirely. At 94% DC converter efficiency, that same 12W dry CPAP pulls just 12.8W (1.0A at 12.8V) for a total of 102Wh per 8-hour night—saving 327Wh every night. Even with a 55W heated humidifier enabled, DC-to-DC operation pulls 58.5W (4.6A at 12.8V), consuming 468Wh overnight compared to 820Wh through the 120V AC inverter."
+      ]
+    },
+    {
+      "heading": "Real-World CPAP Autonomy on 3,240Wh Usable Capacity",
+      "paragraphs": [
+        "Factoring in a safe 90% Depth of Discharge (leaving a 10% BMS reserve so voltage sag never triggers an unexpected overnight shutdown), a 3,600Wh station delivers 3,240Wh of usable energy. Below is how many 8-hour boondocking nights that reserve buys depending on your CPAP settings and inverter habits:"
+      ],
+      "list": {
+        "items": [
+          "12V DC Cable, Dry CPAP (12.8W / 102Wh per night): 31.7 nights off-grid with zero solar recharging.",
+          "12V DC Cable, Heated Humidifier + Hose (58.5W / 468Wh per night): 6.9 nights off-grid.",
+          "120V AC Inverter Turned Off Daily, Dry CPAP (53.6W / 429Wh per night): 7.5 nights—77.6% of energy lost to inverter overhead.",
+          "120V AC Inverter Turned Off Daily, Heated Humidifier (102.5W / 820Wh per night): 3.9 nights.",
+          "120V AC Inverter Left On 24/7, Dry CPAP (960Wh idle + 109Wh CPAP = 1,069Wh/day): 3.0 nights total."
+        ]
+      }
+    },
+    {
+      "heading": "The Hidden Risk of AC Auto-Shutoff on Low-Wattage CPAP Loads",
+      "paragraphs": [
+        "Beyond wasted watt-hours, running a dry CPAP on a 3,600Wh AC inverter introduces a critical reliability trap: automatic AC eco-shutoff. Many large portable power stations monitor 120V output and automatically power down the inverter after 2 to 4 hours if the load stays below a 15W to 25W threshold. Because a CPAP without a humidifier often dips to 8W–12W between inhales, the power station can mistake your medical device for an idle cord and cut power at 3:00 AM.",
+        "Disabling the AC timeout in the companion app solves the midnight shutoff, but it guarantees you will burn 320Wh to 960Wh per day in tare loss if you forget to toggle the AC button off each morning. Switching to a regulated 12V DC-to-DC CPAP adapter (typically rated for 12V/10A or 120W output) eliminates both the auto-shutoff threshold and the 40W inverter idle penalty."
+      ]
+    },
+    {
+      "heading": "Solar Panel Sizing to Offset 3,600Wh Inverter Idle Drain",
+      "paragraphs": [
+        "If you must keep the 120V AC inverter active overnight—for instance, to run both a CPAP and a 120V residential RV refrigerator—your solar array has to replace the inverter's standby loss before it can recharge your actual appliances. In 4.5 peak sun hours at 85% MPPT controller efficiency, every 100W solar panel harvests roughly 382Wh per day. That means an entire 100W panel barely covers an 8-hour 40W inverter idle window (320Wh), and you need 250W of solar just to break even on a 24/7 inverter tare load (960Wh).",
+        "When you run your CPAP on 12V DC instead, a single 100W portable solar panel replaces more than three full nights of dry CPAP operation (102Wh/night) in one sunny afternoon. Before committing to a 3,600Wh unit solely for medical and light RV loads, compare your daily watt-hour budget in our guide to the best 3000Wh power stations for RV AC to ensure the inverter idle profile matches your camping style."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "3,600Wh Power Station CPAP Runtime: 120V AC Inverter vs. 12V DC Adapter (3,240Wh Usable at 90% DoD)",
+    "headers": ["CPAP & Power Setup", "CPAP Draw", "Inverter Idle + Conv. Loss", "8-Hr Nightly Total", "Usable Nights (No Solar)"],
+    "rows": [
+      ["12V DC Adapter (Dry CPAP)", "12W", "0.8W (94% DC eff.)", "102 Wh", "31.7 nights"],
+      ["12V DC Adapter (Heated Humidifier)", "55W", "3.5W (94% DC eff.)", "468 Wh", "6.9 nights"],
+      ["120V AC Inverter 8h/Night (Dry CPAP)", "12W", "41.6W (40W idle + 88% eff.)", "429 Wh", "7.5 nights"],
+      ["120V AC Inverter 8h/Night (Heated)", "55W", "47.5W (40W idle + 88% eff.)", "820 Wh", "3.9 nights"],
+      ["120V AC Inverter On 24/7 (Dry CPAP)", "12W", "40W × 24h + 1.6W × 8h", "1,069 Wh/day", "3.0 nights"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "High-Capacity LiFePO4 Pick",
+    "title": "3,600Wh LiFePO4 Portable Power Station (3,600W AC / 12V DC)",
+    "subtitle": "Delivers 3,240Wh usable capacity at 90% DoD with regulated 12V DC output for multi-week CPAP autonomy.",
+    "specs": ["3,600Wh LiFePO4 / 3,240Wh usable", "3,600W pure sine wave AC + 12V/10A DC", "4,000+ cycles to 80% capacity"],
+    "queryUS": "3600Wh LiFePO4 portable power station RV",
+    "queryES": "estacion de energia portatil 3600Wh LiFePO4",
+    "ctaLabel": "Check 3,600Wh Power Station Price"
+  },
+  "targetTransactionalSlug": "best-3000wh-power-station-for-rv-ac",
+  "relatedSlugs": ["best-3000wh-power-station-for-rv-ac"],
+  "faqs": [
+    {
+      "question": "How long will a 3,600Wh power station run a CPAP machine?",
+      "answer": "Using a 12V DC CPAP cord without a heated humidifier (about 12.8W total), a 3,600Wh station (3,240Wh usable) lasts roughly 31 nights. Plugging into the 120V AC inverter drops that to about 7.5 nights due to 35W–45W inverter idle drain."
+    },
+    {
+      "question": "Why does my 3,600Wh power station lose battery overnight with just a CPAP?",
+      "answer": "Large 3,000W–3,600W AC inverters consume 35W to 45W continuously just to stay powered on. Over 8 hours, that standby idle draw burns 280Wh to 360Wh—often three times more energy than the CPAP machine itself uses."
+    },
+    {
+      "question": "Should I run my CPAP on AC or DC from a 3,600Wh power station?",
+      "answer": "Always use a 12V or 24V DC-to-DC CPAP adapter when boondocking. It eliminates the 40W AC inverter idle loss, avoids low-wattage AC auto-shutoff traps, and quadruples your runtime without humidification."
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "id": 1043,
+  "type": "informational",
+  "cluster": "appliance-runtime",
+  "slug": "15000-btu-roof-ac-on-200ah-lifepo4-daily-watt-hours-and-nights",
+  "title": "Running a 15000 Btu Roof Ac on 200AH LIFEPO4: Daily Watt-Hours & Off-Grid Nights",
+  "metaDescription": "Calculate exact daily watt-hours, DC amp draw, inverter losses, and off-grid nights when running a 15,000 BTU RV roof AC on a 200Ah 12V LiFePO4 battery bank.",
+  "primaryKeyword": "15000 btu roof ac on 200ah lifepo4 daily watt hours and nights",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1221,
+  "directAnswer": "A 200Ah 12V LiFePO4 battery stores 2,560Wh nominal and delivers 2,176Wh usable DC energy at 85% Depth of Discharge—or about 1,915Wh of 120V AC power after 88% inverter efficiency. Because a 15,000 BTU RV roof AC draws 1,450W to 1,750W running, one 200Ah battery provides only 1.2 to 1.8 hours of cooling and zero full 8-hour off-grid nights.",
+  "sections": [
+    {
+      "heading": "200Ah LiFePO4 Usable Watt-Hours vs. 15,000 BTU AC Demand",
+      "paragraphs": [
+        "A 200Ah 12V lithium iron phosphate (LiFePO4) battery operates at a nominal 12.8V, giving it 2,560Wh of total stored energy (12.8V × 200Ah). Using a conservative 85% Depth of Discharge (DoD) to preserve cycle life and keep a 15% safety buffer above the Battery Management System (BMS) low-voltage cutoff yields 2,176Wh of usable DC power—or 2,304Wh if you push to 90% DoD. Running a 120V roof air conditioner requires a 3,000W pure sine wave inverter, whose typical 88% conversion efficiency reduces that 2,176Wh DC budget to roughly 1,915Wh of usable AC energy at the outlet.",
+        "Meanwhile, a standard fixed-speed 15,000 BTU RV roof AC pulls 1,450W to 1,750W (12.1A to 14.6A at 120V AC) whenever the compressor is engaged, plus 220W to 300W for the blower fan alone. At a typical 1,600W AC running load, your inverter must pull 1,818W from the battery (1,600W ÷ 0.88), which equals 142A DC continuous at 12.8V. Over a single hour of continuous cooling, that consumes 1,818Wh of your 2,176Wh usable reserve."
+      ]
+    },
+    {
+      "heading": "Compressor Duty Cycle, Inverter Idle Draw, and Real Runtime",
+      "paragraphs": [
+        "In 95°F+ afternoon heat or direct sun, a 15,000 BTU roof AC runs at a 100% compressor duty cycle, draining a 200Ah 12V LiFePO4 battery in just 1.20 hours (72 minutes). During milder 80°F evenings, the thermostat cycles the compressor roughly 60% of the time (36 minutes on at 1,600W, 24 minutes fan-only at 250W), averaging 1,060W AC—or 1,205W DC (94A) before inverter standby draw. Even at that reduced 60% duty cycle, a 200Ah bank lasts only 1.8 hours.",
+        "Do not overlook inverter idle consumption and wiring losses when estimating daily watt-hours. A 3,000W inverter typically draws 20W to 30W (1.6A to 2.3A DC) just staying powered on, which burns an extra 160Wh to 240Wh over an 8-hour night even when the AC compressor is off. Below is how a single 200Ah 12V LiFePO4 battery performs across common cooling scenarios:"
+      ],
+      "list": {
+        "items": [
+          "100% Duty Cycle (1,600W AC / 1,818W DC / 142A): 1.2 hours runtime (0.15 nights) before hitting 85% DoD.",
+          "60% Duty Cycle (1,060W AC avg / 1,205W DC / 94A): 1.8 hours runtime (0.23 nights) with zero other loads.",
+          "Variable-Speed Inverter AC in Eco Mode (750W AC avg / 852W DC / 67A): 2.55 hours runtime (0.32 nights).",
+          "1-Hour Pre-Cool Before Bed (1,500Wh DC) + 12V DC Fan & CPAP (240Wh DC): 1 full night if you shut the inverter completely off at bedtime."
+        ]
+      }
+    },
+    {
+      "heading": "BMS Amp Limits and Startup Surge Constraints",
+      "paragraphs": [
+        "Before calculating runtime, verify that your 200Ah battery can actually start and sustain a 15,000 BTU compressor. Many budget 200Ah 12V LiFePO4 batteries ship with a 100A BMS, which caps continuous output at roughly 1,280W DC—meaning a 142A AC load will trip over-current protection within seconds. You need at least a 200A BMS (2,560W continuous rating), heavy 2/0 AWG or 4/0 AWG battery cables, and a 250A–300A Class-T fuse to handle 142A safely without voltage sag.",
+        "Even with a 200A BMS, a non-inverter 15,000 BTU compressor pulls 50A to 65A Locked Rotor Amps (6,000W to 7,800W) for a fraction of a second on startup. Installing an aftermarket soft-start module cuts inrush current by 65% to 70% (down to ~18A–22A AC), preventing inverter overload shutdowns and protecting your lithium BMS during hot restarts."
+      ]
+    },
+    {
+      "heading": "How Many 200Ah Batteries Are Needed for Full Off-Grid Nights?",
+      "paragraphs": [
+        "If your goal is sleeping through a full 8-hour night with a 15,000 BTU roof AC cycling at 60% duty cycle, your overnight energy requirement is 9,640Wh DC (1,205W × 8 hours), plus roughly 400Wh to 600Wh for a 12V refrigerator, lights, and water pump—totaling ~10,140Wh per night. At 2,176Wh usable per battery, that demands five 200Ah 12V LiFePO4 batteries (10,880Wh usable) or a 48V 200Ah bank (10,240Wh nominal / 8,704Wh usable).",
+        "If you only need a short evening cool-down before switching off the inverter, eliminating overnight AC inverter loads is far more cost-effective than buying four extra batteries. For medical sleepers, powering your breathing machine with a dedicated 12V DC CPAP converter instead of leaving a 3,000W inverter idling saves 160Wh to 240Wh per night in standby draw alone and avoids double-conversion losses."
+      ]
+    },
+    {
+      "heading": "Solar Recharging Math After Running Roof AC",
+      "paragraphs": [
+        "Once a 15,000 BTU AC drains 2,176Wh from your 200Ah LiFePO4 battery in under two hours, recharging that bank off-grid requires substantial solar or alternator capacity. In 5.0 peak sun hours, a 400W rooftop solar array harvests roughly 1,700Wh per day through an MPPT charge controller (accounting for 85% real-world panel and heat derating)—which still falls 476Wh short of refilling one 200Ah battery from 15% back to 100%.",
+        "To replenish a full 2,176Wh daily AC discharge in a single sunny afternoon while still powering a 12V fridge (~500Wh/day), you need at least 600W to 700W of solar panels (2,550Wh to 2,975Wh daily harvest) or a 60A–80A DC-to-DC alternator charger paired with a generator backup."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "15,000 BTU RV Roof AC Runtime & Nights on 200Ah 12V LiFePO4 (2,176Wh Usable DC)",
+    "headers": ["Cooling Mode / Load", "AC Watts", "DC Watts (88% Inv.)", "DC Amps (12.8V)", "Runtime (Hours)", "8-Hr Nights"],
+    "rows": [
+      ["100% Compressor Duty (95°F+)", "1,600 W", "1,818 W", "142.0 A", "1.20 hrs", "0.15 nights"],
+      ["60% Compressor Duty (80°F–85°F)", "1,060 W", "1,205 W", "94.1 A", "1.81 hrs", "0.23 nights"],
+      ["Variable-Speed Eco Mode", "750 W", "852 W", "66.6 A", "2.55 hrs", "0.32 nights"],
+      ["1-Hr Pre-Cool + 12V DC CPAP/Fan", "1,600W (1h) / 0W", "1,818Wh + 240Wh", "142A / 2.5A", "1h AC + 8h DC", "1.00 night"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Recommended 200Ah Upgrade",
+    "title": "LiTime 12V 200Ah Plus LiFePO4 Battery (200A BMS)",
+    "subtitle": "Provides 2,560Wh nominal (2,176Wh usable at 85% DoD) and a 200A BMS capable of supporting high-draw inverters.",
+    "specs": ["2,560Wh nominal / 2,176Wh usable", "200A BMS (2,560W max output)", "4,000+ cycles at 100% DoD"],
+    "queryUS": "LiTime 12V 200Ah Plus LiFePO4 battery 200A BMS",
+    "queryES": "bateria LiFePO4 12V 200Ah 200A BMS",
+    "ctaLabel": "Check 200Ah LiFePO4 Price"
+  },
+  "targetTransactionalSlug": "best-12v-dc-cpap-converter-for-rv",
+  "relatedSlugs": ["best-12v-dc-cpap-converter-for-rv"],
+  "faqs": [
+    {
+      "question": "How long will a 200Ah LiFePO4 battery run a 15,000 BTU RV AC?",
+      "answer": "At 85% Depth of Discharge (2,176Wh usable DC) through an 88% efficient inverter, a 200Ah 12V LiFePO4 battery runs a 15,000 BTU roof AC for 1.2 hours at 100% compressor duty (1,600W AC) or about 1.8 hours at a 60% cycling duty cycle."
+    },
+    {
+      "question": "Can a single 200Ah 12V LiFePO4 battery start a 15,000 BTU air conditioner?",
+      "answer": "Only if the battery has a 200A BMS (2,560W continuous) and the AC has a soft-start kit installed. A 100A BMS (1,280W max) will trip on over-current immediately, and even a 200A BMS can trip on 50A–65A Locked Rotor Amps without a soft starter."
+    },
+    {
+      "question": "How many 200Ah batteries do I need to run a 15,000 BTU AC all night?",
+      "answer": "For a full 8-hour night at 60% compressor duty cycle (1,205W DC/hr = 9,640Wh DC), you need five 200Ah 12V LiFePO4 batteries (10,880Wh usable at 85% DoD) to cover the AC plus basic 12V RV house loads."
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "id": 769,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "dual-bank-monitor-peukert-exponent-settings-dual-inverter-setup",
+  "title": "Dual Bank Monitor for DUAL INVERTER SETUP: Peukert Exponent & Tail Current Setup",
+  "metaDescription": "Configure Peukert exponent, tail current, and charged voltage on a dual bank monitor for a dual inverter RV setup using real LiFePO4 and AGM amp-hour math.",
+  "primaryKeyword": "dual bank monitor peukert exponent settings dual inverter setup",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1150,
+  "directAnswer": "For a dual inverter RV setup on a LiFePO4 house bank, set your dual bank monitor Peukert exponent to 1.05, tail current to 3% of total amp-hour capacity (e.g., 18A on a 600Ah bank), and charged voltage 0.2V–0.4V below absorption (14.2V on 12V or 28.4V on 24V) with a 3-minute detection delay to prevent false 100% resets.",
+  "sections": [
+    {
+      "heading": "How Dual Inverters Distort Peukert Math on a Dual-Bank Monitor",
+      "paragraphs": [
+        "Running two 3,000W inverters in parallel or split-phase 240V configuration creates heavy DC current spikes that expose misconfigured battery monitors immediately. Suppose both inverters power two 13,500 BTU rooftop air conditioners plus a microwave, drawing 5,400W AC combined. At 90% inverter efficiency on a nominal 12.8V LiFePO4 bank, your batteries supply 5,400W / 0.90 / 12.8V = 468.8A DC (or 234.4A on a 25.6V 24V bank). Most monitors ship with a default lead-acid Peukert exponent of 1.25.",
+        "Under Peukert's law, a 600Ah 12V bank rated at a 20-hour discharge rate (30A baseline) experiences an effective multiplier of (468.8 / 30)^(1.25 - 1) = 1.988 when the exponent stays at 1.25. That tells your monitor the dual inverters are draining 932A instead of 468.8A—nearly doubling reported amp-hour consumption and triggering premature low-SoC alarms while your lithium cells still hold over 40% usable energy."
+      ]
+    },
+    {
+      "heading": "Peukert Exponent Settings for LiFePO4 vs. Mixed Dual Banks",
+      "paragraphs": [
+        "Lithium iron phosphate cells suffer minimal capacity loss at high C-rates compared to lead-acid, so a dual LiFePO4 house bank (for example, two 12V 300Ah banks in parallel for 600Ah / 7,680Wh, or two 24V 200Ah banks for 400Ah / 10,240Wh) requires a Peukert exponent between 1.03 and 1.05. At 1.05 on that 600Ah 12V bank, the 468.8A dual-inverter load yields (468.8 / 30)^0.05 × 468.8 = 537.7A effective draw, accurately reflecting the 12% to 14% internal resistance loss at a 0.78C discharge rate.",
+        "If your dual bank monitor tracks a LiFePO4 house bank on Channel 1 (via Hall-effect sensor or shunt) and an AGM chassis battery on Channel 2 (voltage-only or secondary shunt), never average the Peukert exponent between chemistries. Program the Peukert exponent strictly for the inverter-fed house bank (1.05 for LiFePO4, or 1.20–1.25 if AGM) and never wire one shunt across mixed chemistries."
+      ]
+    },
+    {
+      "heading": "Step-by-Step Tail Current and Charged Voltage Calibration",
+      "paragraphs": [
+        "High-output dual inverters also complicate how your monitor detects a true 100% recharge. Two 3,000W inverters idling in search-off mode consume 25W to 45W combined (2.0A to 3.5A at 12.8V), and adding a 12V compressor fridge plus Starlink pushes baseline DC loads to 8A–12A. If your tail current threshold is set too low (such as 1% = 6A on a 600Ah bank) while DC loads remain active, or if clouds interrupt solar absorption, the monitor may drift out of sync for days. Conversely, setting tail current too high (8% = 48A) causes false 100% resets whenever a cloud passes and solar current dips below 48A.",
+        "Use the following calibrated parameters on your dual bank monitor to lock in accurate 100% synchronization without false triggers:"
+      ],
+      "list": {
+        "items": [
+          "Battery Capacity (Ah): Enter total parallel house bank amp-hours only (e.g., 600Ah for two 12V 300Ah banks, or 400Ah for two 24V 200Ah banks).",
+          "Peukert Exponent: Set to 1.05 for LiFePO4 house banks, 1.20 for AGM, or 1.25 for flooded lead-acid.",
+          "Charged Voltage: Set 0.2V below absorption on 12V systems (14.2V for a 14.4V charger) or 0.4V below absorption on 24V systems (28.4V for a 28.8V charger).",
+          "Tail Current: Set to 3.0% of total bank capacity (18A on 600Ah, 12A on 400Ah) with a Charged Detection Time of 3 to 5 minutes.",
+          "Charge Efficiency Factor (CEF): Set to 98% or 99% for LiFePO4 (85% for AGM) and set the zero-current threshold to 0.1A–0.2A."
+        ]
+      }
+    },
+    {
+      "heading": "Hall-Effect Sensor Placement on High-Amperage Dual Inverter Busbars",
+      "paragraphs": [
+        "When two 3,000W inverters pull 450A to 500A continuous—and up to 900A during motor-start surges—standard 500A resistive shunts generate significant I²R heat (at 0.1 mΩ and 500A, a shunt dissipates 25W) and introduce voltage drop on the negative bus. Upgrading to a bi-directional Hall-effect battery monitor eliminates inline shunt resistance because the main negative cable passes through an isolated magnetic sensor ring rated for 500A to 1,000A.",
+        "Whether you use a Hall-effect ring or a 1,000A shunt, wiring topology determines accuracy. Every negative lead—both inverter negatives, MPPT solar negatives, converter negatives, and the DC fuse block—must land on the load busbar. Only the combined battery bank negative cable(s) should pass through the sensor; if one inverter bypasses the sensor straight to the battery terminal, SoC drifts by 50% in one evening."
+      ]
+    },
+    {
+      "heading": "Verifying Monitor Accuracy Under a Real Dual-Inverter Load Test",
+      "paragraphs": [
+        "After saving your Peukert exponent and tail current settings, run a 30-minute controlled load test to confirm your dual bank monitor matches reality. Switch off solar and shore charging, then run one 13,500 BTU A/C (~1,650W AC) on Inverter 1 and a 1,200W induction burner on Inverter 2 for a combined 2,850W AC load. At 90% efficiency on a 12.8V bank, true DC draw is 2,850W / 0.90 / 12.8V = 247.4A, which should consume 123.7Ah (1,583Wh) over 30 minutes.",
+        "Compare the dual bank monitor's net amp-hours used against your LiFePO4 BMS Bluetooth readout at the end of the half-hour test. If the monitor diverges by more than 3% (about 3.7Ah), re-zero the Hall-effect sensor with all breakers off or nudge the Peukert exponent by ±0.02. For hardware that handles 500A+ dual-inverter surges without thermal drift, see our guide to the best Hall-effect RV battery monitors."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Recommended Dual Bank Monitor Settings for Dual Inverter RV Setups",
+    "headers": ["House Bank Setup", "Peukert Exponent", "Charged Voltage", "Tail Current (3%)", "CEF (%)"],
+    "rows": [
+      ["2× 12V 300Ah LiFePO4 (600Ah / 7,680Wh)", "1.05", "14.2V", "18.0A (3 min)", "99%"],
+      ["2× 24V 200Ah LiFePO4 (400Ah / 10,240Wh)", "1.05", "28.4V", "12.0A (3 min)", "99%"],
+      ["2× 48V 100Ah LiFePO4 (200Ah / 10,240Wh)", "1.05", "56.8V", "6.0A (3 min)", "99%"],
+      ["4× 12V 100Ah AGM (400Ah / 4,800Wh)", "1.22", "14.1V", "8.0A (2%, 4 min)", "85%"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Best Dual-Inverter Monitor",
+    "title": "AiLi / Hall-Effect 500A Dual-Bank RV Battery Monitor",
+    "subtitle": "Bi-directional Hall-effect sensor tracks up to 500A–1,000A dual-inverter surges with zero shunt heat.",
+    "specs": [
+      "Non-invasive Hall-effect ring (no shunt voltage drop)",
+      "Programmable Peukert, tail current & dual-bank voltage",
+      "Tracks 0–999Ah across 8V–100V LiFePO4 & AGM banks"
+    ],
+    "queryUS": "Hall effect RV battery monitor 500A dual bank",
+    "queryES": "monitor bateria autocaravana efecto hall 500A",
+    "ctaLabel": "Check Hall-Effect Monitor Price"
+  },
+  "targetTransactionalSlug": "best-hall-effect-rv-battery-monitor",
+  "relatedSlugs": ["best-hall-effect-rv-battery-monitor"],
+  "faqs": [
+    {
+      "question": "What Peukert exponent should I use for a dual LiFePO4 bank with two inverters?",
+      "answer": "Set the Peukert exponent to 1.05 for LiFePO4 banks powering dual inverters. Leaving it at the factory 1.25 lead-acid default causes the monitor to overstate amp-hour consumption by 50% to 90% during 400A+ AC surges."
+    },
+    {
+      "question": "Why does my dual bank monitor jump to 100% while solar is still charging?",
+      "answer": "Your tail current threshold is likely set too high or your charged detection time is too short. Set tail current to 3% of total bank capacity (e.g., 18A on 600Ah) and require 3 to 5 minutes at charged voltage before syncing to 100%."
+    },
+    {
+      "question": "Can I monitor a LiFePO4 house bank and AGM starter bank on one Peukert setting?",
+      "answer": "The Peukert exponent only applies to the shunt or Hall-effect channel measuring amp-hours. Set it for your primary inverter-fed house bank (1.05 for LiFePO4), while the secondary starter channel tracks voltage independently."
+    }
+  ]
+}

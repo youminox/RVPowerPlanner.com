@@ -1,0 +1,97 @@
+{
+  "id": 699,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "aili-battery-monitor-wiring-negative-terminal-dual-inverter-setup",
+  "title": "Aili Battery Monitor for DUAL INVERTER SETUP: Negative Busbar & Shunt Wiring Diagram",
+  "metaDescription": "Step-by-step Aili battery monitor wiring on a negative terminal and busbar for a dual inverter RV setup, including shunt sizing, amp math, and voltage drop.",
+  "primaryKeyword": "aili battery monitor wiring negative terminal dual inverter setup",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1216,
+  "directAnswer": "To wire an Aili battery monitor on a dual inverter RV setup, connect only the battery bank negative terminal to the shunt's B- (Battery) side. Run the shunt's P- (Load) terminal to a heavy-duty negative busbar, then land both inverters, DC loads, and chargers on that busbar so 100% of current passes through the shunt.",
+  "sections": [
+    {
+      "heading": "B- vs. P- Shunt Architecture for Dual Inverter Rigs",
+      "paragraphs": [
+        "An Aili TR16 battery monitor tracks State of Charge (SoC) by measuring the millivolt drop across a brass shunt in the main negative return path. On single-inverter rigs, installers often bolt the inverter cable directly to the shunt's P- stud. In a dual inverter RV—such as two 2,000W inverters—stacking multiple 2/0 AWG or 4/0 AWG lugs on one brass bolt causes loose contacts, heating, and inaccurate coulomb counting.",
+        "The clean solution separates the circuit into two zones: the B- (Battery) side and the P- (Load) busbar. Only the main negative cable from your LiFePO4 bank should touch the B- terminal. From the opposite P- terminal, run a short jumper to a 600A copper negative busbar, then land both inverter negatives, your MPPT solar controller, DC-DC charger, and 12V fuse block onto that busbar."
+      ]
+    },
+    {
+      "heading": "Dual Inverter Amp Math & Why 350A Shunts Overheat",
+      "paragraphs": [
+        "Before touching a wrench, calculate your combined peak DC current to verify your Aili shunt rating. Two 2,000W inverters at 90% efficiency on a 12.8V LiFePO4 bank pull 4,000W ÷ 0.90 ÷ 12.8V = 347.2A continuously at full load. When battery voltage sags to 12.0V under heavy draw—running a 15,000 BTU rooftop AC (1,650W AC) with a 1,200W microwave—current climbs to 2,850W ÷ 0.88 ÷ 12.0V = 269.9A, with compressor surges exceeding 380A.",
+        "Running a 100A or 350A Aili shunt near 100% capacity causes thermal drift and can melt the plastic base. For dual 2,000W inverters at 12V, use the 500A Aili shunt (75mV at 500A) so continuous 300A loads stay at 60% duty cycle. For dual 3,000W inverters (6,000W total, or ~520A at 12.8V), upgrade to a 24V/48V bank—cutting current to 260A at 25.6V or 130A at 51.2V—or use a 600A+ Hall-effect sensor."
+      ]
+    },
+    {
+      "heading": "Step-by-Step Negative Terminal & Busbar Wiring Sequence",
+      "paragraphs": [
+        "Use identical cable lengths and gauges between the battery bank, the Aili shunt, and the main negative busbar to keep resistance balanced and voltage drop under 1.5%. For a 350A–500A dual inverter run totaling 3 feet round-trip at 12.8V, 4/0 AWG copper cable (0.049 ohms per 1,000 feet) drops just 350A × 0.000147 ohms = 0.051V, wasting only 18W as heat. Follow this exact wiring order with the battery bank isolated:"
+      ],
+      "list": {
+        "items": [
+          "Isolate Power: Turn off both inverters, disconnect shore power, flip the solar PV breaker off, and open the main positive battery disconnect switch.",
+          "Mount the Shunt Close to Battery Negative: Bolt the Aili shunt's B- brass block directly to the battery bank's main negative terminal via a short 2/0 AWG or 4/0 AWG jumper (under 12 inches).",
+          "Bridge P- to the Negative Busbar: Connect a matching 4/0 AWG cable from the shunt's P- terminal to a 4-stud or 6-stud 600A tin-plated copper negative busbar.",
+          "Land Dual Inverters & DC Loads on the Busbar: Attach Inverter 1 negative, Inverter 2 negative, the 12V DC distribution panel negative, and all charging negatives (MPPT, converter, DC-DC) to the busbar—never to the battery post or B-.",
+          "Wire the B+ Sense & Shielded Data Cable: Connect the thin red B+ sense wire (18–22 AWG with a 1A–2A inline fuse) from the battery bank's main positive terminal to the B+ screw on the shunt, then plug the shielded data cable into the Aili display."
+        ]
+      }
+    },
+    {
+      "heading": "Avoiding Ghost Drain, Ground Loops, and Chassis Bypass Errors",
+      "paragraphs": [
+        "The most common dual-inverter wiring mistake is leaving the chassis ground or a DC-DC charger negative bolted to the battery's negative post instead of the P- busbar. Any current bypassing the shunt is invisible to the Aili monitor. If your 60A DC-DC charger grounds through the RV frame to the battery post, the monitor misses 60A × 14.2V = 852W of charging, drifting SoC downward by 15%–20% daily.",
+        "Dual inverters also draw standby idle power even with AC breakers off. Two 2,000W inverters idling at 18W each consume 36W continuously, or 36W ÷ 12.8V = 2.81A. Over 24 hours, that equals 67.5Ah (864Wh)—nearly 68% of a 100Ah 12V LiFePO4 battery—before running any appliance. Seeing -2.8A with everything switched off proves your shunt is capturing real tare loss."
+      ]
+    },
+    {
+      "heading": "Programming Capacity, Zeroing Current, and Verifying Accuracy",
+      "paragraphs": [
+        "Once powered up, set the Aili capacity (CAP) to your usable bank rating—400Ah for four parallel 100Ah 12V LiFePO4 batteries (5,120Wh), or 200Ah at 25.6V for a 24V dual-inverter bank. Set full-charge voltage (V-Full) 0.2V below absorption voltage, typically 14.2V on 12V LiFePO4 or 28.4V on 24V, so SoC reliably resets to 100%.",
+        "Perform a zero-current calibration with all loads off, then test each inverter with a 1,000W resistive load. At 12.6V and 90% efficiency, the screen should read roughly -88.2A (1,000W ÷ 0.90 ÷ 12.6V). To avoid cutting heavy 4/0 AWG negative runs, compare shunt monitors in our guide on the best Hall-effect RV battery monitors."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Dual Inverter DC Current & Aili Shunt Sizing Reference (90% Inverter Efficiency)",
+    "headers": ["Dual Inverter Combined Load", "12.8V Bank Amps", "25.6V Bank Amps", "Recommended Cable Gauge", "Minimum Shunt Rating"],
+    "rows": [
+      ["2,000W (e.g., 1,000W × 2)", "173.6 A", "86.8 A", "2/0 AWG (12V) / 2 AWG (24V)", "350A Shunt"],
+      ["3,000W (e.g., 2,000W + 1,000W)", "260.4 A", "130.2 A", "4/0 AWG (12V) / 1/0 AWG (24V)", "500A Shunt (12V) / 350A (24V)"],
+      ["4,000W (e.g., 2,000W × 2)", "347.2 A", "173.6 A", "4/0 AWG (12V) / 2/0 AWG (24V)", "500A Shunt"],
+      ["6,000W (e.g., 3,000W × 2)", "520.8 A", "260.4 A", "Dual 4/0 AWG (12V) / 4/0 AWG (24V)", "600A+ Hall-Effect (12V) / 500A (24V)"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top High-Amp Shunt Monitor",
+    "title": "AiLi 500A Voltmeter Ammeter Battery Monitor (8–80V / 10–120V)",
+    "subtitle": "Handles continuous dual-inverter loads up to 500A with ±1% coulomb-counting accuracy and a heavy brass shunt.",
+    "specs": [
+      "500A continuous shunt capacity",
+      "Tracks Voltage, Amps, Watts, Ah & SoC%",
+      "Supports 12V, 24V, and 48V LiFePO4 banks"
+    ],
+    "queryUS": "AiLi 500A battery monitor shunt RV",
+    "queryES": "AiLi 500A monitor bateria shunt",
+    "ctaLabel": "Check AiLi 500A Monitor Price"
+  },
+  "targetTransactionalSlug": "best-hall-effect-rv-battery-monitor",
+  "relatedSlugs": ["best-hall-effect-rv-battery-monitor"],
+  "faqs": [
+    {
+      "question": "Can I wire both inverters directly to the Aili shunt's P- terminal without a busbar?",
+      "answer": "While physically possible on lighter 1,000W inverters, stacking two 2/0 AWG or 4/0 AWG lugs plus DC load wires on one brass P- bolt increases contact resistance and heat. A 600A negative busbar fed by P- gives every lug a flat, full-torque mounting surface."
+    },
+    {
+      "question": "Where does the RV chassis ground wire connect when using an Aili shunt?",
+      "answer": "Connect the RV chassis ground bond to the P- (Load) negative busbar, never to the B- terminal or the battery negative post. That ensures alternator charging and any chassis-grounded 12V loads still pass through the shunt for accurate State of Charge tracking."
+    },
+    {
+      "question": "Why does my Aili battery monitor read positive amps when my dual inverters are running?",
+      "answer": "If the display shows positive (+) amps during discharge and negative (-) amps while charging, the B- and P- connections on the shunt are reversed. Swap the battery negative cable to B- and the busbar jumper to P- to correct the polarity."
+    }
+  ]
+}

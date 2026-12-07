@@ -1,0 +1,136 @@
+{
+  "id": 977,
+  "type": "informational",
+  "cluster": "appliance-runtime",
+  "slug": "starlink-standard-on-100ah-agm-daily-watt-hours-and-nights",
+  "title": "Running a Starlink Standard on 100AH AGM: Daily Watt-Hours & Off-Grid Nights",
+  "metaDescription": "Calculate exact daily watt-hours and off-grid nights when running a Starlink Standard on a 100Ah 12V AGM RV battery, comparing AC inverter vs. 12V DC PoE setups.",
+  "primaryKeyword": "starlink standard on 100ah agm daily watt hours and nights",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1151,
+  "directAnswer": "A 100Ah 12V AGM battery provides 600 usable watt-hours at a safe 50% Depth of Discharge. Running a Starlink Standard through an AC inverter draws roughly 75W DC (6.25A), consuming 300Wh in 4 hours (2.0 off-grid nights) or 600Wh in 8 hours (0.8–1.0 night). Switching to a 12V DC PoE conversion drops draw to ~55W, stretching runtime by 27%.",
+  "sections": [
+    {
+      "heading": "Why a 100Ah AGM Battery Only Gives You 600 Usable Watt-Hours",
+      "paragraphs": [
+        "A 100Ah 12V AGM battery stores 1,200 nominal watt-hours (12.0V × 100Ah), but lead-acid chemistry cannot safely deliver all 1,200Wh. Discharging an AGM bank past 50% Depth of Discharge (DoD)—roughly 12.05V at rest—triggers rapid plate sulfation that permanently slashes cycle life from 400–500 cycles down to fewer than 150 cycles. That caps your reliable daily energy budget at 600Wh (50Ah at 12V).",
+        "Peukert's Law also trims real-world capacity under sustained loads. Most 100Ah AGM batteries are rated at the 20-hour discharge rate (5.0A, or 60W). When an inverter pulls 6.25A to 8.0A continuously for Starlink plus background RV loads, voltage sags faster under load, leaving closer to 560Wh–585Wh before your inverter's low-voltage alarm sounds around 11.5V–11.8V."
+      ]
+    },
+    {
+      "heading": "Starlink Standard Power Draw: AC Inverter vs. 12V DC Conversion",
+      "paragraphs": [
+        "The Starlink Standard dish (Gen 3 kickstand or Gen 2 actuated) averages 45W to 65W during normal browsing, video calls, and streaming once boot-up finishes, with brief 75W–100W spikes during satellite handoffs. If you plug the stock Starlink router into a 120V AC pure sine wave inverter, you pay two efficiency penalties: roughly 87% conversion efficiency at light load plus 10W–15W of constant inverter standby draw. That turns a 55W Starlink load into ~75W DC (6.25A at 12V).",
+        "Replacing the stock AC power brick with a 12V-to-48V/56V DC PoE step-up converter and a low-power 12V travel router eliminates the inverter altogether. At ~94% DC-DC efficiency and zero inverter idle draw, the same 52W–55W dish load pulls roughly 55W to 58W DC (4.6A–4.8A at 12V), saving 17W to 20W every single hour you stay online."
+      ]
+    },
+    {
+      "heading": "Daily Watt-Hours and Off-Grid Nights by Usage Schedule",
+      "paragraphs": [
+        "Because 600Wh is a tight ceiling, your off-grid autonomy hinges on how many hours per day you keep Starlink powered and whether you run other RV appliances alongside it. Assuming zero solar recharging and a typical 120Wh/day baseline for LED lights, water pump, and propane-fridge control board, here is what a single 100Ah AGM battery delivers:"
+      ],
+      "list": {
+        "items": [
+          "Light Evening Check-In (3 hrs/day on AC inverter = 225Wh + 120Wh RV baseline): 345Wh/day total = 1.7 nights before hitting 50% DoD.",
+          "Half-Day Remote Work (4 hrs/day on 12V DC PoE = 220Wh + 120Wh RV baseline): 340Wh/day total = 1.8 nights.",
+          "Full 8-Hour Workday (8 hrs/day on AC inverter = 600Wh + 120Wh RV baseline): 720Wh/day total = 0.8 nights (exceeds 50% DoD before bedtime).",
+          "Full 8-Hour Workday on 12V DC PoE (8 hrs/day = 440Wh + 120Wh RV baseline): 560Wh/day total = 1.07 nights (finishes one full day safely).",
+          "24/7 Always-On Connection (AC inverter = 1,800Wh/day): 0.3 nights (drains 600Wh in 8 hours flat)."
+        ]
+      }
+    },
+    {
+      "heading": "Hidden Watt-Hour Killers: Snow Melt, Morning Coffee, and Cold Nights",
+      "paragraphs": [
+        "Leaving Starlink's Snow Melt setting on Automatic can silently wreck a 100Ah AGM budget. When the dish detects freezing rain or heavy cloud attenuation, its internal heater ramps power draw to 120W–150W AC (150W–185W DC through an inverter, or 12.5A–15.4A), burning through your entire 600Wh reserve in just 3.2 to 4.0 hours. Always set Snow Melt to Off unless you are actively plugged into shore power or running a generator.",
+        "Morning kitchen loads compound the squeeze on a 600Wh bank. Brewing a pot with a standard 1,000W household drip coffee maker for 10 minutes pulls ~95A DC through an inverter and consumes ~190Wh—nearly a third of your battery's daily limit, or 2.5 hours of Starlink runtime. If you want hot coffee without sacrificing afternoon connectivity, compare options in our guide to the best low-wattage coffee maker for RV use, or switch to a stovetop pour-over."
+      ]
+    },
+    {
+      "heading": "Sizing Solar to Keep a 100Ah AGM Charged for Starlink",
+      "paragraphs": [
+        "If you work remotely for 8 hours a day on a 12V DC Starlink setup (440Wh) plus 120Wh of basic RV house loads (560Wh total), you need enough solar harvest to replace all 560Wh before sunset—plus another 10% to 15% to overcome AGM absorption inefficiency. Unlike lithium, AGM batteries slow their charge acceptance above 80% State of Charge, meaning you need roughly 650Wh of raw solar input to fully replenish 560Wh of usage.",
+        "In 4.5 peak sun hours with an MPPT controller (roughly 80% system efficiency), a 100W solar panel yields only ~360Wh/day—leaving a 200Wh daily deficit that empties your 100Ah AGM in 3 days. Stepping up to 200W of solar (~720Wh/day) covers the full 560Wh daily draw on sunny days, while 300W of solar (~1,080Wh/day) gives you the absorption headroom needed to reach 100% SoC even under scattered clouds."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Starlink Standard Runtime on a 100Ah 12V AGM Battery (600Wh Usable at 50% DoD, Zero Solar)",
+    "headers": [
+      "Power Setup & Mode",
+      "Avg DC Draw",
+      "Daily Hours",
+      "Starlink Wh/Day",
+      "Off-Grid Nights (Starlink Only)"
+    ],
+    "rows": [
+      [
+        "12V DC PoE Kit (Normal)",
+        "55W (4.6A)",
+        "4 hrs",
+        "220 Wh",
+        "2.7 nights"
+      ],
+      [
+        "12V DC PoE Kit (Normal)",
+        "55W (4.6A)",
+        "8 hrs",
+        "440 Wh",
+        "1.4 nights"
+      ],
+      [
+        "AC Inverter + Stock Router",
+        "75W (6.3A)",
+        "4 hrs",
+        "300 Wh",
+        "2.0 nights"
+      ],
+      [
+        "AC Inverter + Stock Router",
+        "75W (6.3A)",
+        "8 hrs",
+        "600 Wh",
+        "1.0 night"
+      ],
+      [
+        "AC Inverter + Snow Melt On",
+        "165W (13.8A)",
+        "8 hrs",
+        "1,320 Wh",
+        "0.45 nights (3.6 hrs max)"
+      ]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Reliable 100Ah AGM Replacement",
+    "title": "Renogy 12V 100Ah Deep Cycle AGM RV Battery",
+    "subtitle": "Spill-proof sealed VRLA battery delivering 600Wh usable energy at 50% DoD with low self-discharge.",
+    "specs": [
+      "1,200Wh nominal / 600Wh safe usable (50% DoD)",
+      "1,100A max 5-sec discharge, M8 terminals",
+      "<3% monthly self-discharge rate"
+    ],
+    "queryUS": "Renogy 12V 100Ah Deep Cycle AGM Battery RV",
+    "queryES": "Renogy 12V 100Ah bateria AGM ciclo profundo",
+    "ctaLabel": "Check 100Ah AGM Price"
+  },
+  "targetTransactionalSlug": "best-low-wattage-coffee-maker-for-rv",
+  "relatedSlugs": [
+    "best-low-wattage-coffee-maker-for-rv"
+  ],
+  "faqs": [
+    {
+      "question": "How long will a 100Ah AGM battery run Starlink Standard?",
+      "answer": "At a safe 50% Depth of Discharge (600Wh usable), a 100Ah AGM battery runs Starlink Standard for about 8 hours via an AC inverter (~75W DC) or 10.9 hours via a 12V DC PoE conversion kit (~55W DC), assuming no other RV loads."
+    },
+    {
+      "question": "Can I run Starlink 24/7 on a single 100Ah AGM battery?",
+      "answer": "No. Running Starlink 24 hours a day requires 1,320Wh on 12V DC or 1,800Wh through an AC inverter—two to three times the 600Wh usable limit of a 100Ah AGM battery. You need at least 300W–400W of solar or a larger lithium bank for 24/7 use."
+    },
+    {
+      "question": "Does Starlink Standard use more power on an AC inverter than 12V DC?",
+      "answer": "Yes. An RV pure sine wave inverter adds roughly 10W–15W of idle overhead plus 12%–15% conversion loss, raising total DC draw from ~55W on a 12V PoE kit to ~75W through the stock AC power supply."
+    }
+  ]
+}

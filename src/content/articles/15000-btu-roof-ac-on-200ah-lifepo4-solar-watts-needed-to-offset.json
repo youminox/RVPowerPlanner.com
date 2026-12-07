@@ -1,0 +1,129 @@
+{
+  "id": 1044,
+  "type": "informational",
+  "cluster": "appliance-runtime",
+  "slug": "15000-btu-roof-ac-on-200ah-lifepo4-solar-watts-needed-to-offset",
+  "title": "Running a 15000 Btu Roof Ac on 200AH LIFEPO4: Solar Panel Watts Needed to Run Continuously",
+  "metaDescription": "Calculate the exact DC watts, 200Ah LiFePO4 runtime, and solar panel wattage needed to offset a 15,000 BTU RV roof air conditioner continuously off-grid.",
+  "primaryKeyword": "15000 btu roof ac on 200ah lifepo4 solar watts needed to offset",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1150,
+  "directAnswer": "Running a 15,000 BTU RV roof AC continuously on a 200Ah 12V LiFePO4 battery (2,176Wh usable at 85% DoD) draws roughly 1,725W DC through an inverter, draining the battery in 1.26 hours alone. To fully offset that load in real time at midday with flat-mounted RV panels, you need 2,150W to 2,300W of solar.",
+  "sections": [
+    {
+      "heading": "How Many DC Watts and Amps a 15,000 BTU Roof AC Actually Pulls",
+      "paragraphs": [
+        "A standard fixed-speed 15,000 BTU RV roof air conditioner draws 1,450W to 1,650W of 120V AC power when the compressor is actively cooling—roughly 12.5A to 14A at 120V. Using a realistic 1,500W AC baseline, running that unit off-grid through a pure sine wave inverter introduces conversion losses. Most 2,000W to 3,000W RV inverters operate at around 88% efficiency under heavy load and consume roughly 20W of standby overhead, pushing the real-world DC battery draw to 1,725W (1,500W ÷ 0.88 + 20W).",
+        "At a nominal 12.8V LiFePO4 voltage, 1,725W DC equals 134.8A continuous—and under real voltage sag around 12.4V, current climbs to nearly 139A DC. When ambient temperatures allow the thermostat to cycle the compressor at a 70% duty cycle (1,500W for 42 minutes and 150W fan-only for 18 minutes), average AC power drops to 1,095W, which translates to 1,244W DC or about 97A at 12.8V."
+      ]
+    },
+    {
+      "heading": "200Ah 12V LiFePO4 Runtime and BMS Limits Under Heavy AC Loads",
+      "paragraphs": [
+        "A 12V 200Ah LiFePO4 battery stores 2,560Wh of nominal energy (12.8V × 200Ah). Applying a safe 85% Depth of Discharge (DoD) for daily boondocking leaves 2,176Wh of usable DC energy while preserving a 15% bottom reserve. Without any solar input, a continuous 1,725W DC air conditioner load exhausts that 2,176Wh reserve in just 1.26 hours (75 minutes). At a 70% compressor duty cycle (1,244W DC), battery-only runtime extends to 1.75 hours (105 minutes).",
+        "Current rating matters just as much as watt-hours. Many budget 200Ah batteries ship with a 100A Battery Management System (BMS), which caps continuous output at 1,280W and will trip on over-current protection the moment a 15,000 BTU compressor kicks on. To run a roof AC safely on a single 200Ah battery, you must use a model equipped with a 200A BMS (2,560W continuous rating) or wire two 100Ah 100A-BMS batteries in parallel using 2/0 AWG or 4/0 AWG copper cabling."
+      ]
+    },
+    {
+      "heading": "Solar Panel Watts Needed to Offset the AC in Real Time",
+      "paragraphs": [
+        "Flat-mounted RV roof solar panels almost never deliver 100% of their nameplate STC wattage. Between a horizontal mounting angle, 140°F+ roof heat derating (typically a 12% to 15% voltage drop), and MPPT controller plus wiring losses, a realistic midday summer harvest factor is roughly 80% of rated panel watts. Dividing your DC load by 0.80 reveals the exact solar array size required to achieve zero net battery drain at solar noon.",
+        "If you cannot fit enough solar to cover 100% of the instantaneous load, your 200Ah LiFePO4 battery acts as a buffer to bridge afternoon peak heat. Assuming 5.0 peak sun hours and an 85% daily system efficiency factor (4.25 usable watt-hours per rated solar watt), you can calculate the exact array size needed for each cooling strategy:"
+      ],
+      "list": {
+        "items": [
+          "100% Duty Cycle Real-Time Offset (1,725W DC): Requires 2,156W of flat-mounted solar (1,725W ÷ 0.80) for zero battery drain at solar noon.",
+          "70% Duty Cycle Real-Time Offset (1,244W DC): Requires 1,555W of solar (1,244W ÷ 0.80) when the compressor cycles 30% of the hour.",
+          "Variable-Speed Inverter 15,000 BTU AC (~1,050W DC): Requires 1,313W of solar (1,050W ÷ 0.80) once the RV cabin reaches setpoint.",
+          "6-Hour Afternoon Cooling Window (10,350Wh Total - 2,176Wh Battery = 8,174Wh from Solar): Requires ~1,925W of solar at 5.0 peak sun hours, ending the day at 15% battery SoC."
+        ]
+      }
+    },
+    {
+      "heading": "Why Roof Real Estate and Heat Derating Complicate Continuous AC",
+      "paragraphs": [
+        "Fitting 1,600W to 2,200W of rigid solar onto a 25-to-35-foot RV roof is difficult once you subtract space for the AC shroud, vents, skylights, and roof racks. Standard 200W panels measure roughly 58 × 27 inches, so 2,200W requires 11 panels and over 120 square feet of unshaded roof—usually feasible only on large fifth wheels, Class A rigs, or setups adding 400W to 800W of portable ground panels.",
+        "High-wattage solar on a 12V bank also creates steep amperage bottlenecks. Pushing 2,000W into a 14.2V charging bank generates roughly 140A, requiring parallel 80A–100A MPPT controllers and 4 AWG to 2/0 AWG cabling. Stepping up to 24V or 48V LiFePO4 halves or quarters that current."
+      ]
+    },
+    {
+      "heading": "Balancing Off-Grid Comfort: Soft Starts, Duty Cycles, and Secondary Loads",
+      "paragraphs": [
+        "Before sizing your inverter, install a soft-start kit on your 15,000 BTU compressor. A standard compressor pulls 3,000W to 3,500W during startup surge, which trips a 2,000W inverter even when a 200Ah battery is full. A soft-start module cuts that inrush spike to roughly 1,800W–2,000W, letting a 2,500W or 3,000W pure sine wave inverter start the AC reliably.",
+        "Continuous off-grid AC usually means daytime cooling rather than 24-hour operation; running 1,244W DC around the clock consumes 29,856Wh per day, requiring over 6,400W of solar and a massive overnight bank. Keep daytime parasitic loads low by shifting gear like Starlink onto native DC power—see our guide to the best 12V Starlink conversion kit for RVs—so every spare watt cools your cabin."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "15,000 BTU Roof AC: DC Load, 200Ah LiFePO4 Runtime & Solar Offset Requirements",
+    "headers": [
+      "AC Operating Mode",
+      "AC / DC Draw",
+      "200Ah Battery Only (85% DoD)",
+      "Midday Solar to Offset (80% Derate)",
+      "6-Hr Window Solar + Battery"
+    ],
+    "rows": [
+      [
+        "100% Duty (95°F+ Sun)",
+        "1,500W AC / 1,725W DC",
+        "1.26 hrs (75 min)",
+        "2,156W Solar",
+        "1,925W Solar"
+      ],
+      [
+        "70% Duty (Thermostat Cycling)",
+        "1,095W AC / 1,244W DC",
+        "1.75 hrs (105 min)",
+        "1,555W Solar",
+        "1,245W Solar"
+      ],
+      [
+        "Variable-Speed Inverter AC",
+        "925W AC / 1,050W DC",
+        "2.07 hrs (124 min)",
+        "1,313W Solar",
+        "970W Solar"
+      ],
+      [
+        "Fan-Only Circulation Mode",
+        "150W AC / 170W DC",
+        "12.80 hrs",
+        "213W Solar",
+        "Zero Net Drain"
+      ]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "High-Discharge 200Ah Upgrade",
+    "title": "LiTime 12V 200Ah Plus LiFePO4 RV Battery (200A BMS)",
+    "subtitle": "Provides 2,176Wh usable energy at 85% DoD with a 200A BMS capable of sustaining 135A+ inverter AC loads.",
+    "specs": [
+      "2,560Wh nominal / 2,176Wh usable",
+      "200A BMS (2,560W max output)",
+      "4,000+ cycles at 80% DoD"
+    ],
+    "queryUS": "12V 200Ah LiFePO4 battery 200A BMS RV",
+    "queryES": "bateria LiFePO4 12V 200Ah 200A BMS",
+    "ctaLabel": "Check 200Ah LiFePO4 Price"
+  },
+  "targetTransactionalSlug": "best-12v-starlink-conversion-kit-rv",
+  "relatedSlugs": [
+    "best-12v-starlink-conversion-kit-rv"
+  ],
+  "faqs": [
+    {
+      "question": "Can 800W of solar run a 15,000 BTU RV AC continuously?",
+      "answer": "No. In midday sun, 800W of flat-mounted RV solar produces roughly 640W DC, which leaves a 1,085W DC deficit against a 1,725W DC AC load. Paired with a 200Ah LiFePO4 battery (2,176Wh usable), you would still drain the battery in about 2.0 hours."
+    },
+    {
+      "question": "Why does a 200Ah LiFePO4 battery need a 200A BMS for a 15,000 BTU AC?",
+      "answer": "A 1,500W AC unit draws roughly 1,725W DC (135A–139A at 12.4V–12.8V) through an inverter. A standard 100A BMS maxes out around 1,280W and will shut down immediately; a 200A BMS handles up to 2,560W continuously."
+    },
+    {
+      "question": "How long will a 200Ah LiFePO4 battery run a 15,000 BTU AC without solar?",
+      "answer": "At a safe 85% Depth of Discharge (2,176Wh usable), a 200Ah 12V LiFePO4 battery runs a fixed-speed 15,000 BTU roof AC for 1.26 hours (75 minutes) at 100% compressor duty, or 1.75 hours (105 minutes) at a 70% duty cycle."
+    }
+  ]
+}

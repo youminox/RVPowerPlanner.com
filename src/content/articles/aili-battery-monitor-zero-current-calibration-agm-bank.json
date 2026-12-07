@@ -1,0 +1,87 @@
+{
+  "id": 682,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "aili-battery-monitor-zero-current-calibration-agm-bank",
+  "title": "Aili Battery Monitor for AGM BANK: Zero-Current Calibration Steps",
+  "metaDescription": "Follow these step-by-step zero-current calibration instructions for an Aili battery monitor on an RV AGM bank to eliminate shunt drift and track true 50% DoD.",
+  "primaryKeyword": "aili battery monitor zero current calibration agm bank",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1092,
+  "directAnswer": "To zero-calibrate an Aili battery monitor on an AGM bank, isolate the shunt by turning off all 12V loads, shore converters, and solar controllers—or physically lift the P- load cable—until true current is 0.00A. Press and hold the Down Arrow button for 3 to 5 seconds until the amperage flashes and locks to 0.0A.",
+  "sections": [
+    {
+      "heading": "Why Shunt Offset Ruins AGM State-of-Charge Math",
+      "paragraphs": [
+        "A 200Ah 12V AGM battery bank stores 2,400 watt-hours (Wh) nominally, but limiting discharge to a safe 50% Depth of Discharge (DoD) leaves only 100Ah—or 1,200Wh—of usable energy. Because an Aili coulomb counter integrates amperage over time, even a tiny zero-current calibration error compounds rapidly. If your shunt reads +0.35A at rest when zero current is flowing, it logs 8.4Ah (100.8Wh at 12.0V) of phantom consumption every 24 hours. Over a three-day boondocking weekend, that +0.35A offset invents 25.2Ah (302.4Wh) of fake drain, dropping your displayed capacity by 25.2% of your usable AGM window.",
+        "Negative shunt drift is even riskier for AGM longevity. A -0.30A offset tells the Aili monitor your bank is receiving 7.2Ah (86.4Wh) of phantom charge daily, masking real parasitic draws like a 0.08A propane/CO detector (0.96W) and 0.15A radio memory (1.8W). Because AGM resting voltage sags under load and takes hours to rebound, relying on voltage alone while boondocking is unreliable—making a verified 0.0A baseline essential before trusting State of Charge (SoC) percentages."
+      ]
+    },
+    {
+      "heading": "Isolating the AGM Bank Before Zeroing the Shunt",
+      "paragraphs": [
+        "Flipping your RV's 12V battery disconnect switch rarely achieves true zero current. Manufacturers routinely wire the propane/CO detector (60mA–100mA, or ~1W), electric tongue jack, breakaway switch, and solar charge controller directly to the battery post, bypassing the main disconnect. Leaving even a 0.8A inverter standby circuit (9.6W) active during calibration bakes that load into your zero point and skews every future watt-hour reading.",
+        "The most reliable method is to confirm 0.00A with a DC clamp meter on the main negative cable, or physically unbolt the P- (load/charger) negative cables from the shunt while keeping the B- terminal bolted to the AGM negative post and the monitor's thin B+ sense wire powered. With P- disconnected, zero electrons can cross the resistive shunt:"
+      ],
+      "list": {
+        "items": [
+          "Unplug 120V shore power and switch off the RV converter/charger breaker.",
+          "Open the PV solar disconnect or cover your rooftop panels so the MPPT controller outputs 0.0A.",
+          "Turn off the 12V master disconnect switch and any standalone inverter power switches.",
+          "Disconnect the P- negative bus cables from the shunt (or verify 0.00A with a DC clamp meter).",
+          "Wait 2 minutes for surface current to settle before pressing the calibration buttons."
+        ]
+      }
+    },
+    {
+      "heading": "Step-by-Step Aili Zero-Current Calibration and AGM Settings",
+      "paragraphs": [
+        "With the shunt isolated and the Aili display awake, confirm the wiring first: the AGM bank's negative post must connect exclusively to the shunt's B- terminal, while all RV chassis grounds, inverter negatives, and solar negatives land on P-. On standard Aili TR16 models, press and hold the Down Arrow (▼) button for 3 to 5 seconds while on the main display screen. The current readout will blink and reset to 0.0A (and 0W). Release the button, wait 10 seconds, and verify the live amp counter remains steady at 0.0A without flickering.",
+        "After zeroing the shunt, configure your AGM bank's capacity and voltage thresholds so the monitor tracks usable energy accurately. For two 100Ah 12V AGM batteries wired in parallel (200Ah total at 12V, or 2,400Wh), set CAP to 200Ah. Set the Full Voltage (F) threshold to 14.4V—matching a standard AGM absorption stage—so the monitor only resets to 100% when the bank is genuinely saturated, rather than triggering prematurely at a 13.6V float. Set your Low-Voltage Alarm (L) to 12.0V to warn you before crossing the 50% DoD mark (1,200Wh used)."
+      ]
+    },
+    {
+      "heading": "Verifying Shunt Accuracy Under Load and Peukert Limits",
+      "paragraphs": [
+        "Reattach the P- negative cables to the shunt and torque the terminal bolt snug so contact resistance stays low. Test the calibration immediately with a known 12V DC load: turning on four 3W LED puck lights (12W total, or 1.0A at 12.0V) plus a roof vent fan on medium speed (24W, or 2.0A) should read 3.0A and 36W on the Aili screen. Cross-check that reading with a handheld DC clamp meter; both numbers should agree within ±0.1A.",
+        "Keep in mind that Aili monitors count raw amp-hours linearly and do not apply Peukert's Law compensation. If you run a 1,200W AC microwave through an inverter, your 200Ah AGM bank delivers roughly 110A DC (including 90% inverter efficiency), which temporarily reduces effective AGM capacity by 20% to 25% due to voltage sag. If you want automated Peukert compensation, battery temperature probes, and smartphone history graphs, compare upgrade options in our guide to the best Bluetooth RV battery monitor."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Impact of Shunt Zero-Offset Drift on a 200Ah 12V AGM Bank (1,200Wh Usable)",
+    "headers": ["Shunt Zero-Offset", "24h Error (Ah)", "24h Error (Wh @ 12V)", "72h Error (Ah)", "% of 100Ah Usable Window"],
+    "rows": [
+      ["0.00A (Calibrated)", "0.0 Ah", "0.0 Wh", "0.0 Ah", "0.0%"],
+      ["+0.15A Offset", "3.6 Ah", "43.2 Wh", "10.8 Ah", "10.8%"],
+      ["+0.35A Offset", "8.4 Ah", "100.8 Wh", "25.2 Ah", "25.2%"],
+      ["-0.30A Offset", "-7.2 Ah", "-86.4 Wh", "-21.6 Ah", "21.6% (Overstated SoC)"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top-Rated Shunt Monitor",
+    "title": "AiLi 80V 350A Battery Monitor with Resistive Shunt",
+    "subtitle": "Measures voltage, live amperage, watt-hours, and remaining AGM capacity with ±1% shunt precision.",
+    "specs": ["8V–80V DC, 350A continuous shunt", "±1% voltage and current accuracy", "Zero-current and capacity calibration"],
+    "queryUS": "AiLi battery monitor 350A shunt RV",
+    "queryES": "AiLi monitor bateria 350A shunt",
+    "ctaLabel": "Check AiLi Monitor Price"
+  },
+  "targetTransactionalSlug": "best-bluetooth-rv-battery-monitor",
+  "relatedSlugs": ["best-bluetooth-rv-battery-monitor"],
+  "faqs": [
+    {
+      "question": "How do I reset my Aili battery monitor to zero amps?",
+      "answer": "Disconnect all 12V loads and charging sources—or remove the P- cable from the shunt—so true current is 0.00A. Then press and hold the Down Arrow (▼) button for 3 to 5 seconds until the amperage display flashes and resets to 0.0A."
+    },
+    {
+      "question": "What full voltage should I set on an Aili monitor for AGM batteries?",
+      "answer": "Set the Full Voltage (F) parameter to 14.4V for most 12V AGM banks. If your RV shore converter tops out at 13.8V and never reaches absorption voltage, you can lower F to 13.7V after a full 12-hour charge, though upgrading to a smart 3-stage charger is better for AGM health."
+    },
+    {
+      "question": "Why does my Aili monitor still show 0.2A with the RV disconnect off?",
+      "answer": "Bypassed circuits such as the LP/CO gas detector (0.08A), stereo memory (0.15A), or solar controller standby draw often wire directly to the battery post. Verify with a DC clamp meter: if real current is 0.00A, your shunt needs zero-current calibration."
+    }
+  ]
+}

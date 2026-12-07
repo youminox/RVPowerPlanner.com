@@ -1,0 +1,86 @@
+{
+  "id": 477,
+  "type": "informational",
+  "cluster": "rv-solar-panels",
+  "slug": "1200w-bifacial-rv-solar-panel-mppt-controller-amp-sizing",
+  "title": "1200W Bifacial RV Solar: What Size MPPT Charge Controller Do You Need?",
+  "metaDescription": "Calculate the exact MPPT charge controller amp rating for a 1200W bifacial RV solar array on 12V and 24V battery banks, including rear-side gain and Voc limits.",
+  "primaryKeyword": "1200w bifacial rv solar panel mppt controller amp sizing",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1117,
+  "directAnswer": "For a 1200W bifacial RV solar array, size a 100A MPPT controller (or dual 60A controllers for 120A total) on a 12V battery bank, and a 60A MPPT controller on a 24V bank. Bifacial rear-side reflection adds 10% to 25% peak output (1,320W–1,500W), pushing 12V charging current to 92A–117A and 24V current to 46A–59A.",
+  "sections": [
+    {
+      "heading": "Why Bifacial Gain Changes Your MPPT Amp Math",
+      "paragraphs": [
+        "Standard monofacial solar sizing divides nameplate watts by battery voltage, which for 1,200W on a 12.8V LiFePO4 bank equals 93.8A (1,200W ÷ 12.8V). Bifacial RV panels complicate that baseline because their transparent backsheet harvests reflected light off white TPO or EPDM roof membranes, gravel campsites, sand, or snow. Even flat-mounted 1.5 to 2 inches above a clean white RV roof, rear-side albedo typically adds 10% to 15% output—lifting peak array power to 1,320W–1,380W.",
+        "When tilted on ground mounts or parked over snow, bifacial gain can reach 20% to 25%, pushing a 1,200W array to 1,440W–1,500W under crisp midday sun. While MPPT controllers safely current-limit excess watts rather than burning out, undersizing your controller forces it to clip peak harvest and run at maximum thermal load for hours. Sizing for at least 1,380W to 1,440W preserves that extra bifacial energy when your batteries need bulk charging most."
+      ]
+    },
+    {
+      "heading": "12V vs. 24V MPPT Sizing: 100A Single vs. Dual 60A",
+      "paragraphs": [
+        "Battery bank voltage cuts your required MPPT amperage in half when stepping from 12V to 24V. On a 12V LiFePO4 system charging between 13.0V (early bulk) and 14.4V (absorption), a 1,200W array with 15% bifacial gain (1,380W) produces 95.8A to 106.2A. A single 80A MPPT caps output around 1,040W–1,152W and clips every sunny afternoon, whereas a 100A MPPT delivers 1,300W–1,440W and captures virtually all rooftop bifacial power.",
+        "On a 24V LiFePO4 bank (25.6V nominal, 28.8V bulk), that same 1,380W–1,500W bifacial peak equals just 47.9A to 58.6A. A single 60A MPPT controller handles up to 1,536W at 25.6V and 1,728W at 28.8V, giving you zero clipping and plenty of headroom. Below is how the four most practical controller configurations compare:"
+      ],
+      "list": {
+        "items": [
+          "12V Bank + Single 100A MPPT (150/100 or 250/100): Supports up to 1,440W at 14.4V; ideal if you want one central controller and minimal roof-to-bay wiring.",
+          "12V Bank + Dual 60A MPPTs (120A Combined): Supports up to 1,728W at 14.4V; prevents any 25% bifacial clipping, isolates front/rear roof shading, and adds N+1 redundancy.",
+          "12V Bank + Single 80A MPPT: Caps at ~1,152W (14.4V); only recommended if your panels are flat-mounted over a dark roof with minimal rear reflection.",
+          "24V Bank + Single 60A MPPT (150/60): Supports up to 1,728W at 28.8V; the most cost-effective and thermally efficient setup for a 1,200W bifacial array."
+        ]
+      }
+    },
+    {
+      "heading": "String Voltage (Voc) and Cold-Weather Controller Limits",
+      "paragraphs": [
+        "Choosing the right amp rating is only half of MPPT sizing—exceeding the controller's maximum PV open-circuit voltage (Voc) will permanently damage its input stage. A typical 200W rigid bifacial RV panel has a Voc around 23.5V to 24.5V and a short-circuit current (Isc) near 11A (rising to ~13.2A with bifacial rear gain). If you wire six 200W panels in a single 6S series string, room-temperature Voc hits 144V, which spikes roughly 13% to 163V at -4°F (-20°C)—destroying a 150V-rated MPPT.",
+        "Instead, wire six 200W bifacial panels in 3S2P (two parallel strings of three panels in series). That holds Voc around 72V at 77°F and ~81.4V at -4°F, leaving a wide safety margin under a 100V or 150V controller while keeping array current around 26.4A Isc—well below a 150/100 controller's 70A PV input limit. If you run dual 60A MPPTs on 12V, wire each controller with three panels in 3S (~72V Voc, ~13.2A Isc) for fast morning wake-up and simple 10 AWG roof wiring."
+      ]
+    },
+    {
+      "heading": "Daily Watt-Hour Harvest, Wire Gauge, and Fuse Sizing",
+      "paragraphs": [
+        "In 5.0 peak sun hours, a 1,200W bifacial array averaging a modest 12% daily rear-side boost and 88% MPPT/wiring efficiency harvests roughly 5,914Wh per day (1,200W × 1.12 × 5.0h × 0.88). That translates to about 462Ah replenished into a 12.8V LiFePO4 bank or 231Ah into a 25.6V bank—enough to run a 12V compressor fridge, Starlink, laptops, and moderate induction cooking or air conditioning.",
+        "To move 100A continuously on a 12V system without overheating or voltage drop, run 2 AWG copper cable from a 100A MPPT to your battery busbar through a 125A ANL or Class-T fuse (80A fuse and 4 AWG–6 AWG wire if using dual 60A controllers or a 24V single 60A setup). Always mount the MPPT vertically with at least 4 inches of clearance so passive heatsinks can shed heat during multi-hour 90A+ bulk runs. Ready to pick panels? Compare dimensions and Voc specs in our guide to the best 200W rigid rooftop RV solar panels."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "1200W Bifacial RV Solar MPPT Controller Sizing by Battery Voltage",
+    "headers": ["Battery Bank", "MPPT Size", "Max Charge Watts (Bulk)", "15% Bifacial Peak (1,380W)", "Output Wire & Fuse"],
+    "rows": [
+      ["12V LiFePO4 (14.4V)", "80A (1x 80A)", "1,152W (Clips ~228W)", "95.8A–107.8A (Over limit)", "4 AWG / 100A Fuse"],
+      ["12V LiFePO4 (14.4V)", "100A (1x 100A)", "1,440W (Minimal clipping)", "95.8A–107.8A (Fits bulk)", "2 AWG / 125A Fuse"],
+      ["12V LiFePO4 (14.4V)", "120A (2x 60A)", "1,728W (Zero clipping)", "48A–54A per controller", "4–6 AWG / 80A Fuse each"],
+      ["24V LiFePO4 (28.8V)", "60A (1x 60A)", "1,728W (Zero clipping)", "47.9A–53.9A (Ideal)", "4–6 AWG / 80A Fuse"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top 12V & 24V MPPT Pick",
+    "title": "Victron Energy SmartSolar MPPT 150/100-Tr VE.Can Charge Controller",
+    "subtitle": "Handles 1,450W at 12V or 2,900W at 24V with 150V max PV input and Bluetooth monitoring.",
+    "specs": ["100A max charge current (12V/24V/48V)", "150V max PV Voc / 70A max PV Isc", "Built-in Bluetooth + VE.Can sync"],
+    "queryUS": "Victron SmartSolar MPPT 150/100 charge controller",
+    "queryES": "Victron SmartSolar MPPT 150/100 regulador",
+    "ctaLabel": "Check 100A MPPT Controller Price"
+  },
+  "targetTransactionalSlug": "best-200w-rigid-rooftop-rv-solar-panel",
+  "relatedSlugs": ["best-200w-rigid-rooftop-rv-solar-panel"],
+  "faqs": [
+    {
+      "question": "Can I use an 80A MPPT controller with 1200W of bifacial solar on 12V?",
+      "answer": "An 80A MPPT will not break—it simply limits output to roughly 1,040W–1,152W on 12V. However, you will lose 150W to 300W of peak bifacial harvest during midday bulk charging, so a 100A MPPT or dual 60A controllers are a much better match."
+    },
+    {
+      "question": "Is one 100A MPPT or two 60A MPPTs better for 1200W on a 12V RV?",
+      "answer": "Two 60A MPPT controllers (120A total) perform better if your RV roof has partial shading from AC units or vents, because each 600W zone tracks its own peak power point independently and provides backup if one controller fails."
+    },
+    {
+      "question": "How many amps does a 1200W bifacial array pull on a 24V RV system?",
+      "answer": "At 25.6V nominal to 28.8V bulk charging, 1,200W with 10% to 25% bifacial gain produces 46A to 59A. A single 60A MPPT controller handles the entire array with zero clipping."
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "id": 774,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "dual-bank-monitor-soc-drift-troubleshooting-dual-inverter-setup",
+  "title": "Dual Bank Monitor for DUAL INVERTER SETUP: Fixing State-of-Charge (SoC) Drift",
+  "metaDescription": "Fix State-of-Charge (SoC) drift on a dual bank monitor in a dual inverter RV setup. Learn shunt wiring, tail current calibration, voltage drop math, and thermal limits.",
+  "primaryKeyword": "dual bank monitor soc drift troubleshooting dual inverter setup",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1111,
+  "directAnswer": "State-of-Charge (SoC) drift on a dual bank monitor in a dual inverter RV setup is usually caused by bypassed negative return paths, premature 100% sync resets from cable voltage rise, or shunt overheating above 400A continuous draw. Routing both inverters through a single properly sized shunt, setting LiFePO4 tail current to 1–2%, and calibrating zero-current offset eliminates cumulative amp-hour error.",
+  "sections": [
+    {
+      "heading": "Why Dual Inverter Setups Cause Rapid SoC Drift",
+      "paragraphs": [
+        "A battery monitor calculates State of Charge by counting amp-hours (Ah) flowing across a precision resistive shunt—typically outputting 50mV at 500A (0.0001 Ω). When you run two 3,000W inverters in parallel or split-phase on a 12.8V LiFePO4 bank, high current amplifies even tiny measurement errors. If Inverter #2 pulls 1,500W AC for 20 minutes (0.33 hours) at 88% conversion efficiency, that equals 1,705W DC, or 133.2A at 12.8V (44.4Ah / 568Wh). If that negative return bypasses the shunt via the RV chassis frame, a 400Ah (5,120Wh) bank immediately registers an 11.1% SoC error.",
+        "Dual-bank monitors also introduce a common wiring misconception. On most RV dual-bank monitors, Channel 1 performs full bidirectional coulomb counting through the shunt, while Channel 2 only samples voltage for a starter or auxiliary battery. Splitting your house bank into two separate banks or connecting the second inverter directly to a chassis ground leaves half your DC load completely uncounted."
+      ]
+    },
+    {
+      "heading": "Step-by-Step Shunt Wiring & Zero-Current Calibration",
+      "paragraphs": [
+        "To eliminate phantom amp-hours and uncounted inverter loads, every negative conductor in your RV—including both inverters, MPPT solar charge controllers, DC-DC alternator chargers, and the chassis ground bond—must terminate on a common negative busbar on the LOAD side of the shunt. Only the battery bank's main negative cable connects to the BATTERY side of the shunt.",
+        "Follow this diagnostic sequence to isolate wiring and calibration drift before adjusting software parameters:"
+      ],
+      "list": {
+        "items": [
+          "Verify Single-Point Shunt Isolation: Disconnect all loads and confirm with a clamp meter that 0.0A flows on any negative cable bypassing the shunt.",
+          "Perform a Zero-Current Calibration: Turn off both inverters, disconnect solar and shore power, and reset the monitor's zero-current baseline if it reads ±0.1A to ±0.4A at rest (0.3A × 24h = 7.2Ah/day drift).",
+          "Inspect Dual-Inverter Busbar Torque: Loose lugs add 0.001 Ω–0.003 Ω of contact resistance; at 250A, a 0.002 Ω bad lug drops 0.50V (125W of heat) and skews voltage-based sync triggers.",
+          "Confirm Bank 2 Role: Ensure Bank 2 is wired solely to the chassis starter battery voltage sense terminal, never to a secondary house bank feeding Inverter #2."
+        ]
+      }
+    },
+    {
+      "heading": "Fixing Premature 100% Resets: Charged Voltage & Tail Current Math",
+      "paragraphs": [
+        "Even with perfect wiring, wrong sync settings cause the monitor to jump to 100% SoC while your batteries are still 15% to 20% empty. When dual inverter-chargers or large MPPT arrays push 120A into a 12.8V bank, cable resistance (for example, 0.002 Ω across 2/0 AWG runs) creates a 0.24V charging voltage rise (120A × 0.002 Ω). The monitor sees 14.24V at the shunt while the actual LiFePO4 cells sit at 14.00V—roughly 85% SoC.",
+        "To prevent false 100% resets, set your Charged Voltage 0.2V below your charger's absorption setpoint (typically 14.2V for a 14.4V 12V LiFePO4 profile, or 28.4V for a 24V system) and set Tail Current to 1.0%–2.0% of bank capacity (4A–8A on a 400Ah bank) with a Charged Detection Time of 3 to 5 minutes. Also change the Charge Efficiency Factor (CEF) from the 95% lead-acid default to 99% for LiFePO4; leaving CEF at 95% undercounts every 100Ah recharged by 5Ah, creating a steady 5% downward drift per cycle."
+      ]
+    },
+    {
+      "heading": "Inverter Idle Draw, Deadband Errors, and Shunt Thermal Limits",
+      "paragraphs": [
+        "Dual inverters sitting in standby or search mode consume 15W to 30W each (30W to 60W combined), drawing 2.3A to 4.7A continuously at 12.8V. Over 24 hours, that idle overhead consumes 56Ah to 113Ah (720Wh to 1,440Wh). If one inverter sits in low-power search mode drawing 0.25A below a cheap monitor's 0.30A deadband threshold, the display reports 0.0A while silently losing 6.0Ah per day (42Ah, or 10.5% SoC, over a 7-day boondocking trip).",
+        "Conversely, heavy dual-inverter loads push standard 500A shunts past their 80% continuous thermal limit (400A). Running two 3,000W 12V inverters at full output (6,000W AC / 88% efficiency = 6,818W DC) pulls 533A at 12.8V—or 568A under voltage sag at 12.0V. Across a 0.0001 Ω shunt, 533A generates 28.4W of continuous heat (I²R = 533² × 0.0001), heating the brass/manganin element and introducing 1%–3% thermal resistance drift. Upgrading to a 1,000A shunt or stepping up to a 24V (266A) or 48V (133A) battery architecture keeps shunt temperature stable and eliminates high-amp drift."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Common Dual-Inverter SoC Drift Sources on a 400Ah 12.8V (5,120Wh) LiFePO4 Bank",
+    "headers": ["Drift Cause", "Unmonitored Load / Error", "Daily Ah Error", "Daily Wh Error", "7-Day SoC Drift"],
+    "rows": [
+      ["Inverter #2 Bypassing Shunt (1,500W, 20 min/day)", "133.2A × 0.33h", "44.4 Ah", "568 Wh", "77.7% (if uncharged)"],
+      ["Zero-Current Offset / Deadband (+0.30A error)", "0.30A continuous", "7.2 Ah", "92 Wh", "12.6%"],
+      ["CEF Set to 95% Instead of 99% (LiFePO4)", "4% per 100Ah charged", "4.0 Ah/cycle", "51 Wh/cycle", "7.0%"],
+      ["Premature 100% Sync (Charged V too low)", "Resets at 85% real SoC", "60.0 Ah instant", "768 Wh instant", "15.0% per sync"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Precision Dual-Bank Shunt",
+    "title": "Victron Energy SmartShunt 500A / 1000A Battery Monitor",
+    "subtitle": "High-precision 0.1A resolution shunt with auxiliary starter-battery voltage monitoring and Bluetooth sync calibration.",
+    "specs": [
+      "±0.4% current accuracy with 0.01A resolution",
+      "Auxiliary input tracks Bank 2 starter voltage or midpoint",
+      "Programmable LiFePO4 CEF (99%), tail current, and sync voltage"
+    ],
+    "queryUS": "Victron SmartShunt 500A battery monitor RV",
+    "queryES": "Victron SmartShunt 500A monitor bateria RV",
+    "ctaLabel": "Check Dual-Bank Monitor Price"
+  },
+  "targetTransactionalSlug": "best-dc-watt-meter-for-rv-solar",
+  "relatedSlugs": ["best-dc-watt-meter-for-rv-solar"],
+  "faqs": [
+    {
+      "question": "Can one dual bank monitor track two separate house battery banks with dual inverters?",
+      "answer": "No. Most dual bank monitors only measure full amp-hour current on Bank 1 via the shunt and read voltage alone on Bank 2. To monitor dual inverters accurately, parallel your house batteries into a single bank and route all negative returns through one properly sized shunt."
+    },
+    {
+      "question": "What should my Charged Voltage and Tail Current be for LiFePO4 on a dual inverter setup?",
+      "answer": "Set Charged Voltage 0.2V below your inverter-charger absorption voltage (14.2V for a 14.4V 12V bank, or 28.4V for 24V) and Tail Current to 1%–2% of total Ah capacity with a 3-minute detection timer so cable voltage rise does not trigger early 100% resets."
+    },
+    {
+      "question": "Why does my battery monitor still drift even after zero-current calibration?",
+      "answer": "Check your Charge Efficiency Factor (set to 99% for LiFePO4, not 95%) and verify that neither inverter, DC-DC charger, nor solar controller is grounded to the RV frame ahead of the shunt. Any current bypassing the shunt causes permanent SoC drift."
+    }
+  ]
+}

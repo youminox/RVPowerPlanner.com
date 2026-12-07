@@ -1,0 +1,98 @@
+{
+  "id": 792,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "bluetooth-shunt-soc-drift-troubleshooting-agm-bank",
+  "title": "Bluetooth Shunt for AGM BANK: Fixing State-of-Charge (SoC) Drift",
+  "metaDescription": "Fix State-of-Charge (SoC) drift on a Bluetooth shunt wired to an AGM RV battery bank using exact Peukert, charge efficiency, tail current, and voltage settings.",
+  "primaryKeyword": "bluetooth shunt soc drift troubleshooting agm bank",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1207,
+  "directAnswer": "To fix State-of-Charge (SoC) drift on a Bluetooth shunt connected to an AGM RV battery bank, set the Peukert exponent to 1.25, Charge Efficiency Factor to 90%–92%, charged voltage to 14.1V–14.2V, and tail current to 1.5%–2% of bank capacity, then verify zero-current calibration and recharge to full absorption so the shunt re-synchronizes at 100%.",
+  "sections": [
+    {
+      "heading": "Why Coulomb Counting Drifts on AGM RV Banks",
+      "paragraphs": [
+        "A Bluetooth battery shunt tracks State of Charge by counting coulombs—integrating amps entering and leaving your bank over time. Even a tiny calibration offset compounds over multi-day trips. On a 200Ah 12V AGM bank (2,400Wh nominal, 1,200Wh usable to 50% DoD), a 0.15A zero-current offset or 1.5% gain error introduces 3.6Ah of drift every 24 hours. Over three days without a full recharge, that equals 10.8Ah (130Wh) of phantom error, skewing your usable reserve by nearly 11%.",
+        "AGM chemistry amplifies SoC drift compared to LiFePO4 because lead-acid batteries lose 8% to 12% of charging current as heat during absorption and suffer capacity loss under heavy loads. Running a 1,500W microwave via an inverter pulls ~138A at 11.8V; if your shunt's Peukert exponent is left at a lithium 1.05 default instead of 1.25, it calculates runtime as if all 200Ah were available at 138A rather than the ~148Ah Peukert-adjusted capacity."
+      ]
+    },
+    {
+      "heading": "The Four AGM Shunt Parameters That Cause False 100% Resets",
+      "paragraphs": [
+        "Most sudden SoC jumps—such as snapping from 78% to 100% mid-morning—stem from loose factory defaults. If Charged Voltage is left at 13.2V–13.8V and Tail Current at 4.0%, a passing cloud or float cycle tricks the shunt into resetting. On a 200Ah AGM bank, 4.0% tail current equals 8.0A; when solar drops from 18A to 7A at 13.8V, the shunt prematurely resets to 100% while still missing 36Ah (432Wh).",
+        "To prevent false resets, set Charged Voltage 0.2V–0.3V below your charger's absorption setpoint—typically 14.1V–14.2V for a 14.4V AGM profile. Lower Tail Current to 1.5%–2.0% of bank capacity (1.5A–2.0A for 100Ah, or 3.0A–4.0A for 200Ah) and set Charged Detection Time to 3–5 minutes so brief voltage spikes never trigger a 100% sync."
+      ]
+    },
+    {
+      "heading": "Step-by-Step Bluetooth Shunt Troubleshooting & Calibration",
+      "paragraphs": [
+        "Before blaming your batteries, audit the negative wiring at the shunt. Every RV chassis ground, solar negative, inverter negative, and converter negative must land on the system ('LOAD') terminal, leaving only the cable to the AGM negative post on the battery ('B-') side. If even a 2.5A furnace or fridge board remains grounded ahead of the shunt, 60Ah/day (720Wh) bypasses measurement completely.",
+        "Once wiring is verified, perform a clean zero-current and full-absorption calibration sequence:"
+      ],
+      "list": {
+        "items": [
+          "Isolate all DC loads and charging sources (open the main battery disconnect or pull fuses), then check the Bluetooth app; if current reads ±0.1A to ±0.3A instead of 0.0A, run Zero Current Calibration.",
+          "Set Battery Capacity to your bank's 20-hour rating (e.g., 200Ah for two 100Ah 12V AGM batteries in parallel, or 220Ah for two 6V golf-cart AGMs in series).",
+          "Program the Peukert Exponent to 1.25 and Charge Efficiency Factor (CEF) to 90%–92% to account for AGM internal heat and gassing losses.",
+          "Configure Charged Voltage to 14.1V–14.2V, Tail Current to 1.5%–2.0%, and Charged Detection Time to 3 minutes.",
+          "Charge on shore power or solar through full 14.4V absorption until current tapers below your tail threshold, then tap Synchronize SoC to 100% if it did not auto-sync."
+        ]
+      }
+    },
+    {
+      "heading": "Using Resting Voltage to Cross-Check Shunt Accuracy",
+      "paragraphs": [
+        "After adjusting your shunt parameters, validate the percentage readout against open-circuit resting voltage (OCV). Disconnect all chargers and heavy loads for at least two hours so surface charge dissipates. A healthy 12V AGM bank rests at 12.80V–12.90V at 100% SoC, drops to roughly 12.50V at 75% SoC (1,800Wh remaining on a 200Ah bank), and hits 12.15V–12.20V at 50% SoC—the 1,200Wh floor where you should recharge to avoid sulfation.",
+        "Never judge SoC drift by looking at voltage while an inverter or water pump is running. A 100A DC load (about 1,200W) pulling across internal battery resistance and 2/0 AWG cabling can sag a 75% full AGM bank down to 11.75V temporarily. A voltmeter alone makes that 0.75V sag look like an empty 25% bank, whereas a properly calibrated Bluetooth shunt integrates the actual 100A amp-hour draw and rebounds to the true SoC once the load stops."
+      ]
+    },
+    {
+      "heading": "Converter Float Profiles, Temperature, and Long-Term Drift Prevention",
+      "paragraphs": [
+        "Chronic SoC drift often points to a charging bottleneck rather than a faulty monitor. Many older RV shore-power converters output a fixed 13.6V float voltage instead of a multi-stage 14.4V absorption cycle. At 13.6V, an AGM bank tapers down to 2A–5A once it passes 85% SoC, meaning a 90-minute generator run restores only 35Ah–45Ah (420Wh–540Wh) and never reaches the 14.1V–14.2V sync threshold. After five consecutive boondocking days without a full absorption reset, even a 2% efficiency mismatch accumulates into a 10% to 15% SoC discrepancy.",
+        "Cold weather also shifts the math: at 32°F (0°C), AGM internal resistance rises and usable capacity drops by roughly 15% to 20%, requiring temperature-compensated absorption (~14.7V at freezing using a -18mV/°C sensor for a 12V bank). Pairing a multi-stage MPPT solar controller with a configurable monitor—see our guide to the best Bluetooth RV battery monitor—keeps your AGM bank healthy and your SoC readings accurate within 1%–2%."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Recommended Bluetooth Shunt Settings & Resting Voltage Reference (12V AGM Bank)",
+    "headers": ["Parameter / Metric", "100Ah AGM Bank", "200Ah AGM Bank", "400Ah AGM Bank", "Why It Prevents Drift"],
+    "rows": [
+      ["Charged Voltage (14.4V Abs.)", "14.1V – 14.2V", "14.1V – 14.2V", "14.1V – 14.2V", "Prevents false 100% sync at 13.6V float"],
+      ["Tail Current (1.5% – 2.0%)", "1.5A – 2.0A", "3.0A – 4.0A", "6.0A – 8.0A", "Confirms full absorption before reset"],
+      ["Peukert / Charge Efficiency", "1.25 / 90%", "1.25 / 90%", "1.25 / 90%", "Models high-amp sag & AGM heat loss"],
+      ["50% DoD Safe Floor (Rest)", "12.15V (600Wh left)", "12.15V (1,200Wh left)", "12.15V (2,400Wh left)", "Cross-check point after 2h zero load"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top Bluetooth Shunt Pick",
+    "title": "Victron Energy SmartShunt 500A 50mV Bluetooth Battery Monitor",
+    "subtitle": "Precision 0.4% current accuracy with programmable Peukert exponent, CEF, tail current, and zero-current calibration for AGM banks.",
+    "specs": [
+      "500A continuous / 50mV shunt",
+      "Adjustable Peukert (1.00–1.50) & CEF",
+      "±0.4% current & ±0.3% voltage accuracy"
+    ],
+    "queryUS": "Victron SmartShunt 500A Bluetooth battery monitor",
+    "queryES": "Victron SmartShunt 500A monitor bateria Bluetooth",
+    "ctaLabel": "Check SmartShunt 500A Price"
+  },
+  "targetTransactionalSlug": "best-bluetooth-rv-battery-monitor",
+  "relatedSlugs": ["best-bluetooth-rv-battery-monitor"],
+  "faqs": [
+    {
+      "question": "Why does my Bluetooth shunt jump to 100% before my AGM batteries are full?",
+      "answer": "This happens when Charged Voltage is set too low (such as 13.2V–13.6V) or Tail Current is set too high (4%+). A brief solar surge or converter float triggers the 100% reset early. Raise Charged Voltage to 14.1V–14.2V and lower Tail Current to 1.5%–2%."
+    },
+    {
+      "question": "What Peukert exponent should I use for an AGM RV battery bank?",
+      "answer": "Use 1.25 as the standard starting point for deep-cycle AGM batteries (range 1.20–1.28), paired with a 90% to 92% Charge Efficiency Factor. Leaving the Peukert exponent at 1.05 (the LiFePO4 default) will overestimate remaining runtime during heavy inverter loads."
+    },
+    {
+      "question": "How often should a Bluetooth shunt on an AGM bank sync to 100%?",
+      "answer": "Aim for a full 14.4V absorption sync to 100% at least every 5 to 7 boondocking days. Between full charges, cumulative coulomb-counting and efficiency errors of 1% to 2% per day can compound into a 10% to 15% SoC discrepancy."
+    }
+  ]
+}

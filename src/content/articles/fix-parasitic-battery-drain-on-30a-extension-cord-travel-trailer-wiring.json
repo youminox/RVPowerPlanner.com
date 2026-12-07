@@ -1,0 +1,97 @@
+{
+  "id": 1585,
+  "type": "informational",
+  "cluster": "electrical-troubleshooting",
+  "slug": "fix-parasitic-battery-drain-on-30a-extension-cord-travel-trailer-wiring",
+  "title": "How to Fix Parasitic Battery Drain On 30a Extension Cord (TRAVEL TRAILER WIRING)",
+  "metaDescription": "Diagnose and fix parasitic battery drain when plugged into a 30A RV extension cord. Learn voltage drop math, converter fuse checks, and 12V isolation steps.",
+  "primaryKeyword": "fix parasitic battery drain on 30a extension cord travel trailer wiring",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1185,
+  "directAnswer": "Parasitic battery drain on a 30A extension cord happens when your travel trailer's AC-to-DC converter stops charging while 12V standby loads keep pulling 0.5A to 1.5A continuously. Test AC voltage under load at the trailer inlet, inspect the converter's 15A breaker and 30A DC reverse-polarity fuses, and use a 500A shunt to isolate hidden 12V draws.",
+  "sections": [
+    {
+      "heading": "Why a Travel Trailer Battery Drains While Plugged Into 30A Shore Power",
+      "paragraphs": [
+        "Plugging a travel trailer into a 30A extension cord does not guarantee your 12V battery stays charged. A 30A 120V cord supplies up to 3,600W to your AC breaker panel, feeding an onboard converter (typically 45A–55A at 13.6V–14.6V, or 612W–803W DC). If that converter shuts down—from a tripped 15A breaker, blown reverse-polarity DC fuses, or low AC voltage—your 12V bus falls back on the battery.",
+        "Once converter output drops to zero, standby loads silently empty the bank. Even with every switch off, a travel trailer draws 0.60A to 1.25A continuously (7.7W–16.0W at 12.8V). Over 24 hours, a 0.85A parasitic draw consumes 20.4Ah (261Wh). In 48 hours, that removes 40.8Ah—pushing a 100Ah AGM battery near its 50% limit of 600Wh while you assume shore power is charging."
+      ]
+    },
+    {
+      "heading": "30A Extension Cord Voltage Drop and Converter Shutdown Math",
+      "paragraphs": [
+        "A major cause of dead batteries on shore power is AC voltage sag across a long or undersized extension cord. Standard 30A RV cords use 10 AWG copper (2.00 ohms per 1,000 feet round-trip). On a 100-foot 30A cord carrying 22A, voltage drop equals 22A × 0.20 ohms = 4.4V. If the pedestal starts at 110V, the trailer receives just 105.6V.",
+        "Running a 30A-to-15A dogbone on a 100-foot 14 AWG household cord is far worse. With 0.505 ohms round-trip resistance, a 13A load (1,560W) loses 6.57V in the cord plus 2V–4V across worn plug blades. When AC voltage at the trailer inlet falls below 104V–106V, modern converters and EMS units trigger low-voltage shutdown, cutting DC output while 12V loads keep draining the battery."
+      ]
+    },
+    {
+      "heading": "Step-by-Step Diagnostic Checklist With a Multimeter and Shunt",
+      "paragraphs": [
+        "Before replacing your battery or converter, follow a structured electrical isolation test. Measuring voltage at both the AC inlet and the 12V battery posts tells you within five minutes whether the fault sits in the 30A extension cord, the AC-to-DC converter, or a runaway 12V circuit:"
+      ],
+      "list": {
+        "items": [
+          "Measure AC voltage under load at the source outlet and at the trailer's 30A inlet: look for 114V to 126V AC, and never allow more than a 5% drop (6V) across the cord.",
+          "Inspect the 30A TT-30P and TT-30R plug blades for heat discoloration or loose tension; 0.25 ohms of contact resistance at 20A generates 100W of localized heat (I²R) and melts terminals.",
+          "Test DC voltage directly at the battery terminals while plugged in: a working converter reads 13.6V–14.6V (LiFePO4) or 13.2V–14.4V (AGM). A reading of 12.1V–12.7V means zero charge current is arriving.",
+          "Check the dedicated 15A/20A converter breaker in the AC panel and pull the two 30A or 40A ATC reverse-polarity fuses on the converter's DC board to confirm continuity.",
+          "Install or read a 500A battery shunt with the converter breaker switched off, then pull one 12V branch fuse at a time until the amp draw drops below 0.15A."
+        ]
+      }
+    },
+    {
+      "heading": "Common 12V Parasitic Loads Inside Travel Trailer Wiring",
+      "paragraphs": [
+        "Even with a healthy converter, isolating high standby draws protects your battery whenever shore power trips or you unplug for storage. Across most travel trailers, four circuits account for over 85% of unexpected overnight drain: the LP/CO gas detector (0.10A–0.15A, or 3.6Ah/day), the refrigerator control board (0.25A–0.45A, or 8.4Ah/day), an energized TV antenna booster and stereo head unit (0.20A–0.35A, or 7.2Ah/day), and illuminated 12V USB charging ports (0.05A–0.15A, or 2.4Ah/day).",
+        "Add an idle 1,000W–2,000W inverter left switched on without load, and standby draw jumps by another 0.8A to 1.8A (10W to 23W, or 19.2Ah to 43.2Ah per day). Combined, a 1.65A total parasitic load pulls 39.6Ah (507Wh at 12.8V) every 24 hours—completely draining a 100Ah LiFePO4 battery's 1,088Wh usable reserve in just 2.1 days if the 30A extension cord loses power."
+      ]
+    },
+    {
+      "heading": "Permanent Wiring Fixes: Cable Sizing, Disconnects, and EMS",
+      "paragraphs": [
+        "Once you restore AC input, eliminate voltage drop on both sides of your travel trailer wiring. Keep 30A extension cords short using true 10 AWG marine-grade cable (or 8 AWG over 50 feet), and protect the inlet with a 30A EMS that displays real-time line voltage and amp draw.",
+        "On the 12V DC side, inspect the battery leads between your converter and battery bank. Pushing 55A of charge current through 12 feet (round-trip) of factory 8 AWG wire wastes 0.42V in DC drop, stalling absorption charging. Upgrading to 4 AWG or 2 AWG tinned copper leads—covered in our guide to the best AWG battery cables and lugs for RV setups—cuts drop below 0.16V, while a master disconnect switch stops storage drain."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "30A Extension Cord & 12V Travel Trailer Parasitic Drain Reference",
+    "headers": ["Circuit / Cord Condition", "Current (Amps)", "Voltage Drop / Daily Loss", "Impact on 100Ah 12V Battery"],
+    "rows": [
+      ["100 ft 10 AWG 30A Cord @ 22A AC", "22.0A AC", "4.4V AC drop (0.20Ω)", "Safe if pedestal ≥ 114V AC"],
+      ["100 ft 14 AWG Cord w/ Dogbone @ 13A AC", "13.0A AC", "6.6V+ AC drop (0.51Ω)", "Triggers converter/EMS low-V shutoff"],
+      ["LP Detector + Fridge Board + USBs (DC)", "0.65A DC", "15.6Ah / 200Wh per day", "Drains 100Ah AGM to 50% in 3.2 days"],
+      ["Above Loads + Idle 1,500W Inverter (DC)", "1.85A DC", "44.4Ah / 568Wh per day", "Drains 100Ah LiFePO4 (85% DoD) in 1.9 days"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Essential Diagnostic & Protection Kit",
+    "title": "Victron SmartShunt 500A & Progressive Industries 30A EMS",
+    "subtitle": "Pinpoints exact 0.01A parasitic DC draws via Bluetooth while shielding your converter from low-voltage 30A cord sag.",
+    "specs": [
+      "500A / 50mV precision DC shunt with 0.01A resolution",
+      "30A EMS low-voltage cutoff (<104V) & surge protection",
+      "Real-time AC volts, amps, and DC State of Charge tracking"
+    ],
+    "queryUS": "500A RV battery shunt and 30A EMS surge protector",
+    "queryES": "shunt bateria RV 500A protector sobretensiones 30A",
+    "ctaLabel": "Check 500A Shunt & 30A EMS Price"
+  },
+  "targetTransactionalSlug": "best-awg-battery-cables-and-lugs-for-rv",
+  "relatedSlugs": ["best-awg-battery-cables-and-lugs-for-rv"],
+  "faqs": [
+    {
+      "question": "Why is my RV battery dying while plugged into a 30A extension cord?",
+      "answer": "Your battery dies on 30A shore power when the AC-to-DC converter stops charging—most commonly from a tripped 15A converter breaker, blown 30A/40A reverse-polarity DC fuses, or excessive AC voltage drop (<105V) across a long or undersized extension cord."
+    },
+    {
+      "question": "What gauge extension cord should I use for a 30A travel trailer?",
+      "answer": "Use a dedicated 10 AWG 3-wire (10/3) RV cord for runs up to 50 feet. If you must run 75 to 100 feet at full 24A–30A load, step up to 8 AWG cable to keep AC voltage drop under 3% to 5%."
+    },
+    {
+      "question": "How many amps is normal parasitic draw on a travel trailer?",
+      "answer": "With the master disconnect off, parasitic draw should be 0.00A (aside from a direct-wired breakaway switch at 0A standby). With the battery connected in normal standby, an LP/CO detector and fridge board typically draw 0.15A to 0.45A (3.6Ah to 10.8Ah per day)."
+    }
+  ]
+}

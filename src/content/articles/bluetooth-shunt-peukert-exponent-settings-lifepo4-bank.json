@@ -1,0 +1,97 @@
+{
+  "id": 786,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "bluetooth-shunt-peukert-exponent-settings-lifepo4-bank",
+  "title": "Bluetooth Shunt for LIFEPO4 BANK: Peukert Exponent & Tail Current Setup",
+  "metaDescription": "Configure your Bluetooth battery shunt for a LiFePO4 RV bank with exact Peukert exponent (1.05), tail current, and charged voltage math to stop SoC drift.",
+  "primaryKeyword": "bluetooth shunt peukert exponent settings lifepo4 bank",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1230,
+  "directAnswer": "For a LiFePO4 RV battery bank, set your Bluetooth shunt Peukert exponent to 1.05 instead of the 1.25 lead-acid default, set tail current to 2%–4% of bank capacity (6A on a 200Ah bank), set charged voltage 0.2V–0.3V below absorption (14.1V–14.2V on a 14.4V profile), and set charge efficiency to 99%.",
+  "sections": [
+    {
+      "heading": "Why Lead-Acid Peukert Defaults (1.25) Break LiFePO4 State of Charge Math",
+      "paragraphs": [
+        "Most Bluetooth battery shunts ship calibrated for flooded lead-acid or AGM batteries with a default Peukert exponent of 1.25. Peukert's Law models how battery capacity shrinks as discharge current rises: lead-acid plates suffer heavy internal resistance and electrolyte starvation under high loads, so pulling 100A from a 200Ah AGM bank yields far fewer usable amp-hours than pulling 10A. Lithium iron phosphate (LiFePO4) chemistry behaves completely differently, delivering nearly 98% to 99% of its rated amp-hours even under 0.5C to 1C inverter loads.",
+        "Leaving a shunt at 1.25 on a 200Ah 12.8V LiFePO4 bank (2,560Wh) creates massive State of Charge (SoC) errors during heavy AC appliance use. Running a 1,500W RV microwave through an 88% efficient inverter draws roughly 135A DC at 12.6V for 15 minutes (0.25 hours), removing 33.75Ah (425Wh) from the bank. Against a standard 20-hour reference rate of 10A, a 1.25 Peukert exponent applies a multiplier of (135 / 10)^(1.25 - 1) = 1.92x, falsely logging 64.8Ah consumed—an artificial 31Ah (397Wh) error in 15 minutes. Dropping the Peukert exponent to 1.05 cuts that multiplier to 1.14x, keeping high-draw inverter math tightly aligned with actual cell capacity."
+      ]
+    },
+    {
+      "heading": "Calculating Tail Current and Charged Voltage for False-100% Prevention",
+      "paragraphs": [
+        "A Bluetooth shunt does not rely on coulomb counting forever; it periodically resets its counter to 100% SoC when your charger finishes topping off the bank. That automatic sync triggers only when two conditions are met simultaneously for the Charged Detection Time (usually 3 minutes): terminal voltage rises above Charged Voltage, and net incoming current drops below the Tail Current threshold. Setting Charged Voltage too low—such as leaving a 13.2V lead-acid default on a 12.8V LiFePO4 bank—causes the monitor to jump to 100% while the cells are still at 75% to 85% SoC, leaving you short by 500Wh to 750Wh on a 200Ah bank.",
+        "Tail current must be scaled to your total LiFePO4 amp-hour capacity rather than left at a tiny 0.5A or 1A value. On a 300Ah 12.8V bank (3,840Wh), a 3% tail current equals 9.0A. If you program tail current at 1.0A while your RV's parasitic loads—propane detector, refrigerator control board, and router—continuously draw 2.2A (28W), net current through the shunt may never fall low enough during absorption, preventing the 100% sync. Meanwhile, setting Charged Voltage to 14.1V or 14.2V (0.2V to 0.3V below a 14.4V bulk/absorption target) guarantees the sync fires only near true full saturation."
+      ]
+    },
+    {
+      "heading": "Step-by-Step Bluetooth Shunt Calibration for 12V and 24V LiFePO4 Banks",
+      "paragraphs": [
+        "Before editing settings, charge your LiFePO4 bank fully with a lithium-profile shore converter or MPPT solar controller until charge current tapers below 3% of bank capacity, then apply these exact baseline values inside your shunt's Bluetooth app:"
+      ],
+      "list": {
+        "items": [
+          "Battery Capacity: Enter your true parallel bank total in Ah (e.g., 200Ah for two 100Ah 12V batteries in parallel, or 200Ah at 24V for 5,120Wh).",
+          "Peukert Exponent: Change from 1.25 to 1.05 (use 1.02–1.05 if your cell datasheet publishes a specific Peukert curve).",
+          "Charge Efficiency Factor: Increase from 95% to 99% to match LiFePO4's minimal internal heat loss during charging.",
+          "Charged Voltage: Set 0.2V–0.3V below your charger's absorption voltage (14.1V–14.2V for 14.4V 12V profiles; 28.3V–28.4V for 28.8V 24V profiles).",
+          "Tail Current & Detection Time: Set Tail Current to 2%–4% of bank Ah (3A per 100Ah) and Charged Detection Time to 3 minutes."
+        ]
+      }
+    },
+    {
+      "heading": "Why Charge Efficiency Factor (99% vs. 95%) Matters Over Multi-Day Trips",
+      "paragraphs": [
+        "If you boondock for a week under partial cloud cover without reaching 100% SoC, the Charge Efficiency Factor governs how accurately your shunt tracks every harvested solar amp-hour. Lead-acid batteries waste significant charging energy as heat and gassing, justifying an 85% to 95% efficiency setting. LiFePO4 cells accept charge with roughly 99% coulombic efficiency, meaning 99Ah of every 100Ah pushed into the terminals is stored as recoverable energy.",
+        "Leaving Charge Efficiency at 95% on a 200Ah LiFePO4 bank creates cumulative under-reporting: across five partial daily cycles of 120Ah each (600Ah or 7,680Wh cycled), a 4% efficiency mismatch throws away 24Ah (307Wh at 12.8V) on your screen. Over ten days off-grid, your Bluetooth app can read 15% remaining while the cells actually sit near 27%—or worse, mislead you into running your generator unnecessarily when upgrading from a basic meter to a calibrated monitor from our best 12V battery voltage gauge for RV guide."
+      ]
+    },
+    {
+      "heading": "Wiring, Solar Cycling, and Alternator Loads That Skew Shunt Readings",
+      "paragraphs": [
+        "Even perfect Peukert and tail current settings fail if a single negative wire bypasses the shunt's sensing resistor. Only the main negative cable from your LiFePO4 battery bank should connect to the shunt's Battery Minus (B-) terminal; every DC load, inverter, MPPT solar controller, and DC-DC alternator charger negative must land on the Load/System Minus (P-) side or a downstream negative busbar. If a 40A MPPT solar controller is wired directly to the battery negative post, the shunt misses 40A × 14.2V = 568W of incoming solar power, causing displayed SoC to plummet while the bank is actually charging.",
+        "In addition, watch how mid-day compressor fridge cycling interacts with your Charged Detection Time. A 12V RV fridge compressor drawing 4.5A (58W) can kick on right as solar absorption current tapers to 5A on a 200Ah bank, temporarily shifting net shunt flow. Keeping Charged Detection Time at 3 to 5 minutes and Tail Current at 3% (6A on 200Ah) prevents brief cloud shadows or appliance surges from resetting the monitor prematurely."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Recommended Bluetooth Shunt Settings by LiFePO4 Bank Size (12V Nominal)",
+    "headers": ["Bank Capacity (12.8V)", "Total Energy", "Peukert Exponent", "Tail Current (3%)", "Charged Voltage (14.4V Profile)"],
+    "rows": [
+      ["100Ah LiFePO4", "1,280 Wh", "1.05", "3.0A", "14.1V–14.2V"],
+      ["200Ah LiFePO4", "2,560 Wh", "1.05", "6.0A", "14.1V–14.2V"],
+      ["300Ah LiFePO4", "3,840 Wh", "1.05", "9.0A", "14.1V–14.2V"],
+      ["400Ah LiFePO4", "5,120 Wh", "1.05", "12.0A", "14.1V–14.2V"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top-Rated LiFePO4 Shunt",
+    "title": "Victron Energy SmartShunt 500A Bluetooth Battery Monitor",
+    "subtitle": "Precision coulomb-counting shunt with programmable Peukert exponent, tail current, and 0.01V resolution.",
+    "specs": [
+      "500A continuous / 6.5–70V DC",
+      "Programmable Peukert & 99% efficiency",
+      "Bluetooth app with 30-day history"
+    ],
+    "queryUS": "Victron SmartShunt 500A Bluetooth battery monitor",
+    "queryES": "Victron SmartShunt 500A monitor bateria Bluetooth",
+    "ctaLabel": "Check SmartShunt 500A Price"
+  },
+  "targetTransactionalSlug": "best-12v-battery-voltage-gauge-rv",
+  "relatedSlugs": ["best-12v-battery-voltage-gauge-rv"],
+  "faqs": [
+    {
+      "question": "Should the Peukert exponent be 1.00 or 1.05 for LiFePO4?",
+      "answer": "Set the Peukert exponent to 1.05 for most RV LiFePO4 banks. While lithium cells experience minimal capacity loss compared to lead-acid (1.25), a 1.05 setting accounts for real-world high-current voltage sag and internal resistance under 100A+ inverter loads."
+    },
+    {
+      "question": "Why does my Bluetooth shunt jump to 100% before my LiFePO4 battery is full?",
+      "answer": "Premature 100% resets happen when Charged Voltage is set too low (such as 13.2V–13.5V) or Tail Current is too high. Raising Charged Voltage to 14.1V–14.2V on a 14.4V charger profile ensures the shunt waits until absorption is nearly finished."
+    },
+    {
+      "question": "What happens if my RV parasitic draw exceeds the shunt tail current?",
+      "answer": "If continuous RV draws like a fridge board and propane detector exceed your tail current setting, net current may never drop low enough to trigger the 100% sync. Increasing tail current to 3%–4% of bank capacity solves this reliably."
+    }
+  ]
+}

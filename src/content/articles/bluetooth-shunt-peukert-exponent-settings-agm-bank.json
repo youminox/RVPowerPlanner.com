@@ -1,0 +1,131 @@
+{
+  "id": 787,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "bluetooth-shunt-peukert-exponent-settings-agm-bank",
+  "title": "Bluetooth Shunt for AGM BANK: Peukert Exponent & Tail Current Setup",
+  "metaDescription": "Configure your Bluetooth battery shunt for a 12V AGM RV bank with exact Peukert exponent (1.20–1.25), tail current (2%–3%), charged voltage, and efficiency math.",
+  "primaryKeyword": "bluetooth shunt peukert exponent settings agm bank",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1188,
+  "directAnswer": "For a 12V AGM RV battery bank, program your Bluetooth shunt with a Peukert exponent of 1.20–1.25 (1.25 for standard AGM), charged voltage of 14.1V–14.2V (0.2V–0.3V below absorption), tail current of 2%–3% of total Ah capacity (4A–6A on a 200Ah bank), charged detection time of 3–5 minutes, and an 85%–90% charge efficiency factor.",
+  "sections": [
+    {
+      "heading": "How Peukert's Law Shrinks Real AGM Capacity Under Heavy RV Loads",
+      "paragraphs": [
+        "Every AGM battery's amp-hour rating is measured at a slow 20-hour discharge rate (C/20). On a 200Ah 12V AGM bank, C/20 equals a steady 10A draw (120W at 12V), which yields 200Ah total or 100Ah (1,200Wh) of safe usable energy down to 50% Depth of Discharge. When you run a 1,200W microwave or coffee maker through a 12V inverter at 88% efficiency, DC draw jumps to roughly 114A—more than eleven times the C/20 test rate.",
+        "Because internal lead-acid resistance and acid diffusion limits reduce chemical efficiency at high current, Peukert's Law (I^n × t = C) shrinks your available amp-hours. With a typical AGM Peukert exponent of 1.25, a 114A load behaves like an effective 209A drain on capacity, cutting total bank capacity from 200Ah down to roughly 109Ah and hitting 50% SoC in 28 minutes instead of 53 minutes. Programming the correct Peukert exponent lets your Bluetooth shunt calculate true remaining time-to-go in real time."
+      ]
+    },
+    {
+      "heading": "Recommended Bluetooth Shunt Settings for 12V AGM RV Banks",
+      "paragraphs": [
+        "Most Bluetooth shunts ship with default settings tuned for generic flooded lead-acid or lithium profiles, which causes State of Charge (SoC) drift on AGM banks. Before your next boondocking trip, open your shunt's battery settings menu (such as VictronConnect for a SmartShunt) and enter your bank's exact 20-hour Ah rating along with the AGM-specific parameters below.",
+        "If you run standard deep-cycle AGM batteries (like Lifeline, Renogy, or Universal Power), use 1.25 for the Peukert exponent. If you run premium Thin-Plate Pure-Lead (TPPL) AGM cells, lower the exponent to 1.15–1.20 because pure lead plates exhibit lower internal voltage sag under high inverter loads."
+      ],
+      "list": {
+        "items": [
+          "Battery Capacity: Enter your 20-hour (C/20) bank total (e.g., 200Ah for two 100Ah 12V AGMs in parallel, or 220Ah for two 6V golf-cart AGMs in series).",
+          "Peukert Exponent: 1.25 for standard deep-cycle AGM; 1.15–1.20 for TPPL AGM.",
+          "Charged Voltage: 14.1V–14.2V for a 12V bank (set 0.2V–0.3V below your charger's 14.4V–14.5V absorption target; double to 28.2V–28.4V for 24V banks).",
+          "Tail Current: 2.0% to 3.0% of bank capacity (4.0A–6.0A on a 200Ah bank; 8.0A–12.0A on a 400Ah bank).",
+          "Charged Detection Time: 3 to 5 minutes so brief solar cloud spikes do not trigger false 100% resets.",
+          "Charge Efficiency Factor (CEF): 85% to 90% to account for AGM gassing and heat losses during absorption."
+        ]
+      }
+    },
+    {
+      "heading": "Dialing In Tail Current and Charged Voltage to Stop SoC Drift",
+      "paragraphs": [
+        "A Bluetooth shunt only resets its State of Charge counter to 100% when three conditions hold simultaneously: terminal voltage stays above Charged Voltage, net charging current drops below Tail Current, and both stay true for the entire Charged Detection Time. Setting Charged Voltage too low (such as 13.4V) causes premature 100% syncs during early bulk charging, while setting it equal to absorption voltage (14.4V) can prevent syncing if voltage drops 0.1V across battery cables.",
+        "Watch out for active DC loads during solar or shore charging. On a 200Ah AGM bank, a 2% tail current equals 4.0A. If your 12V compressor fridge (5A), Starlink router (3.5A), and inverter idle draw (1.5A) pull 10A continuously, your shunt measures net battery current—so as long as your solar array supplies 14A while holding 14.2V, net current into the battery is 4.0A and the shunt syncs cleanly. If afternoon clouds drop solar output below 10A, raise tail current slightly to 3% (6A) or verify full charge via resting voltage."
+      ]
+    },
+    {
+      "heading": "Charge Efficiency Factor and Cold-Weather AGM Math",
+      "paragraphs": [
+        "Unlike LiFePO4 batteries that return 98%–99% of every amp-hour pushed into them, AGM batteries lose 10% to 15% of charging energy to heat and internal oxygen recombination during the absorption stage. Setting Charge Efficiency Factor to 85%–90% tells the shunt that pushing 100Ah back into a depleted bank only restores 85Ah–90Ah of usable capacity. Leaving CEF at 99% causes cumulative optimistic drift: after five partial solar days, the shunt may read 70% SoC when your AGM bank is actually sitting at 50% DoD.",
+        "Ambient temperature also alters AGM performance. At 32°F (0°C), chemical reaction rates slow down, reducing usable AGM capacity by roughly 15% to 20% and requiring higher absorption voltage (+0.024V per °C below 77°F, or about +0.6V on a 12V bank). Adding a shunt temperature sensor or adjusting your MPPT controller's temperature compensation ensures accurate readings in shoulder-season mountain camping."
+      ]
+    },
+    {
+      "heading": "Verifying Calibration Across Your First Three Camp Days",
+      "paragraphs": [
+        "After saving your settings, run one complete three-stage shore or generator charge (bulk at 14.4V–14.6V, absorption for 3–4 hours until amps taper under 2% of Ah, then float at 13.5V–13.6V) and confirm the shunt hits 100% right as absorption finishes. If you also monitor 120V shore pedestals for low voltage or converter amp draw, pair your DC shunt with a surge and power monitor from our best RV power usage monitor 30A/50A guide.",
+        "To spot-check calibration mid-trip, disconnect solar and turn off heavy DC loads for 45 minutes, then compare the shunt's resting voltage against AGM benchmarks: 12.80V–12.85V equals 100% SoC, 12.40V equals roughly 75% SoC, and 12.05V–12.10V marks the 50% Depth of Discharge floor where you should start recharging."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Recommended Bluetooth Shunt Settings by AGM Bank Size (12V Nominal)",
+    "headers": [
+      "AGM Bank Size",
+      "Peukert Exponent",
+      "Charged Voltage",
+      "Tail Current (2%–3%)",
+      "Charge Efficiency"
+    ],
+    "rows": [
+      [
+        "100Ah 12V AGM (1,200Wh)",
+        "1.25",
+        "14.1V – 14.2V",
+        "2.0A – 3.0A",
+        "85% – 90%"
+      ],
+      [
+        "200Ah 12V AGM (2,400Wh)",
+        "1.25",
+        "14.1V – 14.2V",
+        "4.0A – 6.0A",
+        "85% – 90%"
+      ],
+      [
+        "400Ah 12V AGM (4,800Wh)",
+        "1.22 – 1.25",
+        "14.1V – 14.2V",
+        "8.0A – 12.0A",
+        "85% – 90%"
+      ],
+      [
+        "200Ah 12V TPPL AGM",
+        "1.15 – 1.20",
+        "14.2V – 14.3V",
+        "4.0A – 6.0A",
+        "90%"
+      ]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top Bluetooth Shunt",
+    "title": "Victron Energy SmartShunt 500A/50mV Bluetooth Battery Monitor",
+    "subtitle": "Tracks Peukert-adjusted State of Charge, tail current, and time-to-go for 12V–48V AGM RV banks via app.",
+    "specs": [
+      "500A continuous / 6.5V–70V DC range",
+      "Adjustable Peukert (1.00–1.50) & tail current",
+      "1mA low idle draw + temp sensor port"
+    ],
+    "queryUS": "Victron SmartShunt 500A Bluetooth battery monitor",
+    "queryES": "Victron SmartShunt 500A monitor bateria bluetooth",
+    "ctaLabel": "Check SmartShunt Price"
+  },
+  "targetTransactionalSlug": "best-rv-power-usage-monitor-30a-50a",
+  "relatedSlugs": [
+    "best-rv-power-usage-monitor-30a-50a"
+  ],
+  "faqs": [
+    {
+      "question": "What should the Peukert exponent be set to for an AGM RV battery?",
+      "answer": "Set the Peukert exponent to 1.25 for standard deep-cycle AGM batteries, or 1.15–1.20 for Thin-Plate Pure-Lead (TPPL) AGM models. This compensates for capacity loss during high-amp inverter loads."
+    },
+    {
+      "question": "Why does my Bluetooth shunt jump to 100% before my AGM bank is full?",
+      "answer": "Premature 100% resets happen when Charged Voltage is set too low (such as 13.5V) or Tail Current is set too high (above 4%). Raise Charged Voltage to 14.1V–14.2V and keep Tail Current at 2%–3% of bank Ah."
+    },
+    {
+      "question": "What tail current should I use for a 200Ah AGM bank?",
+      "answer": "Use 2% to 3% of total capacity, which equals 4.0A to 6.0A on a 200Ah 12V AGM bank, paired with a 3-to-5-minute Charged Detection Time."
+    }
+  ]
+}

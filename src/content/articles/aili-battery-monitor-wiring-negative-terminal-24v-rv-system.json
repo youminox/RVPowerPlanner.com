@@ -1,0 +1,99 @@
+{
+  "id": 698,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "aili-battery-monitor-wiring-negative-terminal-24v-rv-system",
+  "title": "Aili Battery Monitor for 24V RV SYSTEM: Negative Busbar & Shunt Wiring Diagram",
+  "metaDescription": "Step-by-step guide to wiring an Aili battery monitor shunt on the negative terminal of a 24V RV battery bank, including busbar layout, 24V math, and calibration.",
+  "primaryKeyword": "aili battery monitor wiring negative terminal 24v rv system",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1120,
+  "directAnswer": "To wire an Aili battery monitor on a 24V RV system, disconnect every load and charger from the battery bank negative post. Bolt the shunt's B- terminal directly to the 24V bank negative terminal, connect the P- terminal to a master negative busbar for all loads, chargers, and chassis grounds, and fuse the B+ sense wire at 2A.",
+  "sections": [
+    {
+      "heading": "Why Every 24V Negative Return Must Cross the Aili Shunt",
+      "paragraphs": [
+        "An Aili battery monitor calculates State of Charge (SoC) by measuring voltage drop across a precision brass shunt placed in series on the negative side of your 24V battery bank. On a 24V LiFePO4 setup—such as two 12.8V 100Ah batteries in series for 25.6V nominal and 2,560Wh—every amp entering or leaving the cells must pass between the shunt's B- (Battery) and P- (Load/Charger) lugs. If any wire bypasses the shunt and lands directly on the battery negative post, the coulomb counter drifts.",
+        "For example, if a 40A MPPT solar controller charging at 28.4V (1,136W) has its negative lead bolted to the battery terminal instead of the P- busbar, 4 peak sun hours deliver 4,544Wh (160Ah) while the Aili display registers zero incoming amps. Likewise, if a 24V-to-12V converter pulling 15A at 24V (360W) bypasses the shunt, you lose 180Ah over a 12-hour night with no visible discharge."
+      ]
+    },
+    {
+      "heading": "Step-by-Step Negative Terminal & Busbar Wiring Sequence",
+      "paragraphs": [
+        "Before touching a wrench, switch off your inverter, solar PV breaker, and shore charger so no arc occurs when lifting the main negative cable. Standard Aili monitors (350A and 500A models) accept 8V–80V or 8V–120V DC input directly across B+ and B-, so no 24V-to-12V step-down regulator is needed. The display draws 10mA–15mA at 25.6V (0.26W–0.38W, under 9Wh/day). Follow this wiring sequence:"
+      ],
+      "list": {
+        "items": [
+          "Isolate the 24V Bank: Turn off the battery disconnect and remove all negative lugs from the 24V bank's main negative post.",
+          "Mount the Shunt on B-: Bolt the shunt's B- lug directly to the 24V negative terminal with a short 2/0 AWG or 4/0 AWG jumper and zero other lugs stacked on that post.",
+          "Build the Negative Busbar: Connect the shunt's P- lug to a 250A–600A negative busbar using the same heavy cable gauge.",
+          "Land All Returns on the Busbar: Attach the 24V inverter, MPPT controller, 24V-to-12V buck converter, shore charger, and RV chassis ground strictly to the P- busbar.",
+          "Connect B+ Sense & Data Cable: Run the 18–20 AWG red sense wire from B+ to the 24V positive terminal through a 2A inline fuse, then plug in the shielded display cable."
+        ]
+      }
+    },
+    {
+      "heading": "24V Shunt Sizing, Current Math, and Voltage Drop Limits",
+      "paragraphs": [
+        "Running 24V instead of 12V cuts DC amperage in half for the same wattage, which reduces cable heat and extends shunt headroom. A 3,000W pure sine wave inverter operating at 90% efficiency draws 3,333W from the battery bank. At 24.0V nominal under load, that equals 138.9A continuous—rising to 146.2A as the pack approaches a 22.8V low-voltage cutoff. On a 12V bank, that same 3,000W load would pull nearly 292A, maxing out a 350A shunt.",
+        "Even with 24V current savings, avoid the 100A Aili shunt if you run an inverter above 1,500W, and step up to a 350A or 500A brass shunt for 2,000W–4,000W inverters. A 500A/75mV shunt has an internal resistance of just 0.00015 ohms (0.15 mΩ), dropping only 21mV and dissipating 2.94W of heat at 140A. By contrast, a poorly crimped lug or stacked washer adding 0.005 ohms of resistance generates 98W of localized heat at 140A—enough to melt terminal boots and skew the Aili's millivolt readings."
+      ]
+    },
+    {
+      "heading": "Calibrating Your Aili Monitor for a 24V LiFePO4 Bank",
+      "paragraphs": [
+        "Once powered up, the most common 24V programming error is entering double the true amp-hour capacity. When you wire two 12.8V 100Ah batteries in series to build a 24V bank, voltage doubles to 25.6V while capacity remains 100Ah (2,560Wh total). Only parallel strings add amp-hours—for instance, two 24V 100Ah batteries in parallel equal 200Ah at 25.6V (5,120Wh). Enter the exact parallel-summed Ah value into the Aili's CAP setting.",
+        "Next, charge your 24V LiFePO4 bank until your MPPT or shore charger finishes its 28.4V to 28.8V absorption cycle and tail current drops below 2A (about 57W). With the bank at true 100% SoC, hold the up-arrow button on the Aili display for 3 seconds to synchronize the gauge to 100% (2,560Wh or 5,120Wh full). Also verify that with all breakers open and the inverter off, the display reads 0.0A; if it shows a phantom 0.2A offset, perform the zero-current calibration procedure in the settings menu."
+      ]
+    },
+    {
+      "heading": "Verifying Polarity and Avoiding Common 24V Wiring Mistakes",
+      "paragraphs": [
+        "After wiring, verify polarity by turning on a known 24V load—such as a 120W vent fan or 24V-to-12V converter feeding 120W of lights (5.0A at 24V). The Aili display should show -5.0A and count down watt-hours. If it reads +5.0A while discharging, swap the B- and P- cables on the shunt.",
+        "If you want Bluetooth telemetry or need to track a secondary 12V starter bank independently, compare options in our guide to the best smart shunt for dual battery banks."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "24V RV Inverter Load vs. Recommended Aili Shunt & Negative Cable Sizing",
+    "headers": ["24V Inverter Size", "Peak DC Amps (at 22.8V, 90% Eff.)", "Recommended Aili Shunt", "Negative Busbar Cable", "Shunt Heat at Peak (500A/75mV)"],
+    "rows": [
+      ["1,000W", "48.7 A", "100A or 350A", "4 AWG Copper", "0.36 W"],
+      ["2,000W", "97.5 A", "350A", "1/0 AWG Copper", "1.43 W"],
+      ["3,000W", "146.2 A", "350A or 500A", "2/0 AWG Copper", "3.21 W"],
+      ["4,000W", "194.9 A", "500A", "4/0 AWG Copper", "5.70 W"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top 24V Shunt Monitor",
+    "title": "AiLi Voltmeter Ammeter 8V-80V 350A Battery Monitor",
+    "subtitle": "Wide 8V-80V input works natively on 24V RV lithium banks with high-precision brass shunt.",
+    "specs": [
+      "8V–80V DC operating range (native 24V support)",
+      "350A continuous brass shunt (handles 3,000W+ 24V loads)",
+      "0.1A / 0.01V resolution with 20ft shielded cable"
+    ],
+    "queryUS": "AiLi battery monitor 350A 8V 80V shunt RV",
+    "queryES": "AiLi monitor bateria 350A shunt RV",
+    "ctaLabel": "Check AiLi 350A Monitor Price"
+  },
+  "targetTransactionalSlug": "best-smart-shunt-for-dual-battery-banks",
+  "relatedSlugs": [
+    "best-smart-shunt-for-dual-battery-banks"
+  ],
+  "faqs": [
+    {
+      "question": "Can the Aili battery monitor handle a 24V RV system without a voltage reducer?",
+      "answer": "Yes. Standard Aili 100A, 350A, and 500A battery monitors support 8V to 80V (or 8V to 120V) DC input, so the B+ sense wire connects directly to your 24V bank's positive terminal (up to 29.2V during absorption charging) through a 2A inline fuse."
+    },
+    {
+      "question": "Why does my Aili monitor show 200Ah when I wired two 12V 100Ah batteries in series for 24V?",
+      "answer": "Wiring two 12.8V 100Ah batteries in series doubles voltage to 25.6V but keeps capacity at 100Ah (2,560Wh total). If you programmed 200Ah into the Aili CAP setting, the meter will overreport remaining runtime by 100% and must be reset to 100Ah."
+    },
+    {
+      "question": "Where should the RV chassis ground connect with an Aili shunt?",
+      "answer": "Connect the RV chassis or frame ground to the P- negative busbar on the load side of the shunt—never directly to the battery bank's B- terminal. Keeping chassis ground on the P- busbar ensures any frame-grounded 12V or 24V accessories are still measured by the shunt."
+    }
+  ]
+}

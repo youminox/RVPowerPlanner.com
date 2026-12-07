@@ -1,0 +1,88 @@
+{
+  "id": 784,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "bluetooth-shunt-zero-current-calibration-dual-inverter-setup",
+  "title": "Bluetooth Shunt for DUAL INVERTER SETUP: Zero-Current Calibration Steps",
+  "metaDescription": "Learn how to perform zero-current calibration on a Bluetooth shunt in a dual-inverter RV setup, prevent SoC drift, and verify 50mV shunt accuracy under load.",
+  "primaryKeyword": "bluetooth shunt zero current calibration dual inverter setup",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1183,
+  "directAnswer": "To calibrate zero current on a Bluetooth shunt in a dual-inverter RV setup, you must physically isolate all loads before resetting the app. Turn off both inverters, open all DC disconnects, and unbolt the load-side negative cable from the shunt. Once the reading stabilizes, tap Zero Current Calibration, then pre-charge and reconnect the busbar.",
+  "sections": [
+    {
+      "heading": "Why Dual-Inverter RV Systems Drift Without Zero-Current Calibration",
+      "paragraphs": [
+        "Dual-inverter RV power systems—such as two 3,000W inverters wired in parallel or 240V split-phase—rely on a heavy 500A or 1,000A brass shunt rated at 50mV full scale. At that sensitivity, 1A of current produces just 0.1mV (100 microvolts) across a 500A shunt. Tiny thermal EMF differences, loose sense-wire crimps, or electromagnetic noise from nearby 4/0 AWG inverter cables can easily create a phantom 0.4A offset. Left uncalibrated, a 0.4A error accumulates 9.6Ah of false drift every 24 hours, totaling 67.2Ah over a 7-day boondocking trip—roughly 860Wh on a 12.8V LiFePO4 bank or 1,720Wh on a 25.6V system.",
+        "Dual inverters also complicate calibration because they rarely draw true zero amps while wired to the busbar. Even with both remote panels switched off, standby control boards and pre-charge circuits commonly pull 15W to 20W per unit, which equals 1.2A to 1.6A each (2.4A to 3.2A combined) at 12.8V. Add a 0.15A propane/CO detector or a 0.05A MPPT night draw, and hitting calibrate without physical isolation bakes a 2.6A to 3.4A blind spot into your Bluetooth monitor—hiding up to 81.6Ah (1,044Wh) of real daily drain."
+      ]
+    },
+    {
+      "heading": "Step-by-Step Zero-Current Calibration on a Dual-Inverter Bank",
+      "paragraphs": [
+        "Accurate zero-current calibration requires breaking the physical circuit on the shunt's load side rather than trusting soft power buttons. On a 50A RV coach with twin inverters, both units share a common negative busbar downstream of the shunt's LOAD MINUS stud alongside your 12V fuse block, solar charge controllers, and alternator DC-DC charger. Before starting, confirm shore power and generator breakers are off and check your resting battery voltage (around 13.3V for 12V LiFePO4 or 26.6V for 24V).",
+        "Follow these six steps in order to isolate the shunt, clear its analog-to-digital offset, and safely re-energize both inverter capacitor banks without sparking:"
+      ],
+      "list": {
+        "items": [
+          "Shut down Inverter 1 and Inverter 2 at their remote panels, then flip off all 120V/240V main and branch AC breakers.",
+          "Open the dedicated DC disconnect switches for both inverters, your MPPT solar array, DC-DC charger, and 12V house fuse panel.",
+          "Unbolt the main negative cable (or copper busbar jumper) from the shunt's LOAD MINUS terminal so no physical return path exists.",
+          "Leave only the B- (Battery Minus) cable and the positive Vbatt sense wire attached, then wait 60 seconds for the Bluetooth app readout to settle.",
+          "Open the shunt app settings, verify the uncalibrated offset (often -0.5A to +0.5A), and tap Zero Current Calibration to lock the baseline at 0.0A.",
+          "Bridge the load-side cable to the shunt stud through a 10-ohm 5W pre-charge resistor for 4 seconds to fill the inverter capacitors, then bolt the lug down to 15–20 ft-lbs."
+        ]
+      }
+    },
+    {
+      "heading": "Shunt Sizing, Thermal Drift, and Parallel Cable Resistance Math",
+      "paragraphs": [
+        "Running two 3,000W inverters at full 6,000W AC output on a 12.8V LiFePO4 bank—assuming 88% conversion efficiency—pulls 6,818W DC, or 532.7A continuous and over 800A during air-conditioner compressor starts. Pushing 532.7A through a 500A/50mV shunt (0.0001 ohms) generates I²R = 532.7² × 0.0001 = 28.4W of continuous heat inside the brass block. That heat raises manganin-to-brass junction temperatures and shifts your zero baseline. Upgrading to a 1,000A/50mV shunt (0.00005 ohms) cuts heat dissipation in half to 14.2W, while stepping up to a 24V (25.6V) bank drops continuous current to 266.3A and shunt heat to just 7.1W on a 500A unit.",
+        "Parallel negative cabling between your twin inverters and the negative busbar also affects long-term accuracy. A 2-foot run of 4/0 AWG copper has roughly 0.00010 ohms of resistance, whereas a 4-foot run has 0.00020 ohms. Unequal cable lengths force the shorter path to carry two-thirds of the current (about 355A vs. 177A), overheating one lug and accelerating oxidation. More importantly, never land either inverter's negative lead directly on the battery terminal; every amp bypassing the shunt's LOAD MINUS stud becomes invisible to State of Charge calculations."
+      ]
+    },
+    {
+      "heading": "Verifying Calibration Under Load and Setting Tail Current",
+      "paragraphs": [
+        "Zero-current calibration only corrects the 0.0A floor; you should also verify span accuracy under a known dual-inverter load. With both inverters powered on and solar chargers temporarily switched off, plug a 1,500W resistive load (such as an electric kettle or space heater) into an AC outlet. At 88% inverter efficiency and 36W combined dual-inverter idle draw on a 12.8V bank, your expected DC draw is (1,500 / 0.88 + 36) / 12.8 = 136.0A. On a 25.6V bank, that same test load should read close to 68.0A.",
+        "Clamp a calibrated DC amp meter around the main battery negative cable and compare it against your Bluetooth shunt app. A reading within ±1% (134.6A to 137.4A on 12V) confirms clean sense-wire connections and proper stud torque. Finally, set your shunt's Charged Voltage to 0.2V below your charger's absorption target (14.2V for a 14.4V 12V LiFePO4 profile, or 28.4V for 24V) and set Tail Current to 2.5% of total bank capacity (15A on a 600Ah bank) so State of Charge reliably resets to 100% after every full recharge."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Dual-Inverter Bluetooth Shunt Drift, Heat, and Load Verification Math",
+    "headers": ["System Condition", "Current (A)", "24-Hr Drift or Heat", "7-Day Energy Impact", "Calibration / Hardware Action"],
+    "rows": [
+      ["Uncalibrated 0.4A Zero Offset", "0.4A (False)", "9.6 Ah/day drift", "860 Wh (12.8V) / 1,720 Wh (25.6V)", "Isolate load stud and zero shunt"],
+      ["Dual 3,000W Inverters in Standby", "3.2A (Real)", "76.8 Ah/day draw", "6,881 Wh (12.8V)", "Unbolt LOAD MINUS before zeroing"],
+      ["500A/50mV Shunt at 6,000W AC (12.8V)", "532.7A", "28.4W shunt heat", "High thermal drift risk", "Use 1,000A shunt or 24V bank"],
+      ["1,500W AC Verification Test (12.8V)", "136.0A (±1%)", "1,741W DC input", "Confirms gain accuracy", "Cross-check with DC clamp meter"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Best Dual-Inverter Shunt",
+    "title": "Victron Energy SmartShunt 1000A/50mV Bluetooth Battery Monitor",
+    "subtitle": "Built for dual 3,000W 12V inverter surges up to 1,000A with ±0.4% accuracy and one-tap zero-current calibration.",
+    "specs": ["1,000A continuous / 50mV rating", "In-app zero-current calibration", "6.5V–70V DC (12V/24V/48V)"],
+    "queryUS": "Victron SmartShunt 1000A Bluetooth battery monitor",
+    "queryES": "Victron SmartShunt 1000A monitor bateria bluetooth",
+    "ctaLabel": "Check 1000A SmartShunt Price"
+  },
+  "targetTransactionalSlug": "best-dc-watt-meter-for-rv-solar",
+  "relatedSlugs": ["best-dc-watt-meter-for-rv-solar"],
+  "faqs": [
+    {
+      "question": "Can I calibrate zero current on a Bluetooth shunt with the inverters turned off at the remote?",
+      "answer": "No. Remote switches often leave inverter standby boards or pre-charge circuits drawing 1.5A to 3.2A combined. You must open the DC disconnects and physically unbolt the shunt's load-side negative cable so zero amps flow."
+    },
+    {
+      "question": "Do I need two Bluetooth shunts for a dual-inverter RV setup?",
+      "answer": "No. A single properly rated shunt—500A for 24V/48V banks or 1,000A for high-draw 12V systems—installed on the main battery negative busbar tracks total net current across both inverters and all chargers."
+    },
+    {
+      "question": "How often should I re-zero a Bluetooth shunt in an RV?",
+      "answer": "Zero the shunt at initial installation, after re-torquing or modifying high-amperage inverter cables, or whenever overnight State of Charge drifts more than 2% with all DC breakers and inverters isolated."
+    }
+  ]
+}

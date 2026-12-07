@@ -1,0 +1,93 @@
+{
+  "id": 768,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "dual-bank-monitor-peukert-exponent-settings-24v-rv-system",
+  "title": "Dual Bank Monitor for 24V RV SYSTEM: Peukert Exponent & Tail Current Setup",
+  "metaDescription": "Configure Peukert exponent, tail current, and charged voltage on a dual bank monitor for a 24V RV system using exact LiFePO4 and AGM amp-hour math.",
+  "primaryKeyword": "dual bank monitor peukert exponent settings 24v rv system",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1249,
+  "directAnswer": "For a 24V RV house bank, set your dual bank monitor Peukert exponent to 1.05 for LiFePO4 or 1.20 for AGM, paired with a 3% tail current (6A on a 200Ah bank) and a 28.2V–28.4V charged voltage. Use the main shunt for 24V house amp-hours and the auxiliary channel to track your secondary starter or chassis battery voltage.",
+  "sections": [
+    {
+      "heading": "24V Dual-Bank Architecture: What Your Shunt Actually Measures",
+      "paragraphs": [
+        "In a 24V RV electrical system, doubling nominal voltage from 12.8V to 25.6V (for 8S LiFePO4) or from 12.0V to 24.0V (for lead-acid) cuts DC amperage in half for the same appliance wattage. Running a 2,400W AC induction cooktop through a 90% efficient inverter requires 2,667W of DC power—roughly 208A at 12.8V, but only 104.2A at 25.6V. Because Peukert losses scale exponentially with discharge current relative to battery capacity, that 50% amperage drop dramatically changes how your battery monitor calculates remaining watt-hours.",
+        "Most dual-bank RV monitors use a single high-precision shunt (typically 300A to 500A) on the negative terminal of the primary 24V house bank to track full coulomb counting, Peukert compensation, and tail current. The second input—often labeled Aux or B2—monitors voltage on your 12V or 24V chassis starter battery, or tracks midpoint voltage across two 12V batteries wired in series. Never add your starter battery's amp-hours into the primary bank capacity field, or your State of Charge (SoC) percentage will read artificially high during boondocking."
+      ]
+    },
+    {
+      "heading": "Calculating the Right Peukert Exponent for 24V LiFePO4 vs. AGM",
+      "paragraphs": [
+        "Peukert's Law models how effective battery capacity shrinks under heavy loads using the exponent k. If you run a 200Ah 24V LiFePO4 bank (5,120Wh nominal) under a 104.2A inverter draw (a 0.52C rate), lithium cells still deliver roughly 97% to 98% of their rated 200Ah capacity. Setting the Peukert exponent to 1.05 accurately reflects this minimal loss. Leaving the monitor at a factory default of 1.25 tells the processor to apply lead-acid chemistry penalties to your lithium bank, causing the display to report 0% SoC when 750Wh to 1,000Wh of usable energy still sits in the cells.",
+        "By contrast, a 200Ah 24V AGM bank (four 12V 100Ah AGMs in a 2S2P array, 4,800Wh nominal and 2,400Wh usable at 50% Depth of Discharge) suffers steep voltage sag and internal heating at 104.2A. Relative to its 20-hour rating of 10A, a 1.20 Peukert exponent calculates an effective draw of 166A equivalent—reducing real available capacity from 200Ah down to roughly 125Ah. Entering 1.18 to 1.22 for AGM (or 1.25 for flooded lead-acid) prevents your monitor from overestimating overnight furnace or microwave runtime."
+      ]
+    },
+    {
+      "heading": "Setting Tail Current and Charged Voltage on a 24V Bank",
+      "paragraphs": [
+        "Even the best Peukert setting drifts by 1% to 3% over a week of partial solar charging unless the monitor knows exactly when to reset to 100% SoC. That reset requires two conditions to be met simultaneously for the charged detection time (usually 3 minutes): battery voltage must stay above the Charged Voltage threshold, and charging current must drop below the Tail Current percentage. For a 24V LiFePO4 bank charging to a 28.8V absorption target, set Charged Voltage to 28.2V (or 28.0V for 28.4V chargers)—roughly 0.4V to 0.6V below peak absorption so early-morning solar bulk current never triggers a premature 100% reset.",
+        "Tail current is expressed as a percentage of your programmed 24V amp-hour capacity. On a 200Ah 24V LiFePO4 bank, a 3.0% tail current equals 6.0A (about 170W at 28.4V), while on a 300Ah 24V bank it equals 9.0A (256W). Setting 3.0% to 4.0% for LiFePO4 ensures the monitor reliably syncs to 100% even when a 2A to 4A continuous RV load—such as a 12V compressor fridge fed through a 24V-to-12V DC-DC converter—runs during late-afternoon absorption. For 24V AGM banks that taper slowly, use 2.0% tail current (4.0A on 200Ah) and a 28.4V to 28.6V charged voltage."
+      ]
+    },
+    {
+      "heading": "Step-by-Step Dual Bank Monitor Calibration Checklist",
+      "paragraphs": [
+        "Follow this exact sequence after wiring your shunt to the negative busbar of your 24V house bank and connecting the auxiliary sense lead to your secondary bank:"
+      ],
+      "list": {
+        "items": [
+          "Enter the 24V house bank capacity in amp-hours at 24V (e.g., two 12V 200Ah batteries in series = 200Ah, not 400Ah).",
+          "Set Charged Voltage to 0.4V below your MPPT or shore charger absorption voltage (28.2V for most 24V LiFePO4 profiles; 28.4V for AGM).",
+          "Program Tail Current to 3.0% for 24V LiFePO4 (6A on 200Ah) or 2.0% for 24V AGM (4A on 200Ah), with a 3-minute Charged Detection Time.",
+          "Input the Peukert Exponent: 1.05 for LiFePO4, 1.20 for AGM, or 1.25 for flooded lead-acid.",
+          "Set Charge Efficiency Factor to 99% for LiFePO4 or 85%–90% for AGM so partial solar days account for real chemical losses.",
+          "Assign the Auxiliary input to Secondary Battery Voltage (for a 12V/24V starter bank) or Midpoint Voltage if monitoring two 12V series-wired house batteries."
+        ]
+      }
+    },
+    {
+      "heading": "Verifying Accuracy Under Real RV Inverter and Solar Loads",
+      "paragraphs": [
+        "Once your settings are saved, charge the 24V house bank completely via shore power or solar until your charger enters float mode and current drops below your tail threshold, then verify that the monitor auto-syncs to 100%. Next, run a known 1,500W to 2,000W AC load—such as an electric kettle or space heater—for 30 minutes and compare the monitor's amp-hour consumption against actual wattage divided by 25.6V (roughly 65A to 87A DC including inverter losses). If your monitor reads within 2% of your BMS app after a full discharge-recharge cycle, your Peukert and efficiency settings are dialed in.",
+        "If your current monitor lacks a programmable Peukert curve, midpoint sensing, or a secondary bank voltage input, upgrading the shunt is the fastest way to eliminate guesswork on multi-day boondocking trips. Compare top dual-input monitors and wiring kits in our guide to the best smart shunt for dual battery banks."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Recommended Dual Bank Monitor Settings for 24V RV Systems (200Ah House Bank Example)",
+    "headers": ["24V Chemistry", "Peukert Exponent", "Charged Voltage", "Tail Current (% / Amps)", "Charge Efficiency"],
+    "rows": [
+      ["24V LiFePO4 (25.6V)", "1.05", "28.0V–28.2V", "3.0% (6.0A)", "99%"],
+      ["24V AGM (24.0V)", "1.20", "28.4V–28.6V", "2.0% (4.0A)", "88%"],
+      ["24V Flooded Lead-Acid", "1.25", "28.6V–29.0V", "2.0% (4.0A)", "85%"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top Dual-Bank Monitor Pick",
+    "title": "Victron Energy SmartShunt 500A/50mV Battery Monitor (IP65)",
+    "subtitle": "Tracks 24V house bank SoC with custom Peukert & tail current plus secondary starter battery or midpoint voltage via Bluetooth.",
+    "specs": ["Supports 6.5V–70V (12V, 24V, 48V)", "Aux input for 2nd bank or midpoint", "500A continuous shunt rating"],
+    "queryUS": "Victron SmartShunt 500A dual battery monitor 24V",
+    "queryES": "Victron SmartShunt 500A monitor bateria 24V",
+    "ctaLabel": "Check Dual-Bank Shunt Price"
+  },
+  "targetTransactionalSlug": "best-smart-shunt-for-dual-battery-banks",
+  "relatedSlugs": ["best-smart-shunt-for-dual-battery-banks"],
+  "faqs": [
+    {
+      "question": "What happens if I leave the Peukert exponent at 1.25 on a 24V LiFePO4 RV bank?",
+      "answer": "Leaving the Peukert exponent at 1.25 makes your monitor overestimate capacity loss during high-wattage 24V inverter loads. Your display can drop to 0% SoC while 15% to 20% usable energy (768Wh–1,024Wh on a 200Ah 24V bank) still remains."
+    },
+    {
+      "question": "Can one dual bank monitor track amp-hours for both a 24V house bank and a 12V starter bank?",
+      "answer": "Most single-shunt dual monitors track full amp-hours, Peukert, and tail current on the 24V house bank while reading voltage only on the 12V starter bank. Tracking amp-hours on both requires either two separate shunts or a dedicated dual-shunt monitor."
+    },
+    {
+      "question": "Why does my 24V battery monitor jump to 100% before solar charging is finished?",
+      "answer": "A premature 100% reset usually means Charged Voltage is set too low (such as 26.8V) or Tail Current is set too high (above 5%). Raise Charged Voltage to 28.2V for 24V LiFePO4 and lower Tail Current to 3.0%."
+    }
+  ]
+}

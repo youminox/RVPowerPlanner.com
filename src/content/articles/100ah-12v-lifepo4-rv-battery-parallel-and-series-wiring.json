@@ -1,0 +1,127 @@
+{
+  "id": 123,
+  "type": "informational",
+  "cluster": "rv-batteries",
+  "slug": "100ah-12v-lifepo4-rv-battery-parallel-and-series-wiring",
+  "title": "100AH 12V LIFEPO4 RV Battery: Series vs. Parallel Wiring & Terminal Balancing",
+  "metaDescription": "Learn how to wire 100Ah 12V LiFePO4 RV batteries in parallel or series, calculate amp and watt-hour capacity, and balance terminals to prevent BMS trips.",
+  "primaryKeyword": "100ah 12v lifepo4 rv battery parallel and series wiring",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1169,
+  "directAnswer": "Wiring two 100Ah 12.8V LiFePO4 RV batteries in parallel keeps voltage at 12.8V while doubling capacity to 200Ah (2,560Wh nominal, 2,176Wh usable at 85% DoD) and 200A continuous BMS output. Series wiring doubles voltage to 25.6V at 100Ah (also 2,560Wh), cutting inverter amp draw in half but requiring a 24V-to-12V converter for RV house loads.",
+  "sections": [
+    {
+      "heading": "Parallel vs. Series Math: Voltage, Amp-Hours, and Inverter Draw",
+      "paragraphs": [
+        "Connecting two 100Ah 12.8V LiFePO4 batteries in parallel (positive to positive, negative to negative) preserves your RV's native 12.8V system voltage while doubling stored amp-hours to 200Ah. That delivers 2,560Wh of nominal energy—or 2,176Wh usable at a safe 85% Depth of Discharge—and doubles your combined Battery Management System (BMS) continuous discharge rating from 100A to 200A (2,560W DC). Every standard 12V RV appliance, including water pumps, furnace blowers, LED lighting, and 12V compressor fridges, runs directly without extra voltage conversion.",
+        "Wiring those same two 100Ah batteries in series (positive of Battery A to negative of Battery B) raises bank voltage to 25.6V while keeping capacity at 100Ah. Total energy remains 2,560Wh, but current drops by 50% for the same wattage. Running a 2,000W AC microwave through a 90%-efficient inverter pulls roughly 174A at 12.8V—requiring heavy 2/0 AWG cabling—versus just 87A at 25.6V, which fits comfortably on 4 AWG wire and stays under a single 100A BMS ceiling. However, a 24V bank requires a 24V-to-12V DC-DC converter (typically 40A to 70A) to power your RV's 12V fuse panel."
+      ]
+    },
+    {
+      "heading": "Diagonal Terminal Balancing and Busbar Layout for Parallel Banks",
+      "paragraphs": [
+        "The most common mistake in a parallel 12V RV battery bank is connecting both the main positive and main negative inverter/house leads to the first battery's posts. Under a heavy 160A inverter load, Battery A sits directly on the main path while Battery B feeds through two extra interconnect cables and four lug crimps. Because LiFePO4 internal resistance is only 3 to 6 milliohms, even slight cable resistance causes Battery A to supply 95A to 105A while Battery B supplies only 55A to 65A—tripping Battery A's 100A BMS over-current protection and cycling it unevenly.",
+        "To balance current across two parallel 100Ah batteries, use diagonal (cross-corner) wiring: attach your main positive lead to Battery A's positive terminal and your main negative lead to Battery B's negative terminal. Both current paths now traverse one positive interconnect and one negative interconnect of identical gauge and length. When expanding to three or four 100Ah batteries (300Ah to 400Ah, or 3,840Wh to 5,120Wh), skip daisy-chaining altogether and run equal-length 2/0 AWG cables from each battery directly to central positive and negative copper busbars."
+      ]
+    },
+    {
+      "heading": "Pre-Wiring Voltage Equalization and Series BMS Rules",
+      "paragraphs": [
+        "Never bolt two 100Ah 12V LiFePO4 batteries together when their States of Charge differ. Because LiFePO4 maintains a flat 13.1V to 13.3V resting plateau across most of its capacity, a seemingly minor 0.4V difference can drive 60A to 120A of uncontrolled equalizing current the instant the final lug touches—triggering an immediate BMS short-circuit or over-current shutdown. Before connecting any bank, charge each battery individually to 14.4V–14.6V, let them rest disconnected for 30 minutes, and confirm all open-circuit voltages sit within 0.05V (50mV) of each other.",
+        "If you build a 24V (2S) or 48V (4S) series string, verify your battery's datasheet explicitly permits series operation; most 100Ah 12V BMS boards cap at 4S (51.2V) because higher voltages exceed their MOSFET ratings during a fault. Unlike a parallel bank that naturally self-balances voltage, series batteries can drift apart over dozens of cycles. Installing an external 24V active battery balancer keeps both 12.8V modules within 10mV during absorption charging so one battery never hits high-voltage disconnect early."
+      ],
+      "list": {
+        "items": [
+          "Charge each 100Ah 12V LiFePO4 battery individually to 14.4V–14.6V before assembly.",
+          "Rest batteries 30 minutes and verify resting voltage delta is under 0.05V (50mV).",
+          "Cut all parallel interconnect cables to identical lengths using pure tinned copper 2/0 AWG wire.",
+          "Torque M8 terminal bolts cleanly to manufacturer spec (typically 9 to 11 Nm) without stacking washers under lugs."
+        ]
+      }
+    },
+    {
+      "heading": "Cable Gauge, Class-T Fusing, and Comparing Lithium to AGM Banks",
+      "paragraphs": [
+        "Interconnect cables and over-current protection must match the full capability of your wired bank, not a single battery. A 200Ah 12V LiFePO4 parallel bank feeding a 2,000W inverter can sustain 175A to 200A DC continuous, requiring 2/0 AWG pure copper cable with hydraulic-crimped lugs and interconnects kept under 12 to 18 inches to hold voltage drop below 1.5%. Because LiFePO4 cells can discharge over 2,000A into a dead short before the BMS reacts, install a Class-T fuse (250A for a 200Ah 12V bank, or 125A for a 100Ah 24V series bank) within 7 inches of the positive bank terminal.",
+        "Finally, weigh whether a multi-battery LiFePO4 bank or a heavy-duty AGM setup fits your climate and budget. Two 100Ah LiFePO4 batteries in parallel yield 2,176Wh usable at ~50 lbs total, whereas two 100Ah AGM batteries in parallel yield only 1,200Wh usable (at 50% DoD) and weigh ~130 lbs. Still, if you boondock in sub-freezing temperatures without heated lithium enclosures, explore our guide to the best AGM RV battery for boondocking since AGM accepts charges below 32°F without low-temperature BMS lockouts."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "100Ah 12.8V LiFePO4 Wiring Configurations (1 to 4 Batteries)",
+    "headers": [
+      "Configuration",
+      "Bank Voltage",
+      "Total Capacity",
+      "Usable Wh (85% DoD)",
+      "Max Continuous Output",
+      "Recommended Main Fuse"
+    ],
+    "rows": [
+      [
+        "1S1P (Single Battery)",
+        "12.8V",
+        "100Ah / 1,280Wh",
+        "1,088 Wh",
+        "100A (1,280W)",
+        "125A–150A ANL or Class-T"
+      ],
+      [
+        "1S2P (2 Parallel)",
+        "12.8V",
+        "200Ah / 2,560Wh",
+        "2,176 Wh",
+        "200A (2,560W)",
+        "250A Class-T"
+      ],
+      [
+        "2S1P (2 Series)",
+        "25.6V",
+        "100Ah / 2,560Wh",
+        "2,176 Wh",
+        "100A (2,560W)",
+        "125A Class-T"
+      ],
+      [
+        "1S4P (4 Parallel)",
+        "12.8V",
+        "400Ah / 5,120Wh",
+        "4,352 Wh",
+        "400A (5,120W)",
+        "400A–500A Class-T"
+      ]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top Parallel-Ready 100Ah Battery",
+    "title": "LiTime 12V 100Ah LiFePO4 Deep Cycle RV Battery",
+    "subtitle": "Supports up to 4S4P (51.2V 400Ah) wiring with a 100A BMS and 24.2 lb compact footprint.",
+    "specs": [
+      "Up to 4S / 4P bank expansion",
+      "100A continuous / 280A 5s surge BMS",
+      "2,560Wh nominal per 2-battery bank"
+    ],
+    "queryUS": "100ah 12v lifepo4 RV battery",
+    "queryES": "bateria lifepo4 12v 100ah caravana",
+    "ctaLabel": "Check 100Ah LiFePO4 Price"
+  },
+  "targetTransactionalSlug": "best-agm-rv-battery-for-boondocking",
+  "relatedSlugs": [
+    "best-agm-rv-battery-for-boondocking"
+  ],
+  "faqs": [
+    {
+      "question": "Is it better to wire two 100Ah 12V LiFePO4 batteries in series or parallel for an RV?",
+      "answer": "Parallel wiring (12.8V, 200Ah) is best for most RVs because all factory 12V lights, pumps, and fridges run directly without a DC-DC converter. Choose series wiring (25.6V, 100Ah) only if you run a 24V inverter above 2,000W and want thinner 4 AWG cabling."
+    },
+    {
+      "question": "Why does diagonal wiring matter for parallel LiFePO4 batteries?",
+      "answer": "Connecting main positive to Battery A and main negative to Battery B equalizes cable resistance across both batteries. Without diagonal wiring, Battery A carries up to 60–65% of high-amp inverter loads, causing premature BMS trips and uneven aging."
+    },
+    {
+      "question": "Can I wire a new 100Ah LiFePO4 battery in parallel with an older one?",
+      "answer": "Only if both batteries share identical chemistry, voltage, and capacity, and you charge each to 14.4V–14.6V so their resting voltage differs by less than 0.05V before connecting. Mixing different brands or heavily degraded cells is not recommended."
+    }
+  ]
+}

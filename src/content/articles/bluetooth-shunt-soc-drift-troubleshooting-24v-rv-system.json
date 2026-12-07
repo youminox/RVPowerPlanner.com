@@ -1,0 +1,93 @@
+{
+  "id": 793,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "bluetooth-shunt-soc-drift-troubleshooting-24v-rv-system",
+  "title": "Bluetooth Shunt for 24V RV SYSTEM: Fixing State-of-Charge (SoC) Drift",
+  "metaDescription": "Fix State-of-Charge (SoC) drift on a 24V RV Bluetooth shunt with exact LiFePO4 voltage thresholds, Peukert math, zero-current calibration, and wiring checks.",
+  "primaryKeyword": "bluetooth shunt soc drift troubleshooting 24v rv system",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1210,
+  "directAnswer": "To fix State-of-Charge (SoC) drift on a 24V RV Bluetooth shunt, set Charged Voltage to 28.0V–28.2V (just below your 28.4V–28.8V absorption target), Peukert Exponent to 1.05, Charge Efficiency to 99%, and Tail Current to 3%–4%. Then perform a zero-current calibration and verify every load negative lands on the shunt's load side.",
+  "sections": [
+    {
+      "heading": "Why 24V RV Battery Banks Amplify Shunt SoC Drift",
+      "paragraphs": [
+        "A 24V LiFePO4 RV bank (8 cells in series, 25.6V nominal) stores twice the watt-hours per amp-hour of a 12V system. On a 24V 200Ah bank (5,120Wh), every 1Ah of coulomb-counting error represents 25.6Wh of misreported energy—double the 12.8Wh error of a 12V bank. Over a five-day boondocking trip, even a tiny 0.25A uncalibrated zero-offset accumulates 30Ah (768Wh) of phantom drift, causing your app to show 65% SoC when the batteries are actually sitting at 50% (2,560Wh remaining).",
+        "Worse, Bluetooth shunts rely on a millivolt drop across a calibrated brass resistor (typically 50mV at 500A, or 0.0001 ohms). At 24V, typical RV house loads draw half the current they would at 12V: a 300W Starlink and laptop setup pulls 11.7A at 25.6V instead of 23.4A at 12.8V. Because lower currents produce smaller millivolt signals across the shunt, any electrical noise, loose sense wire, or misconfigured Peukert setting skews your State-of-Charge percentage much faster."
+      ]
+    },
+    {
+      "heading": "Misconfigured 24V Charged Voltage and Tail Current Thresholds",
+      "paragraphs": [
+        "The single most common cause of SoC drift on a 24V RV system is a mismatched 'Charged Voltage' setting. Many Bluetooth shunts ship with 12V defaults or auto-detect 24V using a lead-acid threshold of 26.4V to 27.0V. Because a 24V LiFePO4 bank sits at 26.8V under moderate solar charging at only 70% SoC, a 26.8V threshold tricks the shunt into resetting to 100% every afternoon before absorption even begins—leaving you missing 60Ah (1,536Wh) of real capacity overnight.",
+        "Conversely, setting Charged Voltage to 29.0V when your MPPT solar controller or inverter-charger absorbs at 28.4V prevents the shunt from ever synchronizing to 100%. Without a periodic 100% reset, daily 1%–2% counting errors compound until your monitor reads 82% on a completely full bank. Set Charged Voltage 0.2V to 0.4V below your lowest charger's absorption voltage (typically 28.0V–28.2V for a 28.4V–28.8V profile), pair it with a 3% to 4% Tail Current (6A to 8A on a 200Ah bank), and use a 3-minute Charged Detection Time."
+      ]
+    },
+    {
+      "heading": "Peukert Exponent and Charge Efficiency Math for 24V LiFePO4",
+      "paragraphs": [
+        "If your Bluetooth shunt still carries factory lead-acid defaults—a Peukert Exponent of 1.25 and Charge Efficiency Factor (CEF) of 85% to 90%—it will systematically under-report your remaining RV autonomy under heavy inverter loads. Under a 2,000W induction cooktop or rooftop A/C soft-start draw (78.1A at 25.6V), a 1.25 Peukert curve penalizes your 200Ah bank as if it were losing 15% to 20% of its capacity to internal heat, dropping your displayed SoC far faster than actual cell depletion.",
+        "For 24V LiFePO4 banks, change the Peukert Exponent to 1.05 (or 1.02–1.05 depending on the manufacturer) and set Charge Efficiency to 99%. Similarly, if your shunt tracks 24V AGM batteries instead, keep Peukert near 1.20 and Charge Efficiency at 88% so the monitor accounts for real gassing losses during the 28.8V absorption phase. Matching these two constants eliminates the chronic 'rubber-banding' where SoC plunges during microwave use and then mysteriously stalls during solar recharge."
+      ]
+    },
+    {
+      "heading": "Step-by-Step 24V Bluetooth Shunt Troubleshooting Checklist",
+      "paragraphs": [
+        "Work through these five diagnostic steps in order before replacing your shunt or suspecting a failing 24V battery cell:"
+      ],
+      "list": {
+        "items": [
+          "Audit the Battery-Minus (B-) Stud: Confirm ONLY the main negative cable from your 24V battery bank connects to the shunt's B- terminal. Any 24V-to-12V DC-DC converter ground, MPPT negative, or chassis bond landed on the battery post bypasses the shunt and creates invisible SoC drift.",
+          "Inspect the Shunt Voltage Sense Lead: Verify the thin positive power/sense wire (fused at 1A) connects directly to the 24V bank's main positive busbar—not a switched load or 12V midpoint tap, which causes false 12V auto-detection.",
+          "Run Zero-Current Calibration: Switch off your 24V main disconnect or remove all loads and chargers, confirm the Bluetooth app shows 0.0A (if it reads +/-0.1A to 0.3A, that's 2.5W to 7.7W of phantom drift), and trigger 'Zero Current Calibration'.",
+          "Dial In 24V LiFePO4 Parameters: Enter exact bank capacity (e.g., 200Ah for 5,120Wh), Charged Voltage at 28.0V–28.2V, Tail Current at 3%–4% (6A–8A), Charged Time at 3 minutes, Peukert at 1.05, and Charge Efficiency at 99%.",
+          "Complete a Full Absorption Sync: Charge via shore power or solar until your 24V bank holds 28.4V–28.8V and current tapers below your Tail Current for 3 full minutes, confirming an automatic 100% sync."
+        ]
+      }
+    },
+    {
+      "heading": "When to Upgrade Beyond a Bluetooth-Only Shunt",
+      "paragraphs": [
+        "Even a perfectly calibrated Bluetooth shunt has one practical RV limitation: aluminum-skinned travel trailers, steel battery compartments, and closed basement bays attenuate 2.4GHz Bluetooth signals. If your phone drops connection from the cab or bedroom, you miss early low-voltage warnings—like noticing a 24V-to-12V converter fault or an accidental 400W inverter idle load draining 15.6A overnight.",
+        "If you want instant, always-on visibility without opening a smartphone app every morning, consider pairing your shunt with a dedicated dashboard display from our guide to the best wired panel RV battery monitor. A wired remote head unit pulls zero meaningful standby power (often under 0.02A, or 0.5W at 25.6V) and keeps real-time amps, volts, and State-of-Charge visible right beside your RV water pump and inverter switches."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Recommended 24V RV Shunt Settings (LiFePO4 vs. AGM)",
+    "headers": ["Shunt Parameter", "24V LiFePO4 (25.6V Nominal)", "24V AGM (24.0V Nominal)", "Impact of Wrong Setting"],
+    "rows": [
+      ["Charged Voltage", "28.0V – 28.2V", "28.4V – 28.6V", "Premature 100% reset or never syncing"],
+      ["Tail Current (% of Ah)", "3% – 4% (e.g., 6–8A / 200Ah)", "1.5% – 2% (e.g., 3–4A / 200Ah)", "False syncs during passing clouds"],
+      ["Peukert Exponent", "1.02 – 1.05", "1.20 – 1.25", "10%–20% SoC error under heavy inverter loads"],
+      ["Charge Efficiency (CEF)", "99%", "85% – 90%", "SoC drifts high or low across multi-day cycles"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top 24V Smart Shunt",
+    "title": "Victron Energy SmartShunt 500A/50mV Bluetooth Battery Monitor",
+    "subtitle": "Supports 6.5V–70V DC systems with 0.01A resolution, programmable Peukert/CEF, and VE.Direct wired display support.",
+    "specs": ["6.5V–70V DC range (12V/24V/48V)", "500A continuous / <1mA standby draw", "Bluetooth app + VE.Direct wired port"],
+    "queryUS": "Victron SmartShunt 500A battery monitor",
+    "queryES": "Victron SmartShunt 500A monitor bateria",
+    "ctaLabel": "Check SmartShunt 500A Price"
+  },
+  "targetTransactionalSlug": "best-wired-panel-rv-battery-monitor",
+  "relatedSlugs": ["best-wired-panel-rv-battery-monitor"],
+  "faqs": [
+    {
+      "question": "Why does my 24V Bluetooth shunt jump straight to 100% before my batteries are full?",
+      "answer": "Your Charged Voltage is set too low (often a 26.4V–27.0V lead-acid default) or your Tail Current is too high. Raise Charged Voltage to 28.0V–28.2V and set Charged Detection Time to 3 minutes so brief solar spikes don't trigger a false 100% sync."
+    },
+    {
+      "question": "Should my 24V-to-12V converter ground connect to the battery negative or the shunt?",
+      "answer": "It must connect to the shunt's Load/System Minus (P-) side, never directly to the 24V battery negative post. Any 12V converter, inverter, or chassis ground wired directly to the battery bypasses the shunt and causes permanent SoC drift."
+    },
+    {
+      "question": "What happens if I hook the shunt sense wire to a 12V midpoint on a 24V series bank?",
+      "answer": "The shunt will read ~12.8V instead of 25.6V, miscalculate watt-hours by 50%, and miss half your bank's voltage curve. Always connect the positive sense lead to the main 24V positive busbar."
+    }
+  ]
+}

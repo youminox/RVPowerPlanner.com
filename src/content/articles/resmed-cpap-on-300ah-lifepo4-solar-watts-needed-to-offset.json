@@ -1,0 +1,129 @@
+{
+  "id": 996,
+  "type": "informational",
+  "cluster": "appliance-runtime",
+  "slug": "resmed-cpap-on-300ah-lifepo4-solar-watts-needed-to-offset",
+  "title": "Running a Resmed Cpap on 300AH LIFEPO4: Solar Panel Watts Needed to Run Continuously",
+  "metaDescription": "Calculate the exact solar panel watts needed to offset a ResMed CPAP on a 300Ah 12V LiFePO4 RV battery, comparing DC vs. inverter draw across peak sun hours.",
+  "primaryKeyword": "resmed cpap on 300ah lifepo4 solar watts needed to offset",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1190,
+  "directAnswer": "To offset a ResMed CPAP continuously on a 300Ah 12V LiFePO4 battery (3,264Wh usable at 85% DoD), you need 100W of solar in sunny 5-hour conditions or 200W–300W in cloudy 2-hour winter sun when using a 24V DC converter with the heated humidifier active (320Wh/night). Without the humidifier (80Wh/night), 50W–100W of solar covers the load.",
+  "sections": [
+    {
+      "heading": "300Ah 12V LiFePO4 Reserve and ResMed Nightly Watt-Hours",
+      "paragraphs": [
+        "A 300Ah 12V LiFePO4 battery bank stores 3,840Wh of nominal energy (12.8V × 300Ah). Using a conservative 85% daily Depth of Discharge (DoD) leaves 15% (576Wh) in reserve to prevent low-voltage Battery Management System (BMS) cutouts overnight, giving you 3,264Wh of dependable usable capacity. On its own, that reserve runs a ResMed AirSense 10 or AirSense 11 for anywhere from 6.7 nights to over 40 nights depending on how you power the unit and whether you run heated humidification.",
+        "Unlike lead-acid banks that sag below 12.0V under load, LiFePO4 cells maintain a flat 12.8V to 13.2V plateau through most of their discharge curve. That steady voltage keeps a ResMed 24V DC-to-DC converter operating in its peak efficiency band without triggering low-input alarms, even when your battery sits at 25% State of Charge before sunrise."
+      ]
+    },
+    {
+      "heading": "24V DC Converter vs. 120V Inverter: How Wiring Cuts Solar Needs",
+      "paragraphs": [
+        "ResMed CPAP machines run internally on 24V DC, not 12V. If you plug the factory 90W AC power brick into an RV inverter, you pay a double penalty: roughly 12% conversion loss (88% inverter efficiency) plus the inverter's continuous 12W to 20W standby idle draw. Over an 8-hour sleep window, a 15W idle draw alone wastes 120Wh—more energy than the CPAP blower itself consumes with the humidifier turned off.",
+        "Switching to a dedicated 12V-to-24V ResMed DC converter eliminates inverter idle losses and raises conversion efficiency above 92%. Below is the real-world 8-hour nightly energy consumption for an AirSense 10 or 11 set to 10 cmH2O pressure across four common RV setups:"
+      ],
+      "list": {
+        "items": [
+          "24V DC Converter, Humidifier & Heated Tube OFF: ~10W average = 80Wh/night (6.3Ah at 12.8V) — 40.8 nights on 300Ah alone.",
+          "24V DC Converter, Humidifier Level 4 & Heated Tube ON: ~40W average = 320Wh/night (25.0Ah at 12.8V) — 10.2 nights on 300Ah alone.",
+          "24V DC Converter, High Pressure (15 cmH2O) & Max Heat: ~62W average = 496Wh/night (38.8Ah at 12.8V) — 6.6 nights on 300Ah alone.",
+          "120V Pure Sine Inverter (15W Idle) + Humidifier Level 4 ON: ~60.5W total = 484Wh/night (37.8Ah at 12.8V) — 6.7 nights on 300Ah alone."
+        ]
+      }
+    },
+    {
+      "heading": "Solar Wattage Math for Continuous Off-Grid Operation",
+      "paragraphs": [
+        "To run indefinitely without draining your 300Ah bank, your solar array must harvest at least as many watt-hours during the day as your CPAP and other RV loads consume overnight. Flat-mounted RV roof panels rarely produce their full nameplate rating due to panel heat, non-optimal sun angles, wiring drop, and MPPT conversion losses. Applying a realistic 0.78 real-world harvest factor gives the sizing formula: Required Solar Watts = Daily Wh Needed ÷ (Peak Sun Hours × 0.78).",
+        "Using the standard 320Wh/night DC humidifier load, a desert campsite receiving 5.0 peak sun hours needs 320 ÷ (5.0 × 0.78) = 82W of solar—meaning a single 100W panel (390Wh/day net) offsets the CPAP with a 70Wh daily surplus. In shoulder-season weather with 3.5 peak sun hours, the math climbs to 320 ÷ (3.5 × 0.78) = 117W, making 150W to 200W necessary. In overcast 2.0-hour winter conditions, you need 320 ÷ (2.0 × 0.78) = 205W, so a 250W to 300W array is the safe minimum just to break even on the CPAP."
+      ]
+    },
+    {
+      "heading": "Accounting for Full RV Loads, Roof Ventilation, and Cold Weather",
+      "paragraphs": [
+        "Few RVers run a CPAP in an empty rig. Adding a 12V compressor fridge (550Wh/day), LED lighting, water pump, and a 12V roof vent fan (180Wh/day combined) pushes your true daily budget from 320Wh to 1,050Wh. At that total load, your 300Ah LiFePO4 battery drops from 10.2 nights of no-solar autonomy to 3.1 nights, and your continuous solar requirement rises to 269W at 5.0 peak sun hours, 385W at 3.5 peak sun hours, and 673W at 2.0 peak sun hours.",
+        "Cabin airflow also affects CPAP power draw. Running a 12V roof vent fan on low speed (2W to 4W, or 20Wh overnight) exhausts excess moisture, reduces hose rainout, and lets you lower the heated humidifier setting—saving 100Wh to 150Wh per night. Also remember that standard LiFePO4 cells cannot accept solar charge below 32°F (0°C); in freezing weather, use a self-heating 300Ah battery or mount the bank inside a heated compartment."
+      ]
+    },
+    {
+      "heading": "Using Your 300Ah Bank as a Multi-Day Storm Buffer",
+      "paragraphs": [
+        "Even when your solar array matches your average daily load, multi-day rainstorms or shaded campsites can temporarily drop solar output below 100Wh/day. A 300Ah LiFePO4 bank solves this: its 3,264Wh usable reserve absorbs a 3-day cloudy stretch while running a full 1,050Wh/day load, or a 10-day stretch on DC CPAP alone.",
+        "Pair a 400W to 600W rooftop array with a 40A or 50A MPPT charge controller (at 12.8V, 500W delivers 35A to 39A of peak charging current). That setup recovers a 1,050Wh deficit in under four hours of strong sun and keeps your 300Ah battery cycling safely between 40% and 100% State of Charge."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Solar Panel Watts Needed to Offset ResMed CPAP (8 Hours/Night, 0.78 MPPT Harvest Factor)",
+    "headers": [
+      "Load Scenario",
+      "Nightly / Daily Wh",
+      "300Ah Nights (No Solar)",
+      "Solar @ 5.0 Sun Hrs",
+      "Solar @ 2.0 Sun Hrs"
+    ],
+    "rows": [
+      [
+        "CPAP DC (No Humidifier)",
+        "80 Wh",
+        "40.8 nights",
+        "21W (50W panel)",
+        "51W (100W panel)"
+      ],
+      [
+        "CPAP DC (Humidifier + Tube)",
+        "320 Wh",
+        "10.2 nights",
+        "82W (100W panel)",
+        "205W (250W–300W)"
+      ],
+      [
+        "CPAP AC Inverter (Humidifier)",
+        "484 Wh",
+        "6.7 nights",
+        "124W (150W–200W)",
+        "310W (350W–400W)"
+      ],
+      [
+        "CPAP DC + 12V Fridge + Fan/Lights",
+        "1,050 Wh",
+        "3.1 nights",
+        "269W (300W–400W)",
+        "673W (700W–800W)"
+      ]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Recommended 300Ah LiFePO4 Bank",
+    "title": "LiTime 12V 300Ah LiFePO4 Deep Cycle RV Battery",
+    "subtitle": "Provides 3,840Wh nominal (3,264Wh usable at 85% DoD) with a 200A BMS for multi-day CPAP and boondocking autonomy.",
+    "specs": [
+      "3,840Wh nominal / 3,264Wh usable",
+      "200A BMS continuous discharge",
+      "4,000+ cycles at 80–100% DoD"
+    ],
+    "queryUS": "12V 300Ah LiFePO4 battery RV",
+    "queryES": "bateria LiFePO4 12V 300Ah",
+    "ctaLabel": "Check 300Ah LiFePO4 Price"
+  },
+  "targetTransactionalSlug": "best-12v-roof-vent-fan-for-boondocking",
+  "relatedSlugs": [
+    "best-12v-roof-vent-fan-for-boondocking"
+  ],
+  "faqs": [
+    {
+      "question": "Can a single 100W solar panel keep up with a ResMed CPAP on a 300Ah LiFePO4 battery?",
+      "answer": "Yes, if you use a 24V DC converter and camp in sunny conditions with at least 4.5 to 5.0 peak sun hours. A 100W panel nets roughly 350Wh to 390Wh per day, which covers a 320Wh humidifier CPAP load—though it will not cover a 12V fridge or inverter losses."
+    },
+    {
+      "question": "How many amp-hours does a ResMed AirSense 11 use per night on 12V?",
+      "answer": "With a 24V DC converter and the humidifier turned off, an AirSense 11 draws about 6.3Ah per 8-hour night at 12.8V (80Wh). With the heated humidifier and ClimateLineAir tube active, consumption rises to roughly 25Ah per night (320Wh), or 38Ah if run through a 120V inverter."
+    },
+    {
+      "question": "How long will a 300Ah LiFePO4 battery run a CPAP without any solar panels?",
+      "answer": "At 85% Depth of Discharge (3,264Wh usable), a 300Ah 12V LiFePO4 battery runs a ResMed CPAP on DC for about 10 nights with the heated humidifier on (320Wh/night), or up to 40 nights with the humidifier off (80Wh/night), assuming no other RV appliances share the bank."
+    }
+  ]
+}

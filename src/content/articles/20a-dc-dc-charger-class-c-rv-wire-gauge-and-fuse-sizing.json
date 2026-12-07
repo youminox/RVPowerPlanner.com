@@ -1,0 +1,86 @@
+{
+  "id": 863,
+  "type": "informational",
+  "cluster": "inverters-chargers",
+  "slug": "20a-dc-dc-charger-class-c-rv-wire-gauge-and-fuse-sizing",
+  "title": "20a Dc Dc Charger in a Class C Rv: AWG Cable & Fuse Sizing",
+  "metaDescription": "Calculate exact AWG wire gauge, voltage drop, and input/output fuse ratings for a 20A DC-DC charger in a Class C RV with 15-to-25-foot chassis battery runs.",
+  "primaryKeyword": "20a dc dc charger class c rv wire gauge and fuse sizing",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1049,
+  "directAnswer": "For a 20A DC-DC charger in a Class C RV, use 6 AWG pure copper cable for typical 15-to-22-foot one-way runs (or 4 AWG up to 30 feet) to keep voltage drop near 3%. Pair it with a 40A fuse within 7 inches of the starter battery and a 30A fuse at the house battery.",
+  "sections": [
+    {
+      "heading": "Why Input Amps Exceed 20A on a Class C Alternator",
+      "paragraphs": [
+        "A 20A DC-DC charger is rated by its maximum output current to your house battery, not what it pulls from your Class C chassis alternator. When charging a 12V LiFePO4 bank at 14.6V absorption voltage, the charger delivers 292W (14.6V × 20A). Factoring in typical 92% converter efficiency, the unit must draw 317W from the starter circuit.",
+        "If your Ford E-450 or Sprinter alternator sags to 12.5V under cab air conditioning and headlight loads, input current climbs to 25.4A continuous (317W ÷ 12.5V), and can spike to 27A–28A if input voltage dips to 12.0V. Sizing Class C cables and fuses for 20A instead of 26A–28A causes voltage sag, hot terminals, and nuisance low-voltage shutdowns."
+      ]
+    },
+    {
+      "heading": "Class C Run Lengths and 3% Voltage Drop Math",
+      "paragraphs": [
+        "Unlike compact camper vans where the starter and house batteries sit 6 feet apart, a Class C motorhome routes cable from the under-hood battery, along the frame rail, and up into an entry-step or rear compartment—typically 15 to 25 feet one way (30 to 50 feet round-trip). Using the copper voltage-drop formula V_drop = (2 × Length × Amps × Ohms/1,000ft) ÷ 1,000, a 20-foot one-way run at 26A on 10 AWG wire (0.999 Ω/1,000ft) loses 1.04V—an 8.3% drop that wastes 27W as heat and trips most chargers' 11.8V–12.0V input cutoff.",
+        "Stepping up to 8 AWG (0.628 Ω/1,000ft) on that same 20-foot Class C run still drops 0.65V (5.2% at 12.5V), which is fine for short 10-foot runs but marginal for 20 feet. Moving to 6 AWG (0.395 Ω/1,000ft) cuts the 20-foot drop to 0.41V (3.0%–3.3%), while 4 AWG (0.249 Ω/1,000ft) keeps even a 25-foot run at just 0.32V (2.6%)."
+      ],
+      "list": {
+        "items": [
+          "Under 10 ft one-way (20 ft round-trip): 8 AWG copper keeps drop at 0.33V (2.6%).",
+          "10 to 22 ft one-way (20–44 ft round-trip): 6 AWG copper keeps drop at 0.21V–0.45V (1.7%–3.6%).",
+          "23 to 30 ft one-way (46–60 ft round-trip): 4 AWG copper keeps drop at 0.30V–0.39V (2.4%–3.1%).",
+          "Output run (charger to house battery, 3–6 ft): 8 AWG or 6 AWG keeps charging voltage accurate within 0.08V."
+        ]
+      }
+    },
+    {
+      "heading": "Input and Output Fuse Sizing Near Both Batteries",
+      "paragraphs": [
+        "Fuses protect the copper cable from melting during a dead short, not the internal electronics of the charger. Applying the standard 125% continuous-load multiplier to a 26A–28A worst-case input draw gives 32.5A to 35A, so a 40A MIDI, ANL, or MEGA fuse on the input positive lead prevents thermal nuisance trips while sitting well below the 100A+ ampacity of 6 AWG 105°C marine-grade copper wire.",
+        "On the output side between the charger and your house LiFePO4 bank, continuous current is capped at 20A. Multiplying 20A by 1.25 yields 25A, making a 30A MIDI or Maxi blade fuse the ideal match. Mount both fuses within 7 inches of their respective positive battery posts (or busbars) so no unprotected cable can short against the Class C steel frame rail."
+      ]
+    },
+    {
+      "heading": "Grounding, Smart Alternators, and Daily Drive-Day Recovery",
+      "paragraphs": [
+        "Relying on a rusty Class C chassis frame rail for the negative return path can quietly add 0.2V to 0.4V of extra resistance. Running a dedicated 6 AWG negative cable from the starter battery negative to the charger—or grinding a frame-rail lug to bare steel and sealing it with dielectric grease—preserves full charging current. If your Class C uses a smart variable-voltage alternator (common on Mercedes Sprinter and newer Ford Transit/E-Series cutaways), run an 18 AWG D+ ignition sense wire with a 3A–5A inline fuse so the charger activates only when the engine is running.",
+        "In real-world driving, a properly wired 20A DC-DC charger restores roughly 20Ah (288Wh) per hour into a 12.8V LiFePO4 battery. A 3-hour highway drive adds 60Ah (864Wh), easily offsetting a 12V compressor fridge's 600Wh daily draw—or feeding about 760Wh of usable 120V AC power through an 88%-efficient inverter, which pairs naturally with a 1000W pure sine inverter setup in compact rigs."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "20A DC-DC Charger Wire Gauge & Fuse Reference (Class C RV, 26A Max Input)",
+    "headers": ["One-Way Run Length", "Recommended Cable", "Est. Voltage Drop (26A)", "Input Fuse (Starter)", "Output Fuse (House)"],
+    "rows": [
+      ["Up to 10 ft (20 ft loop)", "8 AWG Copper", "0.33V (2.6%)", "40A MIDI / Maxi", "30A MIDI / Maxi"],
+      ["11 to 18 ft (22–36 ft loop)", "6 AWG Copper", "0.23V–0.37V (1.8%–3.0%)", "40A MIDI / ANL", "30A MIDI / Maxi"],
+      ["19 to 22 ft (38–44 ft loop)", "6 AWG Copper", "0.39V–0.45V (3.1%–3.6%)", "40A MIDI / ANL", "30A MIDI / Maxi"],
+      ["23 to 30 ft (46–60 ft loop)", "4 AWG Copper", "0.30V–0.39V (2.4%–3.1%)", "40A ANL / MEGA", "30A MIDI / Maxi"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top 20A Class C Pick",
+    "title": "Renogy 12V 20A DC-DC On-Board Battery Charger",
+    "subtitle": "Compatible with smart alternators and LiFePO4 profiles, delivering 20A (288Wh/hr) safely.",
+    "specs": ["20A max output / ~26A peak input", "Smart alternator D+ ignition port", "LiFePO4, AGM & Gel multi-stage"],
+    "queryUS": "Renogy 12V 20A DC to DC battery charger",
+    "queryES": "Renogy 12V 20A cargador DC DC",
+    "ctaLabel": "Check 20A DC-DC Charger Price"
+  },
+  "targetTransactionalSlug": "best-1000w-pure-sine-inverter-camper-van",
+  "relatedSlugs": ["best-1000w-pure-sine-inverter-camper-van"],
+  "faqs": [
+    {
+      "question": "Can I use 10 AWG wire for a 20A DC-DC charger in a Class C RV?",
+      "answer": "No. Across a typical 15-to-20-foot Class C one-way run, 10 AWG copper drops 0.78V to 1.04V at 26A input, which can trigger the charger's low-voltage cutoff and overheat the wire. Use 6 AWG up to 22 feet or 4 AWG up to 30 feet."
+    },
+    {
+      "question": "Why does a 20A DC-DC charger need a 40A fuse on the input?",
+      "answer": "Input current reaches 25A to 28A when boosting 12.0V–12.5V alternator power up to 14.6V at ~92% efficiency. Multiplying by the 125% continuous-load safety factor requires a 35A–40A fuse so it never nuisance-trips while still protecting 6 AWG cable."
+    },
+    {
+      "question": "How long does a 20A DC-DC charger take to charge a 100Ah LiFePO4 battery?",
+      "answer": "At 20A continuous output, recharging a 100Ah LiFePO4 battery from 15% to 100% (85Ah needed) takes roughly 4.25 to 4.5 hours of driving, adding about 280Wh–288Wh per hour."
+    }
+  ]
+}

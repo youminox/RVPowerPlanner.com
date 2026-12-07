@@ -1,0 +1,99 @@
+{
+  "id": 135,
+  "type": "informational",
+  "cluster": "rv-batteries",
+  "slug": "100ah-6v-gc2-pair-rv-battery-parallel-and-series-wiring",
+  "title": "100AH 6V GC2 PAIR RV Battery: Series vs. Parallel Wiring & Terminal Balancing",
+  "metaDescription": "Learn how to wire a 100Ah 6V GC2 pair RV battery bank in series vs. parallel, balance terminal resistance, size 2/0 AWG jumpers, and avoid SoC drift.",
+  "primaryKeyword": "100ah 6v gc2 pair rv battery parallel and series wiring",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1200,
+  "directAnswer": "A pair of 100Ah 6V GC2 RV batteries must be wired in series—positive of Battery A to negative of Battery B—to produce 12V at 100Ah (1,200Wh nominal, or 600Wh usable at 50% DoD). Parallel wiring keeps the bank at 6V (200Ah), which will not power standard 12V RV appliances unless you wire two series pairs in a 4-battery 2S2P bank.",
+  "sections": [
+    {
+      "heading": "Series vs. Parallel Math for a 100Ah 6V GC2 Pair",
+      "paragraphs": [
+        "Wiring two 6V 100Ah GC2 batteries in series—Battery A positive to Battery B negative, with RV main positive on Battery B and RV main negative on Battery A—adds voltage while keeping amp-hours constant. That yields a 12.0V nominal, 100Ah bank storing 1,200Wh total (600Wh usable at 50% Depth of Discharge for AGM or flooded lead-acid, or 1,088Wh usable at 85% DoD for 6.4V LiFePO4 GC2 cells).",
+        "Wiring the same pair in parallel—positive to positive and negative to negative—keeps voltage at 6.0V while doubling capacity to 200Ah. Although 6V × 200Ah still equals 1,200Wh, your RV's 12V distribution panel, furnace, water pump, and 12V compressor fridge require 10.5V to 14.4V. Parallel wiring only applies when combining two 12V series pairs into a four-battery 2S2P 12V 200Ah bank."
+      ]
+    },
+    {
+      "heading": "Interconnect Jumper Sizing and Voltage Drop Under Load",
+      "paragraphs": [
+        "Even in a simple two-battery 6V series bank where identical current flows through both batteries, the short jumper cable bridging Battery A+ to Battery B- carries 100% of your house and inverter load. Running a 1,000W microwave through a 12V pure sine wave inverter at 88% efficiency draws 1,000W ÷ (12.0V × 0.88) = 94.7A DC, plus 10A to 15A for lights and fans—pushing total bank draw past 105A. Using an undersized 6 AWG or 4 AWG automotive jumper with stamped copper lugs introduces excessive resistance right between the two cells.",
+        "At 105A, a 12-inch 6 AWG copper jumper (~0.00040 ohms) with two marginal crimps (~0.0010 ohms total) drops 0.15V and wastes 15.7W as heat. Upgrading to marine-grade 2/0 AWG tinned copper (~0.000078 ohms/ft) with hydraulic-crimped lugs cuts drop to 0.008V. Install a 125A to 150A MRBF or Class T fuse within 7 inches of the main positive terminal."
+      ]
+    },
+    {
+      "heading": "Terminal Balancing When Expanding to a 2S2P Bank",
+      "paragraphs": [
+        "Because a single 100Ah 6V GC2 series pair only delivers 600Wh of usable lead-acid energy (roughly one night with a 12V compressor fridge), many boondockers add a second 6V pair in parallel to build a 12V 200Ah (2,400Wh nominal / 1,200Wh usable) 2S2P bank. Once you have two parallel 12V strings, terminal takeoff placement determines whether both strings share current equally or one string silently overworks itself.",
+        "If both RV main cables attach to String 1 (same-side takeoff), String 2 pushes current through two extra bus cables. If String 1 has 12 milliohms resistance and String 2 has 18 milliohms, a 100A inverter load pulls 60A from String 1 and 40A from String 2, sulfating String 1 prematurely. Diagonal (cross-corner) wiring—main positive on String 1+ and main negative on String 2-—with equal cable lengths balances resistance to 15 milliohms per string for an even 50A split."
+      ],
+      "list": {
+        "items": [
+          "Match cable lengths: Cut every series and parallel jumper to the exact same length (typically 8 to 12 inches) using 2/0 AWG tinned copper.",
+          "Use diagonal takeoff for 2S2P: Pull main RV+ from String 1 and main RV- from String 2, or terminate both strings onto a central copper busbar with equal-length leads.",
+          "Torque terminals to spec: Tighten 5/16-inch or 3/8-inch GC2 studs to 100–120 in-lbs (8.3–10 ft-lbs) without placing washers between the lug and battery lead pad.",
+          "Balance before connecting: Individually charge each 6V battery to 100% SoC (6.37V resting for AGM/flooded) before linking the series jumper."
+        ]
+      }
+    },
+    {
+      "heading": "Preventing State-of-Charge Drift in Series Pairs",
+      "paragraphs": [
+        "Unlike parallel 12V batteries that self-equalize at rest, two 6V GC2 batteries in series cannot transfer charge to correct a State-of-Charge (SoC) mismatch. If Battery A rests at 100% SoC (6.37V) and Battery B rests at 75% SoC (6.15V), your 14.4V RV converter or MPPT controller pushes full absorption voltage across both units simultaneously.",
+        "That imbalance drives Battery A to 7.45V—causing gassing in flooded cells or dry-out in AGM—while Battery B reaches only 6.95V and stays undercharged. Never mix old and new 6V batteries, and check individual 6V resting voltages every 30 days. A spread above 0.05V means you should disconnect the series jumper and top off each 6V unit individually."
+      ]
+    },
+    {
+      "heading": "6V GC2 Pair Runtime vs. Group 31 12V Alternatives",
+      "paragraphs": [
+        "At 1,200Wh nominal and 600Wh usable (50% DoD), a 100Ah 6V GC2 series pair matches the usable energy of a single 100Ah 12V Group 31 AGM battery while requiring roughly 10.3 × 7.1 inches per battery—nearly double the footprint and weight (around 110–125 lbs combined). On a minimalist rig with a propane refrigerator, LED lighting, and water pump (~300Wh/day), that 600Wh usable reserve supports 2.0 nights off-grid without solar.",
+        "If you run a 12V compressor fridge (~600Wh/day) or Starlink (~450Wh/day), a 100Ah 6V GC2 pair lasts less than 24 hours before hitting 50% DoD. Pairing the bank with 200W of rooftop solar (generating ~850Wh across 5.0 peak sun hours) offsets daytime fridge draw and extends autonomy to 3+ nights, though upgrading to a high-density Group 31 12V LiFePO4 battery cuts weight by 60% and nearly doubles usable watt-hours in half the tray space."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "100Ah 6V GC2 Wiring Configurations & RV Electrical Output",
+    "headers": ["Configuration", "Nominal Voltage", "Capacity (Ah)", "Usable Wh (50% DoD)", "RV 12V Compatibility"],
+    "rows": [
+      ["2x 6V 100Ah GC2 (Series)", "12.0V", "100Ah", "600 Wh", "Yes (Standard 12V RV)"],
+      ["2x 6V 100Ah GC2 (Parallel)", "6.0V", "200Ah", "600 Wh", "No (Requires 12V Series)"],
+      ["4x 6V 100Ah GC2 (2S2P)", "12.0V", "200Ah", "1,200 Wh", "Yes (High-Capacity 12V)"],
+      ["1x 12V 100Ah Group 31 LiFePO4", "12.8V", "100Ah", "1,088 Wh (85% DoD)", "Yes (Drop-In 12V Upgrade)"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Heavy-Duty 6V GC2 Pair",
+    "title": "Trojan / Renogy 6V Deep Cycle GC2 RV Battery Pair",
+    "subtitle": "True deep-cycle 6V GC2 construction built for series 12V RV house banks and high-cycle boondocking.",
+    "specs": [
+      "12V 100Ah+ series bank capacity",
+      "Thick-plate deep-cycle durability",
+      "Standard GC2 footprint with dual terminals"
+    ],
+    "queryUS": "6V GC2 deep cycle RV battery pair",
+    "queryES": "bateria 6V GC2 ciclo profundo RV",
+    "ctaLabel": "Check 6V GC2 Pair Price"
+  },
+  "targetTransactionalSlug": "best-group-31-rv-battery",
+  "relatedSlugs": [
+    "best-group-31-rv-battery"
+  ],
+  "faqs": [
+    {
+      "question": "Should two 6V 100Ah RV batteries be wired in series or parallel?",
+      "answer": "Wire two 6V 100Ah GC2 batteries in series (positive of one to negative of the other) to create a 12V 100Ah bank for standard RV appliances. Parallel wiring keeps the bank at 6V, which will not run 12V RV systems."
+    },
+    {
+      "question": "What happens if I wire two 6V GC2 batteries in parallel by mistake?",
+      "answer": "Your RV house bank outputs only 6V instead of 12V. Lights will not turn on, 12V refrigerators and furnaces will fault on low voltage, and a 12V converter attempting to push 14.4V into a 6V parallel bank can overheat or trip its breaker."
+    },
+    {
+      "question": "How do I balance terminals when wiring four 6V GC2 batteries?",
+      "answer": "First wire each pair of 6V batteries in series to make two 12V strings, then connect the two strings in parallel using equal-length 2/0 AWG cables and diagonal takeoff—attaching the RV main positive to String 1 and the RV main negative to String 2."
+    }
+  ]
+}

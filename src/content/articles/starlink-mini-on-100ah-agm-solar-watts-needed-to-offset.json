@@ -1,0 +1,92 @@
+{
+  "id": 988,
+  "type": "informational",
+  "cluster": "appliance-runtime",
+  "slug": "starlink-mini-on-100ah-agm-solar-watts-needed-to-offset",
+  "title": "Running a Starlink Mini on 100AH AGM: Solar Panel Watts Needed to Run Continuously",
+  "metaDescription": "Calculate the exact solar panel watts needed to run a Starlink Mini continuously on a 100Ah 12V AGM RV battery, comparing DC vs. inverter draw, AGM DoD limits, and peak sun hours.",
+  "primaryKeyword": "starlink mini on 100ah agm solar watts needed to offset",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1200,
+  "directAnswer": "To run a Starlink Mini continuously (24/7) on a 100Ah 12V AGM battery via direct DC (~30W, or 720Wh/day), you need at least 200W of solar in 5.0 peak sun hours, 300W in 3.5 sun hours, or 500W in 2.0-hour winter sun. Using an AC inverter raises the draw to ~46W (1,104Wh/day), requiring 300W to 450W+ of solar.",
+  "sections": [
+    {
+      "heading": "Starlink Mini Wattage and Amp Draw: Direct DC vs. AC Inverter",
+      "paragraphs": [
+        "Unlike earlier Starlink dishes that required 50W to 100W+, the Starlink Mini averages 20W to 25W at idle and 25W to 35W during active video calls or streaming (a realistic 24-hour average of 30W; snow-melt mode spikes draw to 45W–60W). Because it accepts 12V–48V DC via its barrel jack, powering it directly from your 12V system with a regulated step-up converter or 100W USB-C PD car adapter keeps draw near 30W, or 2.5A at 12.0V (2.38A at 12.6V)—totaling 720Wh (60Ah) over 24 hours.",
+        "Plugging the factory Starlink AC brick into a 120V pure sine wave inverter imposes a double penalty. Most small RV inverters run at ~88% conversion efficiency plus 10W to 15W of idle draw. That turns a 30W dish into a 46W continuous DC load (30W ÷ 0.88 + 12W = 46.1W), pulling 3.83A at 12.0V and burning 1,104Wh (92Ah) per day."
+      ]
+    },
+    {
+      "heading": "Why a 100Ah AGM Battery Hits Its Limit Overnight",
+      "paragraphs": [
+        "A 100Ah 12V AGM battery stores 1,200Wh nominally (100Ah × 12.0V), but lead-acid chemistry cannot safely deliver all of it. Discharging AGM below 50% State of Charge (~12.05V resting) accelerates sulfation and cuts cycle life from 400–500 cycles to under 150, capping your safe daily budget at 50Ah (600Wh).",
+        "Without solar, a 30W direct-DC Starlink Mini drains 600Wh in 20.0 hours—four hours short of a full day. Even with daytime solar, the dish runs ~14 hours overnight: 30W × 14h = 420Wh (35Ah), or 70% of your usable reserve. Via an inverter (46W × 14h = 644Wh), overnight draw exceeds the entire 600Wh limit, leaving zero amps for lights, water pump, or furnace fan."
+      ],
+      "list": {
+        "items": [
+          "100Ah AGM Safe Usable Capacity (50% DoD): 600Wh / 50Ah.",
+          "Direct DC Starlink Mini (30W avg): 20.0 hours max runtime without solar; 420Wh (35Ah) overnight draw.",
+          "AC Inverter Starlink Mini (46W total DC draw): 13.0 hours max runtime without solar; 644Wh (53.7Ah) overnight draw.",
+          "Remaining Margin for Other 12V Loads (Direct DC overnight): 180Wh (15Ah) for lights, pump, and detectors."
+        ]
+      }
+    },
+    {
+      "heading": "Solar Panel Sizing Math: Accounting for MPPT Losses and AGM Absorption",
+      "paragraphs": [
+        "To offset a 24/7 Starlink Mini on a 100Ah AGM bank, your solar array must replace the full 720Wh daily load plus two real-world efficiency losses. First, flat-mounted RV solar panels rarely hit their lab STC rating because of roof heat, dust, and non-ideal sun angles; paired with an MPPT charge controller (~95% efficient), expect roughly 80% of rated output during Peak Sun Hours (PSH). That means a 100W panel yields about 80Wh per peak sun hour—360Wh/day in 4.5 PSH or 400Wh/day in 5.0 PSH.",
+        "Second, AGM batteries have roughly an 85% energy recharge efficiency due to internal resistance and slow current acceptance during the 14.4V–14.7V absorption stage (80% to 100% SoC). Replacing 420Wh of overnight drain requires roughly 495Wh of solar energy into the battery terminals. Combined with the 300Wh consumed directly by the dish during 10 hours of daytime operation, your solar array needs to harvest approximately 795Wh/day for direct-DC Starlink use—or 1,210Wh/day if running through an inverter."
+      ]
+    },
+    {
+      "heading": "Exact Solar Watts Needed by Season and Sun Exposure",
+      "paragraphs": [
+        "Dividing your 795Wh daily direct-DC target by your location's effective harvest (PSH × 0.80 derating) shows why 100W portable suitcase kits cannot keep up with 24/7 Starlink Mini operation. In prime summer desert sun (5.0 PSH, yielding 4.0Wh per rated solar watt), you need 795Wh ÷ 4.0 = 199W—meaning a 200W panel barely breaks even on clear days, while 300W gives you a 50% recovery buffer after a cloudy afternoon.",
+        "In shoulder-season travel or partial tree shade (3.5 PSH, or 2.8Wh per watt), the requirement jumps to 795Wh ÷ 2.8 = 284W, making a 300W to 400W array essential. In winter or Pacific Northwest conditions (2.0 PSH, or 1.6Wh per watt), you need 497W (500W of solar) just to break even on direct DC, and a single 100Ah AGM battery will still run dangerously low if two overcast days hit back-to-back. If you also plan to cook off-grid with high-draw appliances, check our guide to the best single-burner induction cooktop for RVs so you can size your battery bank and inverter separately from your communications load."
+      ]
+    },
+    {
+      "heading": "Three Practical Ways to Reduce Solar Watts Needed on 100Ah AGM",
+      "paragraphs": [
+        "If your RV roof only fits a 200W panel, you can still run a Starlink Mini reliably without rebuilding your electrical system. Eliminating inverter idle losses and trimming overnight runtime cuts daily watt-hour demand by 35% to 60%, keeping your 100Ah AGM above 50% State of Charge.",
+        "Switch to a direct 12V DC power supply, disable the snow-melt heater in the app unless freezing rain is forecast, and put the dish on a 12V switch or timer overnight. Turning the dish off for 8 hours while sleeping drops direct-DC consumption from 720Wh/day to 480Wh/day (40Ah)—a load a single 200W solar panel easily offsets in 3.5 peak sun hours."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Solar Panel Watts Needed to Run Starlink Mini 24/7 on a 100Ah 12V AGM Battery",
+    "headers": ["Power Setup", "Avg Draw (Watts / Amps @ 12V)", "24h Energy + AGM Loss", "Solar Needed (5.0 PSH)", "Solar Needed (3.5 PSH)"],
+    "rows": [
+      ["Direct 12V DC (24/7)", "30W / 2.5A", "795 Wh/day", "200W (300W rec.)", "300W (350W rec.)"],
+      ["Direct 12V DC (16h/day, off at night)", "30W / 2.5A", "520 Wh/day", "150W", "200W"],
+      ["120V AC Inverter (24/7)", "46W / 3.8A", "1,210 Wh/day", "300W (400W rec.)", "450W"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Reliable 100Ah AGM Replacement",
+    "title": "Renogy Deep Cycle AGM 12V 100Ah RV Battery",
+    "subtitle": "Spill-proof VRLA AGM bank providing 600Wh safe usable energy at 50% DoD for steady 12V Starlink Mini loads.",
+    "specs": ["1,200Wh total / 600Wh usable (50% DoD)", "Low self-discharge (<3% per month)", "Maintenance-free sealed AGM construction"],
+    "queryUS": "Renogy 12V 100Ah Deep Cycle AGM Battery",
+    "queryES": "Renogy bateria AGM 12V 100Ah",
+    "ctaLabel": "Check 100Ah AGM Price"
+  },
+  "targetTransactionalSlug": "best-single-burner-induction-cooktop-rv",
+  "relatedSlugs": ["best-single-burner-induction-cooktop-rv"],
+  "faqs": [
+    {
+      "question": "Can a 100W solar panel keep up with a Starlink Mini on a 100Ah AGM battery?",
+      "answer": "No, not for continuous 24/7 operation. A 100W panel in 5.0 peak sun hours harvests roughly 400Wh/day after MPPT and heat losses, which falls 320Wh short of the 720Wh/day needed for a 30W direct-DC Starlink Mini. A 100W panel only keeps up if you limit Starlink use to roughly 10–12 hours per day."
+    },
+    {
+      "question": "How many hours will a 100Ah AGM battery run a Starlink Mini without solar?",
+      "answer": "Using the safe 50% Depth of Discharge limit (600Wh usable), a 100Ah 12V AGM battery runs a Starlink Mini for about 20 hours on direct 12V DC (30W) or 13 hours through an AC inverter (46W total draw), assuming no other RV appliances are running."
+    },
+    {
+      "question": "Does running Starlink Mini on 12V DC instead of an inverter really save that much solar?",
+      "answer": "Yes. Bypassing a 120V inverter eliminates ~12% conversion losses and 10W–15W of continuous inverter idle draw, cutting daily consumption from ~1,104Wh down to 720Wh—saving roughly 100W to 150W of required solar panel capacity."
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "id": 1557,
+  "type": "informational",
+  "cluster": "electrical-troubleshooting",
+  "slug": "fix-converter-slow-charging-under-heavy-load-24v-solar-system",
+  "title": "How to Fix Converter Slow Charging Under Heavy Load (24V SOLAR SYSTEM)",
+  "metaDescription": "Diagnose and fix slow 24V RV converter charging under heavy load using voltage drop math, AC input limit checks, 500A shunt telemetry, and lug inspections.",
+  "primaryKeyword": "fix converter slow charging under heavy load 24v solar system",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1065,
+  "directAnswer": "To fix slow 24V RV converter charging under heavy load, verify your inverter-charger AC input limit isn't throttling DC output, measure voltage drop between converter studs and battery terminals (must be under 0.2V at full amps), inspect 24V-to-12V step-down draws on a 500A shunt, and re-crimp any hot, high-resistance battery lugs.",
+  "sections": [
+    {
+      "heading": "Why 24V Converter Output Collapses Under Heavy RV Loads",
+      "paragraphs": [
+        "A 24V LiFePO4 battery bank operates at a nominal 25.6V and bulk-charges at 28.4V to 28.8V. At 28.8V, a 70A 24V converter or 3,000VA inverter-charger delivers up to 2,016W of DC power. However, that output is shared between your active RV loads and battery recharging. When heavy 120V AC appliances or large 24V-to-12V step-down draws run simultaneously, the net current actually entering your battery bank drops sharply.",
+        "Your battery monitor's shunt proves this immediately using the net current formula: Net Charge Amps = Converter Amps + Solar Amps - Load Amps. If your converter pushes 65A at 28.8V (1,872W) while a 24V-to-12V converter and DC compressor fridge pull 48A (1,229W at 25.6V), only +17A net reaches a 200Ah 24V (5,120Wh) LiFePO4 bank. That single load shift stretches a 50% recharge (2,560Wh) from 1.5 hours to nearly 6 hours."
+      ]
+    },
+    {
+      "heading": "Diagnosing DC Voltage Drop and High-Resistance Cable Lugs",
+      "paragraphs": [
+        "Even when your converter is healthy, DC cable resistance between the converter and the 24V battery bus tricks the charger into leaving bulk mode early. Using Ohm's Law (V_drop = I × R), just 0.015 ohms of combined resistance across an undersized wire run, loose breaker, or oxidized lug creates a 1.05V drop at 70A—and wastes 73.5W of power as heat (P = 70² × 0.015).",
+        "If the converter senses 28.8V at its own output terminals while your 24V battery bank sits at 27.75V, its charging algorithm assumes the lithium cells are nearly full and tapers current down to 18A–28A. Always measure DC voltage at both ends under full load; if the delta exceeds 0.20V, upgrade to properly sized 2 AWG or 2/0 AWG copper cable and re-terminate weak connections using the best hydraulic crimper for RV battery cables."
+      ]
+    },
+    {
+      "heading": "5-Step Troubleshooting Sequence for Slow 24V Charging",
+      "paragraphs": [
+        "Before replacing an expensive 24V converter or inverter-charger, isolate whether the bottleneck is AC shore-power throttling, DC cable resistance, or thermal derating. Running through these five checks with a digital multimeter and a 500A shunt pinpoints the exact fault in under 15 minutes:",
+        "Pay close attention to ambient compartment temperatures during step five. Most enclosed 24V converters derate output current by 30% to 50% once internal heatsink temperatures exceed 122°F (50°C), which commonly happens when running sustained 60A–70A loads in unventilated basement bays."
+      ],
+      "list": {
+        "items": [
+          "Check 500A shunt net amps vs. converter output: Verify whether 24V loads (such as a 24V-to-12V step-down or DC air conditioner) are consuming 30A–50A before current reaches the battery.",
+          "Measure terminal-to-terminal voltage drop: Test DC volts at the converter studs and at the 24V battery bus under maximum charge; anything over 0.20V indicates loose hardware, a failing ANL fuse, or bad crimps.",
+          "Inspect AC pedestal voltage with an EMS: If shore power sags below 108V under an AC air conditioner load, the converter draws higher AC amps and may throttle DC output to prevent overheating.",
+          "Verify inverter-charger AC input limits: If your shore limit is set to 15A (1,800W) and house AC loads pull 1,400W, PowerShare leaves only 400W (~14A at 28.8V) for 24V battery charging.",
+          "Check converter bay airflow and BMS limits: Confirm heatsink temps stay below 120°F and verify the 24V LiFePO4 BMS isn't throttling charge current due to cell imbalance or temperatures near 32°F (0°C)."
+        ]
+      }
+    },
+    {
+      "heading": "AC Pedestal Sag, EMS Protection, and Inverter-Charger Throttling",
+      "paragraphs": [
+        "On a crowded 30A campground pedestal (3,600W max) or a 15A household adapter (1,800W max), heavy AC loads frequently drag line voltage down from 120V to 105V–108V. At 105V, a 15A AC circuit delivers only 1,575W instead of 1,800W, and a quality Electrical Management System (EMS) will warn you of low voltage or disconnect below 104V to protect compressor motors and converter electronics.",
+        "Meanwhile, hybrid inverter-chargers prioritize house AC loads over battery charging through an automatic current-sharing feature. If your AC input limit is dialed down to 15A or 20A to avoid tripping a weak pedestal breaker, turning on a 1,500W space heater or microwave forces the charger to slash 24V DC output from 70A down to 10A–22A until the AC appliance cycles off."
+      ]
+    },
+    {
+      "heading": "Managing 24V-to-12V Step-Down Surges and Shunt Calibration",
+      "paragraphs": [
+        "Because most RV chassis systems—water pumps, furnace blowers, slideouts, and hydraulic jacks—still run on 12V, your 24V-to-12V DC-DC step-down converter acts as a hidden heavy load during charging. A 60A 12V step-down converter running near capacity draws roughly 33A from your 24V bus (60A × 13.2V ÷ 25.6V ÷ 0.93 efficiency = 33.3A), instantly cutting a 60A 24V charger's net battery replenishment in half.",
+        "Installing a 500A smart shunt on the negative 24V battery bus alongside a 30A or 50A EMS at the shore pedestal gives you complete visibility into both sides of the equation. You can confirm exact net watt-hours entering the bank, spot phantom 24V-to-12V draws, and verify that your converter is holding a steady 28.4V–28.8V bulk profile without premature taper."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "24V Converter Charging Speed vs. Load & Resistance Scenarios (200Ah 24V LiFePO4 Bank)",
+    "headers": ["Operating Condition", "Converter Output", "House DC Load", "Net Battery Charge", "Time for 50% (2,560Wh) Recharge"],
+    "rows": [
+      ["Ideal Bulk Charge (No Heavy Load)", "70A @ 28.8V (2,016W)", "5A (128W)", "65A (1,888W)", "1.4 hours"],
+      ["AC Input Throttled (15A Limit + 1,400W AC)", "22A @ 28.8V (634W)", "10A (256W)", "12A (378W)", "6.8 hours"],
+      ["High Cable Resistance (1.05V Drop @ 70A)", "28A @ 27.8V (778W)", "10A (256W)", "18A (522W)", "4.9 hours"],
+      ["Heavy 24V-to-12V Load + Thermal Derate", "45A @ 28.4V (1,278W)", "32A (819W)", "13A (459W)", "5.6 hours"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Essential 24V Diagnostic Pair",
+    "title": "Victron SmartShunt 500A & Progressive Industries 30A EMS",
+    "subtitle": "Monitor exact 24V net charging amps, voltage drop, and campground shore-power sag in real time.",
+    "specs": ["500A / 50mV precision shunt (6.5V–70V DC)", "Bluetooth net amp-hour & state-of-charge telemetry", "30A EMS low-voltage (<104V) & surge protection"],
+    "queryUS": "Victron SmartShunt 500A RV EMS 30A surge protector",
+    "queryES": "Victron SmartShunt 500A monitor bateria RV",
+    "ctaLabel": "Check 500A Shunt & EMS Prices"
+  },
+  "targetTransactionalSlug": "best-hydraulic-crimper-for-rv-battery-cables",
+  "relatedSlugs": ["best-hydraulic-crimper-for-rv-battery-cables"],
+  "faqs": [
+    {
+      "question": "Why does my 24V RV converter drop from 70A to 20A when I turn on the microwave?",
+      "answer": "Most inverter-chargers use an AC input current limit (PowerShare) to avoid tripping the shore-power breaker. When a 1,500W microwave runs on a 15A or 20A AC limit, the unit automatically throttles DC battery charging down to 10A–22A until the microwave stops."
+    },
+    {
+      "question": "What is the maximum acceptable voltage drop on a 24V converter cable run?",
+      "answer": "Keep total voltage drop between the 24V converter output and the battery bank under 0.20V at full charging current. A drop of 1.0V or more tricks the converter into thinking the battery is at 28.8V absorption early, slashing charge amps."
+    },
+    {
+      "question": "Can a 24V-to-12V step-down converter slow down my 24V battery charging?",
+      "answer": "Yes. A 12V load of 60A (792W) pulls roughly 33A from a 24V bus after conversion losses. If your 24V converter only outputs 50A–60A, more than half of its capacity goes straight to 12V house loads instead of recharging the battery."
+    }
+  ]
+}

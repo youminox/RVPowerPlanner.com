@@ -1,0 +1,88 @@
+{
+  "id": 752,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "mppt-solar-shunt-soc-drift-troubleshooting-agm-bank",
+  "title": "Mppt Solar Shunt for AGM BANK: Fixing State-of-Charge (SoC) Drift",
+  "metaDescription": "Fix State-of-Charge (SoC) drift on an RV AGM battery bank with an MPPT solar charger and smart shunt. Calibrate Peukert exponent, tail current, and CEF.",
+  "primaryKeyword": "mppt solar shunt soc drift troubleshooting agm bank",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1220,
+  "directAnswer": "State-of-Charge (SoC) drift on an AGM bank with an MPPT solar charger happens when your smart shunt miscounts Peukert losses, Charge Efficiency Factor (CEF), or premature 100% resets. Set Peukert to 1.20–1.25, CEF to 85%–90%, charged voltage to 14.3V (0.1V below MPPT absorption), and tail current to 1.5%–2.0% of bank capacity.",
+  "sections": [
+    {
+      "heading": "Why AGM Banks Drift Faster Than Lithium on MPPT Solar",
+      "paragraphs": [
+        "Unlike LiFePO4 batteries, which convert roughly 98% to 99% of incoming amp-hours into stored chemical energy, Absorbed Glass Mat (AGM) lead-acid batteries suffer significant thermal and gassing losses during absorption charging. On a 200Ah 12V AGM bank (2,400Wh nominal, 1,200Wh usable at 50% Depth of Discharge), a typical Charge Efficiency Factor (CEF) sits between 85% and 90%. If your smart shunt is left at a default 95% or 99% CEF, every 100Ah pushed by your MPPT solar controller is recorded as 95Ah to 99Ah stored—even though the AGM plates only absorbed 85Ah to 88Ah. Over five cloudy boondocking days, that 10% accounting gap creates a 30Ah to 50Ah SoC overestimate.",
+        "High-draw inverter loads compound this error through the Peukert effect. An AGM bank rated at 200Ah (C20 rate, or 10A for 20 hours) cannot deliver 200Ah when you pull 100A (1,200W) for a microwave or coffee maker. With a typical AGM Peukert exponent of 1.22, a 100A draw for 30 minutes consumes 50Ah at the shunt, yet reduces effective remaining AGM capacity by roughly 79Ah. If your shunt's Peukert exponent is set to 1.05 (lithium) instead of 1.20–1.25, your monitor reports 29Ah more reserve than actually exists."
+      ]
+    },
+    {
+      "heading": "Fixing False 100% Resets From MPPT Cloud-Edge Spikes",
+      "paragraphs": [
+        "The single most common cause of sudden SoC jumps on an MPPT-charged AGM bank is an aggressive 'Charged Voltage' threshold paired with a short 'Charged Detection Time.' When your MPPT controller enters bulk mode at 14.4V under full sun, a passing cloud can drop solar current from 28A down to 2A for three minutes while battery terminal voltage still hovers around 14.1V. If your shunt is programmed to reset to 100% whenever voltage exceeds 13.8V and tail current drops below 4% (8A on a 200Ah bank) for just 3 minutes, the shunt falsely declares 100% SoC when the AGM bank is actually at 78%.",
+        "To prevent cloud-induced false resets, set your shunt's Charged Voltage strictly 0.1V to 0.2V below your MPPT controller's absorption voltage—not near float voltage. For a 12V AGM bank with a 14.4V MPPT absorption target and 13.6V float, program Charged Voltage to 14.2V or 14.3V. Pair that with a Tail Current of 1.5% to 2.0% of C20 capacity (3.0A to 4.0A on a 200Ah bank) and extend Charged Detection Time to 5 or 10 minutes so brief shading never triggers a premature sync."
+      ],
+      "list": {
+        "items": [
+          "Set MPPT Absorption Voltage to 14.4V (verify exact AGM datasheet spec, usually 14.2V–14.6V) and Float to 13.5V–13.6V.",
+          "Set Shunt Charged Voltage to 14.2V (0.2V below MPPT absorption) so float voltage at 13.6V never triggers a false 100% reset.",
+          "Set Shunt Tail Current to 1.5%–2.0% of C20 bank Ah (e.g., 3A–4A for 200Ah; 6A–8A for 400Ah).",
+          "Set Charged Detection Time to 5–10 minutes to ride out passing clouds and brief 12V water pump surges.",
+          "Disable automatic 100% sync on power-up if your shunt offers that toggle, preventing false resets after fuse pulls."
+        ]
+      }
+    },
+    {
+      "heading": "Wiring, Bypassed Grounds, and Zero-Current Offset Errors",
+      "paragraphs": [
+        "Even perfectly tuned Peukert and CEF numbers will drift if any DC load or charger bypasses the shunt's sensing resistor. On a properly wired RV negative bus, the battery bank's main negative post connects exclusively to the 'Battery Minus' side of the shunt, while every chassis ground, MPPT negative, inverter negative, and 12V fuse-block negative lands on the 'Load/Charger Minus' side. A single forgotten 1.5A chassis ground or direct-wired propane detector on the battery post steals 36Ah per 24 hours (432Wh at 12V) completely invisible to the shunt, causing a 18% daily SoC drift on a 200Ah bank.",
+        "Zero-current calibration drift is equally sneaky during winter storage or low-draw nights. Most 500A shunts measure microvolt drops across a 0.1-milliohm manganin bar; a tiny 0.08A (80mA) offset error equals 1.92Ah per day or 57.6Ah per month of phantom drift. Disconnect all loads and chargers (pull the main DC disconnect and MPPT PV breaker) so true current is 0.00A, then run the shunt's Zero Current Calibration routine in the app."
+      ]
+    },
+    {
+      "heading": "Step-by-Step Shunt & MPPT Verification Workflow",
+      "paragraphs": [
+        "To verify your fix, run a controlled 24-hour discharge and solar recharge test while comparing shunt SoC against resting open-circuit AGM voltage. First, fully charge the AGM bank via shore power or MPPT until absorption current tapers below 1.5% of C20 (3A for 200Ah) for at least 30 minutes, then manually sync the shunt to 100%. Next, turn off solar and shore charging and run a known DC load—such as a 12V compressor fridge and lights drawing roughly 50Ah (600Wh) over 18 hours.",
+        "After disconnecting all loads for 4 hours so surface charge dissipates, measure terminal voltage with a calibrated multimeter at the AGM posts. A healthy 12V AGM bank at 75% SoC should rest near 12.40V to 12.45V, while 50% SoC rests near 12.05V to 12.10V. If your shunt reads 82% while resting voltage sits at 12.10V, lower your CEF by 3% to 5% and raise Peukert by 0.03. For deeper comparisons of monitor hardware, see our guide to the best Bluetooth RV battery monitor."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Recommended MPPT & Smart Shunt Calibration Values for 12V AGM RV Banks",
+    "headers": ["Parameter", "200Ah 12V AGM Bank", "400Ah 12V AGM Bank", "Why It Prevents SoC Drift"],
+    "rows": [
+      ["MPPT Absorption / Float", "14.4V / 13.6V", "14.4V / 13.6V", "Reaches full AGM plate saturation without over-gassing"],
+      ["Shunt Charged Voltage", "14.2V", "14.2V", "Stays 0.2V below absorption; ignores 13.6V float"],
+      ["Tail Current (1.5%–2.0%)", "3.0A–4.0A", "6.0A–8.0A", "Confirms true end-of-absorption rather than cloud dips"],
+      ["Peukert Exponent", "1.22", "1.22", "Accounts for AGM capacity loss under high inverter amps"],
+      ["Charge Efficiency (CEF)", "88%", "88%", "Models 12% AGM heat and gassing recharge losses"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Best Shunt for MPPT + AGM",
+    "title": "Victron Energy SmartShunt 500A/50mV IP65 Battery Monitor",
+    "subtitle": "Precision 0.01A resolution shunt with Bluetooth app control for Peukert, CEF, and VE.Smart MPPT sync.",
+    "specs": ["500A continuous / 6000A peak", "Adjustable Peukert (1.00–1.50) & CEF", "Bluetooth + VE.Direct MPPT networking"],
+    "queryUS": "Victron SmartShunt 500A battery monitor",
+    "queryES": "Victron SmartShunt 500A monitor bateria",
+    "ctaLabel": "Check SmartShunt 500A Price"
+  },
+  "targetTransactionalSlug": "best-bluetooth-rv-battery-monitor",
+  "relatedSlugs": ["best-bluetooth-rv-battery-monitor"],
+  "faqs": [
+    {
+      "question": "Why does my smart shunt say 100% SoC when my AGM voltage is only 12.3V?",
+      "answer": "Your Charged Voltage is set too low (often 13.2V by default) or your Charged Detection Time is too short. When your MPPT controller enters float at 13.6V or a cloud drops solar amps below the tail current threshold, the shunt falsely resets to 100%."
+    },
+    {
+      "question": "Should my MPPT solar controller negative connect to the battery or the shunt?",
+      "answer": "Always connect the MPPT negative cable to the Load/Charger side of the shunt—never directly to the battery negative post. Connecting directly to the battery bypasses the shunt, preventing it from counting any harvested solar amp-hours."
+    },
+    {
+      "question": "What Peukert exponent and Charge Efficiency Factor should I use for AGM batteries?",
+      "answer": "Start with a Peukert exponent of 1.22 (typical AGM range is 1.15–1.25) and a Charge Efficiency Factor (CEF) of 88% (range 85%–90%). Aging AGM banks over three years old may need CEF lowered to 82%–85%."
+    }
+  ]
+}

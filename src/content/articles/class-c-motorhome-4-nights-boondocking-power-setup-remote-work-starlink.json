@@ -1,0 +1,94 @@
+{
+  "id": 1196,
+  "type": "informational",
+  "cluster": "boondocking-setups",
+  "slug": "class-c-motorhome-4-nights-boondocking-power-setup-remote-work-starlink",
+  "title": "Class C Motorhome Power Blueprint for 4 Nights (Remote Work Starlink)",
+  "metaDescription": "Size a 12V LiFePO4 battery bank, rooftop solar array, and DC Starlink setup for 4 nights of Class C motorhome boondocking and remote work.",
+  "primaryKeyword": "class c motorhome 4 nights boondocking power setup remote work starlink",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1240,
+  "directAnswer": "A Class C motorhome running remote work gear, Starlink, and a 12V fridge uses roughly 2,000Wh (156Ah at 12.8V) per day, or 8,000Wh across 4 nights. The optimal off-grid blueprint pairs a 400Ah 12V LiFePO4 bank (4,352Wh usable at 85% DoD) with 600W of MPPT rooftop solar and a 12V DC Starlink conversion.",
+  "sections": [
+    {
+      "heading": "Daily Watt-Hour Budget: Class C Loads Plus Remote Work",
+      "paragraphs": [
+        "Unlike a weekend camping trip, working full-time from a Class C motorhome turns your house battery into a mobile office power plant. A modern 10-cubic-foot 12V compressor fridge drawing 45W at a 40% duty cycle consumes 432Wh (33.8Ah at 12.8V) every 24 hours. Add Class C baseline loads—LED cabin lighting (40Wh), water pump (35Wh), an 8-hour MaxxAir roof fan run at 20W (160Wh), a propane furnace blower cycling 4 hours overnight at 65W (260Wh), and an always-on LP/CO detector at 2.5W (60Wh)—and your coach already burns 987Wh before you open a laptop.",
+        "Layering an 8-hour workday on top doubles that demand. A laptop charging at 45W via USB-C PD alongside a 24-inch portable 12V/USB-C monitor at 25W draws 560Wh per shift. Running a Starlink dish for 9 hours (including morning email and evening calls) adds another 450Wh when powered natively on DC. Combined, your realistic daily budget sits right at 1,997Wh—or ~2,000Wh (156.25Ah at 12.8V) per day and 8,000Wh across a 4-night stay."
+      ]
+    },
+    {
+      "heading": "Why DC-Converting Starlink Saves Nearly Half a Kilowatt-Hour Daily",
+      "paragraphs": [
+        "Most new remote-working RVers plug the factory Starlink router into a 120V AC pure sine wave inverter, which quietly wastes massive amounts of battery capacity. A typical 2,000W Class C inverter draws 15W to 20W at idle just to stay energized and operates at roughly 88% conversion efficiency. Powering a 50W Starlink setup through that inverter pushes real DC battery draw to ~57W plus 18W of standby overhead—totaling 75W continuous, or 675Wh over a 9-hour workday.",
+        "Bypassing the inverter with a 12V-to-48V (or 57V for Gen 3) DC PoE step-up converter and a compact 12V travel router eliminates both the 12% inversion loss and the 18W idle penalty. Your Starlink draw drops to ~50W DC (3.9A at 12.8V), consuming 450Wh over 9 hours. That single $60 wiring upgrade saves 225Wh every workday—900Wh over 4 nights—and lets you leave your main inverter switched off until you actually need to brew coffee or run a microwave."
+      ],
+      "list": {
+        "items": [
+          "Starlink Gen 3 on 12V DC Step-Up Converter (9 hrs @ 50W): 450Wh / 35.2Ah per day.",
+          "Laptop + 24-inch USB-C Monitor (8 hrs @ 70W via 12V PD): 560Wh / 43.8Ah per day.",
+          "12V Compressor Fridge (10 cu ft, 40% duty cycle @ 45W): 432Wh / 33.8Ah per day.",
+          "Class C House Loads (LEDs, pump, roof fan, LP detector, 4-hr furnace): 555Wh / 43.4Ah per day.",
+          "Total Daily Remote-Work Boondocking Load: 1,997Wh / 156.2Ah at 12.8V."
+        ]
+      }
+    },
+    {
+      "heading": "Sizing the 12V LiFePO4 Bank for 4 Nights Without Generator Noise",
+      "paragraphs": [
+        "Trying to survive 4 nights (8,000Wh) on batteries alone with zero solar would require 9,412Wh of nominal LiFePO4 storage at an 85% Depth of Discharge—roughly 735Ah (four 200Ah batteries weighing over 180 lbs and costing thousands). Instead, the smart Class C blueprint sizes the battery bank for two full days of cloudy autonomy while letting rooftop solar handle daily replenishment.",
+        "A 400Ah 12V LiFePO4 bank (two 200Ah or four 100Ah batteries wired in parallel) stores 5,120Wh nominal and delivers 4,352Wh of safe usable energy at 85% DoD, leaving a 768Wh (15%) reserve so your furnace and LP detector never trip a low-voltage BMS shutdown at 3:00 AM. At 2,000Wh/day, 400Ah gives you 2.18 full days with zero sun—plenty of buffer to ride out back-to-back storm days during a 4-night workweek."
+      ]
+    },
+    {
+      "heading": "Rooftop Solar and 60A DC-to-DC Alternator Recovery Math",
+      "paragraphs": [
+        "To keep a 400Ah bank topped up across 4 nights, mount 600W of rigid monocrystalline solar panels (three 200W panels) wired in series-parallel into a 50A MPPT charge controller. Because Class C panels lie flat on the roof and heat up in afternoon sun, apply a realistic 80% real-world derate factor. In 4.5 peak sun hours, 600W × 4.5 × 0.80 yields 2,160Wh/day—fully covering your 1,997Wh load with a 163Wh daily surplus.",
+        "Even if two of your four days are heavily overcast and solar output drops by 75% to 540Wh/day, your net deficit is 1,457Wh/day (2,914Wh over two storms), leaving 1,438Wh usable in the 400Ah bank. Adding a 60A DC-to-DC alternator charger from your Class C chassis battery provides an instant backup: 60A × 14.4V delivers ~864W (roughly 750W net after wiring losses), replenishing 1,500Wh in just two hours of highway driving."
+      ]
+    },
+    {
+      "heading": "Class C Wiring, Inverter Sizing, and Winter Charging Safeguards",
+      "paragraphs": [
+        "Class C motorhomes often place the house battery bank under the entry steps or in a rear exterior compartment, creating long cable runs to the inverter. If you install a 2,000W pure sine wave inverter for occasional AC appliances (which pulls up to 185A at 12V under full load), use 2/0 AWG copper cable kept under 6 feet with a 250A Class-T fuse within 7 inches of the positive busbar. Also verify that your shore-power converter outputs a 14.4V–14.6V lithium profile rather than a 13.6V lead-acid float, which leaves LiFePO4 batteries stranded at 80% State of Charge.",
+        "Finally, remember that LiFePO4 cells cannot safely accept a charge below 32°F (0°C) without permanent lithium plating. If your 4-night remote-work trips take you into mountain shoulder seasons, choose internally self-heated LiFePO4 batteries or relocate the bank inside a heated dinette bench so your solar and alternator can charge reliably every morning."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "4-Night Class C Remote-Work Power Blueprint (2,000Wh/Day Load)",
+    "headers": ["System Configuration", "Usable Battery (85% DoD)", "Solar Harvest (4.5 Sun Hrs)", "Cloudy Autonomy (25% Sun)", "4-Night Outcome"],
+    "rows": [
+      ["200Ah LiFePO4 + 200W Solar", "2,176 Wh", "720 Wh/day", "1.5 nights", "Fails by Night 2 without generator"],
+      ["300Ah LiFePO4 + 400W Solar", "3,264 Wh", "1,440 Wh/day", "2.2 nights", "Deficit of 560Wh/day; tight margin"],
+      ["400Ah LiFePO4 + 600W Solar", "4,352 Wh", "2,160 Wh/day", "3.0+ cloudy nights", "100% self-sustaining all 4 nights"],
+      ["400Ah LiFePO4 + 600W + 60A DC-DC", "4,352 Wh", "2,160 Wh + 750W/hr drive", "Unlimited with short drive", "Zero generator use in any weather"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Best 4-Night Class C Core",
+    "title": "LiTime 12V 200Ah Plus LiFePO4 Battery (Pair for 400Ah)",
+    "subtitle": "Two 200Ah batteries deliver 4,352Wh usable at 85% DoD with built-in 200A BMS.",
+    "specs": ["5,120Wh nominal / 4,352Wh usable (x2)", "200A BMS supports 2,000W inverter", "4,000+ deep cycles at 80% DoD"],
+    "queryUS": "LiTime 12V 200Ah LiFePO4 battery RV",
+    "queryES": "LiTime 12V 200Ah LiFePO4 bateria",
+    "ctaLabel": "Check 200Ah LiFePO4 Price"
+  },
+  "targetTransactionalSlug": "best-power-system-for-truck-camper",
+  "relatedSlugs": ["best-power-system-for-truck-camper"],
+  "faqs": [
+    {
+      "question": "Can I run Starlink and a laptop for 4 nights on just 200Ah of LiFePO4?",
+      "answer": "Only if you have at least 600W of solar and guaranteed full sun every day. A 200Ah bank holds 2,176Wh usable (85% DoD), which barely covers a single 2,000Wh remote-work day if clouds roll in."
+    },
+    {
+      "question": "Should I run a 12V DC conversion for Starlink in a Class C?",
+      "answer": "Yes. Converting Starlink to run natively off 12V DC eliminates your inverter's 15W–20W idle draw and 12% conversion loss, saving roughly 225Wh per 9-hour workday—nearly 1,000Wh over a 4-night trip."
+    },
+    {
+      "question": "How big of a solar controller do I need for 600W on a 12V Class C bank?",
+      "answer": "At 12.8V–14.4V charging voltage, 600W of solar produces up to 42A to 47A. A 50A MPPT charge controller (such as a Victron 100/50 or Rover 60A) handles 600W comfortably with room for wiring safety."
+    }
+  ]
+}

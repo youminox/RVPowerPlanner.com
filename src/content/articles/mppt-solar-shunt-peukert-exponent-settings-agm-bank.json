@@ -1,0 +1,94 @@
+{
+  "id": 747,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "mppt-solar-shunt-peukert-exponent-settings-agm-bank",
+  "title": "Mppt Solar Shunt for AGM BANK: Peukert Exponent & Tail Current Setup",
+  "metaDescription": "Configure your MPPT solar shunt for an AGM RV battery bank with exact Peukert exponent (1.15–1.25), tail current (1–2%), charged voltage, and charge efficiency math.",
+  "primaryKeyword": "mppt solar shunt peukert exponent settings agm bank",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1229,
+  "directAnswer": "For a 12V AGM RV battery bank, set your MPPT solar shunt Peukert exponent between 1.15 and 1.25 (1.20 is ideal for most deep-cycle AGMs), tail current to 1.5%–2.0% of C20 capacity (3A–4A on a 200Ah bank), charged voltage to 14.2V (0.2V below MPPT absorption), and charge efficiency factor to 88% for accurate State of Charge.",
+  "sections": [
+    {
+      "heading": "Why Peukert's Law Makes AGM Shunt Calibration Non-Negotiable",
+      "paragraphs": [
+        "Unlike lithium iron phosphate batteries, an AGM bank's usable amp-hour capacity shrinks dramatically as discharge current rises. Battery manufacturers rate AGM capacity at the C20 rate—meaning a 200Ah 12V AGM bank delivers 10A continuously for 20 hours (2,400Wh total, or 1,200Wh to a safe 50% Depth of Discharge). If you leave your battery monitor's Peukert exponent at the lithium default of 1.05, the shunt assumes every amp drawn costs the same percentage of capacity regardless of inverter load.",
+        "In real RV boondocking, running a 1,500W microwave or induction burner through an 88% efficient inverter pulls roughly 142A at 12.0V (1,705W DC). Using Peukert's equation with a typical AGM exponent of 1.20, that 142A draw incurs an effective drain of 142 × (142 / 10)^0.20 = 241.4A in C20-equivalent capacity. Over a 15-minute cooking session, you actually consume 60.4Ah of effective capacity rather than the 35.5Ah a raw amp-hour counter reports—preventing surprise 10.5V inverter cutouts."
+      ]
+    },
+    {
+      "heading": "Exact Peukert Exponent and Charge Efficiency Numbers for AGM Banks",
+      "paragraphs": [
+        "Most quality deep-cycle AGM batteries (such as Lifeline, Trojan AGM, or Renogy Deep Cycle AGM) exhibit a Peukert exponent between 1.15 and 1.25. High-rate telecommunications or thin-plate pure-lead AGMs sit closer to 1.12–1.15, while standard thick-plate RV AGMs average 1.20–1.25. If your battery datasheet lists both a C20 and C5 rating, you can calculate your exact exponent; otherwise, 1.20 provides reliable State of Charge (SoC) tracking across mixed 12V DC and inverter loads.",
+        "Equally important is the Charge Efficiency Factor (CEF), which accounts for energy lost as heat and internal oxygen recombination during charging. While LiFePO4 achieves 99% coulombic efficiency, an AGM bank typically converts only 85% to 90% of incoming MPPT solar amp-hours into stored chemical energy. Setting CEF to 88% means that after drawing 100Ah (1,200Wh at 12.0V), your solar array must push approximately 113.6Ah (100 ÷ 0.88) back through the shunt before the bank truly reaches 100% full."
+      ]
+    },
+    {
+      "heading": "Tail Current, Charged Voltage, and MPPT Solar Synchronization",
+      "paragraphs": [
+        "A shunt cannot rely on coulomb counting alone because small measurement drift accumulates over multi-day off-grid trips. To reset to 100% SoC automatically, your shunt monitors two conditions simultaneously: Charged Voltage and Tail Current held for a Charged Detection Time (usually 3 minutes). For a 12V AGM bank whose MPPT controller absorbs at 14.4V–14.6V, set the shunt's Charged Voltage to 14.2V—roughly 0.2V to 0.3V below your MPPT absorption target so voltage drop across cabling never blocks synchronization.",
+        "Tail current is the percentage of your C20 bank rating at which the battery stops accepting meaningful charge during absorption. For healthy AGM batteries, set tail current to 1.5%–2.0% of total bank capacity. On a 200Ah AGM bank, 2.0% equals 4.0A; on a 400Ah bank, 2.0% equals 8.0A. Below are the recommended baseline parameters to enter into your MPPT solar shunt app:"
+      ],
+      "list": {
+        "items": [
+          "Battery Capacity (C20): Enter exact nameplate Ah (e.g., 200Ah for two 100Ah 12V AGMs in parallel).",
+          "Peukert Exponent: 1.20 for standard deep-cycle AGM (1.15 for thin-plate pure-lead AGM; 1.25 for older banks).",
+          "Charged Voltage: 14.2V for 12V banks (28.4V for 24V banks), always 0.2V–0.3V below MPPT absorption voltage.",
+          "Tail Current: 1.5%–2.0% (3.0A–4.0A on a 200Ah bank) with a 3-minute Charged Detection Time.",
+          "Charge Efficiency Factor (CEF): 88% (lower to 85% for aging AGM banks over three years old)."
+        ]
+      }
+    },
+    {
+      "heading": "Preventing False 100% Resets on Cloudy Solar Days",
+      "paragraphs": [
+        "A classic RV solar pitfall happens when passing clouds drop MPPT harvest below your tail current threshold while the battery happens to sit near float voltage, or when DC loads mask true battery absorption. Because an MPPT solar controller only measures total array output, it might see 12A leaving the controller while your 12V compressor fridge and Starlink dish pull 8A—leaving only 4A entering the AGM bank. Properly wired with all negative leads on the load/charger side of the shunt, the shunt sees the exact +4.0A net battery current.",
+        "However, if a cloud rolls over right as the MPPT hits 14.4V and net current dips to 3.5A for three minutes, a low charged-voltage threshold can trigger a premature 100% sync when the bank is only 85% full. Keeping Charged Voltage at 14.2V and setting Peukert exponent to 1.20 ensures the shunt only resets when the MPPT genuinely sustains absorption voltage, and you can compare shunt readings with AC shore-power draw using our guide to the best RV power usage monitor for 30A and 50A rigs."
+      ]
+    },
+    {
+      "heading": "Temperature Shifts and Verifying Shunt Accuracy Over Time",
+      "paragraphs": [
+        "Ambient temperature directly alters AGM internal resistance and charging voltage requirements. Most MPPT solar controllers apply temperature compensation of -3mV to -5mV per cell per degree Celsius (-18mV to -30mV/°C for a 12V battery). In 95°F (35°C) desert heat, a compensated MPPT lowers absorption from 14.4V down to roughly 14.1V—which would sit below a 14.2V shunt Charged Voltage setting and prevent 100% auto-sync. When camping in hot climates, lower Charged Voltage to 13.9V so temperature-compensated absorption still triggers sync.",
+        "Conversely, in 32°F (0°C) winter weather, AGM internal resistance climbs and usable capacity at a 20A load drops by roughly 15% to 20%, meaning a 200Ah bank effectively behaves like a 165Ah bank. Every 30 days, verify your shunt by charging to full absorption until tail current drops below 1% (2A on 200Ah), then resting the bank for two hours with zero loads; a healthy 100% charged 12V AGM bank should settle between 12.80V and 12.90V."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Recommended MPPT Solar Shunt Settings by 12V AGM Bank Size",
+    "headers": ["12V AGM Bank (C20)", "Peukert Exponent", "Tail Current (2.0%)", "Charged Voltage", "Charge Efficiency"],
+    "rows": [
+      ["100Ah (1,200Wh total / 600Wh usable)", "1.20", "2.0A", "14.2V", "88%"],
+      ["200Ah (2,400Wh total / 1,200Wh usable)", "1.20", "4.0A", "14.2V", "88%"],
+      ["300Ah (3,600Wh total / 1,800Wh usable)", "1.20", "6.0A", "14.2V", "88%"],
+      ["400Ah (4,800Wh total / 2,400Wh usable)", "1.20", "8.0A", "14.2V", "88%"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Best MPPT Solar Shunt",
+    "title": "Victron Energy SmartShunt 500A/50mV IP65 Battery Monitor",
+    "subtitle": "Bluetooth-enabled precision shunt with programmable Peukert exponent, tail current, and VE.Smart MPPT solar sync.",
+    "specs": ["500A continuous current rating", "0.4% voltage & current accuracy", "Bluetooth app + VE.Direct port"],
+    "queryUS": "Victron SmartShunt 500A battery monitor RV",
+    "queryES": "Victron SmartShunt 500A monitor bateria",
+    "ctaLabel": "Check SmartShunt 500A Price"
+  },
+  "targetTransactionalSlug": "best-rv-power-usage-monitor-30a-50a",
+  "relatedSlugs": ["best-rv-power-usage-monitor-30a-50a"],
+  "faqs": [
+    {
+      "question": "What Peukert exponent should I use for an AGM RV battery bank?",
+      "answer": "Set your shunt Peukert exponent to 1.20 for most deep-cycle RV AGM batteries. Use 1.15 for high-rate thin-plate pure-lead AGMs, or 1.25 for standard or aging AGM banks over three years old."
+    },
+    {
+      "question": "Why does my MPPT solar shunt jump to 100% before my AGM bank is full?",
+      "answer": "Premature 100% resets happen when Charged Voltage is set too low (such as 13.4V float) or Tail Current is too high (like 4% lithium defaults). Set Charged Voltage to 14.2V and Tail Current to 1.5%–2.0%."
+    },
+    {
+      "question": "Should all RV negative wires connect to the shunt's load side?",
+      "answer": "Yes. Only the main battery bank negative cable should attach to the shunt's Battery Minus terminal. Every DC load, inverter, and MPPT solar negative must connect to the System/Load Minus side."
+    }
+  ]
+}

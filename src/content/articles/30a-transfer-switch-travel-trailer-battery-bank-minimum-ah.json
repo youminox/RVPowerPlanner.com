@@ -1,0 +1,86 @@
+{
+  "id": 942,
+  "type": "informational",
+  "cluster": "inverters-chargers",
+  "slug": "30a-transfer-switch-travel-trailer-battery-bank-minimum-ah",
+  "title": "30a Transfer Switch in a Travel Trailer: Minimum Battery Bank Ah Required",
+  "metaDescription": "Calculate the minimum battery bank Ah needed for a 30A transfer switch in a travel trailer, including 12V DC amp draw, BMS limits, and 2,000W vs. 3,000W inverter math.",
+  "primaryKeyword": "30a transfer switch travel trailer battery bank minimum ah",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1140,
+  "directAnswer": "A travel trailer with a 30A transfer switch (3,600W max at 120V AC) requires a minimum 300Ah 12V LiFePO4 battery bank when paired with a 3,000W inverter, or 200Ah minimum with a 2,000W inverter. Because a 3,000W inverter pulls 266A to 284A DC under load, anything smaller than 300Ah will trip standard 100A battery BMS limits.",
+  "sections": [
+    {
+      "heading": "How a 30A Transfer Switch Translates to 12V DC Battery Amps",
+      "paragraphs": [
+        "A 30A automatic transfer switch (ATS) in a travel trailer is rated to pass up to 30 amps at 120V AC, which equals 3,600W of continuous alternating current. When shore power or a generator is connected, the switch passes 120V power straight through to your breaker panel. The moment external power drops, the switch flips your trailer's AC bus over to your inverter—meaning your battery bank must suddenly supply the DC current needed to run whatever 120V loads you turn on.",
+        "Converting 120V AC watts back to 12V DC amps exposes why undersized battery banks fail immediately. Dividing 3,000W of AC output by an 88% inverter efficiency rating requires 3,409W of DC input. At a nominal 12.8V LiFePO4 resting voltage, that equals 266.3A DC; when heavy loads pull pack voltage down toward 12.0V, current climbs to 284.1A DC. Even a full 3,600W (30A AC) surge demands 4,091W DC, or 319.6A at 12.8V."
+      ]
+    },
+    {
+      "heading": "Minimum Ah Based on BMS Limits and Inverter Size",
+      "paragraphs": [
+        "Most 12V 100Ah LiFePO4 RV batteries ship with a 100A continuous Battery Management System (BMS). That single-battery BMS caps usable DC power at roughly 1,280W (about 1,126W AC after inverter losses), which is only 9.4A on your 30A transfer switch. Attempting to run a 1,500W microwave or a 13,500 BTU rooftop air conditioner through a 30A transfer switch on a single 100Ah battery will trip the BMS overcurrent protection within seconds.",
+        "To match the continuous current demand without tripping a BMS, you must parallel enough batteries to exceed your inverter's peak DC draw. Below are the minimum practical 12V LiFePO4 bank sizes for common travel trailer setups:"
+      ],
+      "list": {
+        "items": [
+          "1,500W–2,000W Inverter on a 30A Switch: Minimum 200Ah 12V LiFePO4 (two 100Ah batteries in parallel = 200A continuous BMS, 2,560Wh nominal, 2,176Wh usable at 85% DoD) to cover the 178A–189A DC draw.",
+          "3,000W Inverter-Charger on a 30A Switch: Minimum 300Ah 12V LiFePO4 (three 100Ah batteries in parallel = 300A continuous BMS, 3,840Wh nominal, 3,264Wh usable at 85% DoD) to safely handle 266A–284A DC loads.",
+          "Heavy A/C + Microwave Boondocking (3,000W+): Recommended 400Ah 12V LiFePO4 (5,120Wh nominal, 4,352Wh usable) to prevent rapid depletion when a 1,600W A/C runs alongside a 12V fridge.",
+          "Lead-Acid / AGM Alternative: Minimum 600Ah AGM bank (300Ah usable at 50% DoD) because Peukert's Law and severe voltage sag under a 250A+ load will otherwise trigger low-voltage inverter shutdowns below 10.5V."
+        ]
+      }
+    },
+    {
+      "heading": "Runtime Math: What 300Ah Buys on a 30A Panel",
+      "paragraphs": [
+        "Meeting the amperage minimum only keeps the inverter from shutting off; amp-hour capacity determines how long you can actually run high-wattage appliances. A 300Ah 12V LiFePO4 bank holds 3,840Wh nominal and 3,264Wh usable at a safe 85% Depth of Discharge (DoD). After accounting for 88% inverter efficiency and a typical 25W inverter idle draw, you get roughly 2,872Wh of real 120V AC energy at your trailer outlets.",
+        "In practical travel trailer terms, running a 1,500W air conditioner compressor continuously draws about 133A DC and drains a 300Ah bank's usable 255Ah reserve in roughly 1.9 hours. By contrast, intermittent 120V loads—such as a 1,000W coffee maker for 10 minutes (167Wh), a 1,400W microwave for 6 minutes (140Wh), and a 900W hair dryer for 5 minutes (75Wh)—consume just 382Wh total, leaving plenty of overnight capacity for lights, furnace blower, and a 12V compressor fridge."
+      ]
+    },
+    {
+      "heading": "Preventing the Converter Loop and Voltage Sag on a 30A ATS",
+      "paragraphs": [
+        "When wiring a standalone 30A transfer switch ahead of a travel trailer's main distribution panel, the most common mistake is leaving the factory 12V converter-charger active on an inverter-powered circuit. A typical 55A RV converter draws 750W to 850W of 120V AC power to charge the very same battery bank feeding the inverter, creating a closed-loop parasitic drain that wastes 20% to 25% of your stored energy as heat. Always shut off the converter breaker when inverting, or install an integrated inverter-charger that automatically disables charging during invert mode.",
+        "Cabling and transfer speed matter just as much as battery amp-hours. A 3,000W 12V inverter feeding a 30A transfer switch requires 2/0 AWG or 4/0 AWG pure copper battery cables kept under 5 feet and protected by a 300A to 350A Class T fuse to prevent voltage drop below 11.0V under surge. If you want smaller wiring, stepping up to a 24V 200Ah bank (5,120Wh) cuts that 266A draw in half to 133A DC, while an integrated inverter-charger delivers a sub-16ms transfer time compared to 20ms–30ms on standalone mechanical relays. Check our guide to the best 3000w pure sine inverter charger rv models to see integrated 30A transfer switch options."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Minimum 12V LiFePO4 Battery Bank for a 30A Travel Trailer Transfer Switch",
+    "headers": ["Inverter Size", "Max AC Output (120V)", "Est. DC Draw (12.8V @ 88% Eff.)", "Min. 12V LiFePO4 Bank", "Usable AC Energy (85% DoD)"],
+    "rows": [
+      ["1,500W Inverter", "12.5A AC", "133A DC", "200Ah (200A BMS)", "1,915 Wh"],
+      ["2,000W Inverter", "16.7A AC", "178A DC", "200Ah (200A BMS)", "1,915 Wh"],
+      ["3,000W Inverter-Charger", "25.0A AC", "266A DC", "300Ah (300A BMS)", "2,872 Wh"],
+      ["3,600W Full 30A Pass-Through", "30.0A AC", "320A DC", "400Ah (400A BMS)", "3,830 Wh"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top 30A Transfer Switch",
+    "title": "Go Power! TS-30 30-Amp Automatic Transfer Switch",
+    "subtitle": "Automatically switches your travel trailer's 30A AC panel between shore power, generator, and inverter.",
+    "specs": ["30A / 120V AC (3,600W max)", "Mechanical interlock prevents backfeed", "20-second generator delay option"],
+    "queryUS": "Go Power TS-30 30 amp automatic transfer switch RV",
+    "queryES": "interruptor transferencia automatico 30A RV caravana",
+    "ctaLabel": "Check 30A Transfer Switch Price"
+  },
+  "targetTransactionalSlug": "best-3000w-pure-sine-inverter-charger-rv",
+  "relatedSlugs": ["best-3000w-pure-sine-inverter-charger-rv"],
+  "faqs": [
+    {
+      "question": "Can I run a 30A transfer switch on a single 100Ah 12V lithium battery?",
+      "answer": "Only for light loads under ~1,100W AC (around 9A). Most 100Ah LiFePO4 batteries have a 100A BMS, so trying to pull 15A to 25A at 120V AC through a 2,000W or 3,000W inverter will immediately trip the battery's overcurrent protection."
+    },
+    {
+      "question": "What size battery bank do I need for a 3,000W inverter with a 30A transfer switch?",
+      "answer": "Plan on at least 300Ah at 12V LiFePO4 (3,840Wh nominal) with a combined 300A BMS rating. This covers the 266A–284A DC draw at full load without tripping the BMS or causing excessive voltage sag."
+    },
+    {
+      "question": "Does a 30A transfer switch draw battery power when idle?",
+      "answer": "On shore power, a 30A ATS uses a tiny AC relay coil (typically under 5W from shore power, 0W from batteries). When switched to inverter power, your battery only sees the inverter's idle draw (10W–30W) plus whatever 120V appliances are turned on."
+    }
+  ]
+}

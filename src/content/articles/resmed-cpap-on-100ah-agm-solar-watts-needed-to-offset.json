@@ -1,0 +1,122 @@
+{
+  "id": 998,
+  "type": "informational",
+  "cluster": "appliance-runtime",
+  "slug": "resmed-cpap-on-100ah-agm-solar-watts-needed-to-offset",
+  "title": "Running a Resmed Cpap on 100AH AGM: Solar Panel Watts Needed to Run Continuously",
+  "metaDescription": "Calculate the exact solar panel watts needed to run a ResMed CPAP on a 100Ah 12V AGM RV battery continuously, with DC vs. AC inverter and humidifier math.",
+  "primaryKeyword": "resmed cpap on 100ah agm solar watts needed to offset",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1124,
+  "directAnswer": "To run a ResMed CPAP continuously on a 100Ah 12V AGM battery (600Wh usable at 50% DoD), you need 100W of solar if using a 12V DC converter without the humidifier (96Wh–120Wh/night). With the heated humidifier and tubing enabled on DC (320Wh–400Wh/night), size up to 200W of solar, or 300W if running through an AC inverter.",
+  "sections": [
+    {
+      "heading": "100Ah AGM Usable Capacity: The 600Wh Ceiling",
+      "paragraphs": [
+        "A standard 100Ah 12V AGM deep-cycle RV battery stores 1,200 watt-hours of nominal energy (12.0V × 100Ah). Unlike lithium batteries, however, an AGM bank cannot be drained near empty without causing permanent lead-sulfate buildup on the plates. To preserve its rated 400 to 600 cycles, you must cap daily discharge at 50% Depth of Discharge (DoD), leaving you with exactly 600Wh (50Ah) of safe usable energy per night.",
+        "Voltage sag also matters when powering medical equipment overnight. Under load, an AGM battery drops from a resting 12.7V down toward 12.0V–12.1V as it approaches 50% State of Charge. While a ResMed AirSense 10 or 11 running on a regulated 24V DC-to-DC converter handles that voltage drop smoothly until roughly 11.5V, an inverter with an aggressive low-voltage alarm can trip early during a compressor pressure spike."
+      ]
+    },
+    {
+      "heading": "ResMed CPAP Overnight Draw: DC Converter vs. AC Inverter",
+      "paragraphs": [
+        "How many watt-hours your ResMed consumes over an 8-hour sleep window depends heavily on two choices: whether you use a dedicated 12V-to-24V DC power cord instead of an AC inverter, and whether you run the heated humidifier and ClimateLineAir heated tube. Pure resistive heating elements draw far more current than the CPAP blower motor itself.",
+        "Running a ResMed at 10 cmH2O pressure on a DC-to-DC converter with the humidifier turned off averages 12W to 15W (1.0A to 1.25A at 12V), totaling just 96Wh to 120Wh per night. Turning on the heated humidifier and heated hose bumps average draw to 40W–50W (3.3A–4.2A), consuming 320Wh to 400Wh in 8 hours. Plugging the factory AC brick into a pure sine wave inverter adds a 12% conversion penalty plus 10W–15W of inverter idle draw, pushing a humidified night to roughly 500Wh—consuming 83% of your entire 600Wh AGM budget in one sleep cycle."
+      ],
+      "list": {
+        "items": [
+          "DC Converter, No Humidifier (12W–15W avg): 96Wh–120Wh per 8-hour night (~5.0 nights on 600Wh AGM without solar).",
+          "DC Converter + Humidifier & Heated Tube (40W–50W avg): 320Wh–400Wh per night (~1.5 nights without solar).",
+          "AC Inverter, No Humidifier (25W avg incl. idle): ~200Wh per night (~3.0 nights without solar).",
+          "AC Inverter + Humidifier & Heated Tube (62W avg incl. idle): ~500Wh per night (~1.2 nights without solar)."
+        ]
+      }
+    },
+    {
+      "heading": "Calculating Solar Watts Needed for Continuous Operation",
+      "paragraphs": [
+        "To run your CPAP indefinitely without dipping below 50% DoD, your solar array must replace 100% of your nightly watt-hours plus AGM charging losses. Lead-acid AGM batteries are roughly 85% charge-efficient, meaning you must push about 1.15Wh into the battery for every 1.0Wh you pulled out overnight. Meanwhile, flat-mounted RV solar panels typically deliver 75% of their nameplate wattage through an MPPT controller due to roof heat, flat-angle losses, and wiring resistance.",
+        "Using the formula Required Solar Watts = (Nightly CPAP Wh × 1.15) ÷ (Peak Sun Hours × 0.75), a dry DC-only setup (120Wh/night) needs 138Wh of recharge. In 5.0 peak sun hours (3.75 effective multiplier), that requires just 37W of solar—making a single 100W panel more than enough even in 3.0-hour winter sun. By contrast, a humidified DC setup (360Wh/night) demands 414Wh of solar input, requiring 110W in 5.0 sun hours or 184W in 3.0 sun hours—so 200W of solar is the realistic minimum for continuous multi-week boondocking."
+      ]
+    },
+    {
+      "heading": "Why AGM Absorption Time Changes Your Solar Sizing",
+      "paragraphs": [
+        "Raw watt-hour math only tells half the story with AGM chemistry. Once an AGM battery reaches roughly 80% State of Charge, its internal resistance rises and it enters the absorption stage, holding 14.4V–14.7V while current tapers down slowly over two to four hours. If your solar array barely matches your nightly CPAP load, the sun will set before the controller finishes the absorption cycle, leaving your battery stuck at 85%–90% and accelerating plate sulfation.",
+        "Adding a 25% to 35% solar buffer—such as stepping up from 100W to 200W for humidified DC use, or 300W for humidified AC inverter use—pushes bulk charging through early in the morning so your MPPT controller has all afternoon to complete absorption. Keep in mind this sizing covers the CPAP alone; if you also run a 12V fridge or high-draw galley gear like a unit from our guide to the best single-burner induction cooktop for RVs, you will need additional solar and likely a lithium bank upgrade."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "ResMed CPAP 8-Hour Nightly Draw & Solar Array Sizing on a 100Ah 12V AGM Battery",
+    "headers": [
+      "CPAP Power Setup",
+      "8-Hr Nightly Draw",
+      "AGM Recharge Needed (1.15x)",
+      "Min Solar (5.0 Sun Hrs)",
+      "Min Solar (3.0 Sun Hrs)"
+    ],
+    "rows": [
+      [
+        "12V DC Cord, No Humidifier",
+        "120 Wh (10 Ah)",
+        "138 Wh",
+        "100W Panel (375 Wh/day)",
+        "100W Panel (225 Wh/day)"
+      ],
+      [
+        "12V DC Cord + Humidifier & Tube",
+        "360 Wh (30 Ah)",
+        "414 Wh",
+        "150W–200W (560–750 Wh)",
+        "200W Array (450 Wh/day)"
+      ],
+      [
+        "120V AC Inverter, No Humidifier",
+        "200 Wh (16.7 Ah)",
+        "230 Wh",
+        "100W Panel (375 Wh/day)",
+        "150W Array (338 Wh/day)"
+      ],
+      [
+        "120V AC Inverter + Humidifier & Tube",
+        "500 Wh (41.7 Ah)",
+        "575 Wh",
+        "200W Array (750 Wh/day)",
+        "300W Array (675 Wh/day)"
+      ]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Reliable 100Ah AGM Pick",
+    "title": "Renogy 12V 100Ah Deep Cycle AGM Battery",
+    "subtitle": "Sealed, maintenance-free 100Ah AGM delivering 600Wh safe usable power at 50% DoD.",
+    "specs": [
+      "1,200Wh nominal / 600Wh at 50% DoD",
+      "Low self-discharge (<3% per month)",
+      "Spill-proof VRLA AGM construction"
+    ],
+    "queryUS": "Renogy 12V 100Ah Deep Cycle AGM Battery RV",
+    "queryES": "Bateria AGM ciclo profundo 12V 100Ah caravana",
+    "ctaLabel": "Check 100Ah AGM Price"
+  },
+  "targetTransactionalSlug": "best-single-burner-induction-cooktop-rv",
+  "relatedSlugs": [
+    "best-single-burner-induction-cooktop-rv"
+  ],
+  "faqs": [
+    {
+      "question": "Can a 100W solar panel keep up with a ResMed CPAP on a 100Ah AGM battery?",
+      "answer": "Yes, if you use a 12V DC-to-DC converter with the heated humidifier and heated tube turned off (96Wh–120Wh/night). A 100W panel yields 225Wh–375Wh per day, easily offsetting that load. If you run the humidifier, 100W is not enough for continuous use—upgrade to 200W."
+    },
+    {
+      "question": "How many nights will a 100Ah AGM battery run a ResMed CPAP without solar?",
+      "answer": "Respecting the 50% DoD limit (600Wh usable), a dry DC-powered ResMed lasts 5 to 6 nights. With the heated humidifier and heated tube active on DC, expect 1.5 nights; on an AC inverter with the humidifier on, a single night uses roughly 500Wh."
+    },
+    {
+      "question": "Should I use an MPPT or PWM solar charge controller for a 100Ah AGM CPAP setup?",
+      "answer": "Choose an MPPT controller. MPPT harvests 15% to 25% more energy in cloudy or cool weather and executes the multi-stage bulk, absorption, and float charging profile that 100Ah AGM batteries need to avoid chronic undercharging and sulfation."
+    }
+  ]
+}

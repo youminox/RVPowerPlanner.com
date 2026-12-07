@@ -1,0 +1,93 @@
+{
+  "id": 129,
+  "type": "informational",
+  "cluster": "rv-batteries",
+  "slug": "100ah-12v-agm-rv-battery-usable-watt-hours",
+  "title": "100AH 12V AGM RV Battery: Usable Watt-Hours & Safe Depth of Discharge",
+  "metaDescription": "Calculate the exact usable watt-hours of a 100Ah 12V AGM RV battery, why the 50% Depth of Discharge rule and Peukert's Law matter, and real off-grid runtime.",
+  "primaryKeyword": "100ah 12v agm rv battery usable watt hours",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1161,
+  "directAnswer": "A 100Ah 12V AGM RV battery stores 1,200 watt-hours nominally (12.0V × 100Ah), but its safe 50% Depth of Discharge (DoD) limit restricts you to 600Wh of usable DC energy (50Ah). Under heavy inverter loads, Peukert's Law and 88% conversion efficiency reduce real usable AC power further to roughly 340Wh–528Wh per cycle.",
+  "sections": [
+    {
+      "heading": "12.0V Nominal Math, Voltage Sag, and the 50% DoD Rule",
+      "paragraphs": [
+        "On paper, a 100Ah 12V Absorbed Glass Mat (AGM) RV battery holds 1,200Wh of energy (12.0V nominal × 100Ah). Unlike lithium, however, lead-acid chemistry cannot be routinely drained near empty without rapid plate sulfation. Stopping at 50% Depth of Discharge (around 12.06V resting open-circuit voltage, down from 12.75V–12.80V at 100% full) gives you 600Wh (50Ah) of safe usable DC energy and preserves roughly 500 to 600 charge cycles. Pushing regularly to 80% DoD (11.80V resting) cuts cycle life in half to around 200–250 cycles.",
+        "Voltage sag under load makes that 600Wh ceiling even tighter in practice. Because AGM cells have higher internal resistance than lithium, a sudden 20A to 40A surge—such as a furnace blower starting alongside a 12V water pump—pulls terminal voltage down by 0.4V to 0.8V. Once your resting state drops near 50% SoC, heavy loads can momentarily dip below 11.0V and trip your RV inverter or 12V compressor fridge low-voltage disconnect."
+      ]
+    },
+    {
+      "heading": "Peukert's Law: Why High-Amp Loads Shrink Your 100Ah Capacity",
+      "paragraphs": [
+        "Every 100Ah AGM rating is measured at the 20-hour rate (C/20), which means a gentle 5A continuous draw over 20 hours (5A × 20h = 100Ah). When you pull current faster than 5A, Peukert's Law reduces the battery's effective capacity because chemical diffusion inside the fiberglass mats cannot keep pace with high amperage. Most deep-cycle AGM batteries have a Peukert exponent between 1.12 and 1.18.",
+        "In real RV math, that exponent matters enormously whenever you run an inverter. Drawing 25A DC (300W) from a 100Ah AGM with a 1.15 Peukert exponent drops effective total capacity to roughly 82Ah, leaving only 41Ah (492Wh) at 50% DoD. Step up to a 1,000W microwave through an 88% efficient inverter—pulling roughly 95A DC—and effective capacity plunges toward 64Ah, meaning you hit 50% DoD after just 32Ah (384Wh DC, or ~338Wh AC)."
+      ]
+    },
+    {
+      "heading": "Real-World RV Runtime: What 600Wh Supports Off-Grid",
+      "paragraphs": [
+        "With 600Wh of safe DC energy—or roughly 528Wh of AC power through an 88% efficient pure sine wave inverter before subtracting 12W to 20W of inverter idle draw—a single 100Ah AGM battery is strictly an overnight or weekend-light bank. Knowing your exact daily watt-hour budget prevents waking up to a dead furnace or spoiled food.",
+        "Below is how far 600Wh of usable AGM capacity stretches across common RV camping setups with zero solar or shore recharging:"
+      ],
+      "list": {
+        "items": [
+          "Propane-Fridge Weekend Setup (LED lights, water pump, phone charging, intermittent furnace fan): ~280Wh/day = 2.1 nights to 50% DoD.",
+          "12V Compressor Fridge Only (40W–50W cycling at ~35% duty cycle): ~420Wh/day = 1.4 nights (barely one full day with lights and pump).",
+          "CPAP Machine on 12V DC Cord (no heated humidifier, ~35W × 8 hrs) + Minimal Lights: ~340Wh/day = 1.7 nights.",
+          "Remote-Work Load (Starlink ~45W × 6 hrs = 270Wh + laptop 60Wh + 12V fridge 420Wh): ~750Wh/day = 0.8 nights (exceeds 50% DoD before sunrise)."
+        ]
+      }
+    },
+    {
+      "heading": "Charging Bottlenecks: Absorption Tails and Solar Recovery",
+      "paragraphs": [
+        "Replenishing 600Wh in an AGM battery takes longer than simply dividing 50Ah by your charger's amp rating. AGM batteries accept Bulk current (typically capped at 20A to 30A, or 0.2C–0.3C, at 14.4V–14.7V) only until reaching roughly 80% State of Charge. The final 20% requires a mandatory Absorption stage where current tapers steadily for 3 to 5 hours to avoid overheating and drying out the sealed cells.",
+        "Because AGM charging is roughly 80% to 85% efficient, replacing 50Ah (600Wh) drawn from the battery requires delivering about 60Ah (720Wh) back into it. On a sunny day with 5.0 peak sun hours, a 200W solar panel with an MPPT controller (~850Wh/day) can theoretically refill a 50% depleted 100Ah AGM, but cloudy afternoons often leave it stuck at 85%–90% SoC. Chronic partial state-of-charge (PSoC) cycling accelerates sulfation and permanently shrinks usable watt-hours."
+      ]
+    },
+    {
+      "heading": "AGM vs. LiFePO4: When Two AGMs Still Lose to One Lithium",
+      "paragraphs": [
+        "Comparing lifetime energy throughput highlights why many boondockers eventually move away from AGM. One 100Ah 12V AGM delivers 600Wh per cycle for ~500 cycles (300kWh lifetime) while weighing around 62 to 68 lbs. By contrast, a single 100Ah 12V LiFePO4 battery provides 1,088Wh usable at 85% DoD for 4,000+ cycles (4,352kWh lifetime) at roughly 24 lbs—meaning you need two 100Ah AGMs wired in parallel (130+ lbs) just to match one lithium battery's usable storage.",
+        "AGM still holds a niche advantage if you store or charge your RV in sub-freezing temperatures below 32°F (0°C) without a heated battery bay, since AGM can accept a low-amperage charge in freezing weather while standard lithium cannot. However, if you camp mostly in three-season conditions and want double the usable watt-hours without adding tongue weight, upgrading to the best 12V 100Ah LiFePO4 RV battery is the most cost-effective path."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "100Ah 12V AGM Usable Energy by Discharge Rate and Depth of Discharge",
+    "headers": ["Discharge Scenario", "DC Current Draw", "Effective Capacity (Peukert 1.15)", "Usable DC Wh (50% DoD)", "Usable AC Wh (88% Inv.)"],
+    "rows": [
+      ["Light DC Loads (C/20 Rate)", "5A (60W)", "100 Ah", "600 Wh", "528 Wh"],
+      ["Moderate DC + Fridge + Fan", "15A (180W)", "88 Ah", "528 Wh", "465 Wh"],
+      ["Small Inverter Load (300W AC)", "28A (336W)", "80 Ah", "480 Wh", "422 Wh"],
+      ["Heavy Inverter Load (1,000W AC)", "95A (1,140W)", "64 Ah", "384 Wh", "338 Wh"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top-Rated 100Ah AGM",
+    "title": "Renogy Deep Cycle AGM 12V 100Ah RV Battery",
+    "subtitle": "Maintenance-free sealed AGM with 600Wh usable energy at 50% DoD and 1,100A max 5-second discharge.",
+    "specs": ["1,200Wh nominal / 600Wh usable (50% DoD)", "Max charge current: 30A (0.3C)", "Weight: 63.9 lbs (Group 27/31 footprint)"],
+    "queryUS": "Renogy 12V 100Ah Deep Cycle AGM Battery RV",
+    "queryES": "Renogy 12V 100Ah Bateria AGM Ciclo Profundo",
+    "ctaLabel": "Check 100Ah AGM Price"
+  },
+  "targetTransactionalSlug": "best-12v-100ah-lifepo4-rv-battery",
+  "relatedSlugs": ["best-12v-100ah-lifepo4-rv-battery"],
+  "faqs": [
+    {
+      "question": "How many watt-hours can I safely use from a 100Ah 12V AGM battery?",
+      "answer": "You can safely use 600 watt-hours (50Ah) per cycle by stopping at 50% Depth of Discharge (roughly 12.06V resting). Under heavy inverter loads above 25A, Peukert's Law reduces that usable window to roughly 380Wh–480Wh DC."
+    },
+    {
+      "question": "What voltage is 50% Depth of Discharge on a 12V AGM RV battery?",
+      "answer": "At rest with no loads or chargers connected for at least 30 minutes, 50% State of Charge on a 12V AGM battery measures approximately 12.05V to 12.10V. Under an active 15A–25A load, voltage sag will make it read closer to 11.6V–11.8V."
+    },
+    {
+      "question": "How long will a 100Ah AGM battery run a 12V RV refrigerator?",
+      "answer": "A typical 12V RV compressor fridge consumes around 35Ah (420Wh) over 24 hours. Because a 100Ah AGM only offers 50Ah (600Wh) safely, it will run the fridge for about 24 to 34 hours before hitting 50% DoD if no solar or alternator charging is available."
+    }
+  ]
+}

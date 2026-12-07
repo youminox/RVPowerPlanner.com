@@ -1,0 +1,93 @@
+{
+  "id": 770,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "dual-bank-monitor-peukert-exponent-settings-cold-weather-camping",
+  "title": "Dual Bank Monitor for COLD WEATHER CAMPING: Peukert Exponent & Tail Current Setup",
+  "metaDescription": "Configure dual bank monitor Peukert exponent, tail current, and charged voltage settings for cold weather RV camping across LiFePO4 house and AGM starter banks.",
+  "primaryKeyword": "dual bank monitor peukert exponent settings cold weather camping",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1147,
+  "directAnswer": "For cold-weather RV camping with a dual-bank monitor, set your LiFePO4 house bank Peukert exponent to 1.05–1.08, tail current to 2%–3% (4A–6A on 200Ah), and charged voltage to 14.2V. For an AGM auxiliary bank at 20°F, raise Peukert to 1.30–1.35, set tail current to 1.5%–2%, and lower charge efficiency to 85% to prevent false SoC readings.",
+  "sections": [
+    {
+      "heading": "Why Cold Weather Breaks Default Dual-Bank Shunt Math",
+      "paragraphs": [
+        "Most dual-bank RV battery monitors ship with factory defaults tuned for a 77°F (25°C) flooded lead-acid bank: a 1.25 Peukert exponent, 4% tail current, and 95% charge efficiency. In sub-freezing boondocking, those defaults diverge sharply depending on whether Bank 1 is a 200Ah 12.8V LiFePO4 house bank (2,560Wh nominal) and Bank 2 is a 100Ah 12V AGM chassis or generator reserve bank (1,200Wh nominal). Because most dual-bank monitors track full bidirectional amps on the primary shunt while monitoring Bank 2 via a secondary shunt or auxiliary voltage lead, misconfiguring the chemistry parameters causes your State of Charge (SoC) display to overreport remaining furnace runtime.",
+        "Cold electrolyte increases internal resistance in every battery chemistry, which amplifies voltage sag under heavy winter loads like a 12V furnace blower (7.5A / 96W) and a 1,500W inverter running a coffee maker (135A / 1,620W DC). On a 200Ah LiFePO4 pack at 20°F (-7°C), usable capacity drops by roughly 10% to 15%—shrinking 2,560Wh nominal down to 2,176Wh–2,304Wh—while an AGM bank loses 30% to 40% of its effective amp-hours under high-current draws."
+      ]
+    },
+    {
+      "heading": "Dialing In the Peukert Exponent for LiFePO4 vs. AGM at 20°F",
+      "paragraphs": [
+        "Peukert's Law models how effective battery capacity shrinks as discharge current rises above the standard 20-hour rate. Using the formula t = H × (C / (I × H))^n, consider a 200Ah 12V AGM bank (10A at the C20 rate) supplying 50A (600W) to a furnace, 12V fridge, and DC-to-DC heater load. At a room-temperature Peukert exponent of 1.25, the bank delivers 20 × (200 / 1,000)^1.25 = 2.67 hours, or 133.7Ah. Drop the ambient temperature to 20°F, and the AGM's effective Peukert exponent climbs to 1.32—cutting runtime to 2.39 hours (119.5Ah) before hitting 10.5V.",
+        "Lithium iron phosphate (LiFePO4) cells exhibit almost flat discharge efficiency, so a 200Ah LiFePO4 house bank uses a Peukert exponent of 1.05 at 68°F and only 1.07 to 1.08 in freezing compartments. At that same 50A (640W) load, 20 × (200 / 1,000)^1.07 yields 3.57 hours (178.5Ah) before BMS cutoff, though you should still cap daily discharge at 85% DoD (170Ah / 2,176Wh) to preserve a winter heater reserve."
+      ]
+    },
+    {
+      "heading": "Tail Current and Charged Voltage Settings to Stop SoC Drift",
+      "paragraphs": [
+        "Tail current tells your dual-bank monitor when absorption charging is genuinely complete so it can reset the coulomb counter to 100% SoC. If you leave tail current at 4% (8A on a 200Ah bank) during winter camping, self-heating LiFePO4 batteries can trick the shunt: internal heating pads draw 5A to 8A (65W–100W) while warming cells above 32°F (0°C), causing net battery current to dip below 8A and triggering a premature 100% reset at just 65% actual SoC. Lowering tail current to 2%–3% (4A–6A) with a 3-minute detection delay ensures the pack finishes absorption before syncing.",
+        "Charged voltage must sit 0.2V to 0.3V below your charger's absorption setpoint so minor voltage drop across 10-foot 4/0 AWG cables does not block synchronization. For a 14.4V–14.6V LiFePO4 converter or MPPT profile, set Charged Voltage to 14.2V. For a cold 12V AGM Bank 2 receiving temperature-compensated charging at 14.8V–15.0V (roughly +0.02V per cell per °C below 77°F), set Charged Voltage to 14.5V and tail current to 1.5%–2% (1.5A–2.0A per 100Ah)."
+      ]
+    },
+    {
+      "heading": "Step-by-Step Cold-Weather Dual-Bank Calibration Checklist",
+      "paragraphs": [
+        "When setting up a dual-bank monitor or solar telemetry hub before a winter trip, program each parameter in sequence rather than relying on auto-detect modes. Pair your shunt with a remote temperature sensor mounted on the negative terminal of Bank 1 (or the coldest battery in the bay) so your monitor and MPPT controller share accurate cell temperatures.",
+        "Follow these exact configuration targets for a typical 200Ah LiFePO4 house bank paired with a 100Ah AGM auxiliary or starter bank:"
+      ],
+      "list": {
+        "items": [
+          "Bank 1 Capacity & Peukert (200Ah LiFePO4): Set nominal capacity to 200Ah (or 180Ah if unheated at 20°F), Peukert exponent to 1.07, and Discharge Floor to 15% (30Ah / 384Wh reserve).",
+          "Bank 1 Tail Current & Sync: Set Charged Voltage to 14.2V, Tail Current to 2.5% (5.0A), Charged Detection Time to 3 minutes, and Charge Efficiency Factor (CEF) to 98%.",
+          "Bank 2 Capacity & Peukert (100Ah AGM Aux): Set Peukert exponent to 1.32, Discharge Floor to 50% (50Ah / 600Wh usable), and enable low-voltage alarm at 11.8V under load.",
+          "Bank 2 Tail Current & CEF: Set Charged Voltage to 14.5V (matching 14.8V cold absorption), Tail Current to 1.8% (1.8A), and Charge Efficiency Factor to 85% to prevent 10%–15% weekly SoC drift."
+        ]
+      }
+    },
+    {
+      "heading": "Accounting for Charge Efficiency and Winter Solar Shortfalls",
+      "paragraphs": [
+        "Even with a perfect Peukert exponent, multi-day cloudy winter camping without hitting 100% SoC exposes Charge Efficiency Factor errors. A cold AGM battery converts 12% to 15% of charging watt-hours into heat and gassing during absorption, so leaving CEF at 95% over five days of 80Ah cycling creates a 40Ah (480Wh) phantom surplus on your screen. Setting AGM CEF to 85% and LiFePO4 CEF to 98% keeps coulomb counting accurate between full solar or generator top-offs.",
+        "If your dual-bank monitor only measures voltage on Bank 2, remember that resting AGM voltage shifts upward slightly when cold-charged and sags sharply under glow-plug or inverter loads. For rigs running split-chemistry banks in freezing climates, upgrading to a dual-shunt telemetry hub—detailed in our guide to the best solar system telemetry hubs for RVs—lets you log real-time amps, Peukert-adjusted watt-hours, and low-temperature cutoffs across both banks simultaneously."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Cold-Weather Dual-Bank Monitor Settings (77°F Mild vs. 20°F Freezing)",
+    "headers": ["Parameter", "LiFePO4 (77°F)", "LiFePO4 (20°F)", "AGM Aux (77°F)", "AGM Aux (20°F)"],
+    "rows": [
+      ["Peukert Exponent", "1.05", "1.07–1.08", "1.22–1.25", "1.30–1.35"],
+      ["Tail Current (%)", "3.0%–4.0%", "2.0%–3.0%", "2.0%", "1.5%–2.0%"],
+      ["Charged Voltage", "14.2V", "14.2V", "14.2V", "14.5V (Temp-Comp)"],
+      ["Charge Efficiency (CEF)", "99%", "97%–98%", "90%", "85%"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Best Dual-Bank Shunt",
+    "title": "Victron Energy SmartShunt 500A/50mV Dual-Bank Battery Monitor",
+    "subtitle": "Tracks full house-bank Peukert and tail current via Bluetooth while monitoring a second starter/aux bank or battery temperature.",
+    "specs": ["500A continuous shunt / 0.1mΩ", "Aux channel for 2nd bank voltage or temp", "Custom Peukert 1.00–1.50 & tail current"],
+    "queryUS": "Victron SmartShunt 500A battery monitor RV",
+    "queryES": "Victron SmartShunt 500A monitor bateria",
+    "ctaLabel": "Check Dual-Bank Monitor Price"
+  },
+  "targetTransactionalSlug": "best-solar-system-telemetry-hub-rv",
+  "relatedSlugs": ["best-solar-system-telemetry-hub-rv"],
+  "faqs": [
+    {
+      "question": "What Peukert exponent should I use for LiFePO4 in cold weather?",
+      "answer": "Set a LiFePO4 house bank to 1.05 at room temperature and bump it slightly to 1.07 or 1.08 for freezing weather camping. Avoid using 1.25, which is meant for lead-acid and will severely underreport usable lithium watt-hours under heavy inverter loads."
+    },
+    {
+      "question": "Why does my battery monitor jump to 100% before my cold batteries are full?",
+      "answer": "A premature 100% reset happens when your Tail Current percentage is too high (such as 4%–5%) or Charged Voltage is too low (13.6V–13.8V). Lower Tail Current to 2%–3% and set Charged Voltage 0.2V below absorption (14.2V for LiFePO4) with a 3-minute delay."
+    },
+    {
+      "question": "Can one dual-bank monitor use different Peukert settings for Bank 1 and Bank 2?",
+      "answer": "Single-shunt dual-bank monitors only apply Peukert and tail current to the main shunt (Bank 1) while reading voltage on Bank 2. To track independent Peukert exponents and amp-hours on two different chemistries, use two separate shunts linked to a telemetry hub."
+    }
+  ]
+}

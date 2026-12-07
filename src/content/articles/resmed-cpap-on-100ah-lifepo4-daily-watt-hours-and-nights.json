@@ -1,0 +1,93 @@
+{
+  "id": 991,
+  "type": "informational",
+  "cluster": "appliance-runtime",
+  "slug": "resmed-cpap-on-100ah-lifepo4-daily-watt-hours-and-nights",
+  "title": "Running a Resmed Cpap on 100AH LIFEPO4: Daily Watt-Hours & Off-Grid Nights",
+  "metaDescription": "Calculate exact daily watt-hours and off-grid nights for a ResMed CPAP on a 100Ah 12V LiFePO4 RV battery, comparing 12V DC cords, inverters, and humidifiers.",
+  "primaryKeyword": "resmed cpap on 100ah lifepo4 daily watt hours and nights",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1191,
+  "directAnswer": "A 100Ah 12V LiFePO4 battery provides 1,088Wh of safe usable energy at 85% Depth of Discharge. Running a ResMed AirSense 10 or 11 on a 12V-to-24V DC cord without humidity uses roughly 80Wh per 8-hour night (13.6 nights). Enabling the humidifier and heated tube jumps consumption to 360Wh per night (3.0 nights).",
+  "sections": [
+    {
+      "heading": "Usable Watt-Hours in a 100Ah 12V LiFePO4 Bank",
+      "paragraphs": [
+        "Before calculating CPAP runtime, establish your true usable energy budget. A 100Ah 12V LiFePO4 battery has a nominal voltage of 12.8V, giving it 1,280Wh of total stored energy (12.8V × 100Ah). Planning around a conservative 85% Depth of Discharge (DoD) yields 1,088Wh of usable DC power—or 85Ah—while leaving a 15% buffer (192Wh) at the bottom of the pack.",
+        "That 15% reserve is critical for medical equipment. If you push a 100Ah LiFePO4 battery to 100% DoD overnight, its internal Battery Management System (BMS) will trigger a hard low-voltage disconnect around 10.0V–10.8V, instantly shutting off your ResMed CPAP, propane leak detector, and furnace blower while you sleep."
+      ]
+    },
+    {
+      "heading": "ResMed AirSense 10 & 11 Draw: DC Cord vs. AC Inverter",
+      "paragraphs": [
+        "ResMed AirSense 10 and AirSense 11 machines operate internally on 24V DC, not 12V DC. When you plug the factory 120V AC power brick into an RV inverter, you pay two steep efficiency penalties: roughly 12% conversion loss inside the inverter (88% efficiency) plus 12W to 20W of continuous inverter idle draw for all 8 hours. That idle draw alone burns 96Wh to 160Wh per night before the blower even moves air.",
+        "Switching to a dedicated 12V-to-24V ResMed DC converter eliminates the inverter completely. With the humidifier and heated tube turned off at a typical 10 cmH2O pressure setting, an AirSense 11 averages 8W to 10W at the battery terminals—roughly 80Wh (6.25Ah at 12.8V) over an 8-hour night. On a 1,088Wh usable budget, that single change stretches CPAP-only autonomy from 5.5 nights on an AC inverter to 13.6 nights on DC."
+      ],
+      "list": {
+        "items": [
+          "12V DC Converter (Humidifier & Heated Tube OFF): ~10W average = 80Wh/night (6.25Ah) = 13.6 nights.",
+          "12V DC Converter (Humidifier Level 4 + Heated Tube 78°F): ~45W average = 360Wh/night (28.1Ah) = 3.0 nights.",
+          "120V AC Inverter (Humidifier OFF, 15W inverter tare): ~24.6W effective = 197Wh/night (15.4Ah) = 5.5 nights.",
+          "120V AC Inverter (Humidifier + Heated Tube ON): ~61.9W effective = 495Wh/night (38.7Ah) = 2.2 nights."
+        ]
+      }
+    },
+    {
+      "heading": "How Heated Humidifiers and Cold RV Cabins Multiply Watt-Hours",
+      "paragraphs": [
+        "The single biggest variable in ResMed power consumption is heat. The AirSense humidifier plate and ClimateLineAir heated hose use resistive heating elements that cycle aggressively when cabin air cools down. In a 70°F camper, a humidifier set to level 4 with a 78°F hose draws roughly 35W to 45W (280Wh to 360Wh per 8-hour night). When unheated boondocking nights drop into the 45°F–55°F range, that same setup can average 55W to 60W, consuming 440Wh to 480Wh—nearly half of a 100Ah LiFePO4 battery in one sleep session.",
+        "If you need moisture without draining your bank, use pass-over humidification: fill the water chamber normally, but set both Humidity Level and Tube Temperature to Off. Air blowing across room-temperature water still picks up modest moisture while keeping average draw near 10W (80Wh/night), saving 280Wh to 400Wh every night."
+      ]
+    },
+    {
+      "heading": "Real-World RV Nightly Math: CPAP Plus Fridge and House Loads",
+      "paragraphs": [
+        "In an actual RV, your ResMed CPAP never has the 100Ah battery to itself. A modern 12V compressor refrigerator typically pulls 450Wh to 550Wh over 24 hours (around 35Ah to 43Ah at 12.8V), while LED cabin lights, water pump cycles, and two smartphone charges add another 100Wh per day. Combining a 500Wh fridge, 100Wh of house loads, and an 80Wh DC-powered CPAP (no heat) totals 680Wh/day—giving you 1.6 off-grid nights from 1,088Wh usable.",
+        "Turn on the CPAP humidifier and heated tube (360Wh), and your combined daily load jumps to 960Wh/day, leaving just 1.1 nights before hitting 85% DoD. Add a 150Wh furnace blower on a cold night or run the CPAP through an inverter (495Wh), and total daily demand reaches 1,095Wh to 1,245Wh—exceeding a single 100Ah LiFePO4 battery before sunrise unless you replenish energy with solar or alternator charging."
+      ]
+    },
+    {
+      "heading": "Wiring, Fuse Sizing, and Extending Off-Grid Autonomy",
+      "paragraphs": [
+        "Even with a 12V DC cord, undersized RV bedside wiring can cause nuisance ResMed reboots. When the humidifier cycles on, peak current on the 12V side can briefly hit 6A to 7.5A (77W to 96W). Long runs of thin 18 AWG factory wire behind bunk panels suffer voltage drop under load, triggering low-voltage warnings on the CPAP even when your LiFePO4 sits at 13.1V. Run dedicated 12 AWG or 14 AWG wire fused at 10A to 15A directly from your 12V distribution panel to a tight-fitting marine-grade 12V socket or Anderson Powerpole connector.",
+        "To turn a 1-night or 2-night CPAP setup into multi-week boondocking autonomy, pair your 100Ah LiFePO4 with at least 200W of solar panels and an MPPT controller. In 5.0 peak sun hours, 200W of solar harvests roughly 800Wh to 850Wh per day—completely offsetting a 500Wh 12V fridge and an 80Wh DC CPAP with energy to spare, or cutting a 960Wh heated-CPAP day down to a negligible 110Wh net battery deficit."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "ResMed CPAP 8-Hour Nightly Draw & Off-Grid Nights on 100Ah LiFePO4 (1,088Wh Usable)",
+    "headers": ["CPAP Power Setup (8 Hrs)", "Avg Watts", "Daily Wh (Ah @ 12.8V)", "Nights (CPAP Only)", "Nights (+600Wh RV Load)"],
+    "rows": [
+      ["12V DC Cord, No Heat/Humidity", "10 W", "80 Wh (6.3 Ah)", "13.6 nights", "1.6 nights"],
+      ["12V DC Cord, Humidifier + Heated Tube", "45 W", "360 Wh (28.1 Ah)", "3.0 nights", "1.1 nights"],
+      ["120V AC Inverter, No Heat (15W Tare)", "24.6 W", "197 Wh (15.4 Ah)", "5.5 nights", "1.4 nights"],
+      ["120V AC Inverter, Humidifier + Heated Tube", "61.9 W", "495 Wh (38.7 Ah)", "2.2 nights", "0.99 nights"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Recommended 100Ah Battery",
+    "title": "LiTime 12V 100Ah LiFePO4 Deep Cycle RV Battery",
+    "subtitle": "Provides 1,088Wh usable capacity at 85% DoD with stable 12.8V+ voltage for overnight CPAP operation.",
+    "specs": ["1,280Wh nominal / 1,088Wh usable", "100A BMS with low-voltage protection", "4,000+ cycles at 80%–100% DoD"],
+    "queryUS": "LiTime 12V 100Ah LiFePO4 battery RV",
+    "queryES": "LiTime 12V 100Ah LiFePO4 bateria",
+    "ctaLabel": "Check 100Ah LiFePO4 Price"
+  },
+  "targetTransactionalSlug": "best-12v-compressor-fridge-for-rv-boondocking",
+  "relatedSlugs": ["best-12v-compressor-fridge-for-rv-boondocking"],
+  "faqs": [
+    {
+      "question": "How many nights will a 100Ah LiFePO4 battery run a ResMed CPAP?",
+      "answer": "Using a 12V-to-24V DC cord with the humidifier and heated hose off, a 100Ah LiFePO4 battery (1,088Wh usable) runs a ResMed CPAP for about 13.6 nights at 80Wh per 8-hour night. With the humidifier and heated hose on, expect roughly 3.0 nights."
+    },
+    {
+      "question": "Why should I use a 12V DC cord instead of my RV inverter for a CPAP?",
+      "answer": "An RV inverter wastes 12W to 20W in idle standby draw plus ~12% conversion loss, turning an 80Wh CPAP night into ~197Wh. A 12V-to-24V DC converter eliminates inverter tare losses and more than doubles your off-grid CPAP runtime."
+    },
+    {
+      "question": "Can one 100Ah LiFePO4 battery run both a ResMed CPAP and a 12V RV fridge?",
+      "answer": "Yes, for about 1 to 1.6 nights without recharging. A 12V compressor fridge (~500Wh/day) plus house lights (~100Wh) and a DC CPAP without heat (80Wh) totals ~680Wh/day. Adding 200W of solar or a second 100Ah battery is recommended for multi-day trips."
+    }
+  ]
+}

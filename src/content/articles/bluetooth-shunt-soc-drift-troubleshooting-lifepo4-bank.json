@@ -1,0 +1,94 @@
+{
+  "id": 791,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "bluetooth-shunt-soc-drift-troubleshooting-lifepo4-bank",
+  "title": "Bluetooth Shunt for LIFEPO4 BANK: Fixing State-of-Charge (SoC) Drift",
+  "metaDescription": "Troubleshoot and fix State-of-Charge (SoC) drift on a Bluetooth shunt for your RV LiFePO4 battery bank using exact charged voltage, tail current, and Peukert math.",
+  "primaryKeyword": "bluetooth shunt soc drift troubleshooting lifepo4 bank",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1130,
+  "directAnswer": "State-of-Charge (SoC) drift on a Bluetooth shunt occurs when tiny unmeasured parasitic draws, bypassed charger negatives, or lead-acid defaults accumulate coulomb-counting errors over multi-day trips. Fix drift on a 12.8V LiFePO4 bank by setting Charged Voltage to 14.2V–14.4V, Tail Current to 2%–4% of bank capacity, Peukert Exponent to 1.05, and running zero-current calibration.",
+  "sections": [
+    {
+      "heading": "Why Coulomb Counting Drifts on Flat-Voltage LiFePO4 Banks",
+      "paragraphs": [
+        "A 500A/50mV Bluetooth shunt tracks battery capacity by measuring the microvolt drop across a calibrated 0.1 milliohm brass resistor. At 10A of RV load (128W at 12.8V), the shunt sees 1.0mV; at a tiny 0.20A parasitic draw (2.56W), it sees just 0.02mV. Combined 24-hour RV phantom loads—such as a propane/CO detector at 0.08A, USB outlet standby at 0.05A, and an inverter idle board at 0.12A—total 0.25A, consuming 6.0Ah (76.8Wh) every day.",
+        "If your shunt's current deadband ignores draws below 0.25A or has a slight zero-offset error, it misses 60Ah (768Wh) over 10 days of partial solar recharging without a full 100% reset. On a 200Ah 12.8V LiFePO4 bank (2,560Wh nominal), that hidden error makes your Bluetooth app display 80% SoC (160Ah) when only 100Ah (1,280Wh) actually remains—putting you dangerously close to an unexpected BMS low-voltage cutoff."
+      ]
+    },
+    {
+      "heading": "Four Shunt Parameters That Eliminate 90% of SoC Drift",
+      "paragraphs": [
+        "Most Bluetooth shunts ship with factory presets tuned for flooded or AGM lead-acid batteries, which rapidly corrupt LiFePO4 tracking. A default Charged Voltage of 13.2V to 13.4V causes premature 100% resets during bulk solar charging: when 40A of MPPT current pushes a 200Ah bank at 65% SoC up to 13.5V, the shunt jumps straight from 65% to 100%, inventing 70Ah (896Wh) of phantom capacity. Setting Charged Voltage to 0.2V below your charger's absorption target—typically 14.2V to 14.4V for a 14.4V–14.6V lithium profile—prevents false resets.",
+        "You must also adjust Tail Current, Charge Efficiency Factor (CEF), and the Peukert Exponent. Set Tail Current to 2%–4% of your bank's rated Ah (4A–8A for 200Ah, or 6A–12A for 300Ah) with a 3-to-5-minute Charged Detection Time so the shunt only syncs when cells are truly saturated. Change the Peukert Exponent from 1.25 (AGM) to 1.05 so a 100A (1,280W) inverter load does not falsely inflate amp-hour consumption, and raise CEF from 88% to 98%–99% to match LiFePO4 coulombic efficiency."
+      ],
+      "list": {
+        "items": [
+          "Charged Voltage: 14.2V–14.4V (set 0.2V below your MPPT or shore converter absorption voltage).",
+          "Tail Current & Detection Time: 2%–4% of bank Ah capacity held for 3 to 5 minutes.",
+          "Peukert Exponent: 1.05 for LiFePO4 (never leave at 1.20–1.25 AGM defaults).",
+          "Charge Efficiency Factor (CEF): 98% or 99% (12.8V lithium loses under 2% energy during charging)."
+        ]
+      }
+    },
+    {
+      "heading": "Step-by-Step Troubleshooting: Wiring, Zero-Current, and Full Sync",
+      "paragraphs": [
+        "If SoC still drifts rapidly after updating app settings, inspect the physical negative wiring first. Every single DC negative—the inverter, 12V fuse panel, MPPT solar controller, DC-DC alternator charger, and chassis ground—must connect to the LOAD (P-) side of the shunt, leaving only the main battery negative cable on the B- terminal. If a 40A DC-DC charger or 30A solar controller negative lands directly on the battery post, the shunt misses 512Wh to 896Wh of incoming energy per hour, driving the SoC readout toward 0% while your bank is actually full.",
+        "Once wiring is verified, perform a zero-current calibration and a controlled full-charge synchronization. Turn off your main battery disconnect or pull all load and charge fuses so zero current flows, then check the Bluetooth app: any reading above ±0.05A requires running the Zero Current Calibration command. Afterward, charge the bank via shore power or solar until voltage holds at 14.2V–14.4V and current tapers below your 2%–4% Tail Current threshold, allowing a clean 100% sync."
+      ],
+      "list": {
+        "items": [
+          "Verify B- Terminal Isolation: Confirm only the battery bank negative cable attaches to the shunt B- bolt.",
+          "Check Shunt Sense Wire: Inspect the thin B+ voltage sense wire and its inline 1A fuse for loose crimps or voltage drop.",
+          "Run Zero-Current Calibration: Isolate all loads/chargers and zero the shunt if idle amps exceed ±0.05A.",
+          "Force a Full Absorption Sync: Charge to 14.2V–14.4V until current drops below 2%–4% of Ah capacity, then verify 100% SoC."
+        ]
+      }
+    },
+    {
+      "heading": "Cross-Checking Shunt SoC Against Resting Voltage and BMS Data",
+      "paragraphs": [
+        "Because LiFePO4 maintains a flat 13.0V to 13.3V plateau between 20% and 90% SoC, resting voltage cannot pinpoint exact mid-cycle percentage, but it immediately exposes severe shunt drift near the top and bottom knees. After resting the bank for 30 minutes with under 1A of load, a 12.85V reading indicates roughly 15%–20% SoC; if your Bluetooth shunt still claims 75% SoC on a 300Ah (3,840Wh) bank, you have roughly 2,100Wh of accumulated drift that requires an immediate wiring and parameter audit.",
+        "You can also compare your external shunt's amp-hour counter against your battery's internal Bluetooth BMS readout, remembering that many BMS hall-effect sensors ignore small <0.5A loads (up to 12Ah or 153Wh per day). When you are ready to upgrade an aging monitor or outfit a new lithium build, check our guide to the best 500A RV battery monitor shunt to compare resolution, low-current accuracy, and Bluetooth app logging."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Recommended Bluetooth Shunt Settings: 12.8V LiFePO4 vs. AGM (200Ah Bank)",
+    "headers": ["Shunt Parameter", "12.8V LiFePO4 Target", "12V AGM Default", "Drift Impact if Misconfigured"],
+    "rows": [
+      ["Charged Voltage", "14.2V–14.4V", "13.2V–13.4V", "False 100% reset at ~65% SoC (+896Wh error)"],
+      ["Tail Current (200Ah)", "4A–8A (2%–4%)", "8A–10A (4%–5%)", "Premature sync before full cell absorption"],
+      ["Peukert Exponent", "1.05", "1.25", "Overstates Ah drain by ~15% on 1,280W loads"],
+      ["Charge Efficiency (CEF)", "98%–99%", "85%–90%", "Undercounts solar harvest by ~10% per cycle"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top 500A Bluetooth Shunt",
+    "title": "Victron Energy SmartShunt 500A/50mV Bluetooth Battery Monitor",
+    "subtitle": "High-precision 0.1 mΩ shunt with 0.01A resolution, programmable LiFePO4 sync thresholds, and VictronConnect logging.",
+    "specs": ["500A continuous / 0.01A resolution", "Programmable Peukert 1.05 & 99% CEF", "6.5V–70V DC input range"],
+    "queryUS": "Victron SmartShunt 500A Bluetooth battery monitor",
+    "queryES": "Victron SmartShunt 500A monitor bateria Bluetooth",
+    "ctaLabel": "Check 500A SmartShunt Price"
+  },
+  "targetTransactionalSlug": "best-500a-rv-battery-monitor-shunt",
+  "relatedSlugs": ["best-500a-rv-battery-monitor-shunt"],
+  "faqs": [
+    {
+      "question": "Why does my Bluetooth shunt jump to 100% SoC before my LiFePO4 battery is full?",
+      "answer": "Your Charged Voltage is set too low (typically 13.2V–13.4V from lead-acid defaults). High solar or alternator charging amps push LiFePO4 terminal voltage above 13.4V mid-cycle, triggering a false 100% sync. Raise Charged Voltage to 14.2V–14.4V."
+    },
+    {
+      "question": "How often does a Bluetooth shunt need to sync to 100% on a LiFePO4 bank?",
+      "answer": "Aim for a full 100% absorption sync at least once every 7 to 14 days. Even with a 0.01A-resolution shunt, multi-week partial state-of-charge (PSoC) cycling accumulates small coulomb-counting errors from phantom loads and temperature shifts."
+    },
+    {
+      "question": "Why does my shunt show 0% SoC while my LiFePO4 resting voltage is still 13.2V?",
+      "answer": "A charging source—usually an MPPT solar controller or DC-DC alternator charger—is likely wired directly to the battery negative post instead of the shunt's LOAD (P-) terminal, causing the shunt to count discharges while missing all incoming charge."
+    }
+  ]
+}

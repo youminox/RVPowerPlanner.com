@@ -1,0 +1,86 @@
+{
+  "id": 869,
+  "type": "informational",
+  "cluster": "inverters-chargers",
+  "slug": "20a-dc-dc-charger-class-c-rv-battery-bank-minimum-ah",
+  "title": "20a Dc Dc Charger in a Class C Rv: Minimum Battery Bank Ah Required",
+  "metaDescription": "Calculate the minimum battery bank Ah required for a 20A DC-DC charger in a Class C RV, comparing LiFePO4 vs. AGM C-rates, alternator draw, and drive-time recovery.",
+  "primaryKeyword": "20a dc dc charger class c rv battery bank minimum ah",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1081,
+  "directAnswer": "A 20A DC-DC charger in a Class C RV requires a minimum house battery bank of 40Ah to 50Ah for LiFePO4 (staying within a 0.4C–0.5C charge rate) or 100Ah for AGM and lead-acid (to respect the 0.2C thermal limit). Practically, a 100Ah LiFePO4 bank is the sweet spot for balanced 0.2C charging and usable capacity.",
+  "sections": [
+    {
+      "heading": "C-Rate Math: Why Battery Chemistry Sets the Minimum Ah Floor",
+      "paragraphs": [
+        "Every battery chemistry has a maximum safe charge current expressed as a C-rate, which equals charge amps divided by total amp-hour capacity. A 20A DC-DC charger delivers 20 amps continuously during its bulk stage—roughly 288W at 14.4V. For lithium iron phosphate (LiFePO4) cells, manufacturers typically specify a standard charge rate of 0.2C to 0.5C and an absolute ceiling of 1.0C. Dividing 20A by 0.5C establishes a technical floor of 40Ah (with 50Ah being the smallest common RV size), while dividing 20A by 0.2C gives 100Ah for optimal cell longevity.",
+        "AGM and flooded lead-acid (FLA) batteries are far less forgiving because of higher internal resistance and electrolyte gassing. Charging a lead-acid bank faster than 0.2C causes excess heat, water loss, and premature plate sulfation. Dividing 20A by 0.2C sets a strict 100Ah minimum for AGM, though 150Ah to 200Ah is preferable for a gentler 0.10C to 0.13C bulk rate. Remember also that a 100Ah AGM only yields 50Ah (600Wh) of safe energy at 50% Depth of Discharge, whereas a 100Ah LiFePO4 yields 85Ah to 90Ah (1,088Wh to 1,152Wh)."
+      ]
+    },
+    {
+      "heading": "Class C Alternator Headroom and Long-Run Voltage Drop",
+      "paragraphs": [
+        "Most Class C motorhomes sit on Ford E-350 or E-450 chassis (155A to 240A stock alternators) or Mercedes-Benz Sprinter platforms (180A to 250A). Unlike a 40A or 60A DC-DC charger that pulls 50A to 75A at idle and risks overheating an alternator in summer traffic, a 20A unit draws only 24A to 26A on the input side. Accounting for 89% conversion efficiency and a 14.4V output (288W / 0.89 / 13.0V input = 24.9A), a 20A charger leaves ample alternator headroom for engine ignition, headlights, and dash A/C.",
+        "However, Class C RVs often separate the under-hood starter battery from the rear house battery compartment by 18 to 25 feet one-way (36 to 50 feet round-trip). At 25A over a 40-foot round-trip, 8 AWG copper cable loses about 0.63V (5.0% drop), whereas stepping up to 6 AWG copper cuts the loss to 0.40V (3.1% drop). Even when chassis voltage sags slightly under load, a true buck-boost DC-DC charger regulates the output cleanly to 14.4V–14.6V so your lithium bank reaches 100% State of Charge."
+      ]
+    },
+    {
+      "heading": "Drive-Time Recovery Across 50Ah, 100Ah, and 200Ah Banks",
+      "paragraphs": [
+        "Sizing your minimum battery bank isn't just about surviving a 20A charge—it is about matching daily driving hours to your overnight watt-hour consumption. During bulk charging, a 20A DC-DC charger adds 20Ah (288Wh) every hour. For a 100Ah 12.8V LiFePO4 bank discharged to 85% DoD (85Ah or 1,088Wh used), recovering 85Ah takes 4.25 hours of bulk charging plus roughly 20 to 25 minutes in absorption, totaling ~4.6 hours on the road.",
+        "If you upgrade to a 200Ah LiFePO4 bank or stick with a 100Ah AGM battery, the recharge math shifts noticeably because of capacity and absorption taper:"
+      ],
+      "list": {
+        "items": [
+          "50Ah LiFePO4 (640Wh nominal / 544Wh usable): 0.4C charge rate; recovers 42.5Ah (85% DoD) in ~2.2 hours of driving.",
+          "100Ah LiFePO4 (1,280Wh nominal / 1,088Wh usable): 0.2C charge rate; recovers 85Ah (85% DoD) in ~4.6 hours of driving.",
+          "200Ah LiFePO4 (2,560Wh nominal / 2,176Wh usable): 0.1C charge rate; recovers 170Ah (85% DoD) in ~9.0 hours—best paired with rooftop solar.",
+          "100Ah AGM (1,200Wh nominal / 600Wh usable): 0.2C max rate; recovers 50Ah (50% DoD) in ~3.8 hours due to a slow 2-hour absorption tail."
+        ]
+      }
+    },
+    {
+      "heading": "In-Transit 12V Loads and Inverter BMS Limits",
+      "paragraphs": [
+        "Real-world Class C driving rarely sends all 20 amps straight into battery storage. If your 12V compressor fridge averages 4.5A (58W) and a roof vent fan or Starlink Mini pulls another 3.0A (38W) while rolling down the highway, those 7.5A of active loads subtract directly from your charger's output. That leaves just 12.5A net (180W) entering the house bank, stretching a 100Ah LiFePO4 recharge from 4.6 hours to 6.8 hours.",
+        "Finally, check your battery's Battery Management System (BMS) discharge rating before settling on a small 50Ah bank just because a 20A DC-DC charger allows it. Most 50Ah LiFePO4 batteries carry a 50A continuous BMS limit (640W max), which will trip instantly if you run a mid-size AC appliance. If your Class C setup includes a larger inverter—check our guide to the best 1500W inverter for travel trailers and RVs—a 100Ah or 200Ah LiFePO4 bank with a 100A to 200A BMS is mandatory to handle the 140A+ DC draw safely."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "20A DC-DC Charger Sizing & Recovery by Class C Battery Bank",
+    "headers": ["Battery Bank", "Chemistry", "C-Rate at 20A", "Usable Wh (Safe DoD)", "Est. Recharge Time"],
+    "rows": [
+      ["50Ah 12.8V", "LiFePO4", "0.40C (Safe)", "544 Wh (85% DoD)", "~2.2 hours"],
+      ["100Ah 12.8V", "LiFePO4", "0.20C (Ideal)", "1,088 Wh (85% DoD)", "~4.6 hours"],
+      ["200Ah 12.8V", "LiFePO4", "0.10C (Gentle)", "2,176 Wh (85% DoD)", "~9.0 hours"],
+      ["100Ah 12.0V", "AGM", "0.20C (Max Limit)", "600 Wh (50% DoD)", "~3.8 hours"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Best 20A Class C Charger",
+    "title": "Renogy 12V 20A DC-to-DC On-Board Battery Charger",
+    "subtitle": "Alternator-safe 20A smart charger with dedicated LiFePO4, AGM, and Flooded profiles plus D+ ignition sensing.",
+    "specs": ["20A output / ~25A alternator draw", "Multi-stage LiFePO4 & AGM profiles", "Built-in thermal & reverse-polarity protection"],
+    "queryUS": "Renogy 12V 20A DC to DC battery charger RV",
+    "queryES": "Renogy 12V 20A cargador DC a DC camper",
+    "ctaLabel": "Check 20A DC-DC Charger Price"
+  },
+  "targetTransactionalSlug": "best-1500w-inverter-for-travel-trailer",
+  "relatedSlugs": ["best-1500w-inverter-for-travel-trailer"],
+  "faqs": [
+    {
+      "question": "Can I use a 20A DC-DC charger on a single 100Ah LiFePO4 battery in a Class C RV?",
+      "answer": "Yes. A 100Ah LiFePO4 battery charges at an ideal 0.2C rate on a 20A DC-DC charger, recovering 85Ah (1,088Wh) in roughly 4.6 hours of driving without stressing the cells or your stock alternator."
+    },
+    {
+      "question": "Will a 20A DC-DC charger overheat my Class C RV alternator?",
+      "answer": "No. A 20A DC-DC charger draws only about 24A to 26A from the starter battery and alternator, which is easily handled by standard 155A to 240A Ford E-Series and Sprinter Class C alternators."
+    },
+    {
+      "question": "What happens if I connect a 20A DC-DC charger to a battery bank smaller than 40Ah?",
+      "answer": "Charging a LiFePO4 battery under 40Ah at 20A exceeds a 0.5C rate and can trigger the BMS over-current protection, while charging an AGM battery under 100Ah at 20A exceeds 0.2C and accelerates overheating and plate damage."
+    }
+  ]
+}

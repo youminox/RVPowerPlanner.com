@@ -1,0 +1,90 @@
+{
+  "id": 1185,
+  "type": "informational",
+  "cluster": "boondocking-setups",
+  "slug": "class-b-camper-van-14-nights-boondocking-power-setup-cpap-and-fridge",
+  "title": "Class B Camper Van Power Blueprint for 14 Nights (Cpap And Fridge)",
+  "metaDescription": "Calculate exact LiFePO4 battery Ah, rooftop solar watts, and DC-DC alternator sizing for 14 nights of Class B camper van boondocking with a CPAP and 12V fridge.",
+  "primaryKeyword": "class b camper van 14 nights boondocking power setup cpap and fridge",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1166,
+  "directAnswer": "For a 14-night Class B camper van boondocking trip with a 12V compressor fridge and CPAP machine, plan for 800Wh to 1,120Wh per day (62Ah to 88Ah at 12.8V). Pair a 300Ah to 400Ah 12V LiFePO4 battery bank (3,264Wh to 4,352Wh usable at 85% DoD) with 400W of rooftop solar and a 40A–50A DC-DC alternator charger.",
+  "sections": [
+    {
+      "heading": "Daily Watt-Hour Math: 12V Fridge, CPAP, and Van House Loads",
+      "paragraphs": [
+        "Surviving 14 nights off-grid in a Class B camper van starts with measuring your exact 24-hour DC consumption rather than guessing. A typical 65L to 90L 12V compressor fridge draws roughly 4.5 amps at 12.8V (57.6W) while its compressor runs. At a moderate 33% duty cycle inside a 75°F van, that equals 460Wh per day (36Ah). However, if afternoon cabin temperatures climb past 90°F, the duty cycle jumps to 45%, pushing fridge demand to 620Wh per day (48.4Ah).",
+        "Your CPAP machine is the second major variable, and how you power it changes your battery math dramatically. Running a modern unit (such as a ResMed AirSense 11) on a dedicated 12V-to-24V DC converter with the heated humidifier and heated tubing disabled averages 15W over an 8-hour sleep—just 120Wh per night (9.4Ah). Enabling the heated humidifier and tube raises DC draw to roughly 55W, or 440Wh per night (34.4Ah). Adding 220Wh daily for LED puck lights, water pump bursts, a roof vent fan, and phone charging brings total daily consumption to 800Wh lean or 1,120Wh with full CPAP comfort."
+      ],
+      "list": {
+        "items": [
+          "Lean DC-CPAP Profile (No Humidifier): 460Wh fridge + 120Wh CPAP + 220Wh house loads = 800Wh/day (62.5Ah at 12.8V) or 11,200Wh across 14 nights.",
+          "Comfort DC-CPAP Profile (Humidifier On): 460Wh fridge + 440Wh CPAP + 220Wh house loads = 1,120Wh/day (87.5Ah at 12.8V) or 15,680Wh across 14 nights.",
+          "Inverter-AC CPAP + Hot Cabin Penalty: 620Wh fridge + 620Wh AC-inverted CPAP (including 15W idle draw and 88% efficiency) + 220Wh house = 1,460Wh/day (114.1Ah)."
+        ]
+      }
+    },
+    {
+      "heading": "Why a 12V DC CPAP Converter Saves Over 180Wh Every Night",
+      "paragraphs": [
+        "Plugging a standard CPAP AC brick into a 120V pure sine wave inverter is the most common energy leak in Class B boondocking builds. Even before your CPAP pulls a single watt, a 1,000W to 2,000W van inverter consumes 12W to 20W just staying powered on overnight—wasting 96Wh to 160Wh across 8 hours of sleep. On top of that standby tax, DC-to-AC-to-DC double conversion loses another 12% to 15% of battery energy as heat.",
+        "Switching to a direct 12V DC power cord eliminates the inverter idle draw completely and cuts conversion losses to under 5%. On a 14-night trip, eliminating 180Wh of nightly inverter waste saves 2,520Wh of total energy—the equivalent of carrying two extra 100Ah 12V LiFePO4 batteries without sacrificing an inch of under-bed storage or payload capacity."
+      ]
+    },
+    {
+      "heading": "Sizing Your LiFePO4 Bank for a 3-Day No-Sun Autonomy Buffer",
+      "paragraphs": [
+        "Because no Class B van can practically haul 15,680Wh of batteries for 14 unassisted nights, you size your LiFePO4 bank for a 3-day cloudy-weather buffer and rely on daily solar or alternator replenishment. At a 12.8V nominal voltage and a safe 85% daily Depth of Discharge (leaving a 15% reserve so your BMS never trips a low-voltage disconnect at 3:00 AM), each 100Ah LiFePO4 module delivers 1,088Wh of usable energy.",
+        "For the 800Wh/day Lean DC-CPAP profile, a 300Ah LiFePO4 bank (3,840Wh nominal / 3,264Wh usable) provides 4.1 days of zero-sun autonomy. For the 1,120Wh/day Comfort DC-CPAP profile, 300Ah covers 2.9 days, while stepping up to 400Ah (5,120Wh nominal / 4,352Wh usable) stretches your zero-sun reserve to 3.9 days. Keep your battery bank inside the conditioned cabin rather than under the chassis if you camp below 32°F, since standard lithium cells block charging below freezing."
+      ]
+    },
+    {
+      "heading": "Rooftop Solar vs. DC-DC Alternator Charging on a Van Roof",
+      "paragraphs": [
+        "Class B camper vans—whether built on a Sprinter, Transit, or ProMaster—have tight roof real estate once you account for a 14-inch roof fan and air conditioner. Most layouts max out at 300W to 400W of flat-mounted monocrystalline solar panels. Because flat panels miss optimal sun angles and warm up on sunny days, expect an MPPT controller to harvest roughly 82% of rated wattage multiplied by local peak sun hours: 400W × 4.5 peak sun hours × 0.82 yields 1,476Wh per day, covering the 1,120Wh Comfort load with +356Wh left over to rebuild depleted reserves.",
+        "However, if you camp under forest canopy or hit 2.5-hour winter sun days, 400W of rooftop solar drops to roughly 820Wh/day—creating a 300Wh daily deficit that drains a 400Ah bank in under two weeks. Pairing your roof array with a 40A to 50A DC-DC alternator charger closes that gap fast: at 12.8V, 50A delivers 640W while idling or driving for groceries, putting 480Wh back into your bank in just 45 minutes. Adding a 200W portable solar suitcase lets you park the van in cool shade while chasing direct sun."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "14-Night Class B Boondocking Power Sizing by CPAP & Fridge Load",
+    "headers": ["Load Profile", "Daily Draw (Wh / Ah)", "14-Night Total", "Recommended LiFePO4 Bank", "Solar + Alternator Pairing"],
+    "rows": [
+      ["Lean DC-CPAP (No Humidifier)", "800 Wh / 62.5 Ah", "11,200 Wh", "300Ah (3,264Wh usable)", "300W–400W Solar + 40A DC-DC"],
+      ["Comfort DC-CPAP (Humidifier On)", "1,120 Wh / 87.5 Ah", "15,680 Wh", "400Ah (4,352Wh usable)", "400W Solar + 50A DC-DC"],
+      ["Inverter AC-CPAP + Hot Cabin", "1,460 Wh / 114.1 Ah", "20,440 Wh", "400Ah–500Ah (5,440Wh usable)", "400W Roof + 200W Portable + 60A DC-DC"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Class B 14-Night Core Kit",
+    "title": "LiTime 12V 300Ah–400Ah LiFePO4 + 400W MPPT Van Power Bundle",
+    "subtitle": "Delivers 3,264Wh to 4,352Wh usable capacity with compact Class B footprint and low-temp protection.",
+    "specs": [
+      "3,840Wh–5,120Wh nominal / 85% safe DoD",
+      "200A BMS supports 2,560W continuous load",
+      "Pairs with 400W MPPT & 50A DC-DC charger"
+    ],
+    "queryUS": "class b camper van LiFePO4 solar setup 400W",
+    "queryES": "kit solar camper litio 300Ah 400W",
+    "ctaLabel": "Check Class B LiFePO4 & Solar Prices"
+  },
+  "targetTransactionalSlug": "best-off-grid-power-system-for-fifth-wheel",
+  "relatedSlugs": [
+    "best-off-grid-power-system-for-fifth-wheel"
+  ],
+  "faqs": [
+    {
+      "question": "Can 200Ah of LiFePO4 run a CPAP and 12V fridge for 14 nights?",
+      "answer": "Only with strong daily solar or driving replenishment. A 200Ah 12V LiFePO4 bank holds 2,176Wh usable at 85% DoD—about 2.7 days for a lean DC-CPAP setup (800Wh/day) or 1.9 days with a heated humidifier (1,120Wh/day). Two cloudy days in a row will exhaust your reserve without a 300Ah–400Ah bank."
+    },
+    {
+      "question": "How many watts of solar do I need on a Class B van for a fridge and CPAP?",
+      "answer": "Plan on 400W of rooftop solar for reliable 14-night autonomy. In 4.5 peak sun hours, 400W flat-mounted with an MPPT controller harvests around 1,476Wh/day, comfortably covering an 800Wh to 1,120Wh daily load while leaving surplus power to recover from cloudy stretches."
+    },
+    {
+      "question": "Should I run my CPAP on 12V DC or a pure sine wave inverter in a camper van?",
+      "answer": "Always use a dedicated 12V DC converter cord for your CPAP. Running an AC power brick through an inverter adds 12W–20W of standby idle draw plus 12% conversion loss, wasting roughly 180Wh every night—or over 2,500Wh across a 14-night boondocking trip."
+    }
+  ]
+}

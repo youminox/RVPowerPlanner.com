@@ -1,0 +1,89 @@
+{
+  "id": 519,
+  "type": "informational",
+  "cluster": "portable-power-stations",
+  "slug": "300wh-power-station-rv-shore-power-pass-through-charging-safety",
+  "title": "300WH Power Station for Rv Shore Power: Pass-Through Charging Limits & Battery Longevity",
+  "metaDescription": "Learn the safe pass-through charging limits, solar input math, thermal thresholds, and battery longevity rules when running a 300Wh LiFePO4 power station on RV shore power.",
+  "primaryKeyword": "300wh power station rv shore power pass through charging safety",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1138,
+  "directAnswer": "A 300Wh LiFePO4 power station safely supports pass-through charging on RV shore power or solar, provided you stay under its 300W–600W inverter ceiling and avoid overheating. AC shore pass-through usually bypasses the battery via a 10ms–30ms UPS relay, while solar pass-through actively shares the DC bus—requiring an 80% charge cap to prevent 100% float-voltage degradation.",
+  "sections": [
+    {
+      "heading": "How AC Shore Power vs. Solar Pass-Through Actually Works on 300Wh Units",
+      "paragraphs": [
+        "Pass-through charging—powering RV devices while simultaneously recharging the power station—behaves completely differently depending on whether your input comes from a 120V AC campground pedestal or a 12V–28V DC solar panel. When plugged into RV shore power, most modern 300Wh LiFePO4 stations (typically 256Wh to 307Wh nominal capacity, such as 25.6V × 10Ah or 12.8V × 24Ah) engage an internal Emergency Power Supply (EPS) bypass relay. Instead of converting 120V AC to DC and back to AC, the relay routes shore power straight to your AC outlets in 10ms to 30ms, keeping the battery idle once full.",
+        "Solar pass-through, by contrast, is not a mechanical bypass. Your portable solar panel (typically 60W to 110W max input on a 300Wh unit) feeds an internal MPPT controller connected to the DC bus. If a 100W panel harvests 82W in midday sun while you run a 45W Starlink Mini on DC, the net +37W charges the battery at roughly 1.4A (at 25.6V). If your load jumps to 120W AC (~136W DC draw after 88% inverter efficiency), the battery supplies the 54W deficit and drains in about 4.2 hours."
+      ]
+    },
+    {
+      "heading": "The 300W Inverter Ceiling and the RV Converter Loop Trap",
+      "paragraphs": [
+        "Many RVers try to plug a 300Wh power station directly into their rig's 30A (3,600W) shore-power inlet using a 15A-to-30A dogbone adapter to run outlets and lights. While a 300Wh station can safely power low-wattage circuits like a 15W LED string, a 45W laptop, or a 35W CPAP (without heated humidifier), you must trip the RV's onboard AC-to-DC converter breaker first. Otherwise, your RV converter immediately attempts to draw 550W to 800W AC to charge the house batteries—instantly tripping the 300Wh station's overload protection.",
+        "Even with the converter breaker off, respect the continuous wattage limit. Most 300Wh stations cap continuous AC output at 300W (2.5A at 120V), with surge ratings of 600W for under two seconds. Running a 1,350W RV microwave, 1,500W space heater, or 1,400W rooftop air conditioner is physically impossible, and trying to pull 280W continuously while fast-charging from solar or shore power pushes internal components to their thermal limit."
+      ],
+      "list": {
+        "items": [
+          "Safe 300Wh Shore-Bridge Loads: 12V/AC router (12W), CPAP DC mode (35W), laptop USB-C PD (65W), and LED cabin lights (20W) = 132W total.",
+          "Loads That Trip Overload: RV converter (550W–800W), electric water heater element (1,440W), coffee maker (900W), and rooftop A/C (1,350W–1,800W).",
+          "DC-Over-AC Rule: Running a 45W device via the 12V car port or USB-C saves the 15W–22W inverter tare loss, cutting total draw by ~30%."
+        ]
+      }
+    },
+    {
+      "heading": "Thermal Throttling and BMS Limits During Simultaneous Charge and Discharge",
+      "paragraphs": [
+        "Compact 300Wh power stations pack their LiFePO4 cells, bidirectional inverter, and MPPT charge controller into an enclosure roughly the size of a toaster. When you run a 220W AC load (~250W DC draw at 88% efficiency, creating 30W of inverter heat) while fast-charging at 250W–300W from RV shore power (adding another 25W–35W of rectifier heat), the chassis must dissipate 55W to 65W of waste heat continuously. In a warm RV bay or summer cabin above 85°F (29°C), internal cell temperatures quickly climb past 113°F (45°C).",
+        "Once the Battery Management System (BMS) detects high cell temperatures, it throttles incoming shore or solar wattage down by 50% or shuts off charging entirely until the pack cools. To keep pass-through charging safe on hot travel days, place the 300Wh station out of direct windshield sunlight, leave at least 4 inches of clearance around its intake fans, and keep combined input-plus-output wattage below 70% of the unit's rated ceiling."
+      ]
+    },
+    {
+      "heading": "Protecting LiFePO4 Cycle Life: Float Stress and the 80% Charge Cap",
+      "paragraphs": [
+        "LiFePO4 chemistry is rated for 3,000 to 4,000+ cycles to 80% capacity, but continuous pass-through on RV shore power introduces calendar aging if the cells sit at 100% State of Charge (3.65V per cell) for weeks. Even when the AC bypass relay handles your shore load, holding lithium cells at full top-end voltage inside a warm RV accelerates electrolyte oxidation and gradually trims usable watt-hours over two to three seasons.",
+        "If your 300Wh station includes app-based charge limits, cap maximum shore charging at 80% to 85% SoC (leaving roughly 205Wh to 245Wh ready for outages) whenever you are parked at a full-hookup campground, and only top up to 100% the morning you unplug to boondock. For a deeper comparison of fast-charging LiFePO4 stations sized for RV pedestals and solar arrays, check our guide to the best fast-charging RV power stations."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "300Wh LiFePO4 Pass-Through Modes: Power Flow, Efficiency & Thermal Risk",
+    "headers": ["Pass-Through Mode", "Typical Input / Output", "Net Battery Flow", "Inverter Loss", "Thermal & BMS Risk"],
+    "rows": [
+      ["120V Shore AC Bypass (Full)", "300W AC In / 150W AC Out", "0W (Relay Bypass)", "0W (Direct AC)", "Low (Relay only)"],
+      ["120V Fast Charge + AC Load", "300W AC In / 240W AC Out", "+30W Net Charge", "~30W Heat", "High above 85°F ambient"],
+      ["100W Solar + DC Loads", "82W Solar In / 45W DC Out", "+37W Net Charge", "0W (DC-to-DC)", "Very Low (Optimal)"],
+      ["100W Solar + 120W AC Load", "82W Solar In / 120W AC Out", "-54W Net Drain", "~16W–20W Heat", "Moderate (4.2 hr runtime)"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Best Compact Pass-Through Station",
+    "title": "EcoFlow RIVER 2 (256Wh LiFePO4) Portable Power Station",
+    "subtitle": "30ms EPS shore-power bypass, 110W solar MPPT input, and app-controlled 80% charge limit for longevity.",
+    "specs": [
+      "256Wh LiFePO4 (3,000+ cycles to 80%)",
+      "300W continuous AC (600W X-Boost)",
+      "60-minute AC fast charge / 110W solar"
+    ],
+    "queryUS": "EcoFlow RIVER 2 256Wh LiFePO4 portable power station",
+    "queryES": "EcoFlow RIVER 2 estacion de energia portatil LiFePO4",
+    "ctaLabel": "Check 300Wh LiFePO4 Price"
+  },
+  "targetTransactionalSlug": "best-fast-charging-rv-power-station",
+  "relatedSlugs": ["best-fast-charging-rv-power-station"],
+  "faqs": [
+    {
+      "question": "Can I leave a 300Wh power station plugged into RV shore power all the time?",
+      "answer": "You can leave it plugged in as a 10ms–30ms UPS backup for a router or CPAP, but set the app charge limit to 80%–85% SoC so the LiFePO4 cells do not sit continuously at 100% float voltage in a warm RV."
+    },
+    {
+      "question": "Does pass-through solar charging damage a 300Wh LiFePO4 battery?",
+      "answer": "No, provided ambient temperatures stay below 104°F (40°C). Solar pass-through shares the DC bus cleanly without AC inverter heat, though net battery drain occurs whenever your RV loads exceed real-time solar harvest."
+    },
+    {
+      "question": "Why does my 300Wh power station shut off when plugged into my RV shore inlet?",
+      "answer": "Your RV's built-in AC-to-DC converter is likely turned on, trying to pull 550W–800W to charge the house batteries and tripping the 300Wh station's 300W–600W overload protection. Flip the RV converter breaker off first."
+    }
+  ]
+}

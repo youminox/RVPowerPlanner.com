@@ -1,0 +1,98 @@
+{
+  "id": 1045,
+  "type": "informational",
+  "cluster": "appliance-runtime",
+  "slug": "15000-btu-roof-ac-on-300ah-lifepo4-daily-watt-hours-and-nights",
+  "title": "Running a 15000 Btu Roof Ac on 300AH LIFEPO4: Daily Watt-Hours & Off-Grid Nights",
+  "metaDescription": "Calculate exact daily watt-hours, DC amp draw, and off-grid nights when running a 15,000 BTU RV roof AC on a 300Ah 12V LiFePO4 battery bank.",
+  "primaryKeyword": "15000 btu roof ac on 300ah lifepo4 daily watt hours and nights",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1236,
+  "directAnswer": "A 300Ah 12V LiFePO4 battery stores 3,840Wh nominal and delivers 3,264Wh of usable DC energy at 85% Depth of Discharge. Because a standard 15,000 BTU roof AC draws roughly 1,600W AC (1,818W DC through an 88% efficient inverter), it runs for 1.8 hours continuously or 2.8 to 3.8 hours cycling—less than half of one 8-hour off-grid night.",
+  "sections": [
+    {
+      "heading": "300Ah 12V LiFePO4 Usable Watt-Hours vs. Inverter Losses",
+      "paragraphs": [
+        "Every 12V lithium iron phosphate (LiFePO4) battery operates at a nominal 12.8V (four 3.2V cells in series), not 12.0V. Multiplying 300Ah by 12.8V gives 3,840Wh of total stored energy. Setting a safe 85% Depth of Discharge (DoD) ceiling for daily boondocking leaves a 15% buffer so your Battery Management System (BMS) does not trip overnight and shut down your propane detector or 12V fridge, leaving 3,264Wh of usable DC power (or 3,456Wh at an emergency 90% DoD).",
+        "Because a 15,000 BTU rooftop air conditioner runs on 120V AC shore power, every watt must pass through a pure sine wave inverter. Typical 2,000W to 3,000W RV inverters operate around 88% efficiency under heavy air-conditioning loads and pull 15W to 25W of standby idle power. That reduces 3,264Wh of usable DC energy to roughly 2,872Wh of usable 120V AC energy at the roof unit."
+      ]
+    },
+    {
+      "heading": "15,000 BTU Roof AC Wattage, DC Amps, and Soft-Start Surge",
+      "paragraphs": [
+        "A conventional non-inverter 15,000 BTU RV roof AC draws about 1,500W to 1,750W (12.5A to 14.6A at 120V AC) when the compressor is engaged, plus roughly 200W when only the blower fan is spinning. Using 1,600W AC as a realistic running average, dividing by 88% inverter efficiency raises the battery-side load to 1,818W DC. At 12.8V nominal, that equals 142A DC continuously—and as battery voltage sags toward 12.4V under heavy load, current climbs to 147A DC.",
+        "That 142A to 147A continuous draw means a 300Ah 12V battery with a 100A BMS will shut down immediately; you need at least a 200A BMS and heavy 2/0 AWG or 4/0 AWG inverter cabling. Even more critical is compressor startup: a standard 15,000 BTU unit pulls 55A to 65A Locked Rotor Amps (6,600W to 7,800W) for a fraction of a second, which trips most 3,000W inverters unless you install a soft-start kit to cut inrush current down to 18A–22A AC. For sizing that hardware, see our guide on the best soft start for RV air conditioner setups."
+      ]
+    },
+    {
+      "heading": "Daily Watt-Hours and Off-Grid Nights by Duty Cycle",
+      "paragraphs": [
+        "Air conditioners rarely run at a 100% duty cycle all night, so your actual runtime depends on ambient temperature, RV insulation, and whether you run a standard single-stage compressor or a variable-speed inverter AC. Below is what 3,264Wh of usable 300Ah 12V LiFePO4 capacity delivers across four real-world RV cooling profiles with zero solar input:"
+      ],
+      "list": {
+        "items": [
+          "100% Duty Cycle (95°F+ Afternoon Heat, Standard 15k BTU): 1,600W AC (1,818W DC / 142A) drains 3,264Wh in 1.8 hours (1 hour 48 minutes).",
+          "60% Duty Cycle (85°F Evening, Fan Continuous): 1,040W avg AC (1,182W DC / 92A) drains 3,264Wh in 2.76 hours (~0.35 of an 8-hour night).",
+          "40% Duty Cycle (78°F Humid Night, Sleep Cooling): 760W avg AC (864W DC / 67.5A) requires 6,912Wh for 8 hours; one 300Ah bank lasts 3.78 hours (~0.47 nights).",
+          "Variable-Speed Inverter 15k BTU in Eco Mode: 550W avg AC (625W DC / 49A) lasts 5.22 hours (~0.65 nights), still falling short of a full 8-hour night."
+        ]
+      }
+    },
+    {
+      "heading": "Factoring In Baseline RV Loads and Solar Recovery",
+      "paragraphs": [
+        "Those runtime numbers assume the air conditioner is the only load on your 300Ah battery. In reality, an RV running a 12V compressor refrigerator (~50W average, or 1,200Wh per 24 hours), LED lighting, water pump, and a Starlink dish (50W for 4 hours = 200Wh) already consumes 1,400Wh to 1,600Wh per day. Subtracting 1,500Wh of daily house loads from 3,264Wh leaves only 1,764Wh for cooling—enough for barely 1.0 hour of continuous 15,000 BTU AC or 2.0 hours at a 40% nighttime duty cycle.",
+        "Solar panels also cannot keep pace with a 15,000 BTU roof AC on a single 300Ah 12V bank during peak heat. Even 600W of rooftop solar in 5.0 peak sun hours harvests roughly 2,550Wh per day through an MPPT controller (accounting for 85% real-world derating). That covers your 1,500Wh baseline house loads plus about 1,050Wh toward cooling, which buys roughly 40 extra minutes of compressor runtime rather than multi-night air conditioning autonomy."
+      ]
+    },
+    {
+      "heading": "How Much Battery Bank You Need for a Full Off-Grid Night",
+      "paragraphs": [
+        "To run a standard 15,000 BTU roof AC for one full 8-hour night at a 40% duty cycle (6,912Wh DC) alongside 1,500Wh of daily RV house loads, your total daily energy demand reaches 8,412Wh DC. At 85% DoD, 8,412Wh requires 9,896Wh of nominal LiFePO4 storage—roughly 775Ah at 12.8V (effectively three 300Ah 12V batteries totaling 900Ah, or 11,520Wh nominal). Recharging 8,412Wh the following day takes about 1,980W of solar in 5.0 peak sun hours, or a 3,000W+ inverter generator running for 3 hours.",
+        "If you want multi-night off-grid cooling without carrying 900Ah of 12V batteries, stepping up to a 24V or 48V LiFePO4 bank cuts DC current in half or by three-quarters (35A at 48V instead of 142A at 12V), reducing cable thickness and inverter heat losses. Pairing a soft-start kit with Reflectix window insulation and shaded parking also trims compressor duty cycle from 60% down to 35%, saving over 2,200Wh per night."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "15,000 BTU Roof AC Runtime on One 300Ah 12V LiFePO4 Battery (3,264Wh Usable at 85% DoD)",
+    "headers": ["AC Operating Profile", "Avg AC Watts", "DC Watts (88% Inv.)", "DC Amps (12.8V)", "8-Hr Night Wh Needed", "Runtime on 300Ah"],
+    "rows": [
+      ["Standard 15k BTU (100% Duty)", "1,600 W", "1,818 W", "142.0 A", "14,544 Wh", "1.80 hrs (0.22 nights)"],
+      ["Standard 15k BTU (60% Duty)", "1,040 W", "1,182 W", "92.3 A", "9,456 Wh", "2.76 hrs (0.35 nights)"],
+      ["Standard 15k BTU (40% Duty)", "760 W", "864 W", "67.5 A", "6,912 Wh", "3.78 hrs (0.47 nights)"],
+      ["Inverter 15k BTU (Eco Mode)", "550 W", "625 W", "48.8 A", "5,000 Wh", "5.22 hrs (0.65 nights)"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "High-Output 300Ah Bank",
+    "title": "LiTime 12V 300Ah LiFePO4 Battery (200A BMS)",
+    "subtitle": "Provides 3,840Wh nominal (3,264Wh usable at 85% DoD) and a 200A BMS rated for high-draw 12V inverters.",
+    "specs": [
+      "3,840Wh nominal / 3,264Wh usable at 85% DoD",
+      "200A BMS continuous discharge (2,560W max)",
+      "4,000+ cycles at 80%–100% DoD"
+    ],
+    "queryUS": "LiTime 12V 300Ah LiFePO4 battery 200A BMS RV",
+    "queryES": "LiTime 12V 300Ah LiFePO4 bateria 200A BMS",
+    "ctaLabel": "Check 300Ah LiFePO4 Price"
+  },
+  "targetTransactionalSlug": "best-soft-start-for-rv-air-conditioner",
+  "relatedSlugs": [
+    "best-soft-start-for-rv-air-conditioner"
+  ],
+  "faqs": [
+    {
+      "question": "Can one 300Ah 12V LiFePO4 battery run a 15,000 BTU RV AC all night?",
+      "answer": "No. Even at a mild 40% compressor duty cycle (760W AC / 864W DC), an 8-hour night requires 6,912Wh DC, while one 300Ah 12V LiFePO4 battery only provides 3,264Wh usable at 85% DoD—about 3.8 hours of cooling."
+    },
+    {
+      "question": "How many amps does a 15,000 BTU roof AC pull from a 12V battery?",
+      "answer": "Running 1,600W AC through an 88% efficient inverter draws 1,818W DC, which equals 142A at 12.8V nominal (and up to 147A as voltage sags under load). You need at least a 200A BMS and a soft-start kit to handle startup."
+    },
+    {
+      "question": "Does a soft-start kit increase 15,000 BTU AC runtime on a 300Ah battery?",
+      "answer": "A soft start does not significantly reduce steady-state running watts, so total runtime stays nearly the same. However, it cuts startup surge from ~60A AC down to ~20A AC so your inverter and BMS do not trip when the compressor cycles on."
+    }
+  ]
+}

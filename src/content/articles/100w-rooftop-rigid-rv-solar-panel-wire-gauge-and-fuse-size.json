@@ -1,0 +1,103 @@
+{
+  "id": 308,
+  "type": "informational",
+  "cluster": "rv-solar-panels",
+  "slug": "100w-rooftop-rigid-rv-solar-panel-wire-gauge-and-fuse-size",
+  "title": "100W Rooftop Rigid RV Solar: Correct AWG Wire Gauge & Inline Fuse Rating",
+  "metaDescription": "Calculate the exact AWG wire gauge and inline fuse size for a 100W rooftop rigid RV solar panel to prevent voltage drop, protect your wiring, and maximize daily watt-hours.",
+  "primaryKeyword": "100w rooftop rigid rv solar panel wire gauge and fuse size",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1205,
+  "directAnswer": "For a 100W rooftop rigid RV solar panel (~5.5A Imp, 18.2V Vmp), use 10 AWG UV-resistant PV wire for runs up to 35 feet one-way to keep voltage drop under 2%, and 12 AWG under 15 feet. Install a 10A or 15A inline PV fuse plus a 15A–20A battery-side fuse within 7 inches of the positive terminal.",
+  "sections": [
+    {
+      "heading": "100W Rigid Panel Electrical Specs: Why Imp and Isc Dictate Your Wiring",
+      "paragraphs": [
+        "Before choosing copper wire or a fuse, check the label on your 100W rooftop rigid RV solar panel. A typical 12V-nominal monocrystalline 100W panel has a Maximum Power Voltage (Vmp) of 18.2V and Maximum Power Current (Imp) of 5.49A (18.2V × 5.49A = 99.9W), with Open-Circuit Voltage (Voc) around 21.8V and Short-Circuit Current (Isc) near 5.95A.",
+        "Imp drives voltage drop, while Isc governs fuse sizing. Because a 100W panel produces only 350Wh to 450Wh daily in 4.5 to 5.0 peak sun hours (27Ah to 35Ah into a 12.8V LiFePO4 battery), losing 4% to 5% in undersized wire wastes 15Wh to 22Wh every afternoon."
+      ]
+    },
+    {
+      "heading": "PV-to-Controller AWG Sizing: Round-Trip Voltage Drop Math",
+      "paragraphs": [
+        "Solar wiring carries DC power in a loop from the roof panel to the charge controller and back, so always double the one-way distance when calculating resistance. Using V_drop = (2 × One-Way Feet × Amps × Copper Ohms per 1,000 ft) / 1,000, a 25-foot one-way run on a motorhome equals 50 feet of conductor. At 5.5A Imp, 14 AWG wire (2.525 ohms/1,000 ft) drops 0.694V, a 3.81% loss at 18.2V Vmp.",
+        "Stepping up to 12 AWG wire (1.588 ohms/1,000 ft) on that 25-foot run cuts drop to 0.437V (2.40%). Upgrading to 10 AWG PV wire (0.999 ohms/1,000 ft) drops just 0.275V, or 1.51%. Since rigid 100W panels ship with 12 AWG or 10 AWG MC4 leads and roof glands fit 10 AWG cable, running 10 AWG is the cleanest standard—letting you add a second 100W panel later without re-pulling wire."
+      ],
+      "list": {
+        "items": [
+          "0–15 ft one-way (0–30 ft round-trip): 12 AWG keeps drop under 1.5%; 10 AWG drops under 1.0%.",
+          "16–35 ft one-way (32–70 ft round-trip): 10 AWG is recommended to stay below the 2%–2.5% voltage drop target.",
+          "36–50 ft one-way (72–100 ft round-trip): 10 AWG hits ~3.0% drop; step up to 8 AWG if staying at 12V, or wire two panels in series at ~36V Vmp to cut current-based losses by 75%."
+        ]
+      }
+    },
+    {
+      "heading": "Controller-to-Battery Wire Gauge: Why Amps Jump After MPPT Conversion",
+      "paragraphs": [
+        "Many DIY installers size the controller-to-battery wire the same as the roof run, forgetting an MPPT controller is a DC-to-DC converter. When your 100W panel feeds 18.2V at 5.49A into an MPPT unit, it steps voltage down to match a 12.8V LiFePO4 battery (13.4V–14.4V) while boosting amperage. At 13.4V and 95% efficiency, 100W becomes ~7.09A—and up to 8.2A in cold, bright sun.",
+        "At lower battery voltage, every tenth of a volt lost causes a larger percentage error and can trigger absorption mode early. Mount your controller within 3 to 6 feet of the battery (6 to 12 feet round-trip) using 10 AWG copper wire (or 8 AWG for future 300W–400W expansion). Over a 5-foot run at 7.5A, 10 AWG drops just 0.075V (0.56% at 13.4V)."
+      ]
+    },
+    {
+      "heading": "Inline PV Fuse vs. Battery-Side Fuse Ratings (NEC 690.8 & ABYC)",
+      "paragraphs": [
+        "To size the PV inline fuse, multiply Short-Circuit Current (Isc) by 1.56 (NEC 1.25 continuous × 1.25 irradiance). For a 5.95A Isc panel, 5.95A × 1.56 = 9.28A, so round up to a 10A or 15A MC4 fuse (matching the 15A Max Series Fuse Rating on most 100W panels). A single 100W panel cannot overload 10 AWG wire on its own, so the PV fuse mainly provides a safe disconnect and backfeed protection if you parallel three or more panels later.",
+        "The battery-side fuse is mandatory: a 12V battery can dump 1,000A+ into a dead short in milliseconds. Install a 15A or 20A fuse within 7 inches of the battery positive post to protect the 10 AWG wire—or size it to your controller's max output if using a 20A–30A MPPT for expansion."
+      ],
+      "list": {
+        "items": [
+          "PV-to-Controller Inline Fuse: 10A or 15A waterproof MC4 inline fuse (or a 15A–20A dual-pole DC PV breaker near the controller).",
+          "Controller-to-Battery Fuse: 15A ATC/MIDI/MRBF fuse for a 10A controller on 10 AWG wire; 25A–30A fuse if using a 20A controller on 10 AWG wire.",
+          "Fuse Placement Rule: Place the battery-side fuse within 7 inches of the battery positive post so no unprotected cable can short to the RV chassis."
+        ]
+      }
+    },
+    {
+      "heading": "Scaling Beyond 100W Without Re-Wiring Your RV Roof",
+      "paragraphs": [
+        "A properly wired 100W rigid panel recovers 27Ah to 35Ah per sunny day—enough for LED lights, water pump, phone charging, and a propane fridge board—but cannot keep up with a 12V compressor fridge (40Ah–50Ah/day) or Starlink (60Ah–80Ah/day). Running 10 AWG UV-rated PV cable and a dual-entry roof gland on day one lets you add a second or third panel without re-wiring.",
+        "If your rig needs full autonomy for a 12V fridge, laptop workstation, or induction cooking, check our guide to the best 800W RV solar kit off-grid before drilling so your wire gauge, MPPT amperage, and fuse blocks match your final power budget."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "100W Rigid RV Solar Panel (5.5A Imp / 18.2V Vmp) Wire Gauge & Voltage Drop Guide",
+    "headers": ["One-Way Run Length", "Round-Trip Wire", "Recommended AWG", "Voltage Drop (V / %)", "Suggested PV Inline Fuse"],
+    "rows": [
+      ["10 ft (Class B / Small Trailer)", "20 ft", "12 AWG (or 10 AWG)", "0.17V / 0.96% (12 AWG)", "10A–15A MC4 Inline"],
+      ["20 ft (Standard Travel Trailer)", "40 ft", "10 AWG", "0.22V / 1.21% (10 AWG)", "10A–15A MC4 Inline"],
+      ["30 ft (Class C / Mid Fifth-Wheel)", "60 ft", "10 AWG", "0.33V / 1.81% (10 AWG)", "10A–15A MC4 Inline"],
+      ["45 ft (Long Class A Motorhome)", "90 ft", "8 AWG (or 10 AWG)", "0.31V / 1.71% (8 AWG)", "15A MC4 Inline / Breaker"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top 100W Rigid Solar Kit",
+    "title": "Renogy 100W 12V Monocrystalline Rigid Solar Panel + 10AWG PV Cable",
+    "subtitle": "High-efficiency rigid aluminum-frame panel (~5.4A Imp) paired with UV-resistant 10 AWG MC4 wiring.",
+    "specs": [
+      "100W / 18.2V Vmp / 5.49A Imp",
+      "15A max series fuse rating",
+      "Pre-drilled anodized aluminum frame"
+    ],
+    "queryUS": "Renogy 100W 12V monocrystalline rigid solar panel",
+    "queryES": "placa solar 100w 12v monocristalina rigida camper",
+    "ctaLabel": "Check 100W Rigid Panel Price"
+  },
+  "targetTransactionalSlug": "best-800w-rv-solar-kit-off-grid",
+  "relatedSlugs": ["best-800w-rv-solar-kit-off-grid"],
+  "faqs": [
+    {
+      "question": "Can I use 12 AWG wire for a 100W RV solar panel?",
+      "answer": "Yes, 12 AWG wire works well for a single 100W panel if your one-way distance from roof to charge controller is 15 to 20 feet or less (keeping voltage drop around 1.4% to 1.9%). For longer RV runs or future expansion to 200W+, 10 AWG is the better choice."
+    },
+    {
+      "question": "Do I need an inline fuse on a single 100W solar panel?",
+      "answer": "While a single 100W panel's ~6A short-circuit current cannot overload 12 AWG or 10 AWG wire on its own, installing a 10A or 15A inline MC4 fuse—or a 15A DC breaker—gives you a safe shutoff point, and a 15A–20A fuse between the controller and battery is strictly mandatory."
+    },
+    {
+      "question": "What size fuse goes between the MPPT controller and the RV battery for 100W solar?",
+      "answer": "For a 100W panel (~7A to 8A max output at 13.4V) wired with 10 AWG cable, use a 15A fuse on a 10A controller or a 25A fuse on a 20A controller, mounted within 7 inches of the battery positive terminal."
+    }
+  ]
+}

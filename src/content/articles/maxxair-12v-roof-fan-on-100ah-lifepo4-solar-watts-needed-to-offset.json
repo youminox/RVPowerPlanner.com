@@ -1,0 +1,88 @@
+{
+  "id": 1052,
+  "type": "informational",
+  "cluster": "appliance-runtime",
+  "slug": "maxxair-12v-roof-fan-on-100ah-lifepo4-solar-watts-needed-to-offset",
+  "title": "Running a Maxxair 12v Roof Fan on 100AH LIFEPO4: Solar Panel Watts Needed to Run Continuously",
+  "metaDescription": "Calculate exact solar panel watts needed to run a Maxxair 12V roof fan continuously on a 100Ah LiFePO4 battery across speeds 1 to 10, MPPT losses, and sun hours.",
+  "primaryKeyword": "maxxair 12v roof fan on 100ah lifepo4 solar watts needed to offset",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1226,
+  "directAnswer": "To run a Maxxair 12V roof fan continuously for 24 hours on a 100Ah LiFePO4 battery (1,088Wh usable at 85% DoD), you need 100W of solar for low-to-medium speeds (215Wh–461Wh/day) or 350W to 400W of solar for full Speed 10 operation (1,290Wh/day) assuming 4.5 peak sun hours and 80% MPPT efficiency.",
+  "sections": [
+    {
+      "heading": "Maxxair 12V Fan Amp Draw and 24-Hour Watt-Hour Math",
+      "paragraphs": [
+        "Most Maxxair MaxxFan Deluxe 10-speed 12V roof vents draw between 0.2A on Speed 1 and roughly 4.2A to 4.4A on Speed 10 when moving up to 900 CFM of air. Because a 100Ah 12V LiFePO4 battery operates at a nominal 12.8V (1,280Wh total, or 1,088Wh usable at an 85% Depth of Discharge), you can convert each speed setting directly into hourly watts by multiplying amps by 12.8V. On Speed 4 (0.7A), the fan consumes 8.96W, or 215Wh over a full 24-hour cycle—just 19.8% of your usable 100Ah lithium capacity.",
+        "Once you climb past Speed 6, power consumption rises steeply because fan power scales with the cube of airflow speed. Running Speed 6 at 1.5A pulls 19.2W (461Wh per 24 hours), while Speed 8 at 2.6A demands 33.3W (799Wh per 24 hours). At maximum Speed 10 (4.2A), the motor draws 53.8W continuously, totaling 1,290Wh over 24 hours—which exceeds the safe 1,088Wh daily budget of a single 100Ah LiFePO4 battery if you have zero solar input."
+      ]
+    },
+    {
+      "heading": "Solar Watts Needed to Offset Continuous Fan Operation",
+      "paragraphs": [
+        "To run your Maxxair fan indefinitely without draining your 100Ah LiFePO4 bank day over day, your solar array must harvest at least 100% of the fan's 24-hour watt-hour consumption during daylight hours. Real-world RV roof-mounted solar panels rarely hit their lab STC rating because of flat horizontal mounting, summer cell heat, and charge controller losses. Using a conservative 80% net MPPT harvest factor, the sizing formula is: Required Solar Watts = Daily Fan Wh ÷ (Peak Sun Hours × 0.80).",
+        "In a typical 4.5 peak sun hour (PSH) summer day, every 100W of rooftop solar generates roughly 360Wh of usable battery charge (100W × 4.5 PSH × 0.80). Under those conditions, a 100W panel offsets continuous Speed 4 operation (215Wh) with 145Wh to spare, while continuous Speed 6 (461Wh) requires at least 128W—making a 150W or 200W panel the practical minimum. Continuous Speed 10 (1,290Wh) requires 358W of solar at 4.5 PSH, meaning you should install a 400W array to break even."
+      ],
+      "list": {
+        "items": [
+          "Speed 2 (0.4A / 5.1W / 123Wh per 24h): Needs 34W minimum at 4.5 PSH — a single 50W or 100W panel easily offsets it.",
+          "Speed 4 (0.7A / 9.0W / 215Wh per 24h): Needs 60W minimum at 4.5 PSH — 100W solar panel leaves a 145Wh daily surplus.",
+          "Speed 6 (1.5A / 19.2W / 461Wh per 24h): Needs 128W minimum at 4.5 PSH — pair with a 200W solar kit for cloudy-day margin.",
+          "Speed 8 (2.6A / 33.3W / 799Wh per 24h): Needs 222W minimum at 4.5 PSH — requires 250W to 300W of solar.",
+          "Speed 10 (4.2A / 53.8W / 1,290Wh per 24h): Needs 358W minimum at 4.5 PSH — install 400W of solar with an MPPT controller."
+        ]
+      }
+    },
+    {
+      "heading": "How the 100Ah LiFePO4 Battery Buffers Overnight Runtime",
+      "paragraphs": [
+        "Even with a 400W solar array on the roof, your 100Ah LiFePO4 battery still has to carry the entire load from sunset to sunrise. During a 14-hour overnight window without sunlight, running the Maxxair fan on Speed 10 (53.8W) consumes 753Wh, or 58.8Ah from your 100Ah bank. That leaves your battery at roughly 41% State of Charge by dawn—safely above the 15% reserve floor (192Wh remaining before hitting 85% DoD), provided the battery started the evening at 100%.",
+        "When the sun rises, your 400W array must simultaneously power the fan's 53.8W daytime load (538Wh over 10 daylight hours) and replenish the 753Wh overnight deficit before dusk. If you instead dial the fan down to Speed 5 or Speed 6 overnight (15W–19W) and reserve Speed 8–10 for hot afternoons when solar panels are actively producing 250W to 320W, your overnight draw drops to just 210Wh–269Wh and a modest 200W solar setup keeps the 100Ah battery topped off."
+      ]
+    },
+    {
+      "heading": "MPPT vs. PWM Controllers and Real-World Derating Factors",
+      "paragraphs": [
+        "Your choice of solar charge controller directly changes how many rooftop watts you need to offset a Maxxair fan. A Maximum Power Point Tracking (MPPT) controller converts excess panel voltage (typically 18V–22V Vmp on a 12V-class panel) into extra charging amps, delivering 20% to 28% more daily watt-hours than a Pulse Width Modulation (PWM) controller. If you use a budget PWM controller that clips panel voltage down to battery voltage, your net harvest factor drops from 80% to around 62%—pushing the Speed 10 break-even requirement at 4.5 PSH from 358W up to 462W.",
+        "Regional sun hours and other 12V loads also shrink your margin quickly. In shoulder-season Pacific Northwest or forested campsites averaging 2.5 peak sun hours, a 200W MPPT array harvests only 400Wh per day (200W × 2.5 × 0.80), which cannot even offset Speed 6 continuously. Furthermore, if your 100Ah LiFePO4 battery also powers a compressor cooler, check our guide to the best 12V portable fridge-freezer for campers—adding a 400Wh/day fridge alongside a Speed 6 fan raises your total solar requirement to roughly 240W–300W in clear summer sun."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Maxxair 12V Roof Fan 24-Hour Consumption & Solar Offset Sizing (at 12.8V, 80% MPPT Efficiency)",
+    "headers": ["Fan Speed", "Amp Draw (12.8V)", "24-Hr Energy (Wh)", "100Ah LiFePO4 Runtime (85% DoD)", "Solar Watts Needed (4.5 PSH)"],
+    "rows": [
+      ["Speed 2 (Low)", "0.4 A (5.1 W)", "123 Wh", "212 hours (8.8 days)", "34 W (Use 50W–100W)"],
+      ["Speed 4 (Quiet)", "0.7 A (9.0 W)", "215 Wh", "121 hours (5.0 days)", "60 W (Use 100W)"],
+      ["Speed 6 (Medium)", "1.5 A (19.2 W)", "461 Wh", "56.7 hours (2.4 days)", "128 W (Use 150W–200W)"],
+      ["Speed 8 (High)", "2.6 A (33.3 W)", "799 Wh", "32.7 hours (1.4 days)", "222 W (Use 250W–300W)"],
+      ["Speed 10 (Max)", "4.2 A (53.8 W)", "1,290 Wh", "20.2 hours (0.8 days)", "358 W (Use 400W)"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Recommended 100Ah LiFePO4 Battery",
+    "title": "LiTime 12V 100Ah LiFePO4 Deep Cycle RV Battery",
+    "subtitle": "Delivers 1,088Wh usable energy at 85% DoD—enough to buffer overnight Maxxair Speed 10 runs without voltage sag.",
+    "specs": ["1,280Wh nominal / 1,088Wh usable", "100A BMS continuous discharge", "4,000+ cycles at 80% DoD"],
+    "queryUS": "LiTime 12V 100Ah LiFePO4 battery RV",
+    "queryES": "LiTime 12V 100Ah LiFePO4 bateria",
+    "ctaLabel": "Check 100Ah LiFePO4 Price"
+  },
+  "targetTransactionalSlug": "best-12v-portable-fridge-freezer-for-campers",
+  "relatedSlugs": ["best-12v-portable-fridge-freezer-for-campers"],
+  "faqs": [
+    {
+      "question": "Can a 100W solar panel run a Maxxair fan 24/7 on a 100Ah LiFePO4 battery?",
+      "answer": "Yes, a 100W solar panel (~360Wh/day at 4.5 peak sun hours) can run a Maxxair fan 24/7 on Speeds 1 through 5 (up to ~350Wh/day). For Speed 6 to Speed 10 continuous use, you need 200W to 400W of solar."
+    },
+    {
+      "question": "How long will a 100Ah LiFePO4 battery run a Maxxair fan without solar?",
+      "answer": "At a safe 85% Depth of Discharge (1,088Wh usable), a 100Ah LiFePO4 battery runs a Maxxair fan for about 121 hours (5 days) on Speed 4 (0.7A), 56.7 hours on Speed 6 (1.5A), or 20.2 hours on maximum Speed 10 (4.2A)."
+    },
+    {
+      "question": "Does a Maxxair fan use more power when running on Speed 10 vs Speed 5?",
+      "answer": "Yes, significantly more. Speed 5 draws roughly 1.0A to 1.2A (~13W–15W), while Speed 10 draws 4.2A to 4.4A (~54W–56W)—nearly four times the watt-hour consumption per hour."
+    }
+  ]
+}

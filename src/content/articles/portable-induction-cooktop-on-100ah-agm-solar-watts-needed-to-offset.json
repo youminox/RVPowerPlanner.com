@@ -1,0 +1,121 @@
+{
+  "id": 1018,
+  "type": "informational",
+  "cluster": "appliance-runtime",
+  "slug": "portable-induction-cooktop-on-100ah-agm-solar-watts-needed-to-offset",
+  "title": "Running a Portable Induction Cooktop on 100AH AGM: Solar Panel Watts Needed to Run Continuously",
+  "metaDescription": "Calculate the exact solar panel watts needed to offset a portable induction cooktop on a 100Ah 12V AGM RV battery, including inverter losses, Peukert sag, and daily vs. continuous math.",
+  "primaryKeyword": "portable induction cooktop on 100ah agm solar watts needed to offset",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1027,
+  "directAnswer": "To run a portable induction cooktop continuously on a 100Ah 12V AGM battery without draining it, you need 1,350W to 2,200W of solar panels to offset 900W–1,500W cooking loads plus inverter losses in real time. To offset one 20-minute 1,200W meal per day (461Wh DC), a single 200W solar panel suffices over 5 peak sun hours.",
+  "sections": [
+    {
+      "heading": "Real DC Wattage and Amp Draw of an RV Induction Burner",
+      "paragraphs": [
+        "Most portable single-burner induction cooktops advertise 1,500W to 1,800W maximum power, though everyday RV simmering and sautéing typically run at 900W to 1,200W AC. Because your 100Ah AGM battery outputs 12V DC, a 2,000W pure sine wave inverter must convert that DC power to 120V AC at roughly 88% efficiency while burning another 20W in standby overhead. At a 900W cooking setting, actual battery draw equals (900W / 0.88) + 20W = 1,043W DC, or 86.9A at 12.0V.",
+        "Cranking the burner to 1,200W pushes DC demand to 1,384W (115.3A at 12.0V), and a 1,500W boil setting pulls 1,725W DC (143.8A at 12.0V). Those massive amperage figures explain why induction cooking is one of the hardest loads to sustain on a small lead-acid bank and why 2/0 AWG copper battery cables with a 200A fuse are mandatory."
+      ]
+    },
+    {
+      "heading": "Why a 100Ah AGM Battery Sags Under Induction Loads",
+      "paragraphs": [
+        "On paper, a 100Ah 12V AGM battery holds 1,200Wh total and 600Wh usable at a safe 50% Depth of Discharge (DoD). However, manufacturers calculate that 100Ah rating at a slow 20-hour discharge rate of just 5 amps. Under Peukert's Law, pulling 87A to 144A through a single AGM battery increases internal resistance and slashes effective usable capacity by 35% to 50%, leaving roughly 350Wh to 420Wh before voltage collapses.",
+        "Even when starting at a full 12.7V resting state, an immediate 115A load drags terminal voltage down toward 11.2V–11.5V within minutes. Many RV inverters trigger their low-voltage alarm or automatic cutoff at 10.5V–11.0V after only 15 to 22 minutes of cooking—long before you actually consume 50Ah."
+      ]
+    },
+    {
+      "heading": "Continuous Real-Time Solar Offset vs. Daily Meal Offset",
+      "paragraphs": [
+        "When calculating the solar panel watts needed to offset an induction cooktop, you must separate continuous real-time cooking from daily energy replacement. Flat-mounted RV solar panels typically deliver 75% to 80% of their rated STC wattage at solar noon due to roof heat, wiring losses, and MPPT conversion. To run a 900W induction burner (1,043W DC) continuously with zero net battery drain, you need 1,043W / 0.78 = 1,337W, or roughly 1,350W to 1,400W of solar panels.",
+        "Most boondockers do not run an induction burner continuously for hours; instead, they cook for 20 to 30 minutes per day. A 20-minute session at 1,200W AC uses 1,384W × 0.333 hours = 461Wh DC. Over 5.0 peak sun hours at 78% system efficiency, a 200W solar panel harvests roughly 780Wh per day—easily offsetting one daily meal, though the battery still absorbs the high-amp spike during cooking."
+      ],
+      "list": {
+        "items": [
+          "900W Simmer (1,043W DC): Needs ~1,350W solar for continuous zero-drain cooking, or 200W solar to offset one 30-minute meal (522Wh/day).",
+          "1,200W Sauté (1,384W DC): Needs ~1,800W solar for continuous offset, or 200W–300W solar to offset one 20–30 minute meal (461Wh–692Wh/day).",
+          "1,500W Boil (1,725W DC): Needs ~2,200W solar for continuous offset, or 300W–400W solar to offset 30 minutes of daily cooking (863Wh/day)."
+        ]
+      }
+    },
+    {
+      "heading": "Timing Midday Cooking and Upgrading Beyond One 100Ah AGM",
+      "paragraphs": [
+        "If you already own a 100Ah AGM battery and 300W to 400W of rooftop solar, schedule your heaviest induction cooking between 11:00 AM and 2:00 PM. At solar noon, a 400W array feeds roughly 26A (312W DC) directly into your DC bus, dropping the net load on your AGM during a 900W simmer from 86.9A down to 60.9A and noticeably reducing Peukert voltage sag.",
+        "Still, a single 100Ah AGM leaves almost zero margin for cloudy days or boiling pasta for 25 minutes. Before committing to induction-only boondocking, compare single-burner models in our guide to the best single-burner induction cooktops for RVs, or consider wiring a second 100Ah AGM in parallel—or switching to a 100Ah LiFePO4 battery with a 100A–150A BMS that holds 12.8V+ steady under heavy loads."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Solar Watts Needed to Offset Portable Induction Cooking on a 100Ah 12V AGM Battery",
+    "headers": [
+      "Cooktop AC Setting",
+      "DC Draw (88% Inv. + 20W)",
+      "Est. 100Ah AGM Runtime (Peukert)",
+      "Solar Watts for Continuous Offset",
+      "Solar Watts for 25-Min Daily Meal (5 PSH)"
+    ],
+    "rows": [
+      [
+        "900W (Simmer)",
+        "1,043W (86.9A)",
+        "~22 min",
+        "1,350W",
+        "200W (435Wh/day)"
+      ],
+      [
+        "1,200W (Medium-High)",
+        "1,384W (115.3A)",
+        "~16 min",
+        "1,800W",
+        "250W (577Wh/day)"
+      ],
+      [
+        "1,500W (Boil)",
+        "1,725W (143.8A)",
+        "~12 min",
+        "2,200W",
+        "300W (719Wh/day)"
+      ],
+      [
+        "1,800W (Max Boost)",
+        "2,065W (172.1A)",
+        "~8–10 min (Sag cutoff)",
+        "2,650W",
+        "350W (860Wh/day)"
+      ]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Reliable 100Ah AGM Replacement",
+    "title": "Renogy Deep Cycle AGM 12V 100Ah RV Battery",
+    "subtitle": "Maintenance-free sealed AGM design delivering 1,200Wh nominal capacity (600Wh at 50% DoD) for standard RV house banks.",
+    "specs": [
+      "12V 100Ah (1,200Wh nominal / 600Wh at 50% DoD)",
+      "1,100A max 5-second discharge rating",
+      "Spill-proof sealed VRLA construction"
+    ],
+    "queryUS": "Renogy 12V 100Ah AGM deep cycle RV battery",
+    "queryES": "Renogy 12V 100Ah AGM bateria ciclo profundo",
+    "ctaLabel": "Check 100Ah AGM Battery Price"
+  },
+  "targetTransactionalSlug": "best-single-burner-induction-cooktop-rv",
+  "relatedSlugs": [
+    "best-single-burner-induction-cooktop-rv"
+  ],
+  "faqs": [
+    {
+      "question": "Can a single 100Ah AGM battery run a 1,800W induction cooktop?",
+      "answer": "Only for a few minutes. Pulling 1,800W AC through an inverter draws over 170A DC, causing severe voltage sag in a single 100Ah AGM that typically trips the inverter's low-voltage cutoff within 8 to 10 minutes. Dropping the cooktop to 900W–1,000W extends runtime to roughly 20 minutes."
+    },
+    {
+      "question": "Is 400W of solar enough to run an induction cooktop continuously on 100Ah AGM?",
+      "answer": "No. Even at solar noon, 400W of flat-mounted RV panels produces roughly 300W–320W DC, which is less than a third of the 1,043W DC needed for a 900W induction setting. However, 400W of solar will easily recharge the energy used by one or two 20-minute meals per day."
+    },
+    {
+      "question": "Why does my inverter beep when I turn on my induction burner with a full 100Ah AGM?",
+      "answer": "High-current draws above 100A create a temporary voltage drop across the AGM's internal resistance and undersized battery cables. Even at 100% state of charge, terminal voltage can dip below 11.0V under load, triggering the inverter's low-voltage alarm."
+    }
+  ]
+}

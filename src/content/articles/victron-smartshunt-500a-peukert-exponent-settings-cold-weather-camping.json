@@ -1,0 +1,135 @@
+{
+  "id": 670,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "victron-smartshunt-500a-peukert-exponent-settings-cold-weather-camping",
+  "title": "Victron Smartshunt 500a for COLD WEATHER CAMPING: Peukert Exponent & Tail Current Setup",
+  "metaDescription": "Configure your Victron SmartShunt 500A for cold weather camping with exact Peukert exponent, tail current, charged voltage, and temperature compensation settings.",
+  "primaryKeyword": "victron smartshunt 500a peukert exponent settings cold weather camping",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1085,
+  "directAnswer": "For cold weather RV camping on a Victron SmartShunt 500A, set the Peukert exponent to 1.08–1.10 for LiFePO4 (up from 1.05) or 1.30–1.35 for AGM (up from 1.25). Lower Tail Current to 2.0% for lithium (3.5% for AGM), set Charged Voltage 0.2V below absorption, and keep Charged Detection Time at 3 minutes.",
+  "sections": [
+    {
+      "heading": "How Peukert's Law Changes Your Cold-Weather SmartShunt Math",
+      "paragraphs": [
+        "Peukert's exponent measures how much usable capacity a battery loses as discharge current rises above its 20-hour (C20) rating. In the Victron SmartShunt 500A, the factory default Peukert exponent is 1.25, which assumes a warm 77°F (25°C) lead-acid bank. When ambient temperatures drop to 20°F (-6°C), electrolyte viscosity increases and internal cell resistance climbs, meaning high-amperage RV loads—such as a 1,500W inverter pulling 115A at 12.2V (1,403W DC)—extract fewer amp-hours before voltage sags past your cutoff.",
+        "Consider a 200Ah 12V AGM bank rated at 10A over 20 hours (2,400Wh nominal). Under a 115A inverter draw at a warm Peukert of 1.25, effective capacity drops to 108.7Ah (about 54Ah usable above 50% Depth of Discharge). Raising the Peukert exponent to 1.32 for freezing weather reflects reality: effective capacity shrinks to 91.7Ah, leaving just 45.8Ah (550Wh) usable. By contrast, a 200Ah 12V LiFePO4 bank (2,560Wh at 12.8V) at a cold-adjusted Peukert of 1.08 retains 164Ah effective capacity—nearly triple the usable winter energy."
+      ]
+    },
+    {
+      "heading": "Step-by-Step VictronConnect Settings for Winter RV Banks",
+      "paragraphs": [
+        "Open the VictronConnect app, connect via Bluetooth to your SmartShunt 500A, and navigate to Settings > Battery. Adjusting only the Peukert exponent without tuning voltage sync and efficiency parameters will still cause your State of Charge (SoC) percentage to drift over multi-day winter boondocking trips. Apply these exact baseline values before heading into sub-freezing elevations:"
+      ],
+      "list": {
+        "items": [
+          "Battery capacity: Enter your true bank rating (e.g., 200Ah for two 100Ah 12V batteries wired in parallel).",
+          "Charged voltage: Set to 14.1V–14.2V for 12V LiFePO4 (assuming 14.4V–14.6V absorption) or 14.3V–14.4V for AGM.",
+          "Discharge floor: Set to 15% for LiFePO4 (retaining a 30Ah / 384Wh winter furnace reserve on a 200Ah bank) or 50% for AGM.",
+          "Tail current: Lower from 4.0% to 2.0% for LiFePO4 (4.0A on a 200Ah bank) or 3.5% for AGM (7.0A on a 200Ah bank).",
+          "Charged detection time: Keep at 3m (3 minutes) to block false 100% resets during brief alternator or solar surges.",
+          "Peukert exponent: Set to 1.08–1.10 for cold-weather LiFePO4, or 1.30–1.35 for cold-weather AGM/flooded lead-acid."
+        ]
+      }
+    },
+    {
+      "heading": "Tail Current & Charged Voltage: Stopping False 100% Resets",
+      "paragraphs": [
+        "Winter solar days are short, with low sun angles often limiting a 400W rooftop array to 120W–180W (9A–13A at 13.8V) at midday. If you leave the SmartShunt 500A at its default 4.0% Tail Current on a 300Ah LiFePO4 bank, the monitor treats 12.0A (4% of 300Ah) as a full battery. As soon as your MPPT controller hits 14.2V Charged Voltage while winter clouds pass, the SmartShunt prematurely resets to 100% SoC even though your cells may only be at 84% true capacity—costing you 48Ah (614Wh) of phantom energy overnight.",
+        "Dropping Tail Current to 2.0% forces the SmartShunt to wait until charging current tapers to 6.0A on a 300Ah bank (or 4.0A on a 200Ah bank) while holding above 14.1V–14.2V for a full 3 minutes. Pair this with a Charge Efficiency Factor of 99% for LiFePO4 (or 92%–95% for cold AGM) so every amp-hour entering the shunt is discounted accurately for thermal and coulombic charging losses."
+      ]
+    },
+    {
+      "heading": "Aux Temperature Sensor & Capacity Compensation Below 32°F",
+      "paragraphs": [
+        "While adjusting the Peukert exponent compensates for high-amperage voltage sag, it does not automatically scale total amp-hours when your battery bay chills down overnight. The SmartShunt 500A includes an Aux terminal that accepts an optional Victron Temperature Sensor (connected between the battery positive post and Aux). Once enabled under Settings > Misc > Aux input = Temperature, you can configure the Temperature Coefficient in %/°C below the 20°C (68°F) reference baseline.",
+        "For AGM banks in 20°F (-6°C) storage bays, a 0.6%/°C to 0.8%/°C coefficient dynamically reduces reported remaining capacity by roughly 15% to 20%—matching real electrochemical losses without manual guesswork. For heated or cabin-mounted LiFePO4 banks that stay around 45°F–55°F (7°C–13°C), a modest 0.3%/°C setting alongside a 1.08 Peukert exponent keeps SmartShunt SoC within 2% of your BMS reading. If you monitor multiple MPPT controllers and battery banks simultaneously, see our guide to the best solar system telemetry hub for RVs."
+      ]
+    },
+    {
+      "heading": "Real-World Winter Overnight Load Audit (Watt-Hours & Amps)",
+      "paragraphs": [
+        "To see why calibrated SmartShunt settings matter in freezing weather, add up a typical 12-hour winter boondocking night from 6:00 PM to 6:00 AM. A 30,000 BTU propane RV furnace blower draws roughly 7.5A at 12.8V (96W); at a 45% duty cycle in 20°F air, it consumes 40.5Ah (518Wh). Add a 12V compressor fridge averaging 3.5A (44.8W × 12h = 538Wh), Starlink running for 3 evening hours at 50W (150Wh DC, or 170Wh through a 88%-efficient inverter), plus LED lights and water pump at 80Wh, and your overnight drain reaches 1,306Wh (102Ah at 12.8V).",
+        "If an uncalibrated SmartShunt reported 100% SoC at dusk when your 200Ah LiFePO4 bank was actually at 85% (170Ah), burning 102Ah overnight drops real capacity to 68Ah—still safe if your discharge floor is 15%, but dangerously close to a low-voltage shutdown on a 100Ah bank or an AGM setup. Calibrating Peukert, Tail Current, and Charged Voltage ensures your morning SoC readout reflects true remaining watt-hours before you fire up an inverter coffee maker."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Recommended Victron SmartShunt 500A Settings for Cold Weather RV Camping (20°F to 35°F)",
+    "headers": [
+      "Battery Chemistry",
+      "Peukert Exponent",
+      "Tail Current",
+      "Charged Voltage (12V)",
+      "Charge Efficiency",
+      "Discharge Floor"
+    ],
+    "rows": [
+      [
+        "LiFePO4 (Heated / Cabin)",
+        "1.05 – 1.08",
+        "2.0%",
+        "14.1V – 14.2V",
+        "99%",
+        "15%"
+      ],
+      [
+        "LiFePO4 (Unheated Bay >32°F)",
+        "1.08 – 1.10",
+        "2.0%",
+        "14.1V – 14.2V",
+        "98% – 99%",
+        "20%"
+      ],
+      [
+        "AGM Deep Cycle",
+        "1.30 – 1.35",
+        "3.5%",
+        "14.3V – 14.4V",
+        "93% – 95%",
+        "50%"
+      ],
+      [
+        "Flooded Lead-Acid",
+        "1.32 – 1.38",
+        "4.0%",
+        "14.4V – 14.5V",
+        "90% – 92%",
+        "50%"
+      ]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Best-Selling RV Shunt",
+    "title": "Victron Energy SmartShunt 500A/50mV IP65 Bluetooth Battery Monitor",
+    "subtitle": "Tracks real-time amps, watt-hours, Peukert-adjusted SoC, and Aux battery temperature in VictronConnect.",
+    "specs": [
+      "500A continuous shunt / 0.01A resolution",
+      "IP65 water-resistant housing for RV bays",
+      "Aux port for battery temp or starter voltage"
+    ],
+    "queryUS": "Victron SmartShunt 500A IP65 battery monitor",
+    "queryES": "Victron SmartShunt 500A monitor bateria",
+    "ctaLabel": "Check SmartShunt 500A Price"
+  },
+  "targetTransactionalSlug": "best-solar-system-telemetry-hub-rv",
+  "relatedSlugs": [
+    "best-solar-system-telemetry-hub-rv"
+  ],
+  "faqs": [
+    {
+      "question": "Should I change the Peukert exponent on a Victron SmartShunt for LiFePO4 in cold weather?",
+      "answer": "Yes, bumping LiFePO4 Peukert slightly from 1.05 to 1.08–1.10 accounts for higher internal cell resistance and voltage sag under heavy inverter loads below 40°F, keeping State of Charge readings realistic."
+    },
+    {
+      "question": "Why does my Victron SmartShunt jump to 100% too early on winter mornings?",
+      "answer": "The default 4.0% Tail Current is too high for low-amperage winter solar charging. Lowering Tail Current to 2.0% and setting Charged Voltage 0.2V below absorption prevents premature 100% SoC resets."
+    },
+    {
+      "question": "Does the Victron SmartShunt 500A include a temperature sensor for cold weather?",
+      "answer": "No, the SmartShunt 500A does not include a temperature sensor in the box. You must purchase the optional Victron Temperature Sensor and wire it to the Aux terminal to enable automatic %/°C capacity compensation."
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "id": 667,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "victron-smartshunt-500a-peukert-exponent-settings-agm-bank",
+  "title": "Victron Smartshunt 500a for AGM BANK: Peukert Exponent & Tail Current Setup",
+  "metaDescription": "Configure your Victron SmartShunt 500A for an RV AGM battery bank with exact Peukert exponent math, tail current percentages, charged voltage, and charge efficiency.",
+  "primaryKeyword": "victron smartshunt 500a peukert exponent settings agm bank",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1100,
+  "directAnswer": "For an RV AGM battery bank on a Victron SmartShunt 500A, set the Peukert exponent to 1.25 (or 1.15–1.25 using your datasheet), Charged Voltage to 14.2V (0.2V–0.3V below absorption), Tail Current to 2.0%–3.0% (4A–6A on a 200Ah bank), Charged Detection Time to 3 minutes, and Charge Efficiency Factor to 88%.",
+  "sections": [
+    {
+      "heading": "Why Peukert's Law Changes Your Usable AGM Amp-Hours",
+      "paragraphs": [
+        "Lead-acid and AGM batteries do not deliver the same total amp-hours under a heavy inverter load as they do under a trickle of LED lights. A 200Ah 12V AGM bank is rated at the 20-hour (C20) discharge rate—10A continuous for 20 hours, yielding 2,400Wh nominal or 1,200Wh at a safe 50% Depth of Discharge (DoD). When you run a 1,500W microwave through a 2,000W inverter at 90% efficiency, DC draw jumps to roughly 139A (1,500W ÷ 0.90 ÷ 12.0V). At that current, Peukert's equation—Effective Capacity = C20 × (I20 ÷ I)^(n − 1)—shrinks your bank's effective capacity with a 1.25 Peukert exponent to (10A ÷ 139A)^0.25 = 51.8%, or just 103.6Ah total.",
+        "If you leave the SmartShunt 500A at a lithium-style 1.05 Peukert exponent, the shunt assumes nearly zero capacity loss during high-amp draws. After pulling 50Ah through your inverter, the monitor might report 75% State of Charge (SoC) while your AGM resting voltage has already sagged below 11.9V, putting your bank at risk of deep sulfation."
+      ]
+    },
+    {
+      "heading": "How to Calculate Your Exact AGM Peukert Exponent",
+      "paragraphs": [
+        "Most AGM datasheets list at least two discharge ratings, typically the 20-hour rate (C20) and either the 5-hour (C5) or 10-hour (C10) rate. You can calculate your bank's exact Peukert exponent using n = [log(t2) − log(t1)] ÷ [log(I1) − log(I2)], where t is hours and I is amp draw. For a 200Ah 12V AGM bank rated at 200Ah over 20 hours (10A) and 152Ah over 5 hours (30.4A), the math is [log(20) − log(5)] ÷ [log(30.4) − log(10)] = 0.6021 ÷ 0.4829 = 1.247, which rounds cleanly to 1.25.",
+        "If your RV battery manufacturer does not publish C5 or C10 figures, use the chemistry baselines below inside VictronConnect. Thin-plate, high-rate AGM batteries generally fall slightly lower, while thick-plate deep-cycle 6V GC2 AGM pairs sit closer to 1.25:"
+      ],
+      "list": {
+        "items": [
+          "Standard Deep-Cycle 12V AGM (Group 24/27/31): 1.22 to 1.25 Peukert exponent.",
+          "Heavy-Plate 6V GC2 AGM Golf Cart Pairs: 1.24 to 1.27 Peukert exponent.",
+          "High-Rate / Spiral-Cell AGM (Optima, Odyssey): 1.15 to 1.20 Peukert exponent.",
+          "LiFePO4 Reference (for comparison only): 1.05 Peukert exponent."
+        ]
+      }
+    },
+    {
+      "heading": "Dialing In Charged Voltage and Tail Current in VictronConnect",
+      "paragraphs": [
+        "Peukert math tracks discharge accurately, but Charged Voltage and Tail Current determine when the Victron SmartShunt 500A resets to 100% SoC. Never set Charged Voltage to your charger's float voltage (13.4V–13.6V); doing so tricks the shunt into resetting to 100% while your AGM bank is only 80%–85% full. Instead, set Charged Voltage 0.2V to 0.3V below your converter or MPPT solar controller's absorption target—typically 14.2V for a 14.4V–14.6V AGM profile.",
+        "Tail Current prevents premature resets during bulk and early absorption. When your 200Ah AGM bank reaches 14.2V, charge current tapers downward as internal resistance rises. Setting Tail Current to 2.5% (5.0A on a 200Ah bank) and Charged Detection Time to 3 minutes ensures the SmartShunt waits until net incoming amps drop below 5.0A at 14.2V+ before declaring 100% SoC. Here is the complete VictronConnect baseline for a 200Ah 12V AGM bank:"
+      ],
+      "list": {
+        "items": [
+          "Battery Capacity: 200Ah (sum of parallel 12V batteries, or series-parallel 6V strings).",
+          "Charged Voltage: 14.2V (0.2V–0.3V below your charger's absorption setpoint).",
+          "Discharge Floor: 50% (aligns Time-to-Go countdown with your safe 1,200Wh AGM limit).",
+          "Tail Current: 2.5% (5.0A threshold for a 200Ah bank; use 2.0%–3.0% for most AGMs).",
+          "Charged Detection Time: 3 minutes (prevents passing clouds from triggering false resets).",
+          "Peukert Exponent: 1.25 (or calculated datasheet value).",
+          "Charge Efficiency Factor: 88% (accounts for absorption heat and gassing losses)."
+        ]
+      }
+    },
+    {
+      "heading": "Charge Efficiency Factor, Discharge Floor, and Pedestal Monitoring",
+      "paragraphs": [
+        "Unlike lithium batteries that achieve 98%–99% coulombic efficiency, AGM cells lose energy to heat and oxygen recombination during the final 15% of charging. Setting Charge Efficiency Factor (CEF) to 88% (or 85% on banks over three years old) tells the SmartShunt to discount incoming amp-hours accordingly. If you consume 60Ah overnight (720Wh at 12.0V), the shunt calculates that 60Ah ÷ 0.88 = 68.2Ah must flow back in before the bank approaches full charge.",
+        "Setting Discharge Floor to 50% also makes the SmartShunt's Time-to-Go readout genuinely useful for boondocking. At a steady 15A DC draw (180W), a 200Ah AGM bank has 100Ah of safe usable capacity, giving you 6 hours 40 minutes before hitting 50% SoC—not 0%. When you plug into campground shore power to recharge that bank, pair your DC shunt data with a dedicated AC surge and amp monitor from our best RV power usage monitor (30A/50A) guide so a tripping 30A pedestal never interrupts your converter's absorption cycle."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Recommended Victron SmartShunt 500A Settings by RV AGM Bank Configuration",
+    "headers": ["AGM Bank Size", "Peukert Exponent", "Charged Voltage", "Tail Current (% / Amps)", "Charge Efficiency"],
+    "rows": [
+      ["100Ah 12V Single AGM", "1.25", "14.2 V", "2.5% (2.5 A)", "88%"],
+      ["200Ah 12V Dual AGM", "1.25", "14.2 V", "2.5% (5.0 A)", "88%"],
+      ["225Ah 6V GC2 AGM Pair", "1.25", "14.2 V", "2.5% (5.6 A)", "87%"],
+      ["400Ah 12V Quad AGM", "1.25", "14.2 V", "2.0% (8.0 A)", "86%"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top DC Battery Monitor",
+    "title": "Victron Energy SmartShunt 500A/50mV IP65 Battery Monitor",
+    "subtitle": "Bluetooth-enabled 500A DC shunt with programmable Peukert exponent, tail current, and charge efficiency in VictronConnect.",
+    "specs": [
+      "500A continuous / 6.5V–70V DC range",
+      "Bluetooth VictronConnect app telemetry",
+      "Programmable Peukert & tail current sync"
+    ],
+    "queryUS": "Victron SmartShunt 500A battery monitor",
+    "queryES": "Victron SmartShunt 500A monitor bateria",
+    "ctaLabel": "Check SmartShunt 500A Price"
+  },
+  "targetTransactionalSlug": "best-rv-power-usage-monitor-30a-50a",
+  "relatedSlugs": ["best-rv-power-usage-monitor-30a-50a"],
+  "faqs": [
+    {
+      "question": "What Peukert exponent should I use for AGM batteries on a Victron SmartShunt 500A?",
+      "answer": "Set the Peukert exponent to 1.25 for standard deep-cycle 12V or 6V AGM RV batteries. If your battery datasheet lists both 20-hour (C20) and 5-hour (C5) capacities, calculate the exact exponent—most healthy AGMs fall between 1.18 and 1.26."
+    },
+    {
+      "question": "Why does my Victron SmartShunt jump to 100% before my AGM bank is full?",
+      "answer": "Premature 100% resets usually happen when Charged Voltage is set too low (near float voltage like 13.6V) or Tail Current is set too high (above 4%). Raise Charged Voltage to 14.2V and lower Tail Current to 2.0%–2.5% with a 3-minute detection time."
+    },
+    {
+      "question": "Should Charged Voltage be set to absorption or float voltage for AGM?",
+      "answer": "Always set Charged Voltage 0.2V to 0.3V below your charger's absorption voltage—typically 14.2V for a 14.4V–14.6V AGM absorption profile. Setting it near float voltage causes false 100% synchronizations during bulk charging."
+    }
+  ]
+}

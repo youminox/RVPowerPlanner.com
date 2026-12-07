@@ -1,0 +1,93 @@
+{
+  "id": 621,
+  "type": "informational",
+  "cluster": "portable-power-stations",
+  "slug": "3072wh-power-station-12v-rv-fridge-runtime-hours-calculation",
+  "title": "3072WH Power Station for 12v Rv Fridge: Exact Runtime Hours & Overnight Math",
+  "metaDescription": "Calculate exact runtime hours for a 3072Wh LiFePO4 power station running a 12V RV compressor fridge, comparing direct 12V DC vs. 30A AC shore-power losses and overnight math.",
+  "primaryKeyword": "3072wh power station 12v rv fridge runtime hours calculation",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1150,
+  "directAnswer": "A 3,072Wh LiFePO4 power station delivers roughly 2,765Wh of usable energy (90% DoD) and runs a typical 10 cu. ft. 12V RV compressor fridge for 49 to 89 hours (2.0 to 3.7 days) via direct 12V DC, depending on ambient temperature. Plugging into the 30A AC port instead drops runtime to 27 to 41 hours due to inverter idle draw.",
+  "sections": [
+    {
+      "heading": "Why 3,072Wh Does Not Equal 3,072Wh at Your 12V Fridge",
+      "paragraphs": [
+        "Every 3,072Wh portable power station stores energy in high-voltage LiFePO4 packs—typically 48V or 51.2V nominal—rather than a native 12.8V bus. Reserving 10% to prevent an unexpected Battery Management System (BMS) shutdown leaves 2,765Wh of usable energy. Powering a 12V RV fridge via the regulated 12V DC output steps 51.2V down to 13.2V at ~90%–92% efficiency while drawing about 6W of continuous control-board idle power.",
+        "Plugging your RV's 30A TT-30 cord into the station's 120V AC inverter creates a costly double-conversion penalty. First, the inverter loses roughly 11% (89% efficiency) and burns 25W–35W continuously just to stay energized. Second, your RV's AC-to-DC converter loses another 17% (83% efficiency) converting 120V AC back to 13.6V DC—leaving ~74% net conversion efficiency before inverter idle."
+      ]
+    },
+    {
+      "heading": "12V RV Fridge Amp Draw and Duty Cycle Math by Temperature",
+      "paragraphs": [
+        "A modern 8 to 10 cu. ft. 12V RV compressor fridge does not pull constant current 24 hours a day. While running, the compressor draws 4.5A to 6.5A at 12.8V, or 58W to 83W instantaneous (averaging ~70W). Because the thermostat cycles on and off, hourly consumption depends on duty cycle—the percentage of each hour the compressor runs.",
+        "In mild 70°F (21°C) shade, a 12V RV fridge averages a 30%–35% duty cycle, pulling ~25W continuous (1.95A) or 600Wh per 24 hours. At 85°F (29°C), duty cycle climbs to 45%–50%, averaging 38W (2.97A) or 912Wh daily. In 95°F+ (35°C+) desert heat, it runs 60%–65% of the time, averaging 50W (3.91A) or 1,200Wh daily."
+      ]
+    },
+    {
+      "heading": "Step-by-Step Runtime Hours: Direct 12V DC vs. 30A AC Shore Cord",
+      "paragraphs": [
+        "To calculate exact runtime hours, divide your usable 2,765Wh by total battery-side hourly draw. On direct 12V DC, add the fridge's average wattage to the 6W DC output idle draw (for example, 25W + 6W = 31W at 70°F, giving 2,765Wh ÷ 31W = 89.2 hours). Through the 30A AC shore cord, divide the fridge's DC watts by 0.83 (RV converter), add 30W inverter idle, and divide by 0.89 (inverter efficiency): at 70°F, ((25W ÷ 0.83) + 30W) ÷ 0.89 = 67.5W battery draw, cutting runtime to 41.0 hours.",
+        "Because that 30W inverter idle alone consumes 720Wh every 24 hours—more than the fridge itself uses in mild weather—routing a 12V fridge through a dedicated 12V DC circuit doubles your off-grid autonomy:"
+      ],
+      "list": {
+        "items": [
+          "Mild 70°F (25W avg fridge) on Direct 12V DC: 2,765Wh ÷ 31W = 89.2 hours (3.7 days).",
+          "Warm 85°F (38W avg fridge) on Direct 12V DC: 2,765Wh ÷ 44W = 62.8 hours (2.6 days).",
+          "Hot 95°F+ (50W avg fridge) on Direct 12V DC: 2,765Wh ÷ 56W = 49.4 hours (2.1 days).",
+          "Mild 70°F (25W avg fridge) via 30A AC Shore Port: 2,765Wh ÷ 67.5W = 41.0 hours (1.7 days)."
+        ]
+      }
+    },
+    {
+      "heading": "Overnight Boondocking Math: 10-Hour Nightly Drain and Reserve Margin",
+      "paragraphs": [
+        "Overnight runtime math is gentler than daytime averages because cabin temperatures drop into the 60s and doors stay closed between 9 PM and 7 AM. Over a 10-hour night, a 12V RV fridge settles to a 25%–30% duty cycle, averaging 22W (1.72A at 12.8V). Including 6W DC idle, a 10-hour fridge-only night pulls 280Wh—just 9.1% of 3,072Wh. Leaving the 120V AC inverter on overnight for the RV converter burns ~635Wh (20.7%) for the same cooling.",
+        "Real boondocking nights also include comfort loads. Adding a 12V propane furnace blower (6.0A / 77W at 35% duty = 27W avg), LED lights, water pump bursts, and two phone charges (~12W avg) brings 12V DC demand to 67W including idle. Over 10 hours, that uses 670Wh (21.8% of 3,072Wh), leaving over 2,095Wh of usable reserve by morning."
+      ]
+    },
+    {
+      "heading": "Solar Recharge Math to Make 3,072Wh Run Indefinitely",
+      "paragraphs": [
+        "If you plan to boondock longer than two or three days without firing up a gas generator, sizing solar panels to offset daily fridge consumption turns a 3,072Wh station into a continuous off-grid system. Using a realistic 85% MPPT and angle-derating factor across 5.0 peak sun hours, a 200W portable solar panel harvests roughly 850Wh per day (200W × 5.0h × 0.85). That covers 100% of a 744Wh mild-weather direct-DC fridge day (31W × 24h) with 106Wh left over to top off phones or cabin lights.",
+        "In 95°F desert heat where a 12V fridge plus DC idle consumes 1,344Wh per 24 hours (56W × 24h), stepping up to 400W of solar harvests roughly 1,700Wh per day—recharging the overnight deficit before noon and keeping your battery bank near 100% State of Charge. To compare 3,072Wh units equipped with native 30A TT-30 outlets and high-amp 12V Anderson ports, see our guide to the best 30A RV portable power stations."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "3,072Wh Power Station Runtime for a 10 cu. ft. 12V RV Fridge (2,765Wh Usable)",
+    "headers": ["Ambient Temp & Connection", "Fridge Avg Draw", "Total Battery Draw", "Exact Runtime", "10-Hr Night Drain"],
+    "rows": [
+      ["70°F Mild (Direct 12V DC)", "25W (1.95A)", "31W (incl. 6W idle)", "89.2 hours", "310Wh (10.1%)"],
+      ["85°F Warm (Direct 12V DC)", "38W (2.97A)", "44W (incl. 6W idle)", "62.8 hours", "440Wh (14.3%)"],
+      ["95°F+ Hot (Direct 12V DC)", "50W (3.91A)", "56W (incl. 6W idle)", "49.4 hours", "560Wh (18.2%)"],
+      ["70°F Mild (30A AC Shore Cord)", "25W (1.95A)", "67.5W (double conv. + idle)", "41.0 hours", "675Wh (22.0%)"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top 3072Wh RV Pick",
+    "title": "Anker SOLIX F3000 3,072Wh LiFePO4 Portable Power Station",
+    "subtitle": "Pairs 3,072Wh LiFePO4 capacity with a native 30A TT-30 RV outlet, high-amp DC output, and 2,400W solar input.",
+    "specs": ["3,072Wh LiFePO4 / ~2,765Wh usable", "3,600W AC inverter + 30A RV port", "4,000+ cycles to 80% capacity"],
+    "queryUS": "3072Wh LiFePO4 portable power station 30A RV",
+    "queryES": "estacion energia portatil 3072Wh LiFePO4",
+    "ctaLabel": "Check 3072Wh Power Station Price"
+  },
+  "targetTransactionalSlug": "best-30a-rv-portable-power-station",
+  "relatedSlugs": ["best-30a-rv-portable-power-station"],
+  "faqs": [
+    {
+      "question": "How long will a 3072Wh power station run a 12V RV fridge?",
+      "answer": "Running a 10 cu. ft. 12V RV compressor fridge through a direct 12V DC output, a 3,072Wh LiFePO4 power station (2,765Wh usable) lasts 89.2 hours in 70°F weather, 62.8 hours at 85°F, and 49.4 hours in 95°F+ heat. Using the 30A AC shore cord instead cuts runtime to 27–41 hours."
+    },
+    {
+      "question": "Should I run my 12V RV fridge from the 30A AC port or 12V DC?",
+      "answer": "Always use a direct 12V DC connection when possible. Plugging into the 30A AC port forces power through both the station's inverter (89% efficiency + ~30W idle) and your RV's AC-to-DC converter (83% efficiency), wasting roughly 720Wh per day in inverter idle alone."
+    },
+    {
+      "question": "How much of a 3072Wh power station does a 12V fridge use overnight?",
+      "answer": "Over a 10-hour night with doors closed and cooler cabin temps (25%–30% duty cycle, ~22W average), a 12V RV fridge plus 6W DC idle consumes roughly 280Wh—just 9.1% of a 3,072Wh station. Even adding a propane furnace fan overnight keeps total drain near 22%."
+    }
+  ]
+}

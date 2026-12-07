@@ -1,0 +1,101 @@
+{
+  "id": 772,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "dual-bank-monitor-soc-drift-troubleshooting-agm-bank",
+  "title": "Dual Bank Monitor for AGM BANK: Fixing State-of-Charge (SoC) Drift",
+  "metaDescription": "Troubleshoot and fix State-of-Charge (SoC) drift on a dual bank battery monitor wired to an RV AGM bank. Learn Peukert math, shunt wiring checks, and sync settings.",
+  "primaryKeyword": "dual bank monitor soc drift troubleshooting agm bank",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1239,
+  "directAnswer": "State-of-Charge (SoC) drift on a dual bank monitor wired to an AGM bank is usually caused by an incorrect Peukert exponent (use 1.20 instead of 1.05), a Charge Efficiency Factor set above 90%, premature 100% voltage syncs during alternator or solar charging, or unmonitored negative leads bypassing the battery shunt.",
+  "sections": [
+    {
+      "heading": "Why Dual Bank Monitors Drift Faster on AGM Than Lithium",
+      "paragraphs": [
+        "Unlike LiFePO4 batteries, which maintain roughly 99% coulombic efficiency and a Peukert exponent near 1.05, absorbed glass mat (AGM) lead-acid banks lose significant energy to internal heat and gassing during charging. On a typical 200Ah 12V AGM house bank (2,400Wh nominal, 1,200Wh usable at 50% Depth of Discharge), setting your monitor's Charge Efficiency Factor (CEF) to a lithium default of 98% instead of 90% means every 100Ah returned by your converter only restores 90Ah of actual chemical capacity—creating a 10Ah (5% SoC) upward drift per cycle.",
+        "Dual-bank RV setups compound this error because the monitor tracks your primary AGM house bank via a precision shunt while simultaneously sampling your chassis starter battery voltage on an auxiliary sense wire. When a bi-directional isolator relay (BIRD) or DC-DC charger bridges both banks under alternator or solar input, voltage spikes on the shared bus can fool the monitor into triggering an early 100% sync while your AGM plates are still sitting at 82% to 85% SoC."
+      ]
+    },
+    {
+      "heading": "Peukert Exponent Math and High-Draw Inverter Errors",
+      "paragraphs": [
+        "Most AGM manufacturers rate their batteries at the 20-hour rate (C20), meaning a 200Ah AGM bank delivers 10A continuously for 20 hours (2,400Wh total). However, running a 1,500W microwave or coffee maker through an inverter pulls roughly 138A DC (1,500W ÷ 12.0V ÷ 90% inverter efficiency). With an AGM Peukert exponent of 1.20, effective capacity drops according to the Peukert equation: 200Ah × (10A ÷ 138A)^0.20 = 118.2Ah of total capacity.",
+        "If your dual bank monitor is mistakenly programmed with a 1.05 Peukert exponent, it calculates 200Ah × (10A ÷ 138A)^0.05 = 175.4Ah—an overestimate of 57.2Ah. After just 20 minutes of heavy inverter use (46Ah raw draw), the monitor reports roughly 77% SoC when your AGM bank's true remaining reserve is closer to 61%, pushing you dangerously close to the 50% DoD (1,200Wh) sulfation threshold."
+      ]
+    },
+    {
+      "heading": "Shunt Bypass Wiring and Auxiliary Ground Leaks",
+      "paragraphs": [
+        "Even a perfectly programmed monitor will drift by 5% to 10% per day if any negative conductor bypasses the shunt's load/system terminal (P-). In dual-bank RVs, installers frequently leave the chassis-to-house negative bonding strap, solar charge controller negative, or DC-DC charger ground bolted directly to the AGM battery negative post (B-). Only a single heavy-gauge jumper should connect the AGM negative terminal to B-, while every single load, charger, and chassis ground must land on the P- busbar.",
+        "Unmonitored parasitic draws create silent, compounding errors. A forgotten 0.45A combined load from a propane/CO detector, stereo memory wire, and awning control board bypassing the shunt consumes 10.8Ah (129.6Wh) every 24 hours. On a 200Ah AGM bank, that equals 5.4% hidden SoC drift per day—totaling a massive 27% error over a five-day boondocking trip before you ever notice your lights dimming."
+      ]
+    },
+    {
+      "heading": "Step-by-Step SoC Drift Calibration for Dual Bank AGM Systems",
+      "paragraphs": [
+        "Fixing chronic SoC drift requires verifying your physical shunt wiring first, then dialing in AGM-specific synchronization parameters so the monitor only resets to 100% when absorption charging is genuinely complete. Follow this sequence in order to eliminate both cumulative coulomb errors and false voltage resets:",
+        "After applying these settings, charge the AGM bank completely on shore power or full sun until the charger holds 14.4V–14.6V and current tapers below 2.0A (1% of C20). Let the bank rest disconnected for two hours; a healthy 100% charged AGM bank should read 12.80V–12.90V open-circuit before you confirm the 100% sync."
+      ],
+      "list": {
+        "items": [
+          "Inspect the B- shunt post: verify that ONLY the short negative cable to the AGM bank is attached to B-, and move all solar, inverter, converter, and chassis grounds to P-.",
+          "Zero-current calibration: disconnect all loads and chargers (or pull the main fuse), confirm 0.0A on the display, and run the zero-current calibration if offset exceeds ±0.05A.",
+          "Set AGM battery profile: program C20 capacity (e.g., 200Ah), Peukert exponent to 1.20 (1.18–1.22 range), and Charge Efficiency Factor to 90% (88% for older banks).",
+          "Tighten 100% sync thresholds: set Charged Voltage to 14.2V (0.2V–0.3V below your charger's 14.4V–14.6V absorption voltage), Tail Current to 1.5% (3.0A on a 200Ah bank), and Charged Detection Time to 4 minutes.",
+          "Verify dual-bank sense lead: ensure the auxiliary voltage wire connects to the chassis starter positive with a 1A–2A inline fuse so it never back-feeds house loads."
+        ]
+      }
+    },
+    {
+      "heading": "When to Replace a Drifting Monitor or Upgrade Your Shunt",
+      "paragraphs": [
+        "If your dual bank monitor still drifts more than 3% per week after correcting Peukert, CEF, and shunt wiring, test the shunt's millivolt accuracy with a calibrated DC clamp meter. A loose sense harness, corroded ring terminal, or overheated 500A shunt running near continuous inverter limits can introduce a 0.2A–0.5A baseline offset—worth 4.8Ah to 12Ah (57Wh to 144Wh) of daily phantom error.",
+        "For RVers running dual banks with solar and DC-DC charging, upgrading to a modern Bluetooth smart shunt with programmable Peukert, temperature-compensated voltage sync, and dedicated starter-bank monitoring eliminates guesswork. Compare top-rated models in our guide to the best Bluetooth RV battery monitor to match your bank's amp-hour capacity and inverter draw."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "200Ah 12V AGM Bank SoC Drift Causes and Corrected Monitor Settings",
+    "headers": ["Drift Source", "Common Wrong Setting", "Resulting Error (200Ah Bank)", "Recommended AGM Setting"],
+    "rows": [
+      ["Peukert Exponent", "1.05 (LiFePO4 default)", "+28.6% capacity error at 138A draw", "1.18 to 1.22 (1.20 standard)"],
+      ["Charge Efficiency (CEF)", "98% to 99%", "+4% to +5% upward drift per cycle", "88% to 90%"],
+      ["Tail Current Sync", "4.0% (8.0A)", "False 100% reset at ~84% true SoC", "1.0% to 1.5% (2.0A–3.0A)"],
+      ["Charged Voltage", "13.6V (Float voltage)", "Premature 100% sync on alternator/solar", "14.1V to 14.2V (4-min delay)"],
+      ["Shunt Bypass Load", "0.45A unmonitored draw", "10.8Ah (129.6Wh) hidden loss/day", "0.0A on B- (all grounds on P-)"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top Dual-Bank Smart Shunt",
+    "title": "Victron Energy SmartShunt 500A Dual-Bank Bluetooth Battery Monitor",
+    "subtitle": "Tracks house AGM SoC with programmable Peukert & CEF plus auxiliary starter battery voltage.",
+    "specs": [
+      "500A continuous shunt with 0.01A resolution",
+      "Auxiliary input monitors second/starter battery bank",
+      "Programmable Peukert (1.00–1.50) & Charge Efficiency"
+    ],
+    "queryUS": "Victron SmartShunt 500A Bluetooth battery monitor",
+    "queryES": "Victron SmartShunt 500A monitor bateria Bluetooth",
+    "ctaLabel": "Check Dual-Bank Monitor Price"
+  },
+  "targetTransactionalSlug": "best-bluetooth-rv-battery-monitor",
+  "relatedSlugs": [
+    "best-bluetooth-rv-battery-monitor"
+  ],
+  "faqs": [
+    {
+      "question": "What Peukert exponent should I use for an AGM RV battery bank?",
+      "answer": "Set your battery monitor's Peukert exponent between 1.18 and 1.22 for most deep-cycle AGM RV batteries, with 1.20 as the standard starting point. Using a lithium setting of 1.05 causes the monitor to overestimate remaining SoC during heavy inverter draws."
+    },
+    {
+      "question": "Why does my dual bank monitor jump to 100% before my AGM bank is full?",
+      "answer": "This happens when the monitor's Charged Voltage is set too low (such as 13.6V) or the Tail Current is too high (4% or more). Raise Charged Voltage to 14.2V, lower Tail Current to 1.5%, and set the detection delay to 4 minutes."
+    },
+    {
+      "question": "Can a starter battery connected to a dual bank monitor cause house SoC drift?",
+      "answer": "The auxiliary voltage wire itself does not cause coulomb drift, but if your chassis negative strap or DC-DC charger ground is bolted to the AGM battery's B- post instead of the shunt's P- terminal, charging and alternator currents will bypass the shunt and skew SoC."
+    }
+  ]
+}

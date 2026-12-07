@@ -1,0 +1,98 @@
+{
+  "id": 776,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "dual-bank-monitor-wiring-negative-terminal-lifepo4-bank",
+  "title": "Dual Bank Monitor for LIFEPO4 BANK: Negative Busbar & Shunt Wiring Diagram",
+  "metaDescription": "Step-by-step guide to wiring a dual bank battery monitor on a 12V LiFePO4 RV bank. Learn negative busbar layout, shunt placement, cable math, and Aux bank sensing.",
+  "primaryKeyword": "dual bank monitor wiring negative terminal lifepo4 bank",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1213,
+  "directAnswer": "To wire a dual bank monitor on a LiFePO4 bank, connect the lithium bank's combined negative terminal exclusively to the shunt's B- (Battery Minus) stud. Route all RV DC loads, inverter, solar, and chassis grounds to a negative busbar connected to the shunt's P- (Load) stud, then run a 1A-fused Aux sense wire to your starter battery.",
+  "sections": [
+    {
+      "heading": "Why Every Negative Load Must Pass Through the Shunt",
+      "paragraphs": [
+        "A LiFePO4 battery holds a flat resting voltage between 13.2V at 90% State of Charge (SoC) and 12.9V at 20% SoC—a 0.3V window that makes standard voltage gauges unreliable for predicting remaining watt-hours. A dual-bank coulomb-counting monitor solves this by measuring millivolt drops across a precision brass shunt on the negative terminal, integrating amps over time to track true amp-hours (Ah) and watt-hours (Wh).",
+        "For that math to stay accurate, zero current can bypass the shunt. If a 15A water pump, a 12V compressor fridge (4.5A average, ~57.6W at 12.8V), or an inverter negative cable bolts directly to the LiFePO4 negative post instead of the downstream busbar, the monitor misses those electrons. Over 10 hours, an unmonitored 8A load hides 80Ah (1,024Wh)—causing a 200Ah (2,560Wh) bank to display 75% SoC when it is actually at 35%."
+      ]
+    },
+    {
+      "heading": "Step-by-Step Negative Busbar & Shunt Wiring Sequence",
+      "paragraphs": [
+        "Before touching a wrench, disconnect shore power, turn off the solar breaker, and isolate the positive battery switch. Treating the shunt as a strict one-way bridge between your LiFePO4 negative post and the RV prevents ground loops:"
+      ],
+      "list": {
+        "items": [
+          "1. Consolidate the LiFePO4 Negative: Join parallel lithium batteries to a 300A–600A battery-side negative busbar, then run one 2/0 AWG or 4/0 AWG jumper to the shunt's B- (Battery Minus) bolt.",
+          "2. Mount the System Negative Busbar: Bolt a second high-amperage busbar near the shunt and connect it to the shunt's P- (Load/System Minus) bolt with a matching-gauge cable.",
+          "3. Land All Grounds on the System Busbar: Terminate your 12V fuse block, inverter, MPPT solar controller, DC-DC charger, converter, and chassis frame ground exclusively on the P- busbar—never on B- or the battery post.",
+          "4. Wire the Dual-Bank Sense Leads: Connect the 1A-fused B1+ wire to the LiFePO4 positive busbar, and route the 1A-fused B2+/Aux sense wire to your starter battery positive terminal."
+        ]
+      }
+    },
+    {
+      "heading": "Parallel LiFePO4 Negative Balance and Cable Sizing Math",
+      "paragraphs": [
+        "When monitoring a multi-battery 12V LiFePO4 bank—such as two 100Ah batteries (2,560Wh nominal) or three 100Ah batteries (3,840Wh nominal)—poor negative terminal wiring creates uneven current sharing before current even reaches the shunt. If Battery A uses a 12-inch 4 AWG negative jumper and Battery B uses a 36-inch jumper, the added 0.002 ohms of resistance on Battery B forces Battery A to supply roughly 60% to 65% of a heavy 150A (1,920W) inverter surge. That imbalance can trip Battery A's internal 100A Battery Management System (BMS) over-current cutoff while Battery B is only delivering 55A.",
+        "To eliminate uneven draw, wire all parallel LiFePO4 negative terminals to a central battery-side negative busbar using identical cable lengths and crimps, or use diagonal cross-wiring (positive main from Battery 1, negative main from Battery N). For a 2,000W pure sine wave inverter running at 88% efficiency, peak DC draw at 12.8V is 177.5A (2,000W ÷ 0.88 ÷ 12.8V). Using 2/0 AWG pure copper cable rated for 285A–330A keeps voltage drop across a 2-foot shunt-to-busbar run under 0.03V (5.3W loss) and prevents terminal overheating."
+      ]
+    },
+    {
+      "heading": "Connecting the Secondary Bank: Aux Voltage vs. Dual-Shunt",
+      "paragraphs": [
+        "Most RV dual-bank monitors use a hybrid architecture: full bi-directional coulomb counting on the primary LiFePO4 house bank, plus an Auxiliary (Aux) voltage channel for the starter battery. Because your chassis battery and house bank share a common vehicle frame ground (bonded to the P- busbar), a single 18–22 AWG positive sense wire with a 1A inline fuse reads starter voltage to 0.01V accuracy—enough to spot parasitic draw or verify alternator charging at 14.2V–14.4V.",
+        "If your secondary bank is an isolated 12V AGM or second lithium bank without a shared chassis ground—or if you need amp-hour and watt-hour tracking on both banks—an Aux wire will not measure current. In that case, use a true dual-shunt monitor: Bank 1 gets a 500A shunt on its negative terminal and Bank 2 gets a dedicated shunt on its own isolated negative busbar."
+      ]
+    },
+    {
+      "heading": "Shunt Resistance, Voltage Drop, and Calibration Checks",
+      "paragraphs": [
+        "A standard 500A/50mV RV shunt has an internal resistance of just 0.0001 ohms (0.1 milliohms). Even during a heavy 200A continuous draw (2,560W at 12.8V), the shunt itself drops only 0.02V (20mV) and dissipates 4.0W of heat (I²R = 200² × 0.0001). By contrast, a single loose lug or oxidized ring terminal on the negative busbar adding 0.005 ohms will drop 1.0V and generate 200W of localized heat—enough to melt nylon locknuts and skew monitor readings.",
+        "Once wired, calibrate the monitor specifically for lithium chemistry before trusting its countdown timer. Set Battery Capacity to your exact bank total (for example, 200Ah or 300Ah), set Charged Voltage to 14.2V (just below your 14.4V–14.6V LiFePO4 absorption target), set Peukert Exponent to 1.05 (since lithium suffers negligible high-rate Peukert loss compared to AGM's 1.25), and set Charge Efficiency Factor to 99%. Finally, perform a Zero-Current Calibration with all loads and chargers off to confirm the display reads 0.0A."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Dual-Bank Shunt & Negative Busbar Sizing for 12V LiFePO4 RV Systems",
+    "headers": ["Peak Inverter + DC Load", "Continuous Amps (12.8V)", "Min. Negative Cable", "Shunt Rating", "Shunt Drop @ Max Load"],
+    "rows": [
+      ["1,000W (88% Eff.)", "88.8 A", "2 AWG Copper", "300A / 50mV", "0.015 V (1.3 W)"],
+      ["2,000W (88% Eff.)", "177.5 A", "2/0 AWG Copper", "500A / 50mV", "0.018 V (3.2 W)"],
+      ["3,000W (88% Eff.)", "266.3 A", "4/0 AWG Copper", "500A / 50mV", "0.027 V (7.1 W)"],
+      ["4,000W (88% Eff.)", "355.1 A", "Dual 2/0 AWG", "500A–1000A", "0.036 V (12.6 W)"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top Dual-Bank Monitor",
+    "title": "Victron Energy SmartShunt 500A Dual-Bank Battery Monitor",
+    "subtitle": "Tracks primary LiFePO4 State of Charge via 500A/50mV shunt plus secondary starter bank voltage via Aux input.",
+    "specs": [
+      "500A / 50mV precision negative shunt",
+      "Aux input monitors 2nd battery bank",
+      "Bluetooth SoC, Wh, & time-remaining"
+    ],
+    "queryUS": "Victron SmartShunt 500A battery monitor",
+    "queryES": "Victron SmartShunt 500A monitor bateria",
+    "ctaLabel": "Check Dual-Bank Monitor Price"
+  },
+  "targetTransactionalSlug": "best-12v-battery-voltage-gauge-rv",
+  "relatedSlugs": [
+    "best-12v-battery-voltage-gauge-rv"
+  ],
+  "faqs": [
+    {
+      "question": "Can I connect my RV chassis ground directly to the LiFePO4 negative terminal?",
+      "answer": "No. Your chassis frame ground must connect to the P- (Load) side of the shunt via the system negative busbar. Connecting chassis ground directly to the LiFePO4 negative post allows alternator, tow-vehicle, or frame-grounded loads to bypass the shunt and corrupt State of Charge readings."
+    },
+    {
+      "question": "Do I need two shunts for a dual-bank RV battery monitor?",
+      "answer": "Usually not. If your primary house bank is LiFePO4 and your secondary bank is the RV chassis starter battery sharing a common ground, one 500A shunt tracks house amp-hours while a 1A-fused Aux wire monitors starter voltage. You only need two shunts for full coulomb counting on two isolated banks."
+    },
+    {
+      "question": "What happens if my LiFePO4 bank and starter battery have different voltages?",
+      "answer": "That is completely normal. A resting 12V LiFePO4 bank sits around 13.2V–13.3V while a resting AGM or flooded starter battery sits at 12.6V–12.7V. Keep their positive circuits isolated via a DC-DC charger or solenoid so they only share the common P- negative ground."
+    }
+  ]
+}

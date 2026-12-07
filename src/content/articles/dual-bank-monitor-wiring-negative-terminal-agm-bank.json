@@ -1,0 +1,131 @@
+{
+  "id": 777,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "dual-bank-monitor-wiring-negative-terminal-agm-bank",
+  "title": "Dual Bank Monitor for AGM BANK: Negative Busbar & Shunt Wiring Diagram",
+  "metaDescription": "Step-by-step negative terminal, shunt, and negative busbar wiring guide for a dual bank battery monitor on an RV AGM house bank, including cable sizing and Peukert math.",
+  "primaryKeyword": "dual bank monitor wiring negative terminal agm bank",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1213,
+  "directAnswer": "To wire a dual bank monitor to an AGM RV bank, connect the shunt's battery-minus (B-) stud directly to the AGM negative post with no other wires attached. Route all DC loads, inverters, chargers, and frame grounds to a negative busbar on the shunt's load-minus (P-) side, then run the fused auxiliary sense wire to the chassis battery.",
+  "sections": [
+    {
+      "heading": "How a Shunt-Based Dual Bank Monitor Tracks an AGM House Bank",
+      "paragraphs": [
+        "A shunt-based dual bank monitor measures every amp entering and leaving your primary AGM house bank by reading the voltage drop across a precision 500A/50mV (0.1 milliohm) shunt. By Ohm's law (V = I × R), a 100A inverter load creates a 10mV drop, while a 15A DC draw produces 1.5mV. The second (chassis) bank is tracked via a high-impedance positive sense wire, giving live resting voltage (12.65V full vs. 12.20V at 50% SoC) alongside house coulomb-counting.",
+        "Accurate AGM tracking also requires Peukert's Law, since lead-acid capacity shrinks under heavy loads. A 200Ah 12V AGM bank (2,400Wh nominal, 1,200Wh usable to 50% DoD) delivers 200Ah at a slow 10A (C/20) draw, but under a 100A (1,200W) inverter load with a 1.18 Peukert exponent, effective capacity drops to roughly 140Ah. Programming that exponent prevents false runtime estimates."
+      ]
+    },
+    {
+      "heading": "Negative Terminal, Shunt, and Negative Busbar Wiring Sequence",
+      "paragraphs": [
+        "The golden rule of shunt installation is that the AGM bank's main negative terminal must hold only one conductor: the heavy jumper cable running to the shunt's B- (Battery Minus) stud. If a solar charge controller negative, shore converter negative, or chassis ground strap remains bolted directly to the AGM negative post, those amps bypass the shunt completely and cause State-of-Charge drift of 15% to 40% over a single weekend.",
+        "Every other negative conductor in the RV—your 12V fuse panel, inverter negative, MPPT solar negative, DC-DC charger negative, and the steel frame ground bond—must land on a central copper negative busbar connected to the shunt's P- (Load Minus) stud. Follow this exact wiring sequence for a clean, zero-bypass installation:"
+      ],
+      "list": {
+        "items": [
+          "Disconnect shore power, switch off solar breakers, and remove the existing negative cables from the AGM bank's main negative post.",
+          "Bolt a heavy copper jumper (matched to your largest inverter cable, typically 2/0 AWG or 4/0 AWG) from the AGM negative post to the shunt's B- stud.",
+          "Mount a 300A–600A tin-plated copper negative busbar within 12–18 inches of the shunt and link it to the shunt's P- stud with the same gauge cable.",
+          "Land all RV DC negatives—12V distribution panel, inverter, solar controller, converter, and chassis frame ground—onto the negative busbar.",
+          "Connect the monitor's B1+ power/sense wire (with an inline 1A–2A fuse within 7 inches) to the AGM bank's main positive post.",
+          "Route the B2+ auxiliary voltage sense wire (also fused at 1A–2A) to the chassis starter battery's positive terminal to monitor the second bank."
+        ]
+      }
+    },
+    {
+      "heading": "Cable Sizing, Voltage Drop, and Shunt Placement Math",
+      "paragraphs": [
+        "Undersized negative jumpers between the AGM bank, shunt, and negative busbar cause voltage drop and terminal heat. A 2,000W 12V inverter at 88% efficiency and 11.8V under load pulls 192.6A DC. Over a 3-foot negative path, 2/0 AWG copper (0.0779 ohms/1,000 ft) drops only 0.045V (0.38% loss, 8.7W heat), whereas 4 AWG (0.2485 ohms/1,000 ft) triples that loss to 0.144V and 27.7W.",
+        "Mount the shunt in a dry, ventilated bay close to the AGM bank so the unprotected B- jumper stays short. A 500A/50mV shunt (0.0001 ohms) dissipates P = I²R = 4.0W at 200A continuous and 12.25W at 350A, so leave an air gap around the base instead of burying it against foam insulation."
+      ]
+    },
+    {
+      "heading": "Avoiding Common-Ground Loops on Dual-Bank RV Systems",
+      "paragraphs": [
+        "Because motorhomes and camper vans bond both the house AGM bank and chassis starter battery to the steel frame, the most common error is leaving the house-to-frame ground cable on the AGM negative post. When your alternator or DC-DC charger pushes 40A–60A through the frame, a bypassed ground strap hides 100% of that charging current, leaving your monitor stuck at 60% SoC even at 14.4V absorption.",
+        "Before closing the battery bay, run a quick zero-bypass check. With shore power unplugged, solar off, and all 12V loads off, the monitor should read 0.0A (±0.1A). Turn on a known load like a 12V water pump (6A–8A) to confirm a matching negative draw, then engage your solar or converter to verify positive charging amps."
+      ]
+    },
+    {
+      "heading": "AGM Calibration Settings to Protect Cycle Life",
+      "paragraphs": [
+        "Once your negative busbar and shunt are verified, program the monitor to match your AGM bank's exact chemistry and capacity—for example, 200Ah for two 12V 100Ah AGMs in parallel, or 220Ah for two 6V GC2 AGMs in series. Set Charged Voltage to 14.3V–14.5V (just 0.1V–0.2V below your charger's absorption setpoint), Tail Current to 1.5%–2.0% (3A–4A on a 200Ah bank), Charged Detection Time to 3–5 minutes, and the Peukert Exponent to 1.18.",
+        "Proper calibration stops you from accidentally discharging an AGM bank below 50% SoC (around 12.05V resting, or 1,200Wh used on a 200Ah bank), which is the threshold where sulfation cuts lifespan from 500 cycles down to under 200 cycles. If you also want to track shore-power pedestal amps and voltage spikes alongside your DC bank, pair your shunt setup with one of the units in our guide to the best 30A and 50A RV power usage monitors."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Dual Bank Monitor Shunt & Negative Busbar Sizing for 12V AGM RV Banks",
+    "headers": [
+      "System Load / Inverter",
+      "Peak 12V Current",
+      "Min. Negative Cable (B- to Busbar)",
+      "500A Shunt Drop",
+      "Recommended Busbar Rating"
+    ],
+    "rows": [
+      [
+        "No Inverter (DC Loads Only)",
+        "20–45 A",
+        "6 AWG Copper",
+        "2.0–4.5 mV (<0.2 W)",
+        "150 A"
+      ],
+      [
+        "1,000W Inverter + 12V House",
+        "~95 A",
+        "2 AWG Copper",
+        "9.5 mV (0.9 W)",
+        "250 A"
+      ],
+      [
+        "2,000W Inverter + 12V House",
+        "~193 A",
+        "2/0 AWG Copper",
+        "19.3 mV (3.7 W)",
+        "300 A – 400 A"
+      ],
+      [
+        "3,000W Inverter + 12V House",
+        "~288 A",
+        "4/0 AWG Copper",
+        "28.8 mV (8.3 W)",
+        "500 A – 600 A"
+      ]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top Dual-Bank Shunt Monitor",
+    "title": "Victron Energy BMV-712 Smart Dual-Bank Battery Monitor (500A Shunt)",
+    "subtitle": "Tracks primary AGM house bank SoC via 500A/50mV shunt plus auxiliary chassis battery voltage over Bluetooth.",
+    "specs": [
+      "500A/50mV shunt with 0.1mΩ resistance",
+      "Dual-bank voltage & midpoint monitoring",
+      "Programmable Peukert exponent for AGM"
+    ],
+    "queryUS": "Victron BMV-712 Smart battery monitor 500A shunt",
+    "queryES": "Victron BMV-712 Smart monitor bateria shunt 500A",
+    "ctaLabel": "Check Dual-Bank Monitor Price"
+  },
+  "targetTransactionalSlug": "best-rv-power-usage-monitor-30a-50a",
+  "relatedSlugs": [
+    "best-rv-power-usage-monitor-30a-50a"
+  ],
+  "faqs": [
+    {
+      "question": "Can a single shunt monitor two separate battery banks?",
+      "answer": "A single-shunt dual bank monitor measures full current (amps, amp-hours, and State of Charge) on your primary AGM house bank through the shunt, while monitoring your second (chassis/starter) bank's live voltage via a dedicated fused positive sense wire."
+    },
+    {
+      "question": "Where should the chassis ground wire connect when installing a shunt?",
+      "answer": "The chassis or frame ground strap must connect to the negative busbar on the load (P-) side of the shunt—never directly to the AGM battery's negative terminal. This ensures alternator and DC-DC charging currents pass through the shunt."
+    },
+    {
+      "question": "Why does my battery monitor show wrong amps or stay stuck at 100%?",
+      "answer": "If your monitor misses charging or discharging amps, a negative wire—often the solar controller, converter, or frame ground—is still attached directly to the AGM negative post, bypassing the shunt. Move every negative conductor except the single B- jumper to the P- busbar."
+    }
+  ]
+}

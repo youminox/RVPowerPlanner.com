@@ -1,0 +1,92 @@
+{
+  "id": 438,
+  "type": "informational",
+  "cluster": "rv-solar-panels",
+  "slug": "800w-bifacial-rv-solar-panel-wire-gauge-and-fuse-size",
+  "title": "800W Bifacial RV Solar: Correct AWG Wire Gauge & Inline Fuse Rating",
+  "metaDescription": "Calculate exact AWG wire gauge, voltage drop, and inline fuse size for an 800W bifacial RV solar array wired in 2S2P or 4S on 12V and 24V battery banks.",
+  "primaryKeyword": "800w bifacial rv solar panel wire gauge and fuse size",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1185,
+  "directAnswer": "For an 800W bifacial RV solar array, wire four 200W panels in 2S2P using 10 AWG (runs under 20 feet) or 8 AWG (20–35 feet) PV cable to stay under 3% voltage drop. Account for 20% rear-side gain (~960W peak) by pairing a 75A–80A MPPT controller on a 12V bank with 4 AWG battery cables and a 100A fuse.",
+  "sections": [
+    {
+      "heading": "Why Bifacial Gain Changes Your 800W Amp and Fuse Math",
+      "paragraphs": [
+        "Bifacial RV solar panels harvest reflected light off white TPO or fiberglass roofs, adding 10% to 25% rear-side output. On an 800W array of four 200W panels (20.4V Vmp, 9.8A Imp, 24.3V Voc, 10.4A Isc each), a 20% bifacial boost pushes peak output to 960W and raises per-panel Isc from 10.4A to 12.5A.",
+        "Under NEC 690.8 rules, multiply Isc by 1.56 (1.25 for irradiance times 1.25 for continuous duty) to size conductors and fuses. For a 12.5A bifacial panel, 12.5A × 1.56 equals 19.5A—so a 15A inline fuse can nuisance-trip in bright sun; verify a 20A maximum series fuse rating. On a 12.8V LiFePO4 bank, 960W ÷ 12.8V equals 75.0A (80.0A at 12.0V), meaning a 60A MPPT will clip power; use a 75A–80A MPPT on 12V or a 40A MPPT on 24V (960W ÷ 25.6V = 37.5A)."
+      ]
+    },
+    {
+      "heading": "Series vs. 2S2P vs. Parallel: Voltage Drop Math on a 25-Foot RV Run",
+      "paragraphs": [
+        "Wiring four 200W bifacial panels in all-parallel (4P) is a costly mistake on a 25-foot one-way (50-foot round-trip) RV roof-to-controller run. At 20.4V Vmp and 47.0A combined bifacial current, 10 AWG copper PV wire (0.00102 ohms per foot, or 0.051 ohms round-trip) suffers a 2.40V drop—an 11.8% power loss that wastes 113W as heat inside your roof conduit and exceeds the 30A limit of standard MC4 branch connectors.",
+        "Switching to 2S2P (two series strings of two panels in parallel) doubles array voltage to 40.8V Vmp and cuts current in half to 23.5A. Over the same 50-foot round-trip, 10 AWG drops 1.20V (2.94%), while stepping up to 8 AWG (0.032 ohms round-trip) cuts voltage drop to just 0.75V (1.84%, or 17.6W lost) and stays safely under a 100V MPPT limit even at 0°F (54.4V cold Voc). Wiring all four panels in series (4S) drops current to 11.8A and losses to 0.74% on 10 AWG, but cold-weather Voc climbs to 108V–111V, which requires a 150V-rated MPPT controller."
+      ]
+    },
+    {
+      "heading": "Exact Wire Gauge and Inline Fuse Checklist for 800W Bifacial Setups",
+      "paragraphs": [
+        "Every RV solar installation has two distinct electrical zones: the higher-voltage, lower-current PV roof-to-MPPT run, and the lower-voltage, high-current MPPT-to-battery busbar run. Confusing the ampacity and fuse rules between these two zones is the leading cause of melted roof glands and hot battery terminals.",
+        "In a 2S2P or 4S configuration, individual positive leads do not strictly require inline MC4 fuses because one or two parallel strings cannot back-feed a shorted panel beyond its rated series fuse. By contrast, 3P or 4P parallel arrays must fuse every positive string individually, and every 800W setup benefits from a dual-pole DC breaker before the MPPT for safe servicing."
+      ],
+      "list": {
+        "items": [
+          "2S2P PV Roof-to-MPPT (≤20 ft one-way): 10 AWG solar PV wire (90°C/105°C XLPE) + 30A dual-pole DC PV disconnect breaker.",
+          "2S2P PV Roof-to-MPPT (20–35 ft one-way): 8 AWG solar PV wire (1.84% drop at 23.5A) + 30A dual-pole DC PV disconnect breaker.",
+          "4S PV Roof-to-MPPT (150V MPPT required): 10 AWG solar PV wire (0.74% drop at 11.8A) + 20A dual-pole DC PV disconnect breaker.",
+          "MPPT-to-12V Battery Bank (≤6 ft round-trip): 4 AWG marine-grade copper cable + 100A MRBF or MIDI fuse within 7 inches of the battery positive."
+        ]
+      }
+    },
+    {
+      "heading": "Sizing the MPPT-to-Battery Cable and Main Overcurrent Fuse",
+      "paragraphs": [
+        "Because your MPPT controller steps 40.8V–81.6V solar input down to 12.8V–14.4V charging voltage, battery-side current is three to six times higher than roof-side current. At 960W peak into a 12.8V bank (75A nominal, 80A at 12.0V), multiplying 80A by 1.25 gives a 100A fuse rating. Install a 100A MRBF or MIDI fuse within 7 inches of the positive busbar, paired with 4 AWG tinned copper cable so a 6-foot round-trip drops just 0.12V (0.9%).",
+        "Upgrading your RV house bank to 24V (25.6V nominal) halves battery-side current to 37.5A, allowing 8 AWG battery cables and a 50A fuse (37.5A × 1.25 = 46.9A) with a 40A MPPT. If you are still comparing controllers, see our guide on the best PWM vs. MPPT RV solar kits—PWM controllers cannot step down 40V–80V strings and will waste over half of an 800W bifacial array."
+      ]
+    },
+    {
+      "heading": "Conduit Heat Derating, MC4 Limits, and Daily Watt-Hour Yield",
+      "paragraphs": [
+        "RV roof entry glands, sun-baked fiberglass cavities, and enclosed battery bays routinely reach 122°F to 140°F (50°C to 60°C) in summer. At 60°C ambient, standard 90°C wire loses roughly 18% to 25% of its rated ampacity, so always use 105°C-rated PV wire and tinned marine cable rather than household THHN. Equally important, verify that every MC4 connector on your roof is rated for 30A continuous duty and properly crimped with a dedicated ratcheting tool.",
+        "When wired with less than 2% voltage drop, an 800W bifacial array averaging 15% rear-side gain (920W effective) in 5.0 peak sun hours harvests roughly 3,910Wh to 4,140Wh per day through an MPPT controller (assuming 85%–90% real-world system efficiency). That replaces 305Ah to 323Ah of 12.8V LiFePO4 capacity daily—enough to run a 12V compressor fridge, Starlink, laptops, and brief induction cooking indefinitely off-grid."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "800W Bifacial RV Solar (960W Peak) Wire Gauge & Fuse Matrix (50 ft Round-Trip PV Run)",
+    "headers": ["Array Wiring", "Bifacial Peak Amps", "PV Wire (≤2%–3% Drop)", "PV Breaker / Fuse", "12V Battery Cable & Fuse"],
+    "rows": [
+      ["4P (All Parallel, 20.4V)", "47.0A", "4 AWG (2.9% drop)", "20A per string (4×)", "4 AWG + 100A MRBF/MIDI"],
+      ["2S2P (40.8V Vmp)", "23.5A", "8 AWG (1.84% drop)", "30A Dual-Pole DC", "4 AWG + 100A MRBF/MIDI"],
+      ["4S (81.6V Vmp, 150V MPPT)", "11.8A", "10 AWG (0.74% drop)", "20A Dual-Pole DC", "4 AWG + 100A MRBF/MIDI"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Best 800W Bifacial Kit",
+    "title": "ECO-WORTHY 800W (4×200W) Bifacial 12V/24V RV Solar Panel Kit",
+    "subtitle": "Monocrystalline N-type bifacial cells with up to 25% rear-side gain and pre-drilled RV roof mounting holes.",
+    "specs": ["800W front / ~960W bifacial peak", "20.4V Vmp / 24.3V Voc per panel", "IP68 junction box & 30A MC4 leads"],
+    "queryUS": "800W bifacial RV solar panel kit 4x200W",
+    "queryES": "kit placa solar bifacial 800W autocaravana",
+    "ctaLabel": "Check 800W Bifacial Kit Price"
+  },
+  "targetTransactionalSlug": "best-pwm-vs-mppt-rv-solar-kits",
+  "relatedSlugs": ["best-pwm-vs-mppt-rv-solar-kits"],
+  "faqs": [
+    {
+      "question": "Can I use 10 AWG wire for an 800W bifacial RV solar array?",
+      "answer": "Yes, if you wire four 200W panels in 4S (11.8A, 0.74% drop over 50 ft round-trip) or in 2S2P with short runs under 20 feet one-way (under 3% drop at 23.5A). For 2S2P runs between 20 and 35 feet one-way, step up to 8 AWG PV wire."
+    },
+    {
+      "question": "What size fuse goes between an 800W solar MPPT controller and a 12V battery?",
+      "answer": "Use a 100A MRBF, MIDI, or Mega fuse within 7 inches of the 12V battery positive terminal or busbar, paired with 4 AWG copper cable. An 800W bifacial array can push 75A–80A at 12.0V–12.8V, and 80A × 1.25 equals 100A."
+    },
+    {
+      "question": "Do I need inline MC4 fuses on every panel in a 2S2P 800W array?",
+      "answer": "No. In a 2S2P setup (only two parallel strings), a faulted string cannot be back-fed by multiple other strings above its maximum series fuse rating. However, you should still install a 30A dual-pole DC breaker before the MPPT controller for safe servicing."
+    }
+  ]
+}

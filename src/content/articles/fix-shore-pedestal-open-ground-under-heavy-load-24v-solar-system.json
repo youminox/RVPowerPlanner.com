@@ -1,0 +1,100 @@
+{
+  "id": 1587,
+  "type": "informational",
+  "cluster": "electrical-troubleshooting",
+  "slug": "fix-shore-pedestal-open-ground-under-heavy-load-24v-solar-system",
+  "title": "How to Fix Shore Pedestal Open Ground Under Heavy Load (24V SOLAR SYSTEM)",
+  "metaDescription": "Diagnose and fix a shore pedestal open ground that only trips under heavy load in a 24V RV solar system using voltage-drop math, EMS data, and busbar checks.",
+  "primaryKeyword": "fix shore pedestal open ground under heavy load 24v solar system",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1125,
+  "directAnswer": "A shore pedestal open ground under heavy load in a 24V RV solar system is usually caused by high contact resistance in a worn pedestal lug, shore cord, or neutral-to-ground bond. Test voltage drop under a 1,500W load, torque 24V negative busbar and chassis ground lugs, and cap inverter-charger AC input to 15A–20A to reduce resistive heating.",
+  "sections": [
+    {
+      "heading": "Why Heavy Loads Trigger Open Ground Faults in 24V RV Systems",
+      "paragraphs": [
+        "At zero amps, a failing campground pedestal often passes an Energy Management System (EMS) startup check with 120V hot-to-neutral, 120V hot-to-ground, and 0.2V neutral-to-ground. Once your 15,000 BTU rooftop A/C (1,650W or 13.8A) and 24V inverter-charger run together, total 30A shore draw jumps to 26A–29A (3,120W–3,480W). Under that load, 0.4 ohms of corrosion on a loose ground lug produces an 11.6V drop (29A × 0.4Ω), tripping your EMS open-ground cutoff.",
+        "In a 24V solar build, bulk charging amplifies this spike. Charging a 24V 200Ah LiFePO4 bank (5,120Wh nominal, 4,352Wh usable at 85% DoD) at 70A DC requires 28.4V × 70A = 1,988W DC. At 88% charger efficiency, your rig pulls 2,259W (18.8A at 120V) from the pedestal before cabin appliances even start."
+      ]
+    },
+    {
+      "heading": "Step-by-Step Voltage-Drop Testing at the Pedestal and Cord",
+      "paragraphs": [
+        "Start by unplugging the RV and measuring unloaded pedestal voltages with a true-RMS multimeter: L1-to-neutral and L1-to-ground should read 116V–124V, while neutral-to-ground must stay below 0.5V. Next, plug in a standalone 1,500W resistive load (12.5A at 120V) directly at the pedestal using a 12 AWG adapter and re-measure neutral-to-ground.",
+        "If neutral-to-ground climbs above 2.5V under 12.5A, Ohm's law shows at least 0.20 ohms of unwanted resistance (2.5V ÷ 12.5A = 0.20Ω) inside the pedestal breaker or ground bar, meaning you must switch sites. If the pedestal stays solid under 12.5A, reconnect your shore cord and ramp your 24V charger to 15A AC (1,800W) to isolate toasted cord blades or loose transfer-switch lugs."
+      ]
+    },
+    {
+      "heading": "Checking 24V Chassis Grounding, Busbars, and the N-G Relay",
+      "paragraphs": [
+        "Hybrid 24V inverter-chargers—such as 3,000W units—contain an internal Neutral-to-Ground (N-G) bonding relay that closes on battery power and opens when shore power qualifies. If that relay sticks partially open, or if the chassis bond between your 24V negative busbar and steel frame is undersized or bolted over paint, stray return current destabilizes the ground reference during high-wattage PassThru.",
+        "Shut down AC shore power and the 24V solar disconnect, then inspect your DC negative distribution and 500A battery shunt. A 3,000W 24V inverter pulls roughly 142A DC at 24V (3,000W ÷ 24V ÷ 0.88 efficiency) during peak surges. Verify that your chassis-to-negative-busbar bond uses at least 4 AWG copper cable, clean any oxidation off frame bolts, and torque every busbar and shunt lug."
+      ],
+      "list": {
+        "items": [
+          "De-energize the pedestal breaker and verify 0V across all terminals before touching any shore cord or transfer switch lug.",
+          "Inspect 30A/50A shore plug blades for heat discoloration, pitting, or melted nylon housing around the ground pin.",
+          "Lower your 24V inverter-charger AC input current limit from 30A to 15A (1,800W) or 20A (2,400W) to cut resistive heating (I²R) by 56% to 75%.",
+          "Enable PowerAssist or hybrid battery support so your 24V 200Ah bank supplies peak A/C compressor surges instead of pulling 28A+ through a weak pedestal.",
+          "Confirm your 500A shunt and negative busbar show zero millivolt drop between the 24V battery bank negative and the RV chassis frame."
+        ]
+      }
+    },
+    {
+      "heading": "Using 24V Solar and Current Limiting to Bypass Weak Pedestals",
+      "paragraphs": [
+        "When a campground pedestal holds steady at 15A but trips open-ground faults at 25A, a 24V solar system gives you a decisive advantage. Dialing your inverter-charger's AC input limit down to 15A (1,800W) halves the current through corroded pedestal terminals. Because resistive heat scales with current squared (P = I²R), cutting draw from 28A to 14A reduces thermal loss at a bad lug by 75%.",
+        "Your 24V battery bank and solar array bridge the remaining demand. An 800W rooftop array in 5.0 peak sun hours harvests ~3,400Wh daily after MPPT losses, while a 24V 200Ah LiFePO4 bank holds 4,352Wh usable. When a 1,650W A/C and 1,100W microwave run together (2,750W total), the pedestal supplies 1,800W and your 24V inverter adds 950W (45A DC at 24V) without tripping the EMS."
+      ]
+    },
+    {
+      "heading": "Long-Term Prevention: Busbar Upgrades and Continuous Monitoring",
+      "paragraphs": [
+        "Repeated open-ground trips often stem from cumulative millivolt losses across stacked ring terminals on factory distribution blocks. Upgrading your 24V DC negative and ground junction to tinned copper busbars—covered in our guide on the best busbars for RV solar wiring—eliminates stacked lugs, keeps contact resistance below 0.001 ohms, and preserves 500A shunt accuracy.",
+        "Pair your upgraded busbars with a 500A smart battery shunt and a digital EMS that tracks neutral-to-ground voltage alongside AC amperage. Watching 24V DC watt-hours and shore voltage together lets you spot a degrading pedestal at 12A before an A/C surge kills your power."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "24V RV Shore Power Load & Ground Voltage-Drop Scenarios (0.35Ω Pedestal Fault)",
+    "headers": ["Shore Input Limit", "AC Power Drawn", "24V Bank Assist", "Fault Voltage Drop (0.35Ω)", "EMS Open-Ground Risk"],
+    "rows": [
+      ["12A (120V)", "1,440 W", "1,310 W (62A DC)", "4.2 V", "Low (Usually Holds)"],
+      ["15A (120V)", "1,800 W", "950 W (45A DC)", "5.25 V", "Moderate (Watch N-G)"],
+      ["20A (120V)", "2,400 W", "350 W (16.5A DC)", "7.0 V", "High (Frequent Trips)"],
+      ["28A (Uncapped 30A)", "3,360 W", "0 W (Charger Active)", "9.8 V", "Critical (Immediate Cutoff)"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Essential Diagnostic Pair",
+    "title": "Victron SmartShunt 500A & Progressive Industries 30A/50A EMS Kit",
+    "subtitle": "Monitor 24V DC watt-hours down to 0.1A while protecting your inverter-charger from pedestal open-ground faults.",
+    "specs": [
+      "500A continuous DC shunt with Bluetooth telemetry",
+      "Real-time AC open-ground & voltage-drop protection",
+      "Compatible with 12V, 24V, and 48V LiFePO4 banks"
+    ],
+    "queryUS": "500A RV battery shunt and 30A EMS surge protector",
+    "queryES": "shunt bateria 500A caravana protector sobretension",
+    "ctaLabel": "Check 500A Shunt & EMS Prices"
+  },
+  "targetTransactionalSlug": "best-busbars-for-rv-solar-wiring",
+  "relatedSlugs": [
+    "best-busbars-for-rv-solar-wiring"
+  ],
+  "faqs": [
+    {
+      "question": "Why does my RV EMS show an open ground only when the A/C or 24V charger runs?",
+      "answer": "High-resistance corrosion at the campground pedestal ground lug or shore cord blades causes minimal voltage drop at idle, but pulling 20A–29A creates an 8V–12V drop across the fault, triggering your EMS open-ground cutoff."
+    },
+    {
+      "question": "Can a bad 24V negative busbar connection cause a shore power open ground?",
+      "answer": "Yes. If the chassis bond between your 24V negative busbar, inverter case, and RV frame is loose or painted over, stray current during PassThru or PowerAssist can distort the ground reference and trigger ground-fault warnings."
+    },
+    {
+      "question": "How do I safely run my RV if the campground pedestal fails under 30A load?",
+      "answer": "First verify with a multimeter that the pedestal isn't missing a ground completely. If it holds steady at low amps, cap your 24V inverter-charger AC input to 15A (1,800W) and let your 24V LiFePO4 bank cover peak surges."
+    }
+  ]
+}

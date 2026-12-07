@@ -1,0 +1,94 @@
+{
+  "id": 838,
+  "type": "informational",
+  "cluster": "inverters-chargers",
+  "slug": "2000w-pure-sine-inverter-camper-van-battery-bank-minimum-ah",
+  "title": "2000w Pure Sine Inverter in a Camper Van: Minimum Battery Bank Ah Required",
+  "metaDescription": "Calculate the minimum battery bank Ah needed for a 2000W pure sine inverter in a camper van, including BMS amp limits, Peukert voltage sag, and 12V vs. 24V math.",
+  "primaryKeyword": "2000w pure sine inverter camper van battery bank minimum ah",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1200,
+  "directAnswer": "The strict minimum battery bank for a 2,000W pure sine inverter in a 12V camper van is 200Ah of LiFePO4 with at least 200A of combined BMS continuous discharge capacity. At 88% to 90% inverter efficiency, a 2,000W AC load draws 174A to 190A DC—exceeding a single 100Ah battery's BMS limit and collapsing AGM voltage.",
+  "sections": [
+    {
+      "heading": "The Exact DC Amp Draw Behind a 2,000W AC Load",
+      "paragraphs": [
+        "Most camper van builders underestimate how much DC current a 2,000W pure sine wave inverter actually pulls from a 12V battery bank. Pure sine inverters typically operate at 88% to 90% conversion efficiency under heavy load, meaning 2,000W of 120V AC output requires 2,222W to 2,273W of DC input power. At a resting 12.8V LiFePO4 voltage, that equals 173.6A to 177.6A—and once battery voltage sags to 12.0V under high current and cable resistance, DC draw climbs to 185A–190A continuous.",
+        "You also have to account for startup surges. Appliances like a 1,000W microwave, induction burner, or rooftop air conditioner can trigger brief 3,000W to 4,000W peak inverter surges lasting one to two seconds, spiking DC demand above 300A. If your battery bank cannot deliver 190A continuously and handle short 250A+ peaks without tripping its Battery Management System (BMS), the inverter will shut down mid-cook or mid-brew."
+      ]
+    },
+    {
+      "heading": "Why a Single 100Ah LiFePO4 Battery Fails the 2,000W Test",
+      "paragraphs": [
+        "A standard 12V 100Ah LiFePO4 battery stores 1,280Wh (12.8V × 100Ah), with 1,088Wh usable at an 85% Depth of Discharge (DoD). On paper, 1,088Wh looks like it could run a 1,500W kettle for 40 minutes, but amp-hour capacity is only half the equation—continuous BMS discharge rating is the hard bottleneck. Most 100Ah lithium batteries ship with a 100A continuous BMS, capping safe AC output at roughly 1,080W to 1,150W before over-current protection trips.",
+        "Even if you buy a specialty 100Ah battery rated for a 200A BMS, pulling 185A from a 100Ah pack represents a 1.85C discharge rate. That extreme current accelerates internal cell heating, causes steep terminal voltage sag, and drains your entire 85Ah usable reserve in just 27 minutes (85Ah ÷ 185A = 0.46 hours), leaving zero overnight power for your 12V compressor fridge, diesel heater, or roof fan."
+      ]
+    },
+    {
+      "heading": "Minimum 200Ah vs. Ideal 300Ah–400Ah 12V Lithium Sizing",
+      "paragraphs": [
+        "Wiring two 12V 100Ah LiFePO4 batteries in parallel—or installing one 12V 200Ah battery explicitly equipped with a 200A BMS—establishes the true 200Ah minimum for a 2,000W inverter. Two parallel 100Ah packs split a 185A load into 92.5A per battery, keeping each BMS comfortably below its 100A ceiling while delivering 2,176Wh of usable energy at 85% DoD. Watch out for budget 200Ah single batteries that only include a 100A or 150A BMS, as they still choke a full 2,000W load.",
+        "For full-time van life or frequent off-grid cooking, stepping up to 300Ah (3,264Wh usable) or 400Ah (4,352Wh usable) at 12V is far more practical. Here is how common camper van appliances affect runtime on a 200Ah vs. 300Ah LiFePO4 bank:"
+      ],
+      "list": {
+        "items": [
+          "1,800W Induction Cooktop (165A DC draw): Consumes ~55Ah in 20 minutes of cooking (32% of a 200Ah bank's usable 170Ah, or 22% of a 300Ah bank).",
+          "1,500W Electric Kettle + 900W Toaster Combo (218A peak, short burst): Requires 200Ah+ parallel BMS capacity to avoid nuisance trips; uses ~18Ah for a 5-minute breakfast.",
+          "1,100W Microwave (100A DC draw): Pulls roughly 17Ah for 10 minutes of daily reheating, leaving ample reserve on a 200Ah–300Ah bank.",
+          "1,200W Hair Dryer (110A DC draw): Uses ~18Ah per 10-minute run, easily supported by 200Ah LiFePO4 alongside a 50Ah overnight fridge and lighting load."
+        ]
+      }
+    },
+    {
+      "heading": "AGM Lead-Acid Banks and the 24V Alternative",
+      "paragraphs": [
+        "If you still run AGM or flooded lead-acid batteries, Peukert's Law drastically raises your minimum amp-hour requirement. Lead-acid chemistry loses 30% to 40% of its rated capacity under high 1C-style loads and suffers severe voltage drop. Drawing 185A from a 200Ah AGM bank drags terminal voltage below 11.0V within minutes, triggering most inverters' 10.5V–10.8V low-voltage shutdown. To sustain 2,000W reliably on AGM, you need 400Ah to 600Ah (260 to 390 lbs of batteries), making LiFePO4 dramatically lighter and cheaper per usable watt-hour.",
+        "Alternatively, switching your camper van architecture to a 24V LiFePO4 bank cuts DC amperage in half. At 25.6V nominal, a 2,222W DC input requires only 86.8A (roughly 94A under load), meaning a single 24V 100Ah battery (2,560Wh total, equivalent to 12V 200Ah) with a standard 100A BMS easily powers a 2,000W 24V inverter while using slimmer 2 AWG copper cable instead of bulky 2/0 AWG or 4/0 AWG."
+      ]
+    },
+    {
+      "heading": "Wiring, Class T Fusing, and Fast Recharging After Heavy Inverter Use",
+      "paragraphs": [
+        "Once your battery bank meets the 200Ah 12V minimum, safe power delivery depends on low-resistance cabling and proper over-current protection. Keep the 2,000W inverter within 3 to 5 feet of the battery busbars using 2/0 AWG copper marine cable (or 4/0 AWG for longer runs) to limit voltage drop below 2%, and install a 250A Class T fuse within 7 inches of the positive terminal—standard ANL or MIDI fuses lack the 20,000A interrupt rating required for lithium fault currents.",
+        "Running high-wattage AC appliances empties your bank fast, so your recharging plan must match your discharge rate. Pairing 400W of rooftop solar with a 40A–60A alternator DC-DC charger covers normal driving days, while a high-output shore or generator charger lets you top off 200Ah–300Ah in a few hours—see our guide to the best portable LiFePO4 battery charger for RVs to match your bank size."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Minimum Battery Bank Configurations for a 2,000W Pure Sine Inverter (120V AC)",
+    "headers": ["Battery Bank", "Nominal Wh", "Continuous DC Limit", "2,000W Load Capable?", "Usable Runtime at 2,000W"],
+    "rows": [
+      ["100Ah 12V LiFePO4 (100A BMS)", "1,280 Wh", "100A (~1,150W AC)", "No (Trips BMS)", "N/A"],
+      ["200Ah 12V LiFePO4 (200A BMS)", "2,560 Wh", "200A (~2,250W AC)", "Yes (Strict Minimum)", "~55 minutes (85% DoD)"],
+      ["300Ah 12V LiFePO4 (250A+ BMS)", "3,840 Wh", "250A–300A (~2,800W+ AC)", "Yes (Recommended)", "~83 minutes (85% DoD)"],
+      ["400Ah 12V AGM (50% DoD)", "4,800 Wh", "~160A–200A (Sag Limited)", "Marginal (Heavy Sag)", "~35–40 minutes (Peukert)"],
+      ["100Ah 24V LiFePO4 (100A BMS)", "2,560 Wh", "100A (~2,300W AC)", "Yes (24V Inverter)", "~55 minutes (85% DoD)"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top 2000W Van Inverter",
+    "title": "Renogy 2000W 12V Pure Sine Wave Inverter",
+    "subtitle": "Delivers 2,000W continuous / 4,000W surge AC output with a wired remote and 90% peak efficiency.",
+    "specs": ["2,000W continuous / 4,000W peak", "12V DC input (10.0V–16.0V range)", "Includes 16.4 ft remote switch"],
+    "queryUS": "Renogy 2000W 12V pure sine wave inverter RV",
+    "queryES": "Renogy 2000W 12V inversor onda pura",
+    "ctaLabel": "Check 2000W Inverter Price"
+  },
+  "targetTransactionalSlug": "best-portable-lifepo4-battery-charger-rv",
+  "relatedSlugs": ["best-portable-lifepo4-battery-charger-rv"],
+  "faqs": [
+    {
+      "question": "Can I run a 2,000W inverter on one 100Ah 12V lithium battery?",
+      "answer": "No. A 2,000W AC load draws roughly 174A to 190A DC at 12V, which immediately trips the 100A continuous BMS found on most 100Ah LiFePO4 batteries. You need at least 200Ah with 200A combined BMS capacity."
+    },
+    {
+      "question": "What size fuse and wire do I need for a 2,000W 12V inverter?",
+      "answer": "Use 2/0 AWG pure copper cable for short runs under 5 feet (or 4/0 AWG for longer runs) paired with a 250A Class T fuse mounted within 7 inches of the positive battery terminal."
+    },
+    {
+      "question": "How long will a 200Ah LiFePO4 battery run a 2,000W inverter?",
+      "answer": "At 85% Depth of Discharge (2,176Wh usable DC) and 90% inverter efficiency, a 200Ah 12V LiFePO4 bank can sustain a full 2,000W AC load for roughly 55 minutes before reaching your 15% reserve."
+    }
+  ]
+}

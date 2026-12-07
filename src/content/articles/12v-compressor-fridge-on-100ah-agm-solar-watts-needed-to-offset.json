@@ -1,0 +1,93 @@
+{
+  "id": 958,
+  "type": "informational",
+  "cluster": "appliance-runtime",
+  "slug": "12v-compressor-fridge-on-100ah-agm-solar-watts-needed-to-offset",
+  "title": "Running a 12v Compressor Fridge on 100AH AGM: Solar Panel Watts Needed to Run Continuously",
+  "metaDescription": "Calculate the exact solar panel watts needed to run a 12V compressor fridge continuously on a 100Ah AGM RV battery, including 50% DoD limits and AGM charging losses.",
+  "primaryKeyword": "12v compressor fridge on 100ah agm solar watts needed to offset",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1221,
+  "directAnswer": "To run a 12V RV compressor fridge continuously on a 100Ah AGM battery, you need 150W to 250W of solar panels depending on ambient heat and peak sun hours. A typical 8-to-10-cubic-foot 12V fridge draws 500Wh to 720Wh daily, which already meets or exceeds an AGM battery's 600Wh safe 50% Depth of Discharge limit.",
+  "sections": [
+    {
+      "heading": "Daily Watt-Hour Draw of a 12V RV Compressor Fridge",
+      "paragraphs": [
+        "Typical 12V DC compressor fridges (8 to 10 cu. ft., such as Everchill, Furrion, or Norcold DC models) draw 3.5A to 5.5A at 12.2V–12.6V (roughly 43W to 68W) while the compressor is actively running. Because the compressor cycles on a thermostat, duty cycle—typically 35% to 55% depending on cabinet insulation and ambient coach temperature—determines actual daily consumption. At 75°F ambient with a 40% duty cycle, a 4.5A compressor consumes 4.5A × 24h × 0.40 = 43.2Ah, or about 527Wh per day at 12.2V nominal.",
+        "In summer boondocking where interior RV temperatures climb to 90°F or 95°F, duty cycle rises to 55%–65%, pushing daily draw to 60Ah–70Ah (732Wh to 854Wh). Even a smaller 3.2 cu. ft. or 4.5 cu. ft. portable 12V chest fridge drawing 3.8A at a 30% duty cycle still consumes 27.4Ah (334Wh) per day. Understanding your exact compressor amp draw and seasonal duty cycle is the essential baseline before sizing solar panels."
+      ]
+    },
+    {
+      "heading": "The 100Ah AGM Bottleneck: 600Wh Usable Limit and Voltage Sag",
+      "paragraphs": [
+        "A single 12V 100Ah AGM battery stores 1,200Wh nominally (12.0V × 100Ah), but lead-acid chemistry cannot be deep-cycled like lithium without rapid plate sulfation. Keeping Depth of Discharge (DoD) at the standard 50% ceiling yields only 600Wh (50Ah) of safe usable capacity. That means an 8–10 cu. ft. 12V compressor fridge drawing 550Wh to 720Wh per day consumes 92% to 120% of your safe AGM reserve every 24 hours.",
+        "Peukert's Law and voltage sag compound the problem overnight. While a 4.5A fridge load is a modest C/22 discharge rate, AGM resting voltage still drops from 12.7V at 100% State of Charge down to 12.06V at 50% SoC. Under a 5A compressor startup surge or simultaneous furnace blower draw, terminal voltage can momentarily dip to 11.4V–11.6V, triggering the fridge's built-in low-voltage disconnect (typically 10.4V–11.5V) long before morning sun hits your roof."
+      ]
+    },
+    {
+      "heading": "Calculating Exact Solar Panel Watts Needed to Offset Fridge Draw",
+      "paragraphs": [
+        "Sizing solar to run a 12V fridge continuously requires offsetting 100% of the daily watt-hours plus AGM charging inefficiency. Unlike lithium (98% charge efficiency), AGM batteries have roughly 80%–85% round-trip coulombic efficiency—meaning you must put 1.18Wh to 1.25Wh into the battery for every 1Wh removed, especially during the slow 80%–100% absorption phase. Combine that with MPPT controller losses (5%), wiring voltage drop (2%), and flat-mounted panel derating (15%), and real-world solar harvest averages 70%–75% of nameplate wattage multiplied by Peak Sun Hours (PSH).",
+        "Use the formula: Required Solar Watts = (Daily Fridge Wh × 1.20 AGM Charge Factor) ÷ (Peak Sun Hours × 0.75 System Derate). For a moderate 550Wh/day fridge draw in 4.5 PSH (typical clear spring or fall weather), you need (550 × 1.20) ÷ (4.5 × 0.75) = 660 ÷ 3.375 = 195W of solar. Here is how required array wattage shifts across common boondocking conditions:"
+      ],
+      "list": {
+        "items": [
+          "Mild 70°F Weather, 5.0 Peak Sun Hours (450Wh/day fridge draw): 144W minimum—a single 160W to 175W panel offsets daily draw.",
+          "Standard Summer, 4.5 Peak Sun Hours (580Wh/day fridge draw): 206W minimum—pair a 200W rooftop panel or two 100W panels in series.",
+          "Hot 95°F Desert, 5.5 Peak Sun Hours (750Wh/day fridge draw): 218W minimum—250W to 300W recommended for afternoon shade buffer.",
+          "Overcast or Shoulder Season, 2.5 Peak Sun Hours (500Wh/day fridge draw): 320W minimum—300W to 400W needed to avoid multi-day AGM deficit."
+        ]
+      }
+    },
+    {
+      "heading": "Why AGM Absorption Tail Requires Extra Solar Overhead",
+      "paragraphs": [
+        "Even when your solar array produces enough total watt-hours on paper, AGM batteries present a timing challenge: the absorption tail. Once an AGM bank reaches 80% State of Charge (14.4V–14.7V), internal resistance rises and the battery throttles current down to 5A, then 2A, for 2 to 4 hours. If afternoon clouds roll in before absorption finishes, your 100Ah AGM enters the night at 85% SoC—leaving only 35Ah (420Wh) above the 50% floor.",
+        "Oversizing your solar array to 200W–300W solves this by pushing maximum bulk current (12A–18A at 14.4V) early in the morning, reaching 80% by noon so the battery has all afternoon to finish absorption. Upgrading from a PWM controller to an MPPT controller also recovers 15%–25% more morning and late-afternoon watt-hours."
+      ]
+    },
+    {
+      "heading": "Balancing High-Draw Galley Appliances Alongside a 100Ah AGM",
+      "paragraphs": [
+        "Because a 12V compressor fridge already claims 500Wh to 720Wh per day and 200W of solar barely breaks even, adding high-wattage galley appliances requires careful scheduling. Running an electric kettle or a single-burner induction cooktop through an inverter draws 1,000W to 1,500W (90A–135A DC), which triggers severe Peukert capacity loss on a single 100Ah AGM and drops terminal voltage below the fridge's cutoff threshold.",
+        "If you want to cook electrically without starving your fridge overnight, only run heavy AC loads at solar noon when your 200W–300W array is actively offsetting 12A–18A of draw, or check our guide on the best single-burner induction cooktop for RVs to pair low-wattage presets with an upgraded battery bank. Keeping overnight loads strictly to the 12V fridge and LED lighting preserves your 50% AGM floor and extends battery lifespan beyond 400–500 cycles."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Solar Panel Watts Needed to Offset a 12V Compressor Fridge on 100Ah AGM",
+    "headers": ["Fridge Size & Ambient Temp", "Daily Fridge Draw", "AGM Input Needed (1.20x)", "4.5 Peak Sun Hours", "3.0 Peak Sun Hours"],
+    "rows": [
+      ["4.5 cu. ft. Chest Fridge (75°F)", "340 Wh (28Ah)", "408 Wh", "121 W (Use 150W)", "181 W (Use 200W)"],
+      ["8 cu. ft. RV Fridge (75°F)", "530 Wh (43Ah)", "636 Wh", "188 W (Use 200W)", "283 W (Use 300W)"],
+      ["10 cu. ft. RV Fridge (85°F)", "660 Wh (54Ah)", "792 Wh", "235 W (Use 250W)", "352 W (Use 400W)"],
+      ["10 cu. ft. RV Fridge (95°F)", "780 Wh (64Ah)", "936 Wh", "277 W (Use 300W)", "416 W (Use 450W)"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Reliable 100Ah AGM Baseline",
+    "title": "Renogy 12V 100Ah Deep Cycle AGM RV Battery",
+    "subtitle": "Sealed maintenance-free 100Ah AGM delivering 600Wh safe usable energy at 50% DoD.",
+    "specs": ["1,200Wh nominal / 600Wh at 50% DoD", "1,100A max 5-sec discharge", "Leak-proof sealed VRLA design"],
+    "queryUS": "Renogy 12V 100Ah deep cycle AGM battery RV",
+    "queryES": "Renogy 12V 100Ah bateria AGM ciclo profundo",
+    "ctaLabel": "Check 100Ah AGM Price"
+  },
+  "targetTransactionalSlug": "best-single-burner-induction-cooktop-rv",
+  "relatedSlugs": ["best-single-burner-induction-cooktop-rv"],
+  "faqs": [
+    {
+      "question": "Can a single 100Ah AGM battery run a 12V fridge overnight without solar?",
+      "answer": "Yes, for one night if fully charged. An 8–10 cu. ft. 12V fridge draws roughly 220Wh to 320Wh over a 12-hour night (cooler ambient temps), leaving your 600Wh usable AGM reserve around 50%–65% State of Charge by sunrise."
+    },
+    {
+      "question": "Is a 100W solar panel enough for a 12V fridge on a 100Ah AGM?",
+      "answer": "No, not for continuous boondocking. Even in 5.0 peak sun hours, a 100W panel harvests only ~375Wh/day after system losses—falling short of a typical 530Wh–720Wh fridge draw and leaving your AGM in a daily deficit."
+    },
+    {
+      "question": "Why does my 12V fridge shut off at night even though my 100Ah AGM reads 12.2V?",
+      "answer": "Compressor startup draws a brief 8A–12A surge that causes voltage sag on a partially discharged AGM battery. If resting voltage is 12.1V–12.2V, that surge can dip below the fridge's 11.0V–11.5V low-voltage cutoff, especially with thin factory wiring."
+    }
+  ]
+}

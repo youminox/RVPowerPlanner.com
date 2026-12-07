@@ -1,0 +1,90 @@
+{
+  "id": 509,
+  "type": "informational",
+  "cluster": "portable-power-stations",
+  "slug": "300wh-power-station-cpap-machine-pass-through-charging-safety",
+  "title": "300WH Power Station for Cpap Machine: Pass-Through Charging Limits & Battery Longevity",
+  "metaDescription": "Learn how pass-through solar charging works on a 300Wh LiFePO4 power station running a CPAP machine, including safe MPPT limits, DC vs. AC watt-hour math, and battery longevity.",
+  "primaryKeyword": "300wh power station cpap machine pass through charging safety",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1060,
+  "directAnswer": "Running a CPAP machine on a 300Wh LiFePO4 power station with pass-through solar charging is safe when panel voltage stays below the MPPT limit (typically 28V–30V Voc) and you use a 12V/24V DC CPAP cord (15W–22W draw) instead of the 120V AC inverter. Avoid leaving the unit at 100% charge in hot conditions to protect cell longevity.",
+  "sections": [
+    {
+      "heading": "How Pass-Through Charging Works Inside a 300Wh LiFePO4 Unit",
+      "paragraphs": [
+        "In most compact 300Wh LiFePO4 portable power stations (typically 288Wh to 307Wh nominal, built from 12.8V 22.5Ah–24Ah or 25.6V 12Ah cell packs), pass-through charging does not physically bypass the battery cells. Instead, the MPPT solar controller or DC input feeds the internal DC bus while your CPAP draws from that same bus. When a 100W folding solar panel delivers 80W at 18V Vmp (4.44A) and your DC-powered CPAP pulls 20W, the remaining 60W flows into the LiFePO4 pack at roughly 4.7A (at 12.8V nominal).",
+        "When load exceeds input—such as running a heated CPAP through the 120V AC inverter at 68W while shaded afternoon solar only harvests 40W—the battery covers the 28W deficit (~2.2A net discharge). The real longevity concern with pass-through charging is not electrical damage from simultaneous current flow, but keeping LiFePO4 cells pinned at 100% State of Charge (3.65V per cell) while micro-cycling under elevated enclosure temperatures."
+      ]
+    },
+    {
+      "heading": "CPAP Watt-Hour Math: 12V DC Cord vs. 120V AC Inverter on 300Wh",
+      "paragraphs": [
+        "A 300Wh LiFePO4 station yields roughly 255Wh to 270Wh of real DC energy after accounting for 90%–95% DC-DC regulation efficiency and a 5%–10% BMS bottom reserve. Using a dedicated 12V or 24V DC CPAP adapter with the heated humidifier and heated hose turned off keeps average power draw between 12W and 22W (1.0A to 1.8A at 12V). Across an 8-hour sleep window, that consumes 96Wh to 176Wh—leaving enough buffer for 1.5 to 2.5 nights without recharging.",
+        "Switching to the 120V AC wall brick introduces 12%–15% inverter conversion loss plus 8W–12W of continuous inverter tare draw. A CPAP averaging 18W on DC jumps to roughly 32W from the battery on AC (256Wh over 8 hours), barely finishing one night. Enabling the heated humidifier and heated tubing on AC raises average draw to 55W–75W (440Wh–600Wh per night), tripping the 300Wh station's low-voltage cutoff around hour 4."
+      ]
+    },
+    {
+      "heading": "Safe Pass-Through Solar & Alternator Charging Limits",
+      "paragraphs": [
+        "Compact 300Wh LiFePO4 stations generally cap solar input at 100W to 120W through an XT60 or DC7909 port rated for 12V–28V DC open-circuit voltage (Voc) and 8A–10A maximum current. Exceeding the Voc ceiling—such as wiring two 100W panels in series at 43V Voc—will permanently damage the MPPT input board whether pass-through is active or not. With a single 100W panel (21.6V Voc, 5.5A Imp), midday harvest of 75W–85W comfortably covers a daytime 20W CPAP nap while banking 55W–65W into the cells.",
+        "Before connecting solar panels or a vehicle 12V plug for pass-through CPAP operation in an RV or campervan, follow these hardware limits to prevent BMS lockouts and blown fuses:"
+      ],
+      "list": {
+        "items": [
+          "Respect Voc and amperage ceilings: Keep solar open-circuit voltage under the station's 28V–30V limit and stay below the 8A–10A DC input cap.",
+          "Disable the AC inverter overnight: Run a 12V or 24V DC CPAP cable to eliminate inverter tare heat inside the chassis during pass-through charging.",
+          "Watch temperature cutoffs: LiFePO4 cells block charging below 32°F (0°C) and throttle above 113°F (45°C); morning solar in a freezing RV will pause pass-through charging while still permitting CPAP discharge.",
+          "Check RV 12V socket limits: Standard cigarette-lighter outlets are fused at 10A (120W) and often deliver only 90W–100W after wiring voltage drop, limiting pass-through driving recovery."
+        ]
+      }
+    },
+    {
+      "heading": "Protecting LiFePO4 Longevity During Daily Pass-Through Cycles",
+      "paragraphs": [
+        "LiFePO4 cells are commonly rated for 3,000+ cycles to 80% capacity, but that benchmark assumes 77°F (25°C) ambient temperatures rather than sitting continuously at 100% State of Charge on a hot RV dashboard. Simultaneous MPPT charging losses (~8%) and DC output regulation generate steady internal warmth, raising pack temperatures by 10°F–18°F. Placing the 300Wh station under a shaded dinette bench with 2 to 3 inches of clearance prevents thermal throttling above 113°F.",
+        "For the longest service life, avoid treating a 300Wh power station as a 24/7 plugged-in UPS at 100% charge. Let your CPAP discharge the battery down to 25%–40% overnight, then recharge it with morning solar or driving power. If tree cover limits solar harvest below 200Wh per day—or if you require heated humidification every night—explore our guide on the best power station with an alternator charger to replenish 400W–800W per driving hour without overworking a 300Wh pack."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "300Wh LiFePO4 Power Station CPAP Runtime & Pass-Through Net Balance",
+    "headers": ["CPAP Configuration", "Avg. Draw (W)", "8-Hr Nightly Use (Wh)", "Runtime on 260Wh Usable", "Net Balance w/ 80W Solar"],
+    "rows": [
+      ["12V/24V DC Cord (No Humidifier)", "18W", "144 Wh", "14.4 hrs (1.8 nights)", "+62W surplus charge"],
+      ["120V AC Brick (No Humidifier)", "32W", "256 Wh", "8.1 hrs (1.0 night)", "+48W surplus charge"],
+      ["12V/24V DC + Heated Tube Only", "28W", "224 Wh", "9.3 hrs (1.1 nights)", "+52W surplus charge"],
+      ["120V AC + Humidifier + Heated Tube", "68W", "544 Wh", "3.8 hrs (0.5 night)", "+12W net / high heat"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top 300Wh LiFePO4 Pick",
+    "title": "Anker SOLIX C300 Portable Power Station (288Wh LiFePO4)",
+    "subtitle": "Delivers 288Wh LiFePO4 capacity with 100W MPPT solar input, regulated 12V DC output, and pass-through charging support.",
+    "specs": [
+      "288Wh LiFePO4 (3,000+ cycles)",
+      "100W MPPT solar / 12V DC car port",
+      "300W pure sine wave AC inverter"
+    ],
+    "queryUS": "300Wh LiFePO4 portable power station CPAP solar",
+    "queryES": "estacion de energia portatil 300Wh LiFePO4",
+    "ctaLabel": "Check 300Wh LiFePO4 Price"
+  },
+  "targetTransactionalSlug": "best-power-station-with-alternator-charger",
+  "relatedSlugs": ["best-power-station-with-alternator-charger"],
+  "faqs": [
+    {
+      "question": "Can you run a CPAP while charging a 300Wh power station with solar?",
+      "answer": "Yes, as long as your 300Wh power station supports pass-through charging and your solar panel's open-circuit voltage (Voc) stays under the MPPT limit (typically 28V–30V). Using a 12V/24V DC CPAP cord keeps conversion losses and internal heat low."
+    },
+    {
+      "question": "Does pass-through charging ruin a LiFePO4 power station battery?",
+      "answer": "Occasional pass-through solar or DC charging will not ruin LiFePO4 cells, which are built for 3,000+ cycles. However, leaving the station pinned at 100% State of Charge in a warm RV while running continuous pass-through loads accelerates cell aging."
+    },
+    {
+      "question": "How many nights will a 300Wh power station run a CPAP without solar?",
+      "answer": "With ~260Wh of usable DC energy, a 300Wh station runs a CPAP for 1.5 to 2.5 nights (12–20 hours) using a 12V/24V DC cord with the humidifier off. Running on the 120V AC inverter with humidification drops runtime to 4–5 hours."
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "id": 944,
+  "type": "informational",
+  "cluster": "inverters-chargers",
+  "slug": "30a-transfer-switch-class-c-rv-battery-bank-minimum-ah",
+  "title": "30a Transfer Switch in a Class C Rv: Minimum Battery Bank Ah Required",
+  "metaDescription": "Calculate the minimum 12V battery bank Ah required for a 30A transfer switch in a Class C RV, comparing 200Ah vs. 300Ah LiFePO4, BMS limits, and AGM Peukert loss.",
+  "primaryKeyword": "30a transfer switch class c rv battery bank minimum ah",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1195,
+  "directAnswer": "For a Class C RV with a 30A transfer switch, the minimum battery bank is 200Ah at 12V LiFePO4 (2,560Wh) when running a 1,500W to 2,000W inverter. To support full 25A to 30A AC loads (2,500W to 3,000W) without tripping BMS limits, you need at least 300Ah LiFePO4 (3,840Wh) or 500Ah to 600Ah AGM, wired with heavy 2/0 AWG cabling.",
+  "sections": [
+    {
+      "heading": "Why a 30A Transfer Switch Drives Battery Bank Sizing in a Class C",
+      "paragraphs": [
+        "A 30A automatic transfer switch (ATS) in a Class C motorhome is rated for 120V AC up to 30 amps, yielding a 3,600W pass-through ceiling. On shore power or an onboard generator, it simply routes AC power to your main panel. However, when your Class C runs an inverter wired through or ahead of that 30A switch, every AC amp multiplies by roughly 10.6x on the 12V DC battery side.",
+        "That 10.6x multiplier reflects the ratio between 120V AC and 12.8V nominal LiFePO4 at 88% inverter efficiency. Pulling 20A AC (2,400W) demands 2,727W DC—equal to 213A at 12.8V, or 227A if voltage sags to 12.0V. Thus, minimum battery bank Ah is governed by continuous DC discharge capability (BMS limits and Peukert loss), not just camping duration."
+      ]
+    },
+    {
+      "heading": "Minimum Ah Math: 200Ah vs. 300Ah LiFePO4 for 30A Inverter-Fed Loads",
+      "paragraphs": [
+        "Most 100Ah 12V LiFePO4 RV batteries use a 100A continuous Battery Management System (BMS), capping one battery at ~1,280W DC or 1,126W AC. If your Class C uses a 2,000W inverter (16.7A AC max), full output draws 2,273W DC—or 177.5A at 12.8V (189.4A at 12.0V). A single 100Ah battery will trip its over-current protection within seconds, making 200Ah (two 100Ah batteries in parallel) the absolute floor for 2,000W operation.",
+        "If your Class C runs a 3,000W inverter-charger near full 30A transfer switch capacity (25A AC, 3,000W), DC demand jumps to 3,409W—equal to 266.3A at 12.8V and 284.1A at 12.0V. That exceeds a 200Ah bank's 200A BMS rating, requiring a minimum 300Ah LiFePO4 bank (300A combined BMS, 3,840Wh nominal). Running 180A–280A loads on AGM triggers severe Peukert loss, shrinking a 200Ah AGM bank's usable energy from 1,200Wh to ~750Wh and requiring 500Ah–600Ah of AGM."
+      ]
+    },
+    {
+      "heading": "Class C Appliance Loads and Runtime on 200Ah vs. 300Ah Banks",
+      "paragraphs": [
+        "Even when your BMS handles the peak surge, usable watt-hours determine how long your Class C survives off-grid before needing a recharge. At a safe 85% Depth of Discharge (DoD), a 200Ah 12V LiFePO4 bank delivers 2,176Wh DC (1,915Wh AC after 88% inverter efficiency), while a 300Ah LiFePO4 bank yields 3,264Wh DC (2,872Wh AC). Heavy 120V appliances deplete those reserves rapidly.",
+        "Below is what typical Class C appliances consume per hour through a 30A transfer switch and how much battery capacity they burn on a 12.8V LiFePO4 system:"
+      ],
+      "list": {
+        "items": [
+          "1,000W Microwave (1,550W wall draw / 12.9A AC): Pulls ~138A DC (1,761W DC); a 15-minute cooking session consumes 440Wh (34.4Ah), leaving 80% of a 200Ah bank intact.",
+          "13,500 BTU Rooftop A/C with Soft Start (~1,650W running / 13.8A AC): Pulls ~146A DC (1,875W DC); runs only 1.16 hours on 200Ah or 1.74 hours on 300Ah at 85% DoD.",
+          "1,500W Space Heater or Hair Dryer (12.5A AC): Pulls ~133A DC (1,705W DC); drains 133Ah per hour, exhausting a 200Ah bank's usable 170Ah in 76 minutes.",
+          "Residential Fridge + Starlink + TV + Lights (~280W average AC): Pulls ~25A DC (318W DC); runs 6.8 hours overnight on 200Ah or 10.2 hours with plenty of margin on 300Ah."
+        ]
+      }
+    },
+    {
+      "heading": "Voltage Drop, Transfer Switch Wiring, and BMS Surge Limits",
+      "paragraphs": [
+        "Class C house batteries often sit under the entry steps 6 to 10 feet from the inverter and 30A transfer switch. At 250A DC, a 16-foot round-trip run of 1/0 AWG copper drops 0.41V, pulling a 12.4V bank down to 11.99V and risking premature low-voltage shutdowns. Upgrading to 2/0 AWG (0.33V drop) or 4/0 AWG (0.21V drop) with a 250A–350A Class T fuse keeps sag under 2%.",
+        "Also account for transfer switch mechanics and surge loads. Quality 30A transfer switches use break-before-make relays with a 15–30ms transfer gap and a 20–30 second generator warm-up delay. Meanwhile, a rooftop A/C without a soft-start kit pulls 45A–55A AC (500A+ DC) at startup—tripping even a 300Ah LiFePO4 BMS unless you add a soft starter or upgrade to 400Ah."
+      ]
+    },
+    {
+      "heading": "Replenishing a 200Ah–300Ah Class C Bank on the Road",
+      "paragraphs": [
+        "Sizing up to 200Ah or 300Ah LiFePO4 solves discharge limits, but you still have to put those amp-hours back. Relying on a Class C's factory chassis solenoid to charge a large lithium bank directly from a Ford E-350/E-450 or Mercedes Sprinter alternator can overheat the alternator or blow the chassis charge fuse due to low lithium internal resistance. Installing a dedicated 40A DC-to-DC charger caps alternator draw safely while delivering 576W (40A at 14.4V), recovering 120Ah to 160Ah over 3 to 4 hours of highway driving.",
+        "When parked at a 30A shore pedestal or running your onboard generator, ensure your converter outputs a true 14.4V to 14.6V lithium absorption profile rather than a legacy 13.6V lead-acid float. A 60A lithium converter refills 180Ah in roughly 3 hours, while adding 400W of rooftop solar harvests about 1,700Wh (133Ah) per day in 5.0 peak sun hours—keeping a 200Ah to 300Ah Class C bank topped off between driving days."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Minimum 12V Battery Bank Ah by Class C 30A Transfer Switch Load Profile",
+    "headers": ["AC Load Through 30A Switch", "Inverter Size", "Peak DC Draw (12.8V @ 88% Eff.)", "Minimum LiFePO4 Bank", "Equivalent AGM Bank"],
+    "rows": [
+      ["12.5A AC (1,500W)", "1,500W–2,000W", "133.2A DC", "200Ah (2,560Wh)", "400Ah (250+ lbs)"],
+      ["16.7A AC (2,000W)", "2,000W", "177.5A DC", "200Ah (2,560Wh)", "400Ah–500Ah"],
+      ["25.0A AC (3,000W)", "3,000W", "266.3A DC", "300Ah (3,840Wh)", "600Ah (380+ lbs)"],
+      ["30.0A AC Surge (3,600W)", "3,000W (Surge)", "319.6A DC", "400Ah (5,120Wh)", "600Ah–800Ah"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Recommended 30A Transfer Switch",
+    "title": "Go Power! TS-30 30A Automatic Transfer Switch",
+    "subtitle": "Automatically switches 120V 30A power between shore, generator, and inverter with a built-in generator delay.",
+    "specs": [
+      "30A @ 120V AC (3,600W max)",
+      "20–30 second generator warm-up delay",
+      "Dual-relay break-before-make isolation"
+    ],
+    "queryUS": "Go Power TS-30 30A automatic transfer switch RV",
+    "queryES": "interruptor transferencia automatico 30A RV autocaravana",
+    "ctaLabel": "Check 30A Transfer Switch Price"
+  },
+  "targetTransactionalSlug": "best-40a-dc-to-dc-rv-battery-charger",
+  "relatedSlugs": [
+    "best-40a-dc-to-dc-rv-battery-charger"
+  ],
+  "faqs": [
+    {
+      "question": "Can I use a single 100Ah LiFePO4 battery with a 30A transfer switch in a Class C RV?",
+      "answer": "Only if your inverter is 1,000W or smaller (under 8.5A AC) and never powers heavy 120V appliances. A single 100Ah LiFePO4 battery typically has a 100A BMS limit (about 1,126W AC max), so any 1,500W to 3,000W load will trip the BMS immediately."
+    },
+    {
+      "question": "Does a 30A transfer switch require a 300Ah battery bank by itself?",
+      "answer": "No—the 30A transfer switch only sets the 3,600W AC ceiling for shore or generator pass-through. Your minimum battery Ah depends on your inverter's wattage and peak AC draw: 200Ah LiFePO4 handles up to 2,000W (16.7A AC), while 300Ah LiFePO4 is needed for 2,500W to 3,000W (21A to 25A AC)."
+    },
+    {
+      "question": "How fast can a Class C alternator recharge a 200Ah or 300Ah lithium bank?",
+      "answer": "With a 40A DC-to-DC charger delivering ~576W (40A at 14.4V), you recover about 40Ah per hour of driving. That restores 160Ah in 4 hours without overloading your Class C chassis alternator."
+    }
+  ]
+}

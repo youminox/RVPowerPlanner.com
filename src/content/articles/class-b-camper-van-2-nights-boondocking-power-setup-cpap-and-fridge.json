@@ -1,0 +1,89 @@
+{
+  "id": 1173,
+  "type": "informational",
+  "cluster": "boondocking-setups",
+  "slug": "class-b-camper-van-2-nights-boondocking-power-setup-cpap-and-fridge",
+  "title": "Class B Camper Van Power Blueprint for 2 Nights (Cpap And Fridge)",
+  "metaDescription": "Calculate exact battery and solar sizing for a Class B camper van boondocking 2 nights with a CPAP machine and 12V fridge, including DC vs. inverter math.",
+  "primaryKeyword": "class b camper van 2 nights boondocking power setup cpap and fridge",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1094,
+  "directAnswer": "For 2 nights of Class B camper van boondocking with a 12V compressor fridge and CPAP, plan on 1,700Wh total energy using a 12V DC CPAP cord (no humidifier) or 2,780Wh via an AC inverter with humidifier. A 200Ah 12V LiFePO4 battery (2,176Wh usable) handles the DC setup without solar, while 300Ah or 200W rooftop solar covers humidified CPAP use.",
+  "sections": [
+    {
+      "heading": "48-Hour Energy Math: 12V Compressor Fridge, CPAP, and Van Basics",
+      "paragraphs": [
+        "A two-night Class B boondocking trip spans roughly 48 hours of continuous house loads from Friday afternoon through Sunday afternoon. Your largest steady consumer is the 12V DC compressor refrigerator (typically 85L to 110L in Sprinter, Transit, or ProMaster builds). Drawing 45W to 50W (3.5A to 3.9A at 12.8V) at a 42% duty cycle in 75°F cabin air, the fridge consumes about 480Wh (37.5Ah) per 24 hours, or 960Wh across two days. In 85°F summer heat, duty cycle climbs toward 50%, pushing fridge demand to 600Wh per day (1,200Wh total).",
+        "Baseline van electronics add another 250Wh per day (500Wh over 48 hours): LED cabin lighting (15W × 4 hours = 60Wh), a MaxxAir roof vent fan on medium speed (25W × 6 hours = 150Wh), intermittent 12V water pump cycles (15Wh), and USB phone or tablet charging (25Wh). Before adding medical gear, your camper van already needs 1,460Wh to 1,700Wh just to keep food cold and air moving for two nights."
+      ]
+    },
+    {
+      "heading": "DC CPAP Cord vs. 120V Inverter: The 4x Overnight Penalty",
+      "paragraphs": [
+        "How you power your CPAP machine determines whether a modest lithium bank survives the weekend or trips low-voltage cutoff at 3:00 a.m. Running a modern travel or full-size CPAP (such as a ResMed AirSense 11) through a manufacturer 12V/24V DC-DC converter with the heated humidifier and heated hose turned off draws roughly 15W average. Over an 8-hour sleep window, that equals just 120Wh (9.4Ah at 12.8V) per night, or 240Wh across two nights.",
+        "By contrast, plugging the same CPAP into a pure sine wave inverter with the humidifier and heated tube enabled spikes consumption to 45W–55W, plus a 10% to 12% inverter conversion loss and 12W–15W of continuous inverter idle draw. Total battery drain jumps to roughly 68W, or 540Wh (42.2Ah) per night—1,080Wh over two nights. Switching to a native DC CPAP power cord saves 840Wh over a single weekend."
+      ],
+      "list": {
+        "items": [
+          "DC-Optimized 2-Night Budget (No Humidifier): 960Wh fridge + 240Wh DC CPAP + 500Wh van basics = 1,700Wh total (133Ah at 12.8V).",
+          "Warm-Weather AC CPAP Budget (With Humidifier): 1,200Wh fridge + 1,080Wh AC CPAP + 500Wh van basics = 2,780Wh total (217Ah at 12.8V).",
+          "Cold-Weather Diesel/Propane Heater Penalty: Add 180Wh per night (360Wh total) for furnace blower draw and glow-plug ignition cycles."
+        ]
+      }
+    },
+    {
+      "heading": "Sizing Your 12V LiFePO4 Bank for Zero-Solar Reliability",
+      "paragraphs": [
+        "Using an 85% safe Depth of Discharge (DoD) leaves a 15% bottom reserve so your Battery Management System (BMS) never shuts down your CPAP mid-sleep. A single 100Ah 12V LiFePO4 battery holds 1,280Wh nominal and only 1,088Wh usable—falling 612Wh short of even the DC-optimized 2-night requirement if clouds or tree cover block your solar panels.",
+        "Stepping up to a 200Ah 12V LiFePO4 bank delivers 2,560Wh nominal and 2,176Wh usable, covering the 1,700Wh DC-CPAP weekend with 476Wh (roughly 19% reserve) left over at zero solar input. If you require heated humidification on your CPAP or camp in hot desert conditions, a 300Ah LiFePO4 bank (3,840Wh nominal / 3,264Wh usable) comfortably absorbs the 2,780Wh load with 484Wh to spare."
+      ]
+    },
+    {
+      "heading": "Fitting Solar and DC-DC Alternator Charging on a Narrow Van Roof",
+      "paragraphs": [
+        "Class B camper van roofs have tight real estate between roof rails, a rooftop A/C unit, and a vent fan, typically limiting rigid rooftop solar to 200W–400W. Because flat-mounted van panels lose roughly 20% to sun angle and roof heat, a 200W array with an MPPT controller harvests about 720Wh per day in 4.5 peak sun hours (200W × 4.5h × 0.80). Across one full Saturday sun window plus arrival and departure afternoons (~1,100Wh total harvest), 200W of solar reduces a 2,780Wh humidified-CPAP weekend to 1,680Wh of net battery draw—bringing it safely inside a 200Ah LiFePO4 bank.",
+        "If you boondock under dense forest canopy where rooftop solar drops below 150Wh/day, a 30A to 50A DC-DC alternator charger is your best Class B backup. Driving just two hours between trailheads with a 40A DC-DC charger pushing 14.2V at 90% efficiency restores roughly 1,022Wh (80Ah) to your house bank. For larger multi-day rigs or full lithium-plus-solar overhauls, compare complete system packages in our guide to the best Class A motorhome lithium upgrade kit."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "2-Night (48-Hour) Class B Camper Van Power & Battery Sizing Matrix",
+    "headers": ["Boondocking Profile", "48-Hr Load (Wh)", "48-Hr Draw (Ah @ 12.8V)", "Min. LiFePO4 (No Solar)", "With 200W MPPT Solar"],
+    "rows": [
+      ["DC CPAP (No Humidifier) + Moderate Fridge", "1,700 Wh", "133 Ah", "200Ah (2,176Wh usable)", "100Ah–200Ah (net ~600Wh)"],
+      ["AC CPAP (Humidifier) + Warm Fridge", "2,780 Wh", "217 Ah", "300Ah (3,264Wh usable)", "200Ah (net ~1,680Wh)"],
+      ["2x DC CPAPs + Fridge + Diesel Heater", "2,300 Wh", "180 Ah", "300Ah (3,264Wh usable)", "200Ah (net ~1,200Wh)"],
+      ["Single 100Ah LiFePO4 Reference", "1,088 Wh max", "85 Ah max", "Insufficient for 2 nights", "Requires 200W+ full sun"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Class B 2-Night Sweet Spot",
+    "title": "Renogy 12V 200Ah LiFePO4 Battery + 200W MPPT Solar Kit",
+    "subtitle": "Provides 2,176Wh usable lithium storage paired with compact 200W solar charging for Class B van roofs.",
+    "specs": [
+      "2,560Wh nominal / 2,176Wh usable at 85% DoD",
+      "200W monocrystalline solar + MPPT (~720Wh/day)",
+      "Built-in BMS with low-temp charging protection"
+    ],
+    "queryUS": "200Ah 12V LiFePO4 battery 200W MPPT solar kit camper van",
+    "queryES": "bateria LiFePO4 12V 200Ah kit solar 200W MPPT camper",
+    "ctaLabel": "View 200Ah + 200W Kit"
+  },
+  "targetTransactionalSlug": "best-class-a-motorhome-lithium-upgrade-kit",
+  "relatedSlugs": ["best-class-a-motorhome-lithium-upgrade-kit"],
+  "faqs": [
+    {
+      "question": "Can one 100Ah LiFePO4 battery run a CPAP and 12V fridge for 2 nights?",
+      "answer": "Not reliably without strong solar or driving. A 100Ah LiFePO4 battery only provides 1,088Wh usable at 85% DoD, while a 12V fridge, DC CPAP, lights, and fan require roughly 1,700Wh over 48 hours."
+    },
+    {
+      "question": "How many watts of solar do I need on a Class B van for a CPAP and fridge?",
+      "answer": "At least 200W of rooftop solar with an MPPT controller (~720Wh/day in 4.5 sun hours) paired with a 200Ah LiFePO4 battery. If you use a heated CPAP humidifier or camp in shade, step up to 300W–400W or add a 40A DC-DC alternator charger."
+    },
+    {
+      "question": "How much battery power does a 12V DC CPAP cord actually save?",
+      "answer": "Using a dedicated 12V/24V DC CPAP adapter with the humidifier off cuts overnight draw from roughly 540Wh (via an AC inverter with humidifier on) down to ~120Wh—saving 840Wh over a two-night trip."
+    }
+  ]
+}

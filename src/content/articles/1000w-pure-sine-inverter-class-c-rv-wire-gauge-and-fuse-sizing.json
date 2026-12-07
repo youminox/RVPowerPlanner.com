@@ -1,0 +1,85 @@
+{
+  "id": 803,
+  "type": "informational",
+  "cluster": "inverters-chargers",
+  "slug": "1000w-pure-sine-inverter-class-c-rv-wire-gauge-and-fuse-sizing",
+  "title": "1000w Pure Sine Inverter in a Class C Rv: AWG Cable & Fuse Sizing",
+  "metaDescription": "Calculate exact DC amp draw, AWG cable gauge, voltage drop, and Class T fuse sizing for a 1,000W pure sine inverter in a Class C RV.",
+  "primaryKeyword": "1000w pure sine inverter class c rv wire gauge and fuse sizing",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1104,
+  "directAnswer": "A 1,000W pure sine inverter on a 12V Class C RV battery bank draws up to 108A continuous at 10.5V low-voltage cutoff (88% efficiency). Use 4 AWG 105°C copper cable for runs up to 6 feet one-way, or upgrade to 2 AWG for 7–10 feet, protected by a 150A Class T fuse within 7 inches of the battery.",
+  "sections": [
+    {
+      "heading": "Calculating Peak and Continuous DC Amps at 12V",
+      "paragraphs": [
+        "Sizing cables by dividing 1,000W by 12V (83.3A) is a common mistake that leads to overheated terminals and premature low-voltage alarms. Pure sine inverters typically operate at 88% conversion efficiency, meaning 1,000W of 120V AC output requires 1,136W of DC input power. You must also size for worst-case battery voltage: when a 12V bank dips to 10.5V under heavy load, current climbs to 108.2A continuous (1,136W ÷ 10.5V), compared to 88.8A at a resting 12.8V LiFePO4 voltage.",
+        "In addition to continuous draw, most 1,000W pure sine inverters support a 2,000W surge for 1 to 3 seconds to start inductive motors like a small compressor fridge or blender. At 11.5V under sag, a 2,000W surge pulls roughly 198A DC. While wire insulation does not melt during a two-second motor startup, undersized cables create enough voltage drop during that surge to trigger the inverter's low-voltage disconnect and shut down your appliances."
+      ]
+    },
+    {
+      "heading": "Class C RV Cable Runs and Voltage Drop Math",
+      "paragraphs": [
+        "Unlike a compact camper van where the inverter often sits inches from the house battery, Class C motorhomes frequently house batteries under the entry stepwell or in an exterior skirt compartment. Mounting your 1,000W inverter inside a dinette bench or pass-through bay usually creates a 5-foot to 10-foot one-way cable run—which equals 10 to 20 feet of total round-trip circuit length (positive plus negative).",
+        "To keep voltage drop below the ABYC 3% threshold (0.36V on a 12V system) at 108A, check the copper resistance math before buying cable. Using 105°C marine-grade copper, 4 AWG wire (0.0002485 ohms/ft) over a 12-foot round-trip drops 0.32V (2.68%), which passes comfortably. Stretch that same 4 AWG cable to a 20-foot round-trip (10 feet one-way) and voltage drop jumps to 0.54V (4.47%), wasting 58W as heat and starving the inverter. Upgrading to 2 AWG (0.0001563 ohms/ft) at 20 feet round-trip cuts drop back down to 0.34V (2.81%)."
+      ],
+      "list": {
+        "items": [
+          "1–6 ft one-way (2–12 ft round-trip): 4 AWG 105°C copper (0.32V drop max at 108A, 2.68%).",
+          "7–10 ft one-way (14–20 ft round-trip): 2 AWG 105°C copper (0.34V drop max at 108A, 2.81%).",
+          "11–15 ft one-way (22–30 ft round-trip): 1/0 AWG 105°C copper (0.32V drop max at 108A, 2.65%).",
+          "Always use fine-strand tinned marine or welding cable rated for 105°C insulation—never stiff household THHN building wire."
+        ]
+      }
+    },
+    {
+      "heading": "Selecting and Placing the Main DC Fuse",
+      "paragraphs": [
+        "Your overcurrent protection device exists to protect the DC cable from catching fire during a dead short, not to protect the inverter's internal electronics. Multiply your 108.2A continuous load by the standard 125% continuous-duty safety factor to get a minimum fuse rating of 135.3A. Rounding up to the next standard size gives you a 150A fuse—which stays safely below the 160A free-air ampacity of 4 AWG 105°C cable and well below the 210A ampacity of 2 AWG cable.",
+        "Mount the fuse holder within 7 inches (18 cm) of the positive battery terminal or main busbar on the ungrounded positive conductor. If your Class C uses LiFePO4 batteries, choose a Class T fuse rated for 20,000A interrupt capacity rather than a cheaper ANL or AGU glass fuse. Lithium banks can discharge over 1,000A into a direct short, which can arc across a blown ANL element and fail to open the circuit."
+      ]
+    },
+    {
+      "heading": "Chassis Grounding and Battery Bank Headroom",
+      "paragraphs": [
+        "Every 1,000W inverter includes a dedicated chassis ground lug on its outer casing, separate from the main negative DC terminal. Connect this lug to your Class C's steel frame rail or negative DC busbar using a copper conductor sized at least one gauge smaller than your main DC cables—typically 6 AWG when running 4 AWG or 2 AWG supply lines. This ensures a safe fault path if an internal 120V AC wire ever contacts the metal inverter housing.",
+        "Finally, verify that your house battery bank can sustain 108A continuous plus 198A surge without tripping a Battery Management System (BMS) overcurrent limit. A single 100Ah 12V LiFePO4 battery with a 100A BMS will often shut down at 900W to 1,000W of AC load. Pairing your 1,000W inverter with either a 150Ah/200Ah lithium battery (150A–200A BMS) or two 100Ah batteries in parallel prevents nuisance trips and gives you enough usable watt-hours for real off-grid cooking. For unit comparisons, see our guide to the best 1000W pure sine inverter for camper vans."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "1,000W 12V Pure Sine Inverter Wire Gauge & Fuse Matrix (108A Continuous)",
+    "headers": ["One-Way Run", "Round-Trip Length", "Min. Cable (105°C)", "Voltage Drop @ 108A", "Recommended Fuse"],
+    "rows": [
+      ["Up to 6 ft", "Up to 12 ft", "4 AWG Copper", "0.32V (2.68%)", "150A Class T"],
+      ["7 to 10 ft", "14 to 20 ft", "2 AWG Copper", "0.34V (2.81%)", "150A Class T"],
+      ["11 to 15 ft", "22 to 30 ft", "1/0 AWG Copper", "0.32V (2.65%)", "150A–175A Class T"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top 1,000W Class C Pick",
+    "title": "Renogy 1000W 12V Pure Sine Wave Inverter",
+    "subtitle": "Delivers 1,000W continuous / 2,000W surge pure sine power with 90%+ peak efficiency and wired remote.",
+    "specs": ["1,000W continuous / 2,000W surge", "4 AWG–2 AWG terminal lugs", "Built-in GFCI & remote switch"],
+    "queryUS": "Renogy 1000W 12V pure sine wave inverter",
+    "queryES": "Renogy 1000W 12V inversor onda pura",
+    "ctaLabel": "Check 1,000W Inverter Price"
+  },
+  "targetTransactionalSlug": "best-1000w-pure-sine-inverter-camper-van",
+  "relatedSlugs": ["best-1000w-pure-sine-inverter-camper-van"],
+  "faqs": [
+    {
+      "question": "Can I use 4 AWG wire for a 1000W inverter in a Class C RV?",
+      "answer": "Yes, 4 AWG 105°C copper cable is safe for a 1,000W 12V inverter if the one-way distance from the battery to the inverter is 6 feet or less (12 feet round-trip), keeping voltage drop at 2.68% under a 108A load. For 7 to 10 feet one-way, upgrade to 2 AWG."
+    },
+    {
+      "question": "What size fuse do I need for a 1000W pure sine inverter?",
+      "answer": "Use a 150A fuse installed within 7 inches of the positive battery terminal. This covers the 108A continuous draw at 10.5V with a 125% safety margin (135A) while staying safely below the ampacity limit of 4 AWG or 2 AWG 105°C copper cable."
+    },
+    {
+      "question": "Will one 100Ah lithium battery run a 1000W inverter?",
+      "answer": "Usually not at full 1,000W output. Most 100Ah LiFePO4 batteries have a 100A BMS limit, while a 1,000W inverter draws 90A to 108A continuous plus up to 198A on motor surges. Use a 150A–200A BMS battery or two 100Ah batteries in parallel."
+    }
+  ]
+}

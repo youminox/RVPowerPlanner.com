@@ -1,0 +1,92 @@
+{
+  "id": 687,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "aili-battery-monitor-peukert-exponent-settings-agm-bank",
+  "title": "Aili Battery Monitor for AGM BANK: Peukert Exponent & Tail Current Setup",
+  "metaDescription": "Configure your Aili battery monitor for an AGM bank with accurate Peukert exponent compensation, tail current sync steps, capacity derating, and RV load math.",
+  "primaryKeyword": "aili battery monitor peukert exponent settings agm bank",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1132,
+  "directAnswer": "Most standard Aili shunt battery monitors lack native Peukert exponent and tail current menu fields, tracking raw amp-hours linearly instead. For a 12V AGM bank (Peukert exponent 1.15–1.25), compensate by setting your ALARM threshold to 55%–60% for heavy inverter loads, setting FULL sync voltage to 14.3V, and manually syncing 100% only after charge current tapers to 1%–2% of capacity.",
+  "sections": [
+    {
+      "heading": "How Peukert's Law Shrinks Usable AGM Capacity Under RV Loads",
+      "paragraphs": [
+        "AGM battery manufacturers rate capacity at the 20-hour discharge rate (C20). A 200Ah 12V AGM bank delivers 10A continuously for 20 hours (2,400Wh total), leaving 100Ah or 1,200Wh of safe usable energy at a 50% Depth of Discharge (DoD). However, Peukert's Law dictates that as discharge current rises, chemical reaction efficiency inside lead-acid plates drops sharply, with typical AGM Peukert exponents (k) falling between 1.15 and 1.25.",
+        "Consider running a 1,200W coffee maker through a 90% efficient RV inverter. That AC load pulls roughly 1,333W on the DC side, or 111A at 12.0V. On a 200Ah AGM bank with a 1.20 Peukert exponent, a 111A draw shrinks effective total capacity from 200Ah down to roughly 124Ah (1,488Wh). Drawing just 50Ah during morning coffee and microwave use consumes around 40% of your real Peukert-adjusted reserve rather than 25%."
+      ]
+    },
+    {
+      "heading": "Why Standard Aili Shunt Monitors Track Linear Amp-Hours",
+      "paragraphs": [
+        "The popular Aili 80V 100A and 350A battery monitors measure bidirectional current across a precision 75mV shunt wired between the main battery negative terminal (B-) and all RV loads and chargers (P-). Because the display integrates raw amp-hours (Amps multiplied by Hours) linearly with roughly 1% shunt accuracy, it does not include a programmable Peukert exponent or automated tail-current percentage field.",
+        "This linear counting creates a dangerous blind spot when boondocking with an inverter. If you run a 100A inverter load for 30 minutes, the Aili subtracts exactly 50Ah and displays 75% State of Charge on a 200Ah bank. In reality, Peukert losses and voltage sag have pushed your AGM plates much closer to their 50% safe floor, meaning waiting until the screen reads 50% risks sulfation and shortened battery life."
+      ]
+    },
+    {
+      "heading": "Step-by-Step Aili Battery Monitor Settings for an AGM Bank",
+      "paragraphs": [
+        "To keep your Aili monitor honest on a 12V AGM bank, hold the SET button for 3 seconds to enter the programming menu and adjust four core parameters. Use the following baseline values for a 200Ah 12V AGM bank (scale CAP proportionally for 100Ah or 400Ah banks):"
+      ],
+      "list": {
+        "items": [
+          "CAP (Nominal Capacity): Enter 200.0 Ah for light DC-only camping, or derate to 165.0–170.0 Ah if you regularly run 50A–100A inverter appliances.",
+          "FULL (100% Auto-Sync Voltage): Set to 14.3V or 14.4V (28.6V–28.8V for 24V banks) so the monitor only resets when absorption voltage is reached.",
+          "ZERO / LOW V (Empty Voltage Reference): Set to 10.8V–11.0V as a hard low-voltage warning reference, never as a routine daily discharge target.",
+          "ALARM (Low Capacity Alert): Raise the audible alarm from 50% to 55%–60% (or 65% with frequent 1,000W+ inverter loads) to protect AGM cycle life."
+        ]
+      }
+    },
+    {
+      "heading": "Dialing In Tail Current Syncing on an AGM Bank",
+      "paragraphs": [
+        "Even with FULL set to 14.3V, voltage alone cannot confirm a full AGM charge. During bulk charging, an MPPT solar controller or 45A converter can push terminal voltage to 14.4V while the battery is only 80% full—leaving 40Ah missing from a 200Ah bank. True 100% State of Charge occurs only at the end of the absorption stage when charge current tapers to the battery's tail current, which is 1% to 2% of the C20 rating (2.0A to 4.0A for a 200Ah bank, or 1.0A to 2.0A for a 100Ah bank).",
+        "Because the Aili monitor lacks a dedicated tail-current trigger, perform a quick manual verification whenever you top off on shore power or solar. Watch the live amp readout while voltage holds steady at 14.3V–14.4V; once net charging current stays below 2% of your C20 capacity for 20 to 30 minutes, hold the UP button for 3 seconds to force an accurate 100% reset. If your factory RV converter drops straight to a 13.6V float, your AGM bank will stall near 85%–90% SoC, costing 20Ah to 30Ah of usable capacity."
+      ]
+    },
+    {
+      "heading": "When to Derate Capacity vs. Upgrade Your RV Power Monitor",
+      "paragraphs": [
+        "If your boondocking setup relies mostly on 12V DC loads—such as LED lights, a water pump, a furnace blower, and a 12V compressor fridge averaging 4A to 8A (48W to 96W)—you are discharging slower than the C20 rate. At those gentle currents, Peukert losses stay under 3%, making a properly calibrated Aili monitor accurate enough for multi-day off-grid planning.",
+        "Conversely, if you run Starlink, induction cooktops, or high-wattage hair dryers pulling 80A to 150A through an inverter, Peukert losses exceed 25% to 35% and manual capacity derating becomes guesswork. In those high-draw rigs, compare Peukert-capable shunts in our guide to the best RV power usage monitors for 30A and 50A rigs so your monitor automatically adjusts remaining amp-hours for both heavy inverter surges and low tail currents."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "200Ah 12V AGM Effective Capacity & Aili Alarm Targets by Load (Peukert k = 1.20)",
+    "headers": ["RV Load Profile", "DC Current Draw", "Effective AGM Capacity", "Safe 50% Usable Ah", "Recommended Aili Alarm"],
+    "rows": [
+      ["12V Fridge + LED Lights (120W)", "10.0A (C20)", "200 Ah (2,400 Wh)", "100 Ah (1,200 Wh)", "50% SoC"],
+      ["Laptop + Starlink + Fan (360W)", "30.0A (C6.7)", "161 Ah (1,932 Wh)", "80.5 Ah (966 Wh)", "55% SoC"],
+      ["700W Microwave via Inverter", "65.0A (C3.1)", "138 Ah (1,656 Wh)", "69.0 Ah (828 Wh)", "60% SoC"],
+      ["1,200W Coffee Maker via Inverter", "111.0A (C1.8)", "124 Ah (1,488 Wh)", "62.0 Ah (744 Wh)", "65% SoC"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Recommended Shunt Monitor",
+    "title": "AiLi 80V 350A Battery Monitor with Precision Shunt",
+    "subtitle": "Tracks real-time voltage, amps, watts, and amp-hours across 12V/24V/48V AGM and lithium RV banks.",
+    "specs": ["0–350A bidirectional shunt", "8V–80V operating range", "±1% voltage & current accuracy"],
+    "queryUS": "AiLi battery monitor 350A shunt RV",
+    "queryES": "AiLi monitor bateria 350A shunt",
+    "ctaLabel": "Check AiLi Battery Monitor Price"
+  },
+  "targetTransactionalSlug": "best-rv-power-usage-monitor-30a-50a",
+  "relatedSlugs": ["best-rv-power-usage-monitor-30a-50a"],
+  "faqs": [
+    {
+      "question": "Does the Aili battery monitor have a Peukert exponent setting?",
+      "answer": "No. Standard Aili shunt monitors (such as the 100A and 350A models) count amp-hours linearly and do not include a Peukert exponent menu. Compensate by raising your low-capacity alarm to 55%–65% on high-draw AGM banks."
+    },
+    {
+      "question": "What tail current should I look for before resetting my Aili monitor to 100%?",
+      "answer": "Wait until your AGM charger holds 14.3V–14.4V absorption and charging current drops to 1%–2% of your bank's C20 rating—for example, 2A to 4A on a 200Ah bank—before holding the UP button to sync 100%."
+    },
+    {
+      "question": "What voltage should I set for FULL on an Aili monitor with AGM batteries?",
+      "answer": "Set the FULL voltage parameter to 14.3V or 14.4V for a 12V AGM bank. Setting it lower (such as 13.6V float) triggers premature 100% resets before the absorption stage finishes."
+    }
+  ]
+}

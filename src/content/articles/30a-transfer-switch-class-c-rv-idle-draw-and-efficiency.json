@@ -1,0 +1,92 @@
+{
+  "id": 941,
+  "type": "informational",
+  "cluster": "inverters-chargers",
+  "slug": "30a-transfer-switch-class-c-rv-idle-draw-and-efficiency",
+  "title": "30a Transfer Switch in a Class C Rv: Standby Draw & Conversion Efficiency",
+  "metaDescription": "Calculate 30A transfer switch idle draw and conversion efficiency in a Class C RV. Compare relay coil losses, inverter tare draw, and daily amp-hour math.",
+  "primaryKeyword": "30a transfer switch class c rv idle draw and efficiency",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1207,
+  "directAnswer": "A standalone 30A RV transfer switch has zero 12V DC idle draw when unpowered and 99.9% pass-through efficiency, consuming just 3W to 8W AC only while its relay coil is energized. However, when fed by a 2,000W inverter in a Class C RV, combined inverter tare draw (15W–25W) and conversion losses (88%–91%) consume 400Wh to 650Wh daily.",
+  "sections": [
+    {
+      "heading": "How a 30A Transfer Switch Affects Class C Idle Draw",
+      "paragraphs": [
+        "In a standard 30A Class C RV (120V AC, 3,600W maximum), a standalone Automatic Transfer Switch (ATS) such as a 30A mechanical contactor unit draws 0 watts from your 12V house battery when shore power and your onboard generator are off. Its internal 120V AC relay coil only energizes when live AC voltage arrives on the priority or secondary input, pulling roughly 3W to 8W AC (0.025A to 0.067A at 120V) to hold the brass contacts closed.",
+        "The real parasitic drain appears when you wire a 2,000W pure sine wave inverter—or an inverter-charger with a built-in 30A transfer relay—into that Class C distribution panel. Even with every 120V outlet idle, an active 2,000W inverter pulls 12W to 25W of no-load tare current from a 12.8V LiFePO4 bank (0.94A to 1.95A DC). Over 24 hours, that standby draw alone burns 288Wh to 600Wh (22.5Ah to 46.9Ah), and if the inverter energizes an external ATS relay coil at 5W AC, inverter conversion losses turn that coil into another 0.45A DC continuous drain."
+      ]
+    },
+    {
+      "heading": "Pass-Through Efficiency vs. Inverter Conversion Losses",
+      "paragraphs": [
+        "When your Class C RV is plugged into a 30A campground pedestal or running a 4,000W Onan generator, the 30A transfer switch acts as a direct mechanical bridge. Healthy silver-alloy relay contacts carry 2 to 5 milliohms (0.002–0.005 Ω) of resistance. Using the power dissipation formula (I² × R), a 15A load (1,800W) loses just 0.9W across the contacts—99.95% efficiency—while a maximum 30A load (3,600W) loses 3.6W, or 99.90% efficiency with less than 0.15V drop.",
+        "Efficiency drops sharply the moment your 30A ATS switches over to battery-backed inverter power. A quality 2,000W pure sine wave inverter achieves 88% to 92% conversion efficiency in its sweet spot between 400W and 1,200W AC. At light loads like a 90W residential TV or laptop charger, however, a 18W inverter idle draw drags total system efficiency down to roughly 80%–83% (110W DC drawn for 90W AC delivered, or 8.6A at 12.8V). At heavy 1,800W microwave loads, 158A+ of DC current heats 2/0 AWG cables and MOSFETs, pulling efficiency back down near 86%."
+      ]
+    },
+    {
+      "heading": "24-Hour Class C Boondocking Math: Standby Drain Breakdown",
+      "paragraphs": [
+        "To size your Class C battery bank accurately, you have to combine the 30A transfer switch's active state, inverter idle hours, and conversion overhead. Here is how four common Class C operating modes affect a 12.8V LiFePO4 bank over a 24-hour boondocking day:"
+      ],
+      "list": {
+        "items": [
+          "Standalone 30A ATS (Inverter Off, Shore/Gen Off): 0W DC idle draw = 0Wh and 0Ah lost over 24 hours.",
+          "2,000W Inverter Left On 24/7 + External 30A ATS Coil (5W AC): ~23W total DC draw (1.80A at 12.8V) = 552Wh (43.1Ah) wasted before plugging in a single appliance.",
+          "Inverter-Charger Built-In 30A Relay in ECO/Search Mode (30W threshold): ~4W DC idle draw (0.31A at 12.8V) = 96Wh (7.5Ah) per 24 hours.",
+          "Active Evening Use (Inverter On 5 hrs for 600W TV/Coffee/Laptop + 89% Eff.): 5h × 20W idle (100Wh) + (3,000Wh AC ÷ 0.89 = 3,371Wh DC) = 3,471Wh (271.2Ah) total DC draw."
+        ]
+      }
+    },
+    {
+      "heading": "Wiring a 30A Transfer Switch to Prevent Parasitic Loops",
+      "paragraphs": [
+        "The single biggest efficiency killer in a Class C RV retrofit is wiring the 30A transfer switch ahead of the factory 45A or 55A AC-to-DC converter. If your inverter feeds the main 30A breaker panel and the converter breaker stays on, the inverter powers the converter, which then tries to charge the same battery feeding the inverter. Because the converter runs at ~82% efficiency and the inverter runs at ~89%, that circular loop wastes roughly 27% of circulated power—burning 150W to 250W continuously until the battery hits low-voltage cutoff.",
+        "Always isolate the converter, electric water heater element (1,440W), and 13,500 BTU roof air conditioner (1,500W–1,800W running, 3,200W+ startup surge) onto a dedicated shore/generator-only sub-panel, or wire a second 30A ATS exclusively for inverter-backed outlets. Keep 12V DC runs between your battery bank and 2,000W inverter under 5 feet using 2/0 AWG or 4/0 AWG copper cable so DC line losses stay below 2% (under 0.25V drop at 160A)."
+      ]
+    },
+    {
+      "heading": "Cutting Standby Losses Without Sacrificing Convenience",
+      "paragraphs": [
+        "You do not need to give up 120V convenience to stop burning 40Ah a day on standby draw. Using a remote inverter switch near your Class C dinette or enabling ECO/search mode cuts overnight idle consumption from 20W down to 3W–5W, saving roughly 360Wh (28Ah) every night—equivalent to adding an extra 100W rooftop solar panel in winter sun.",
+        "If you are upgrading your Class C coach from a basic shore-only setup to full off-grid AC power, review our top-tested picks in the best 2000W pure sine wave inverter for RV guide to compare built-in 30A transfer relays, low-idle-draw ECO modes, and surge ratings before you buy."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "30A Transfer Switch & 2,000W Inverter Efficiency and Standby Draw in a Class C RV (12.8V Bank)",
+    "headers": ["Operating Mode", "Idle Draw (W)", "24h Standby Loss", "Conversion / Pass-Through Eff.", "Net DC Draw at 1,000W AC Load"],
+    "rows": [
+      ["Shore / Generator Pass-Through (ATS Closed)", "3W–8W AC (coil)", "0Wh DC (powered by AC)", "99.9%", "0A DC"],
+      ["External 30A ATS + 2,000W Inverter (Always On)", "18W–25W DC", "432Wh–600Wh (33.8–46.9Ah)", "88%–91%", "88.2A DC (1,129W)"],
+      ["Inverter-Charger w/ 30A Relay (Normal Mode)", "15W–20W DC", "360Wh–480Wh (28.1–37.5Ah)", "89%–92%", "87.0A DC (1,114W)"],
+      ["Inverter-Charger w/ 30A Relay (ECO/Search Mode)", "3W–5W DC", "72Wh–120Wh (5.6–9.4Ah)", "89%–92%", "87.0A DC (1,114W)"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Reliable 30A RV Transfer Switch",
+    "title": "Go Power! TS-30 30 Amp Automatic Transfer Switch",
+    "subtitle": "Automatically switches your Class C RV between shore power, generator, and a 2,000W inverter with zero 12V battery drain when unpowered.",
+    "specs": ["30A / 120V AC (3,600W max) capacity", "0W DC idle draw; 99.9% contact efficiency", "20–30 second generator delay timer"],
+    "queryUS": "Go Power TS-30 30 amp automatic transfer switch RV",
+    "queryES": "interruptor transferencia automatico 30A caravana",
+    "ctaLabel": "Check 30A Transfer Switch Price"
+  },
+  "targetTransactionalSlug": "best-2000w-pure-sine-wave-inverter-rv",
+  "relatedSlugs": ["best-2000w-pure-sine-wave-inverter-rv"],
+  "faqs": [
+    {
+      "question": "Does a 30A RV transfer switch drain the 12V battery when boondocking?",
+      "answer": "No. A standalone 30A transfer switch uses a 120V AC relay coil and draws 0W from your 12V house battery when shore power, generator, and inverter are off. Only an active inverter feeding the switch creates a 12V standby drain (typically 12W to 25W)."
+    },
+    {
+      "question": "How much efficiency do you lose through a 30A transfer switch?",
+      "answer": "In AC pass-through mode (shore or generator), a 30A transfer switch is 99.9% efficient, losing only 0.9W at 15A or 3.6W at 30A across its contacts. Conversion losses of 8% to 13% come from your inverter turning 12V DC into 120V AC, not from the transfer switch itself."
+    },
+    {
+      "question": "Can a 2,000W inverter safely feed a 30A transfer switch in a Class C RV?",
+      "answer": "Yes, as long as high-draw loads like the roof A/C, electric water heater, and onboard battery converter are isolated from the inverter circuit. A 2,000W inverter supplies 16.7A at 120V AC, which fits comfortably inside a 30A transfer switch's 3,600W rating."
+    }
+  ]
+}

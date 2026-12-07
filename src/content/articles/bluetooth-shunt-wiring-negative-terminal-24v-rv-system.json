@@ -1,0 +1,90 @@
+{
+  "id": 798,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "bluetooth-shunt-wiring-negative-terminal-24v-rv-system",
+  "title": "Bluetooth Shunt for 24V RV SYSTEM: Negative Busbar & Shunt Wiring Diagram",
+  "metaDescription": "Step-by-step guide to wiring a Bluetooth shunt on a 24V RV system negative terminal and busbar, including 500A shunt math, cable sizing, and app settings.",
+  "primaryKeyword": "bluetooth shunt wiring negative terminal 24v rv system",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1187,
+  "directAnswer": "To wire a Bluetooth shunt on a 24V RV system, connect the battery bank negative terminal exclusively to the shunt's Battery Minus (B-) stud, and route the shunt's Load/System Minus (P-) stud to your main negative busbar. Connect all inverters, solar controllers, converters, and chassis grounds to that busbar, plus a fused 24V positive sense wire.",
+  "sections": [
+    {
+      "heading": "How a 24V RV Shunt Measures Every Amp on the Negative Side",
+      "paragraphs": [
+        "A Bluetooth battery shunt acts as a precision inline resistor placed on the negative return path of your 24V RV battery bank. A standard 500A / 50mV shunt has an exact internal resistance of 0.1 milliohms (0.0001 ohms). When your 24V LiFePO4 bank (25.6V nominal) powers a 2,400W AC load through a 90%-efficient inverter, the DC draw is 2,667W—or 104.2A at 25.6V (111.1A if voltage sags to 24.0V). Across the 0.1 milliohm shunt, that 104.2A current creates a tiny 10.42 millivolt drop and only 1.09W of heat, which the shunt's microprocessor samples thousands of times per second to count every amp-hour entering or leaving the bank.",
+        "Because 24V systems halve the current compared to 12V for the same wattage (104.2A vs. 208.4A), your shunt runs roughly four times cooler—since resistive heat follows I²R (104.2² × 0.0001 = 1.09W vs. 208.4² × 0.0001 = 4.34W). Even during a 300A inverter surge (7,680W at 25.6V), a 500A shunt experiences just 30mV of drop and 9.0W of dissipation, keeping voltage sag negligible as long as your negative lugs are properly sized and torqued."
+      ]
+    },
+    {
+      "heading": "Step-by-Step Negative Terminal and Busbar Wiring Order",
+      "paragraphs": [
+        "The golden rule of negative-side shunt wiring is absolute isolation between the battery negative post and the rest of the RV. Whether your 24V bank uses a single 24V 200Ah LiFePO4 battery (5,120Wh nominal, 4,352Wh usable at 85% DoD) or two 12V 200Ah batteries wired in series, only one heavy cable—or one dedicated battery-side busbar linking parallel 24V strings—may touch the Battery Minus (B-) terminal of the shunt. Follow this exact sequence to prevent stray paths:"
+      ],
+      "list": {
+        "items": [
+          "1. Isolate the bank: Switch off your 24V main disconnect, solar array breaker, and inverter before loosening any terminal.",
+          "2. Battery Negative to Shunt B-: Run an appropriately sized negative cable (typically 2/0 AWG or 4/0 AWG copper for 200A–300A continuous loads) from the 24V bank's negative terminal to the shunt's B- (Battery Minus) bolt.",
+          "3. Shunt P- to Main Negative Busbar: Connect a matching short jumper cable from the shunt's P- (Load/System Minus) bolt to your main 24V negative busbar.",
+          "4. Land all loads and chargers on the busbar: Attach the 24V inverter negative, MPPT solar charge controller negative, shore-power converter negative, 24V-to-12V buck converter negative, and RV chassis ground directly to the main negative busbar—never to the battery negative post.",
+          "5. Connect the fused positive sense wire: Run the shunt's thin red Vbatt+ wire (with a 1A to 2A inline fuse) to the 24V bank's positive terminal so the Bluetooth module powers on and reads 25.6V–29.2V accurately."
+        ]
+      }
+    },
+    {
+      "heading": "Why Bypassing the Shunt Breaks State of Charge Math",
+      "paragraphs": [
+        "Every wire left on the battery negative terminal or the B- side of the shunt creates an unmonitored current path that corrupts your State of Charge (SoC) percentage. Consider a common RV mistake: leaving a 40A MPPT solar charge controller or a 30A 24V-to-12V step-down converter grounded directly to the battery negative post. During a 5-hour sunny afternoon, that solar controller might push 35A at 28.4V (994W per hour, or 4,970Wh total) straight into the battery without passing through the shunt's resistive bar.",
+        "On a 24V 200Ah bank (5,120Wh nominal), 175Ah of uncounted solar charge equals an 87.5% SoC error in a single day. Your Bluetooth app would still warn that the battery is near 15% empty when it is actually 100% full—or worse, an unmonitored 24V-to-12V converter pulling 18A at 25.6V (460W) for 12V fridge and Starlink loads could drain 2,760Wh over 6 hours while the app falsely reports 75% remaining, triggering an unexpected BMS low-voltage shutdown overnight."
+      ]
+    },
+    {
+      "heading": "Cable Gauge, Torque Specs, and 24V App Calibration",
+      "paragraphs": [
+        "Even though a 24V RV architecture cuts DC amperage in half, high-output 3,000W to 5,000W inverters still demand heavy copper between the battery negative, the shunt, and the negative busbar. A 3,000W inverter at 90% efficiency draws 138.9A at 24.0V (3,333W DC), while a 5,000W inverter pulls 231.5A at 24.0V (5,556W DC). Pair a 500A shunt with 2/0 AWG marine-grade tinned copper for loads up to 225A, or 4/0 AWG for 250A–350A builds, and torque M10 shunt bolts to manufacturer specs (typically 15–21 Nm / 11–15 ft-lbs) so contact resistance never creates a hot spot.",
+        "Once physical wiring passes a thermal and multimeter check, open your Bluetooth monitor app and configure it specifically for 24V LiFePO4 chemistry rather than leaving 12V defaults. Set Battery Capacity to your bank's true 24V amp-hour rating (for example, 200Ah for a 5,120Wh bank—not 400Ah if two 12V 200Ah batteries are wired in series). Set Charged Voltage to 28.4V (0.4V below a 28.8V absorption target), Tail Current to 3% (6.0A on a 200Ah bank), Peukert Exponent to 1.05, and Charge Efficiency to 99%."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "24V RV Shunt Sizing, Current Draw, and Heat Loss by Inverter Load",
+    "headers": ["AC Inverter Load (90% Eff.)", "DC Watts Drawn", "Amps at 25.6V Nominal", "500A Shunt Drop (mV)", "Recommended Cable (B- / P-)"],
+    "rows": [
+      ["600W (Starlink + Laptop + TV)", "667 W", "26.1 A", "2.61 mV", "4 AWG Copper"],
+      ["1,500W (Coffee Maker / Microwave)", "1,667 W", "65.1 A", "6.51 mV", "1/0 AWG Copper"],
+      ["2,400W (15k BTU RV A/C Running)", "2,667 W", "104.2 A", "10.42 mV", "2/0 AWG Copper"],
+      ["3,600W (Dual Heavy Appliances)", "4,000 W", "156.3 A", "15.63 mV", "4/0 AWG Copper"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top 24V Bluetooth Shunt",
+    "title": "Victron Energy SmartShunt 500A/50mV IP65 Bluetooth Battery Monitor",
+    "subtitle": "Auto-detects 24V (6.5V–70V range) with 0.1mΩ precision, IP65 waterproofing, and instant smartphone SoC tracking.",
+    "specs": [
+      "500A continuous / 6.5V–70V DC range",
+      "Bluetooth app with 24V LiFePO4 presets",
+      "M10 heavy-duty copper terminal studs"
+    ],
+    "queryUS": "Victron SmartShunt 500A Bluetooth battery monitor",
+    "queryES": "Victron SmartShunt 500A monitor bateria bluetooth",
+    "ctaLabel": "Check 500A SmartShunt Price"
+  },
+  "targetTransactionalSlug": "best-smart-shunt-for-dual-battery-banks",
+  "relatedSlugs": ["best-smart-shunt-for-dual-battery-banks"],
+  "faqs": [
+    {
+      "question": "Does a 500A Bluetooth shunt work on a 24V RV battery bank?",
+      "answer": "Yes. Most 500A smart shunts (such as the Victron SmartShunt) accept 6.5V to 70V DC, making them fully compatible with 24V LiFePO4 systems (25.6V nominal, 28.8V–29.2V charging). Just ensure the positive sense wire is fused and connected to the 24V positive terminal."
+    },
+    {
+      "question": "Can I connect my RV chassis ground directly to the 24V battery negative terminal?",
+      "answer": "No. Your RV chassis ground must connect to the main negative busbar on the P- (Load/System Minus) side of the shunt. Connecting chassis ground directly to the battery negative post bypasses the shunt whenever 24V or 12V loads use the frame as a return path."
+    },
+    {
+      "question": "What happens if I put two 12V 200Ah batteries in series—what Ah do I enter in the shunt app?",
+      "answer": "Enter 200Ah, not 400Ah. Wiring two 12V 200Ah batteries in series doubles the voltage to 25.6V (5,120Wh total) while keeping capacity at 200Ah. Entering 400Ah would double your calculated watt-hours and cause inaccurate State of Charge readings."
+    }
+  ]
+}

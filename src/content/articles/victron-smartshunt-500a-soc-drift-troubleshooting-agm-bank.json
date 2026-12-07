@@ -1,0 +1,93 @@
+{
+  "id": 672,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "victron-smartshunt-500a-soc-drift-troubleshooting-agm-bank",
+  "title": "Victron Smartshunt 500a for AGM BANK: Fixing State-of-Charge (SoC) Drift",
+  "metaDescription": "Fix State-of-Charge (SoC) drift on a Victron SmartShunt 500A with an AGM RV battery bank. Learn exact Charged Voltage, Tail Current, Peukert, and Charge Efficiency settings.",
+  "primaryKeyword": "victron smartshunt 500a soc drift troubleshooting agm bank",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1184,
+  "directAnswer": "To stop State-of-Charge (SoC) drift on a Victron SmartShunt 500A with a 12V AGM bank, set Charged Voltage to 14.1V–14.2V (just below 14.4V absorption), Tail Current to 1.5%–2.0%, Charge Efficiency Factor to 88%–90%, and Peukert Exponent to 1.20. Then perform a Zero Current Calibration and verify all negative leads land on the shunt's load side.",
+  "sections": [
+    {
+      "heading": "Why Victron SmartShunt 500A Readings Drift on AGM Banks",
+      "paragraphs": [
+        "A Victron SmartShunt 500A calculates State of Charge by counting amp-hours flowing into and out of your RV battery bank, not by guessing from voltage alone. When those counts drift away from reality on an Absorbed Glass Mat (AGM) bank, the monitor almost always fails for one of two reasons: premature 100% synchronization or an inaccurate Charge Efficiency Factor (CEF). On a 200Ah 12V AGM bank (2,400Wh nominal, 1,200Wh usable at 50% Depth of Discharge), even a 10% drift hides 20Ah (240Wh) of missing energy—enough to drop resting voltage below 12.1V and trip a 12V fridge low-voltage cutout overnight.",
+        "Premature sync happens because the factory Charged Voltage default (often 13.2V) sits well below a 12V AGM bank's 14.4V–14.7V absorption target. Whenever a roof solar controller or alternator briefly holds 13.4V while current dips below the default 4.0% Tail Current (8.0A on a 200Ah bank), the SmartShunt falsely resets to 100% SoC even though the AGM plates are only 82% to 88% full."
+      ]
+    },
+    {
+      "heading": "Dialing In Charged Voltage, Tail Current, and Charge Efficiency",
+      "paragraphs": [
+        "Fixing optimistic SoC drift starts in VictronConnect under Settings > Battery. Set Charged Voltage to 0.2V to 0.3V below your charger's absorption voltage—typically 14.1V or 14.2V for a standard 14.4V AGM profile—and lower Tail Current to 1.5%–2.0% (3.0A to 4.0A on a 200Ah bank) with a 3-to-5-minute Charged Detection Time. This forces the SmartShunt to wait until the AGM bank actually finishes its absorption soak before resetting to 100%.",
+        "Next, adjust Charge Efficiency Factor (CEF) to 88%–90% instead of the 99% lithium setting. AGM chemistry converts roughly 10% to 12% of recharge energy into heat and internal recombination during absorption. If CEF stays at 99% while you recharge 100Ah (1,200Wh), the SmartShunt credits your bank with 99Ah stored when only 88Ah to 90Ah chemically stuck—creating an instant 10Ah to 12Ah error every single cycle."
+      ]
+    },
+    {
+      "heading": "Peukert Exponent Math Under Heavy RV Inverter Loads",
+      "paragraphs": [
+        "AGM batteries lose effective capacity as discharge current rises, governed by Peukert's Law. A 200Ah AGM bank rated at the 20-hour (C/20) rate delivers 10A for 20 hours, but running a 1,200W RV microwave through an 87%-efficient inverter pulls roughly 115A DC at 12.0V (1,200W / 0.87 / 12.0V). With a typical AGM Peukert Exponent of 1.20, a 30-minute microwave session (57.5Ah raw) consumes closer to 93.7Ah of Peukert-adjusted capacity.",
+        "If your SmartShunt Peukert Exponent is set to 1.05 (a LiFePO4 value) or left uncalibrated for your specific AGM datasheet, heavy inverter draws make the SoC display read artificially high until voltage suddenly sags below 11.8V. Verify your battery's C/20 amp-hour rating and set Peukert between 1.18 and 1.25 per the manufacturer's 20-hour and 5-hour discharge curves."
+      ]
+    },
+    {
+      "heading": "Step-by-Step SmartShunt Calibration and Wiring Audit",
+      "paragraphs": [
+        "Software tweaks cannot fix a current-measurement bypass or a zero-offset error. A tiny 0.2A zero-current offset adds up to 33.6Ah (403Wh) of phantom drift over a seven-day boondocking trip, while a single chassis ground or DC-DC charger negative bolted directly to the battery post instead of the shunt's LOAD MINUS stud hides every amp flowing through that circuit. Walk through these five checks in order:"
+      ],
+      "list": {
+        "items": [
+          "Audit the Battery Minus terminal: Confirm ONLY the single short cable to the SmartShunt BATT MINUS bolt touches the AGM negative post; move all chassis grounds, solar negatives, and inverter cables to LOAD MINUS.",
+          "Run Zero Current Calibration: Turn off the RV battery disconnect switch (or pull all positive loads and chargers) so true flow is 0.0A, then tap Zero Current Calibration in VictronConnect if current reads ±0.1A or higher.",
+          "Inspect the VBatt+ sense wire: Verify the thin red positive wire with its inline 1A fuse lands directly on the main AGM positive terminal, not downstream of a corroded fuse block.",
+          "Match C/20 Battery Capacity: Enter the 20-hour rating (for example, 200Ah for two 100Ah 12V AGMs in parallel), never the inflated 100-hour rating.",
+          "Synchronize only at true 100%: Charge on shore power or full solar until current drops below 2% at 14.2V, or rest the bank 3 hours at 12.70V+ before tapping Synchronize SoC to 100%."
+        ]
+      }
+    },
+    {
+      "heading": "Verifying True AGM SoC Against Resting Open-Circuit Voltage",
+      "paragraphs": [
+        "Whenever you suspect SoC drift, cross-check the SmartShunt against resting open-circuit voltage (OCV). Disconnect all loads and charging sources for 2 to 4 hours so surface charge dissipates, then read terminal voltage at 77°F (25°C): 12.70V indicates 100% SoC, 12.42V equals 75% SoC, and 12.20V marks 50% SoC (your 1,200Wh safe floor on a 200Ah bank). Remember that cold 32°F (0°C) mornings depress resting voltage by roughly 0.05V to 0.10V, so apply temperature compensation before manually resetting SoC.",
+        "If your current monitor lacks Bluetooth logging or Peukert tuning, compare full-featured shunt options in our guide to the best Bluetooth RV battery monitor so you can track amp-hours, tail current, and historical minimum voltage accurately."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Recommended Victron SmartShunt 500A Settings for a 12V 200Ah AGM RV Bank",
+    "headers": ["SmartShunt Parameter", "Factory / Lithium Value", "Recommended 12V AGM Setting", "Why It Prevents SoC Drift"],
+    "rows": [
+      ["Charged Voltage", "13.2V (or 14.2V LiFePO4)", "14.1V – 14.2V", "Prevents false 100% sync during partial solar float"],
+      ["Tail Current", "4.0% (8.0A on 200Ah)", "1.5% – 2.0% (3.0A – 4.0A)", "Waits until absorption taper actually completes"],
+      ["Charge Efficiency Factor", "95% – 99%", "88% – 90%", "Accounts for AGM heat and recombination losses"],
+      ["Peukert Exponent", "1.05 (LiFePO4) / 1.25", "1.18 – 1.25 (per datasheet)", "Models capacity sag under 100A+ inverter loads"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top RV Battery Monitor",
+    "title": "Victron Energy SmartShunt 500A/50mV IP65 Battery Monitor",
+    "subtitle": "Precision Bluetooth shunt with configurable Peukert exponent, tail current, and 0.01A resolution for AGM and lithium RV banks.",
+    "specs": ["500A continuous / 50mV shunt", "Bluetooth VictronConnect app", "IP65 water-resistant housing"],
+    "queryUS": "Victron SmartShunt 500A 50mV IP65 battery monitor",
+    "queryES": "Victron SmartShunt 500A monitor bateria",
+    "ctaLabel": "Check Victron SmartShunt 500A Price"
+  },
+  "targetTransactionalSlug": "best-bluetooth-rv-battery-monitor",
+  "relatedSlugs": ["best-bluetooth-rv-battery-monitor"],
+  "faqs": [
+    {
+      "question": "Why does my Victron SmartShunt jump to 100% before my AGM batteries are full?",
+      "answer": "Your Charged Voltage is likely set too low (such as 13.2V) or your Tail Current is too high (4.0%). Raise Charged Voltage to 14.1V–14.2V for a 14.4V AGM absorption profile and lower Tail Current to 1.5%–2.0% with a 3-to-5-minute detection time."
+    },
+    {
+      "question": "What Peukert exponent should I use for AGM batteries on a Victron SmartShunt?",
+      "answer": "Most deep-cycle 12V AGM RV batteries perform accurately with a Peukert Exponent between 1.18 and 1.25. Check your battery datasheet's 20-hour and 5-hour amp-hour ratings, or start at 1.20 if your manufacturer does not publish a Peukert value."
+    },
+    {
+      "question": "Can a bad ground cause SoC drift on a Victron SmartShunt 500A?",
+      "answer": "Yes. Any negative wire—such as a chassis ground, solar controller negative, or DC-DC charger return—connected directly to the AGM negative post instead of the SmartShunt LOAD MINUS bolt bypasses measurement and creates steady SoC drift."
+    }
+  ]
+}

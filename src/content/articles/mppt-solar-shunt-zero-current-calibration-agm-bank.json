@@ -1,0 +1,98 @@
+{
+  "id": 742,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "mppt-solar-shunt-zero-current-calibration-agm-bank",
+  "title": "Mppt Solar Shunt for AGM BANK: Zero-Current Calibration Steps",
+  "metaDescription": "Follow step-by-step zero-current calibration for an MPPT solar shunt on a 12V AGM RV battery bank, eliminating phantom amp-hour drift and false SoC readings.",
+  "primaryKeyword": "mppt solar shunt zero current calibration agm bank",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1150,
+  "directAnswer": "To zero-current calibrate an MPPT solar shunt on an AGM RV bank, disconnect every DC load, turn off the MPPT PV array breaker, and isolate shore-power converters so true current equals 0.00A. Wait 60 seconds for voltage to settle, then trigger Zero Current Calibration in your monitor app before reconnecting loads and syncing 100% SoC.",
+  "sections": [
+    {
+      "heading": "How Millivolt Shunt Drift Corrupts AGM State-of-Charge Math",
+      "paragraphs": [
+        "A standard 500A / 50mV RV battery shunt operates as a precision 0.0001-ohm (0.1 milliohm) resistor wired in series on the main negative battery cable. At 100A of inverter draw, the shunt produces a 10mV drop; at a 0.30A phantom offset from thermal drift, loose lug torque, or electromagnetic noise near an MPPT controller, the sense voltage is only 30 microvolts (0.030mV). If your monitor treats that 0.30A offset as real current, it integrates 7.2Ah per 24 hours—equal to 86.4Wh at 12.0V nominal—even in storage.",
+        "On a 200Ah 12V AGM bank, where safe 50% Depth of Discharge (DoD) yields 100Ah (1,200Wh) of usable energy, a 0.30A uncalibrated zero offset erases 21.6Ah (259.2Wh) of reported capacity over a three-day weekend. Your monitor will claim you burned 21.6% of your usable AGM reserve before switching on a single light."
+      ]
+    },
+    {
+      "heading": "Why MPPT Solar Charging Makes Zeroing Essential on AGM Banks",
+      "paragraphs": [
+        "Unlike LiFePO4 batteries, AGM batteries require a high-voltage absorption stage—typically 14.4V to 14.7V at 77°F (25°C)—followed by a long, tapering tail current down to 0.5% to 1.0% of C20 capacity (1.0A to 2.0A on a 200Ah bank) before reaching true 100% State of Charge. Many RV owners wire their MPPT solar controller negative directly to the battery post instead of the load side of the shunt, or leave a 15W rooftop panel trickle-charging during calibration, which hides true zero current and corrupts the monitor's tail-current detection.",
+        "When an MPPT controller injects 0.40A at dawn while the shunt already has a -0.40A calibration error, the monitor displays 0.00A and never resets to 100% SoC, or worse, triggers a false full-charge sync at 85% SoC because the apparent tail current drops below the 1.5A threshold early. Establishing a verified 0.00A baseline ensures that every watt-hour harvested by your MPPT controller—whether 45W in overcast Pacific Northwest skies or 320W at midday—is counted accurately against your AGM Peukert-adjusted capacity."
+      ]
+    },
+    {
+      "heading": "Step-by-Step Zero-Current Calibration on an AGM RV Bank",
+      "paragraphs": [
+        "Before starting, verify that only the main negative cable from your AGM bank connects to the BATT- terminal of the shunt, and every other negative wire—MPPT controller, inverter, 12V fuse panel, and chassis ground—lands on the LOAD/SYSTEM- side. Perform these steps in order:"
+      ],
+      "list": {
+        "items": [
+          "Open the PV solar disconnect breaker or pull the MC4 positive lead between your solar panels and the MPPT charge controller so zero solar watts (0W) enter the system.",
+          "Switch off the RV shore-power breaker or unplug the 30A/50A umbilical cord so the AC-to-DC converter stops floating the AGM bank at 13.6V.",
+          "Turn off the main DC battery disconnect switch, or physically remove the single positive cable feeding your 12V distribution panel and inverter (leaving the monitor's fused B+ sense wire attached to the AGM positive post).",
+          "Wait 60 to 90 seconds for surface capacitance and MPPT output capacitors to bleed down, confirming with a DC clamp meter around the BATT- cable that actual current reads 0.00A.",
+          "Open your Bluetooth battery monitor app (such as VictronConnect or Renogy DC Home), navigate to Battery Settings, and tap 'Zero Current Calibration' while the live readout sits steady.",
+          "Reconnect the main DC positive feed, close the MPPT PV breaker, and confirm idle parasitic loads—typically 0.12A to 0.35A (1.5W to 4.2W) for propane detectors and stereo memory—now register cleanly."
+        ]
+      }
+    },
+    {
+      "heading": "Post-Calibration AGM Settings: Peukert Exponent & Charged Voltage",
+      "paragraphs": [
+        "Zeroing the shunt fixes offset drift, but your monitor still needs accurate AGM parameters to calculate remaining runtime in hours. Set Battery Capacity to your bank's 20-hour (C20) rating—for example, 200Ah (2,400Wh nominal, 1,200Wh usable at 50% DoD)—and set the Peukert Exponent between 1.15 and 1.25 for quality AGM cells. Under a 60A inverter load (720W DC), a 1.20 Peukert exponent reduces effective AGM capacity from 200Ah to roughly 142Ah, preventing overly optimistic runtime estimates.",
+        "Next, align your shunt's 'Charged Voltage' and 'Tail Current' settings slightly below your MPPT controller's absorption target so the monitor only syncs to 100% SoC when the AGM bank is genuinely full. If your MPPT absorbs at 14.6V, set Charged Voltage to 14.2V–14.3V, Tail Current to 1.0%–1.5% (2.0A–3.0A on a 200Ah bank), Charged Detection Time to 3–5 minutes, and Charge Efficiency Factor to 88%–90% to account for AGM internal gassing and heat losses. For monitor hardware comparisons, see our guide to the best Bluetooth RV battery monitor."
+      ]
+    },
+    {
+      "heading": "Verifying Shunt Accuracy Under Real Solar & Inverter Loads",
+      "paragraphs": [
+        "After calibration, run a controlled load test to confirm your shunt tracks both discharge and MPPT recharge within 1% to 2%. Switch on a known DC load—such as a 12V compressor fridge drawing 4.5A (54W) plus cabin LEDs at 1.5A (18W) for a combined 6.0A (72W)—and compare the monitor readout against a calibrated DC clamp meter on the BATT- cable; both instruments should agree within ±0.1A.",
+        "Re-check zero calibration every 6 to 12 months, after tightening battery lugs, or whenever the display reads ±0.2A to ±0.5A with the main DC disconnect open. A 500A/50mV shunt relies on clean brass contacts and torqued 3/8-inch bolts; even 0.05 milliohms of corrosion can skew low-current MPPT float readings by 10% or more."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Impact of Uncalibrated Shunt Zero-Offset Drift on a 200Ah 12V AGM Bank (1,200Wh Usable at 50% DoD)",
+    "headers": ["Zero-Offset Error", "Sense Voltage Error (500A/50mV)", "24-Hour Ah Drift", "72-Hour Wh Drift (at 12.0V)", "Share of 1,200Wh Usable AGM Bank"],
+    "rows": [
+      ["0.00A (Calibrated)", "0.000 mV", "0.00 Ah", "0.0 Wh", "0.0%"],
+      ["0.15A Drift", "0.015 mV", "3.60 Ah", "129.6 Wh", "10.8%"],
+      ["0.30A Drift", "0.030 mV", "7.20 Ah", "259.2 Wh", "21.6%"],
+      ["0.50A Drift", "0.050 mV", "12.00 Ah", "432.0 Wh", "36.0%"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top MPPT-Ready Shunt",
+    "title": "Victron Energy SmartShunt 500A/50mV Bluetooth Battery Monitor",
+    "subtitle": "Precision 0.1 mΩ shunt with 0.01A resolution, one-tap zero-current calibration, and VE.Smart MPPT syncing.",
+    "specs": [
+      "500A continuous / 50mV sense drop",
+      "±0.4% current accuracy with app zeroing",
+      "Bluetooth syncs with MPPT solar chargers"
+    ],
+    "queryUS": "Victron SmartShunt 500A Bluetooth battery monitor",
+    "queryES": "Victron SmartShunt 500A monitor bateria",
+    "ctaLabel": "Check SmartShunt Price"
+  },
+  "targetTransactionalSlug": "best-bluetooth-rv-battery-monitor",
+  "relatedSlugs": ["best-bluetooth-rv-battery-monitor"],
+  "faqs": [
+    {
+      "question": "Can I zero-calibrate my MPPT solar shunt without disconnecting battery cables?",
+      "answer": "You do not have to unbolt the shunt itself, but you must stop 100% of current from crossing it. Opening your PV solar breaker, turning off the shore-power converter, and switching off the main DC disconnect switch achieves true 0.00A without tools."
+    },
+    {
+      "question": "Why does my shunt still read 0.2A after turning off all RV lights?",
+      "answer": "Most RVs have hardwired parasitic loads—such as the LP gas/CO detector, radio memory, USB outlets, and MPPT controller standby draw—that pull 0.15A to 0.35A (1.8W to 4.2W) continuously. Only zero-calibrate when the main DC disconnect is open and a clamp meter confirms 0.00A."
+    },
+    {
+      "question": "Should my MPPT solar controller negative wire bypass the shunt?",
+      "answer": "No. Every negative wire—including the MPPT controller, inverter, and chassis ground—must connect to the LOAD/SYSTEM- side of the shunt. Only the AGM battery bank negative cable connects to BATT-, ensuring all solar amps pass through the shunt for accurate counting."
+    }
+  ]
+}

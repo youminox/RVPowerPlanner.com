@@ -1,0 +1,95 @@
+{
+  "id": 771,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "dual-bank-monitor-soc-drift-troubleshooting-lifepo4-bank",
+  "title": "Dual Bank Monitor for LIFEPO4 BANK: Fixing State-of-Charge (SoC) Drift",
+  "metaDescription": "Troubleshoot and fix State-of-Charge (SoC) drift on a dual bank battery monitor for your LiFePO4 RV bank with exact Peukert, charge efficiency, and shunt wiring math.",
+  "primaryKeyword": "dual bank monitor soc drift troubleshooting lifepo4 bank",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1222,
+  "directAnswer": "To fix State-of-Charge (SoC) drift on a dual bank monitor connected to a LiFePO4 RV bank, set the Peukert exponent to 1.05, raise Charge Efficiency Factor to 99%, configure Charged Voltage 0.2V below absorption (typically 14.0V–14.1V), set Tail Current to 2%–3% of bank amp-hours, perform a zero-current calibration, and move all negative grounds off the battery post.",
+  "sections": [
+    {
+      "heading": "Why Dual-Bank Monitors Drift on a LiFePO4 House Bank",
+      "paragraphs": [
+        "Unlike AGM or flooded lead-acid batteries, a 12V LiFePO4 house bank holds a flat resting voltage between 13.0V and 13.3V across 20% to 80% State of Charge. Because voltage alone cannot tell you whether a 200Ah (2,560Wh at 12.8V) lithium bank has 160Ah or 60Ah remaining, a dual bank monitor uses coulomb counting through a 500A shunt on Bank 1 and a secondary sense wire for Bank 2 (usually your starter battery voltage).",
+        "When a monitor ships with lead-acid defaults, SoC drift begins immediately. A default Peukert exponent of 1.25 and an 85% Charge Efficiency Factor assume your bank loses 15% of every charging amp-hour and suffers capacity shrinkage under heavy loads. On a 200Ah LiFePO4 bank cycling 100Ah (1,280Wh) daily, an 85% efficiency setting credits only 85Ah back—creating a 15Ah (7.5% SoC) downward error every night."
+      ]
+    },
+    {
+      "heading": "Step-by-Step Shunt Calibration for Lithium Accuracy",
+      "paragraphs": [
+        "Correcting firmware math eliminates cumulative errors before you touch a wrench. Open your monitor's setup menu with the 12V LiFePO4 bank idle, then apply these parameters for a 200Ah (2,560Wh) house bank:",
+        "Scale Tail Current proportionally for other bank sizes: a 100Ah (1,280Wh) bank needs 2A to 3A, while a 400Ah (5,120Wh) bank needs 8A to 12A so 0.5A (6.4W) balancing draws never block the 100% sync."
+      ],
+      "list": {
+        "items": [
+          "Peukert Exponent (1.05): Lower this from 1.25 to 1.05. At a 50A inverter draw (640W DC), 1.25 falsely penalizes usable capacity by roughly 12%, whereas 1.05 matches real LiFePO4 discharge curves.",
+          "Charge Efficiency Factor (99%): Raise CEF from 80%–85% to 98% or 99%. LiFePO4 cells convert nearly every charging amp-hour into stored chemical energy with minimal heat loss.",
+          "Charged Voltage (14.0V–14.1V): Set this 0.2V to 0.3V below your MPPT or shore converter absorption voltage (typically 14.2V–14.4V) so the monitor reliably detects full charge without triggering prematurely at 13.4V.",
+          "Tail Current & Detection Time (2%–3% for 3–5 min): For a 200Ah bank, set Tail Current to 4A–6A. The monitor resets to 100% SoC only after voltage stays above 14.0V and current drops below 6A for 3 to 5 continuous minutes.",
+          "Zero-Current Calibration: Disconnect all DC loads and charging sources—confirming 0.0A on a clamp meter—then trigger the monitor's zero-current reset to erase baseline sensor offset."
+        ]
+      }
+    },
+    {
+      "heading": "Eliminating Shunt-Bypass Grounds and DC-DC Alternator Errors",
+      "paragraphs": [
+        "Even tuned settings cannot stop SoC drift if current bypasses the shunt. Every negative wire—inverter, MPPT solar controller, shore converter, chassis ground, and 12V fuse block—must land on the LOAD/CHARGER (-) side of the shunt or a downstream busbar. Only one cable should connect BATT (-) to the LiFePO4 negative post.",
+        "One forgotten wire on the battery post creates rapid drift. If a propane detector, USB port, and fridge board draw 1.5A (19.2W at 12.8V) directly from the battery negative post, the shunt misses 36Ah (460.8Wh) every 24 hours—an 18% daily SoC error on a 200Ah bank. Likewise, a 40A DC-DC charger (576W at 14.4V) grounded to the chassis before the shunt adds 120Ah (1,536Wh) over a 3-hour drive that the monitor never counts."
+      ]
+    },
+    {
+      "heading": "Fixing False 100% Syncs and Dual-Bank Sense Wiring",
+      "paragraphs": [
+        "Upward SoC drift—where the monitor claims 100% SoC even though your fridge shuts off hours later—is usually caused by a Charged Voltage threshold set too low. During sunny midday MPPT charging, a 200Ah LiFePO4 bank at 65% actual SoC (130Ah / 1,664Wh) can easily sit at 13.6V under a 15A solar charge. If Charged Voltage is set to 13.4V and clouds momentarily drop solar current below 5A, the monitor falsely resets to 100%, masking a 70Ah (896Wh) deficit.",
+        "While troubleshooting, inspect the Bank 2 auxiliary sense wire and shunt hardware as well. On most dual-bank monitors, the B2 positive wire only reads starter battery voltage (typically 12.6V resting, 14.2V alternator) and shares a return path through the main shunt ground. Confirm the inline 1A fuse on B2 is intact and check voltage drop across the 500A shunt brass lugs under a 100A load (1,280W); a clean 500A/50mV shunt should drop exactly 10mV at 100A, whereas a loose or oxidized lug adds heat and skews current readings by 5% to 15%."
+      ]
+    },
+    {
+      "heading": "Verifying Accuracy With a Controlled Load Test",
+      "paragraphs": [
+        "After adjusting your parameters and cleaning up the negative busbar, validate the monitor with a timed load test. Charge your LiFePO4 bank until absorption finishes and the monitor auto-syncs to 100% SoC (200Ah / 2,560Wh), then switch off solar and shore power. Run a steady 80A DC load—such as a 1,000W space heater or hair dryer through an inverter drawing roughly 1,024W DC at 12.8V—for exactly 30 minutes.",
+        "That 30-minute run consumes 40Ah (512Wh), so your dual bank monitor should read 80% SoC and 160Ah remaining within ±1% to ±2%. Compare that figure against your battery's internal Bluetooth BMS readout if available; if both match within 2Ah–3Ah, your drift is solved. If you are still shopping for a reliable 500A shunt with programmable lithium profiles and dual-bank voltage sensing, see our guide to the best 500A RV battery monitor shunts."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Dual Bank Monitor Settings: Lead-Acid Defaults vs. Calibrated 200Ah LiFePO4",
+    "headers": ["Monitor Parameter", "Lead-Acid Default", "Calibrated LiFePO4 (200Ah)", "Monthly Drift Impact if Unchanged"],
+    "rows": [
+      ["Peukert Exponent", "1.25", "1.05", "Under-reports SoC by 8%–12% under 40A+ loads"],
+      ["Charge Efficiency (CEF)", "85%", "99%", "15Ah (192Wh) lost per 100Ah recharged"],
+      ["Charged Voltage", "13.2V–13.6V", "14.0V–14.1V (0.2V below abs.)", "False 100% sync at 60%–75% actual SoC"],
+      ["Tail Current", "4%–5% (8A–10A)", "2%–3% (4A–6A)", "Premature 100% reset before absorption ends"],
+      ["Shunt-Bypass Ground (1.5A)", "Connected to Batt (-)", "Moved to Load (-) Busbar", "36Ah (460.8Wh) uncounted drain per 24 hrs"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top Dual-Bank 500A Shunt",
+    "title": "Victron Energy BMV-712 Smart 500A Dual-Bank Battery Monitor",
+    "subtitle": "Tracks House LiFePO4 SoC via 500A shunt plus Starter Bank voltage with Bluetooth app calibration.",
+    "specs": ["500A / 50mV precision shunt", "Dual-bank House + Aux voltage sensing", "Programmable LiFePO4 Peukert & CEF"],
+    "queryUS": "Victron BMV-712 Smart 500A battery monitor dual bank",
+    "queryES": "Victron BMV-712 Smart 500A monitor bateria",
+    "ctaLabel": "Check Dual-Bank Monitor Price"
+  },
+  "targetTransactionalSlug": "best-500a-rv-battery-monitor-shunt",
+  "relatedSlugs": ["best-500a-rv-battery-monitor-shunt"],
+  "faqs": [
+    {
+      "question": "Why does my dual bank monitor say 100% SoC before my LiFePO4 bank is full?",
+      "answer": "Your Charged Voltage threshold is set too low (such as 13.4V) or your Tail Current is too high. Raise Charged Voltage to 0.2V below your charger's absorption setting (typically 14.0V–14.1V) and lower Tail Current to 2%–3% of bank capacity."
+    },
+    {
+      "question": "Can a dual bank monitor measure amp-hours on both the house and starter batteries?",
+      "answer": "Most RV dual-bank monitors only coulomb-count Bank 1 (your LiFePO4 house bank) through the 500A shunt and measure voltage only on Bank 2 (the starter battery) via the auxiliary sense wire. To track amp-hours on two separate banks, each bank needs its own dedicated shunt."
+    },
+    {
+      "question": "How often should a LiFePO4 battery monitor sync to 100% to prevent drift?",
+      "answer": "Syncing to 100% every 7 to 14 days during a full 14.2V–14.6V absorption charge keeps cumulative coulomb-counting drift under 1% to 2%. Even with a 99% Charge Efficiency Factor, small sub-0.1A phantom loads slowly accumulate over multi-week boondocking trips."
+    }
+  ]
+}

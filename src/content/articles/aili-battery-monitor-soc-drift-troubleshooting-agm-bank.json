@@ -1,0 +1,86 @@
+{
+  "id": 692,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "aili-battery-monitor-soc-drift-troubleshooting-agm-bank",
+  "title": "Aili Battery Monitor for AGM BANK: Fixing State-of-Charge (SoC) Drift",
+  "metaDescription": "Troubleshoot Aili battery monitor SoC drift on an RV AGM bank. Fix shunt wiring bypasses, Peukert capacity math, zero-current offsets, and 14.6V absorption syncs.",
+  "primaryKeyword": "aili battery monitor soc drift troubleshooting agm bank",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1060,
+  "directAnswer": "To fix State-of-Charge (SoC) drift on an Aili battery monitor connected to an AGM bank, verify that every RV ground wires to the P- load side of the shunt, zero-calibrate at 0.0A, account for AGM's 85%–90% charge efficiency and Peukert losses, and manually reset the monitor to 100% only after tail current drops below 2% at 14.4V–14.7V.",
+  "sections": [
+    {
+      "heading": "Why the Aili Shunt Drifts on AGM Banks (Coulomb Counting vs. Efficiency)",
+      "paragraphs": [
+        "Budget Aili battery monitors (such as the 100A, 350A, and 500A TR16 shunt meters) track State of Charge strictly by counting amp-hours flowing through a 75mV brass shunt. Unlike programmable Bluetooth smart shunts, the Aili assumes 100% charge efficiency and applies no Peukert exponent correction. On a 200Ah 12V AGM bank (2,400Wh nominal, 1,200Wh usable at 50% Depth of Discharge), real-world AGM charge efficiency averages 85% to 90% in bulk and drops near 78% during absorption. If you consume 60Ah (720Wh at 12.0V) overnight, your bank actually requires 67Ah to 70Ah of charging energy to reach true 100% SoC.",
+        "Because the Aili sees +60Ah enter the bank and immediately climbs back to 100% SoC, your AGM bank is left sitting at roughly 93% real capacity. Repeating five days of boondocking without a full absorption reset compounds that 7% daily mismatch into a 35% SoC error—meaning your Aili displays 65% remaining while your AGM bank is already down at its 50% safe floor (12.15V–12.20V resting) and at risk of sulfation."
+      ]
+    },
+    {
+      "heading": "Step-by-Step SoC Drift Troubleshooting Checklist",
+      "paragraphs": [
+        "Before blaming the meter's display head, work through the five hardware and calibration checks below in order. Most severe Aili drift in RVs comes from a single bypassed negative wire or a floating zero-amp baseline rather than a defective shunt:"
+      ],
+      "list": {
+        "items": [
+          "Audit the B- and P- Shunt Terminals: Confirm that only the AGM bank's main negative cable attaches to the B- bolt. Every RV load, inverter negative, MPPT solar controller negative, and chassis frame ground must land on the P- side (or a downstream negative busbar). Even a 1.2A fridge board and propane detector bypassing the shunt drains 28.8Ah (345Wh) every 24 hours completely uncounted.",
+          "Zero-Calibrate at True 0.0A: Disconnect your shore-power converter, solar array, and DC disconnect switch so zero current flows. If the Aili still shows +0.2A or -0.2A, that phantom offset adds 4.8Ah of drift per day (33.6Ah per week). Hold the calibration zero sequence per your model's manual until it locks at 0.0A.",
+          "Match the C20 Capacity Setting: Program the exact 20-hour (C20) rating—200Ah for two 100Ah 12V AGMs in parallel, or 220Ah for two 6V GC2 AGMs in series—rather than the optimistic 100-hour rating printed on some spec sheets.",
+          "Torque Shunt Bolts and Clean Lugs: Loose M8 or M10 hardware introduces milliohm resistance, distorting the 75mV voltage drop across the shunt and causing erratic amp-hour totals under heavy loads.",
+          "Perform a Tail-Current 100% Sync: Charge your AGM bank at 14.4V–14.7V until charging current tapers below 1% to 2% of bank capacity (2A–4A on a 200Ah bank), then hold the Aili UP button for 3 seconds to anchor 100% SoC."
+        ]
+      }
+    },
+    {
+      "heading": "How Peukert's Law Skews High-Draw RV Inverter Readings",
+      "paragraphs": [
+        "Even with flawless wiring, high-amperage DC loads trigger Peukert's Law on lead-acid and AGM chemistry. Consider running a 1,200W coffee maker or microwave through a 12V pure sine wave inverter at 88% conversion efficiency: the inverter pulls roughly 1,364W DC, or 118A at 11.55V under load. For a 10-minute brew cycle (0.167 hours), the Aili subtracts 19.7Ah (about 228Wh) from your 200Ah AGM bank.",
+        "However, AGM batteries have a typical Peukert exponent around 1.15. Pulling 118A (nearly a C/1.7 discharge rate) shrinks the bank's effective capacity from 200Ah down to roughly 142Ah during that interval—meaning those 19.7 raw amp-hours actually consume the equivalent of 27.7Ah of C20 capacity. Two high-draw inverter sessions per day create 16Ah (8%) of hidden SoC drift that an uncompensated Aili monitor cannot calculate on its own."
+      ]
+    },
+    {
+      "heading": "Cross-Checking Aili Readings With Resting AGM Voltage",
+      "paragraphs": [
+        "Because voltage sags under load and spikes during charging, you can only verify your Aili's accuracy after disconnecting all chargers and heavy loads for 4 to 6 hours so the AGM electrolyte reaches open-circuit equilibrium. At 77°F (25°C), a healthy 12V AGM bank rests at 12.75V–12.85V when 100% full, 12.40V at 75% SoC, 12.15V–12.20V at 50% SoC, and 11.90V at 25% SoC. If your Aili reads 82% SoC while your multimeter measures 12.18V at the battery posts, you have a 32% drift error.",
+        "When resting voltage and Aili SoC diverge by more than 10%, do not blindly recharge to 13.6V float and press reset—a standard 13.6V RV converter leaves AGM batteries stuck around 85% SoC. Instead, run a full 14.4V–14.7V absorption cycle via solar or a smart charger until tail current drops below 2A per 100Ah, then re-sync 100%. If you boondock for weeks without hitting full absorption and want automatic Peukert and charge-efficiency compensation, see our guide on the best Bluetooth RV battery monitor to compare programmable smart shunts."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "200Ah 12V AGM Bank: True Resting Voltage vs. Typical Aili SoC Drift After 5 Cycles",
+    "headers": ["True AGM SoC", "Resting OCV (4+ Hrs)", "Remaining Usable Wh (to 50% DoD)", "Uncorrected Aili Display", "Drift Error"],
+    "rows": [
+      ["100% (Full Absorption)", "12.80V", "1,200 Wh (100Ah)", "100%", "0% (Synced)"],
+      ["85% (Float-Charged Only)", "12.52V", "840 Wh (70Ah)", "100%", "+15% Optimistic"],
+      ["65% (3 Days Boondocking)", "12.30V", "360 Wh (30Ah)", "88%", "+23% Optimistic"],
+      ["50% (Safe Floor Reached)", "12.18V", "0 Wh (Recharge Now)", "76%", "+26% Optimistic"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Smart Shunt Upgrade",
+    "title": "Victron Energy SmartShunt 500A Bluetooth Battery Monitor",
+    "subtitle": "Eliminates AGM SoC drift with programmable Peukert exponent, charge efficiency factor, and tail-current auto-sync.",
+    "specs": ["500A continuous shunt capacity", "Programmable Peukert & 85%–95% CEF", "Bluetooth app history & voltage alerts"],
+    "queryUS": "Victron SmartShunt 500A Bluetooth battery monitor",
+    "queryES": "Victron SmartShunt 500A monitor bateria Bluetooth",
+    "ctaLabel": "Check SmartShunt Price"
+  },
+  "targetTransactionalSlug": "best-bluetooth-rv-battery-monitor",
+  "relatedSlugs": ["best-bluetooth-rv-battery-monitor"],
+  "faqs": [
+    {
+      "question": "Why does my Aili battery monitor say 100% when my AGM batteries are dead?",
+      "answer": "Two issues cause this: either a negative load wire (like an inverter or fridge) is wired directly to the battery's B- post and bypassing the shunt, or repeated partial charges without a 14.4V–14.7V absorption reset caused AGM efficiency losses (10%–15% per cycle) to stack up."
+    },
+    {
+      "question": "How do I reset an Aili battery monitor to 100% on an AGM bank?",
+      "answer": "First, fully charge the AGM bank at 14.4V–14.7V until charging current drops below 1%–2% of total Ah capacity (2A–4A for a 200Ah bank). Then press and hold the UP arrow button on the Aili display for about 3 seconds until the reading locks to 100%."
+    },
+    {
+      "question": "Should I set my Aili monitor to 100Ah or 200Ah for two 100Ah AGM batteries?",
+      "answer": "Set it to 200Ah if the two 12V batteries are wired in parallel (12V 200Ah total). Never enter 100Ah to try to represent the 50% Depth of Discharge limit—the Aili tracks total C20 amp-hours, so you should recharge when the display approaches 50%."
+    }
+  ]
+}

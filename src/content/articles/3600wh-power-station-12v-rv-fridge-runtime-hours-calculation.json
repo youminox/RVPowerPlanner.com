@@ -1,0 +1,94 @@
+{
+  "id": 641,
+  "type": "informational",
+  "cluster": "portable-power-stations",
+  "slug": "3600wh-power-station-12v-rv-fridge-runtime-hours-calculation",
+  "title": "3600WH Power Station for 12v Rv Fridge: Exact Runtime Hours & Overnight Math",
+  "metaDescription": "Calculate exact runtime hours for a 3600Wh power station running a 12V RV compressor fridge, including duty cycle math, DC vs. AC inverter losses, and overnight draw.",
+  "primaryKeyword": "3600wh power station 12v rv fridge runtime hours calculation",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1080,
+  "directAnswer": "A 3,600Wh LiFePO4 power station (roughly 3,060Wh net usable after a 10% reserve and 5% DC-DC conversion loss) runs a standard 60W 12V RV compressor fridge for 71 to 122 hours depending on ambient temperature and duty cycle. Over a 12-hour night on direct 12V DC, the fridge consumes just 300Wh (8.3% of capacity).",
+  "sections": [
+    {
+      "heading": "Net Usable Watt-Hours Inside a 3,600Wh Power Station",
+      "paragraphs": [
+        "Before dividing battery capacity by refrigerator wattage, you must discount the 3,600Wh nameplate rating for reserve protection and internal conversion losses. Most 3,600Wh LiFePO4 power stations use a 48V or 51.2V internal battery pack (51.2V × 70.3Ah = 3,600Wh). Leaving a 10% bottom State of Charge reserve prevents sudden Battery Management System (BMS) shutdowns, leaving 3,240Wh of raw energy.",
+        "To feed a 12V RV appliance, the station's internal DC-DC buck converter steps 51.2V down to roughly 13.2V at 94% to 95% efficiency, while the active DC output circuit draws about 4W of standby power. Multiplying 3,240Wh by 0.945 yields approximately 3,060Wh of net usable 12V DC energy—a realistic baseline for multi-day runtime calculations."
+      ]
+    },
+    {
+      "heading": "12V RV Compressor Fridge Wattage and Duty Cycle Math",
+      "paragraphs": [
+        "A typical 10-cubic-foot 12V RV compressor refrigerator (such as a Furrion Arctic or Everchill) pulls 4.5A at 13.2V—or 59.4W, rounded to 60W—only while the compressor is actively running. Because the thermostat cycles the compressor on and off, your true hourly energy cost equals Active Watts × Duty Cycle + 4W DC Port Standby.",
+        "In a mild 70°F cabin, the compressor runs roughly 35% of the time, averaging 21W (25W total with DC standby), or 600Wh per 24 hours. At 85°F, a 50% duty cycle pushes average draw to 30W (34W total, or 816Wh/day). In 95°F+ summer heat with frequent door openings, a 65% duty cycle raises consumption to 39W (43W total, or 1,032Wh/day)."
+      ]
+    },
+    {
+      "heading": "Exact Runtime Hours: Direct 12V DC vs. 120V AC Shore Loop",
+      "paragraphs": [
+        "How you wire the power station to your RV drastically changes your runtime. Connecting the fridge directly to the station's 12V 30A Anderson or DC port keeps efficiency high at 3,060Wh net usable. By contrast, plugging your RV's 30A shore power cord into the station's 120V AC inverter forces power through the inverter (88% efficient, plus ~25W continuous idle draw) and then through your RV's onboard AC-to-DC converter (85% efficient), dropping net usable energy to roughly 2,851Wh and doubling your hourly draw.",
+        "Using the formula Runtime Hours = Net Usable Wh ÷ Total Hourly Draw (W), here is what a full 3,600Wh station delivers across common camping temperatures:"
+      ],
+      "list": {
+        "items": [
+          "70°F Mild Cabin on Direct 12V DC (25W total): 3,060Wh ÷ 25W = 122.4 hours (5.1 days).",
+          "85°F Warm Day on Direct 12V DC (34W total): 3,060Wh ÷ 34W = 90.0 hours (3.75 days).",
+          "95°F Hot Boondocking on Direct 12V DC (43W total): 3,060Wh ÷ 43W = 71.2 hours (2.97 days).",
+          "70°F Mild Cabin via 120V AC Shore Cord (25W fridge load + 25W inverter idle = 50W): 2,851Wh ÷ 50W = 57.0 hours (2.38 days).",
+          "85°F Warm Day via 120V AC Shore Cord (35W fridge load + 25W inverter idle = 60W): 2,851Wh ÷ 60W = 47.5 hours (1.98 days)."
+        ]
+      }
+    },
+    {
+      "heading": "Overnight Fridge Math and Combined RV Evening Loads",
+      "paragraphs": [
+        "Overnight calculations are far more forgiving than midday averages because ambient cabin temperatures drop and nobody opens the refrigerator door for 10 to 12 hours. Between 7:00 PM and 7:00 AM (12 hours), a 12V compressor fridge typically settles to a 30% to 35% duty cycle, averaging 21W plus 4W of DC standby. That 25W continuous load consumes exactly 300Wh overnight—just 8.3% of a 3,600Wh station's total capacity.",
+        "When you add realistic evening RV loads on DC—such as LED lights (15W × 4 hrs = 60Wh), water pump bursts (60W × 0.25 hrs = 15Wh), a propane furnace blower (65W × 3 hrs = 195Wh), Starlink Mini (25W × 4 hrs = 100Wh), and device charging (80Wh)—your total 12-hour overnight draw reaches 750Wh, leaving 2,310Wh of usable DC capacity for the following days."
+      ]
+    },
+    {
+      "heading": "Replenishing Overnight Fridge Draw With an Alternator Charger",
+      "paragraphs": [
+        "Even with a 3,600Wh reserve, multi-day boondocking in 95°F heat eventually requires recharging. While rooftop solar works well in sunny states, shaded forest campsites or overcast mornings can leave you short. Pairing your 3,600Wh station with a dedicated 800W to 1,000W DC-DC alternator charger eliminates that bottleneck during transit days.",
+        "At 800W input and roughly 92% charging efficiency (~736W net), driving for just 62 minutes replaces the entire 750Wh overnight fridge and cabin load. A 25-minute grocery run restores the 300Wh overnight fridge draw alone. To compare high-output stations built for rapid vehicle recharging, see our guide on the best power station with alternator charger."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "3,600Wh Power Station Runtime for a 60W 12V RV Compressor Fridge",
+    "headers": ["Ambient Temp & Wiring", "Duty Cycle", "Total Draw (Inc. Standby)", "24-Hour Usage", "Exact Runtime Hours"],
+    "rows": [
+      ["70°F (21°C) — Direct 12V DC", "35%", "25W (21W + 4W DC idle)", "600 Wh/day", "122.4 hrs (5.1 days)"],
+      ["85°F (29°C) — Direct 12V DC", "50%", "34W (30W + 4W DC idle)", "816 Wh/day", "90.0 hrs (3.75 days)"],
+      ["95°F (35°C) — Direct 12V DC", "65%", "43W (39W + 4W DC idle)", "1,032 Wh/day", "71.2 hrs (2.97 days)"],
+      ["85°F (29°C) — 120V AC Shore Cord", "50%", "60W (35W AC + 25W Inv. idle)", "1,440 Wh/day", "47.5 hrs (1.98 days)"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Best 3,600Wh RV Station",
+    "title": "EcoFlow DELTA Pro 3600Wh LiFePO4 Portable Power Station",
+    "subtitle": "Delivers 3,600Wh capacity, a 12V 30A Anderson RV port for direct DC fridge wiring, and 3,600W AC output.",
+    "specs": ["3,600Wh LiFePO4 (3,500+ cycles)", "12V/30A Anderson DC port", "1,600W solar + alternator ready"],
+    "queryUS": "EcoFlow DELTA Pro 3600Wh portable power station RV",
+    "queryES": "EcoFlow DELTA Pro 3600Wh estacion de energia portatil",
+    "ctaLabel": "Check 3,600Wh Station Price"
+  },
+  "targetTransactionalSlug": "best-power-station-with-alternator-charger",
+  "relatedSlugs": ["best-power-station-with-alternator-charger"],
+  "faqs": [
+    {
+      "question": "How long will a 3,600Wh power station run a 12V RV fridge?",
+      "answer": "Wired via direct 12V DC, a 3,600Wh station (3,060Wh net usable) runs a typical 60W 12V RV compressor fridge for 71.2 hours in 95°F heat, 90 hours at 85°F, and up to 122.4 hours in mild 70°F weather."
+    },
+    {
+      "question": "Should I plug my RV into the 120V AC outlet or use the 12V DC port?",
+      "answer": "Use the 12V DC port whenever possible. Running a 12V fridge through the 120V AC shore cord adds 25W of inverter idle draw plus converter losses, cutting runtime from 90 hours down to 47.5 hours at 85°F."
+    },
+    {
+      "question": "How much battery does a 12V RV fridge use overnight?",
+      "answer": "Over a 12-hour night at 65°F–70°F, a 12V compressor fridge averages 25W on direct DC, consuming about 300Wh—roughly 8.3% of a 3,600Wh power station."
+    }
+  ]
+}

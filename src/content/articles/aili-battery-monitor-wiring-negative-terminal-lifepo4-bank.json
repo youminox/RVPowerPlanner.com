@@ -1,0 +1,93 @@
+{
+  "id": 696,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "aili-battery-monitor-wiring-negative-terminal-lifepo4-bank",
+  "title": "Aili Battery Monitor for LIFEPO4 BANK: Negative Busbar & Shunt Wiring Diagram",
+  "metaDescription": "Step-by-step wiring guide for an Aili battery monitor on an RV LiFePO4 bank, covering B- vs. P- terminals, negative busbar layout, shunt sizing, and amp-hour math.",
+  "primaryKeyword": "aili battery monitor wiring negative terminal lifepo4 bank",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1216,
+  "directAnswer": "To wire an Aili battery monitor on an RV LiFePO4 bank, place the shunt in series on the negative side only: connect the shunt's B- bolt directly to the battery bank's main negative terminal, and connect P- to your RV negative busbar. All loads, inverters, and chargers must land on the P- busbar—never the battery negative post.",
+  "sections": [
+    {
+      "heading": "Why LiFePO4 Banks Require Negative-Side Coulomb Counting",
+      "paragraphs": [
+        "Lithium iron phosphate (LiFePO4) cells hold an almost flat voltage curve between 13.0V and 13.3V across 20% to 90% State of Charge (SoC). On a 200Ah 12V LiFePO4 bank (2,560Wh nominal), a voltage-only gauge can read 13.1V whether you have 1,800Wh remaining or just 640Wh left before your Battery Management System (BMS) trips. An Aili battery monitor solves this by counting actual amp-hours moving into and out of the negative side of the bank.",
+        "The Aili shunt is a precision low-resistance metal bar wired in series with the negative return path. Most Aili models use a 75mV shunt rating: a 500A/75mV shunt has a resistance of 0.15 milliohms (0.00015 ohms), while a 100A/75mV shunt measures 0.75 milliohms. Every time 100A flows through a 500A shunt (roughly 1,280W at 12.8V), the meter reads the resulting 15.0mV drop and integrates current over time to calculate exact SoC within 1%."
+      ]
+    },
+    {
+      "heading": "B- vs. P- Terminals and Parallel LiFePO4 Busbar Topology",
+      "paragraphs": [
+        "The most important rule when wiring an Aili shunt is keeping the B- (Battery Negative) side completely isolated from every RV load and charging source. Only one heavy-gauge cable—or a dedicated battery-only negative busbar linking paralleled batteries—should touch the B- terminal on the shunt. Every 12V fuse block, inverter negative, MPPT solar charge controller, DC-DC alternator charger, and chassis ground must terminate on the P- (Load/Charger) side via a main negative busbar.",
+        "If you wire two 100Ah 12V LiFePO4 batteries in parallel (200Ah total, 2,176Wh usable at 85% Depth of Discharge), connect the positive posts to a positive busbar using equal-length cables and the negative posts to a battery-side negative busbar—or use diagonal wiring across the pair—before running a single short cable to the shunt's B- bolt. Keeping parallel negative leads identical within 0.5 inches prevents one battery from carrying 120A while the other carries 80A during heavy inverter surges."
+      ]
+    },
+    {
+      "heading": "Step-by-Step Negative Terminal & Busbar Wiring Sequence",
+      "paragraphs": [
+        "Before touching a wrench to your LiFePO4 bank, shut off your shore-power converter, disconnect solar panels at the breaker, and open the main battery disconnect switch. Follow this exact sequence to wire the Aili shunt cleanly without creating unmonitored bypass paths:"
+      ],
+      "list": {
+        "items": [
+          "Mount the Aili shunt on a dry, ventilated surface within 12 to 18 inches of the battery bank's negative terminal, using insulated standoffs if mounting near metal framing.",
+          "Connect the B- bolt on the shunt directly to the LiFePO4 bank's main negative post (or the battery-only negative busbar) using heavy copper cable sized for your peak inverter draw (typically 2/0 AWG for 200A–250A continuous).",
+          "Connect the P- bolt on the shunt to your main RV negative busbar, where your 12V distribution panel, inverter negative, solar controller negative, and chassis ground all converge.",
+          "Install a 20–22 AWG positive sense wire with a 1A or 2A inline fuse from the battery bank's main positive terminal (before any disconnect switch) to the B+ terminal on the shunt.",
+          "Plug the shielded 4-pin data cable from the shunt into the back of the Aili display head, routing it away from high-current inverter cables to avoid electrical noise.",
+          "Double-check that zero auxiliary ground wires—especially propane detectors, leveling jacks, or battery chargers—are stacked on the battery's negative terminal."
+        ]
+      }
+    },
+    {
+      "heading": "Shunt Sizing, Millivolt Drop, and High-Draw RV Math",
+      "paragraphs": [
+        "Choosing between the 100A, 350A, and 500A Aili shunts comes down to your largest simultaneous 12V DC and inverter load. Suppose you run a 2,000W pure sine wave inverter at 1,800W AC output (a microwave plus coffee maker) at 88% inverter efficiency: DC input power is 2,045W. At a loaded battery voltage of 12.6V, your bank delivers 162.3A—and adding a 15A 12V fridge and furnace blower pushes total current to 177.3A.",
+        "A 100A Aili shunt would overload and overheat under 177.3A, whereas a 350A or 500A shunt handles it with wide thermal margin. At 177.3A, a 500A/75mV shunt drops just 26.6mV and dissipates only 4.7W of heat, whereas a 100A shunt pushed to 100A drops 75mV and wastes 7.5W. Even the Aili display's own standby draw is negligible: at roughly 10mA (0.01A) at 12.8V, it consumes 0.24Ah or 3.1Wh per 24-hour day—less than 0.15% of a 200Ah bank."
+      ]
+    },
+    {
+      "heading": "Programming Capacity, Zeroing the Shunt, and Common Mistakes",
+      "paragraphs": [
+        "Once wired, an uncalibrated Aili monitor will still misreport SoC until you program your bank's exact amp-hour capacity and establish a true 100% baseline. Charge your LiFePO4 bank with a 14.4V to 14.6V lithium-profile converter or MPPT controller until absorption tail current drops below 0.02C (4A on a 200Ah bank, or 2A on a 100Ah bank). Enter the Aili setup menu, set the rated capacity (e.g., 200.0Ah), and hold the Up button for 3 seconds to lock in 100% SoC.",
+        "If your Aili screen shows negative amps while charging and positive amps while discharging, the B- and P- cables are reversed—swap the heavy lugs rather than trusting inverted numbers. Another frequent error is landing a 40A MPPT solar controller negative directly on the battery post; that bypasses the shunt so 512W of incoming solar power goes uncounted, causing your SoC readout to drift downward even when the bank is full. For display comparisons and mounting specs, see our guide to the best 12V battery voltage gauges for RVs."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Aili Shunt Sizing & Electrical Losses on a 12.8V LiFePO4 RV Bank",
+    "headers": ["Aili Shunt Rating", "Shunt Resistance", "Safe Continuous RV Amps", "Max DC Watts (at 12.6V)", "Recommended Cable Gauge"],
+    "rows": [
+      ["100A / 75mV", "0.75 mOhm", "75A – 80A", "945W – 1,008W", "4 AWG Copper"],
+      ["350A / 75mV", "0.214 mOhm", "250A – 280A", "3,150W – 3,528W", "2/0 AWG Copper"],
+      ["500A / 75mV", "0.15 mOhm", "350A – 400A", "4,410W – 5,040W", "2/0 to 4/0 AWG Copper"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top LiFePO4 Shunt Monitor",
+    "title": "AiLi Battery Monitor Voltmeter Ammeter (80V 350A/500A Shunt)",
+    "subtitle": "Accurate negative-side coulomb counting for 12V–48V LiFePO4 RV banks with programmable Ah capacity.",
+    "specs": ["Tracks real-time V, A, W, Ah, and SoC %", "Includes 75mV shunt & shielded cable", "10mA standby draw (~3.1Wh/day)"],
+    "queryUS": "AiLi battery monitor 500A shunt LiFePO4 RV",
+    "queryES": "AiLi monitor de bateria shunt 500A LiFePO4",
+    "ctaLabel": "Check AiLi Monitor Price"
+  },
+  "targetTransactionalSlug": "best-12v-battery-voltage-gauge-rv",
+  "relatedSlugs": ["best-12v-battery-voltage-gauge-rv"],
+  "faqs": [
+    {
+      "question": "Can I connect my RV chassis ground directly to the LiFePO4 negative terminal?",
+      "answer": "No. If your chassis ground connects directly to the battery negative post instead of the P- negative busbar, any frame-grounded 12V appliance or alternator charger will bypass the Aili shunt and corrupt your State of Charge reading."
+    },
+    {
+      "question": "Which Aili shunt size should I buy for a 200Ah LiFePO4 bank with a 2,000W inverter?",
+      "answer": "Choose the 350A or 500A Aili shunt. A 2,000W inverter pulling 1,800W AC at 88% efficiency draws over 162A DC at 12.6V, which exceeds a 100A shunt's safe continuous rating."
+    },
+    {
+      "question": "Does the Aili battery monitor drain a LiFePO4 battery during RV storage?",
+      "answer": "The display draws roughly 10mA (0.24Ah per day, or about 3.1Wh at 12.8V). On a 200Ah bank, that equals just 7.2Ah over 30 days—about 3.6% of total capacity."
+    }
+  ]
+}

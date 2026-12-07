@@ -1,0 +1,94 @@
+{
+  "id": 1034,
+  "type": "informational",
+  "cluster": "appliance-runtime",
+  "slug": "13500-btu-roof-ac-on-200ah-lifepo4-solar-watts-needed-to-offset",
+  "title": "Running a 13500 Btu Roof Ac on 200AH LIFEPO4: Solar Panel Watts Needed to Run Continuously",
+  "metaDescription": "Calculate the exact solar panel watts needed to offset a 13,500 BTU RV roof AC on a 200Ah 12V LiFePO4 battery, including inverter losses, duty cycles, and MPPT sizing.",
+  "primaryKeyword": "13500 btu roof ac on 200ah lifepo4 solar watts needed to offset",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1171,
+  "directAnswer": "To run a standard 13,500 BTU RV roof AC continuously on a 200Ah 12V LiFePO4 battery without draining the bank, you need 2,100W to 2,200W of solar panels to offset the ~1,650W DC load after flat-mount derating and inverter losses. With a 65% compressor duty cycle, 1,500W of solar achieves daytime break-even.",
+  "sections": [
+    {
+      "heading": "True DC Watt-Hour Draw of a 13,500 BTU RV Roof AC",
+      "paragraphs": [
+        "A standard non-inverter 13,500 BTU RV roof air conditioner pulls roughly 1,350W to 1,550W at 120V AC (11.2A to 12.9A AC) once the compressor is running in 90°F+ heat. When powered off-grid from a 12V battery bank through a pure sine wave inverter (typically 88% efficient under heavy load plus ~20W standby draw), that 1,450W AC cooling load demands roughly 1,650W on the 12V DC side—or about 129 amps DC at 12.8V nominal.",
+        "Your 200Ah 12V LiFePO4 battery stores 2,560Wh total (12.8V × 200Ah). Using a safe 85% daily Depth of Discharge (DoD) yields 2,176Wh of usable DC energy. Without solar recharging, a continuous 1,650W DC draw drains that entire usable reserve in just 1.32 hours (79 minutes). Even pushing the bank to 90% DoD (2,304Wh) only buys 1.40 hours before the inverter hits low-voltage disconnect."
+      ]
+    },
+    {
+      "heading": "Why Flat-Mounted RV Solar Panels Need a 25% Derating Buffer",
+      "paragraphs": [
+        "Many RVers divide 1,650W by 100W and assume 17 panels (1,700W) will offset their air conditioner. In real-world boondocking, flat-mounted RV roof panels never produce 100% of their Standard Test Conditions (STC) nameplate rating. Horizontal mounting angles, high rooftop cell temperatures (which reduce voltage by ~0.35% per °C above 77°F), MPPT controller losses (~5%), and wiring voltage drop routinely trim midday output to 75% of rated wattage.",
+        "Dividing your 1,650W DC AC demand by a realistic 0.75 derating factor shows you need 2,200W of solar panels to generate 1,650W of actual charging power at solar noon. Even on a crisp, clear spring afternoon where flat panels hit 80% efficiency, you still need at least 2,063W of array capacity to keep your 200Ah LiFePO4 battery at a net-zero discharge rate."
+      ]
+    },
+    {
+      "heading": "Solar Wattage Targets by AC Duty Cycle and Compressor Type",
+      "paragraphs": [
+        "You only face a 1,650W continuous DC load when the compressor stays locked on at 100% duty cycle during peak afternoon heat. Once the RV cabin cools down or when ambient temperatures sit in the low 80s, the thermostat cycles the compressor off periodically while the fan continues circulating air at ~180W DC. Inverter-driven variable-speed 13,500 BTU units modulate even lower, sipping 650W to 950W AC once stabilized.",
+        "Use the breakdown below to size your solar array for the exact cooling profile you expect to run:"
+      ],
+      "list": {
+        "items": [
+          "100% Continuous Compressor (95°F+ Full Sun, ~1,650W DC): Requires 2,200W of solar (at 75% efficiency) for net-zero battery drain.",
+          "65% Duty Cycle (Moderate 82°F–88°F Day, ~1,120W DC avg): Requires 1,500W of solar to run continuously through peak sun hours.",
+          "Variable-Speed Inverter 13.5K AC (~850W DC avg): Requires 1,150W to 1,200W of solar to break even at midday.",
+          "Partial Offset Example (800W Rooftop Solar = ~600W real output): Cuts a 1,650W DC draw to 1,050W net drain, stretching 200Ah LiFePO4 runtime from 1.32 hours to 2.07 hours."
+        ]
+      }
+    },
+    {
+      "heading": "BMS Surge Limits, Soft Starters, and MPPT Charging Bottlenecks",
+      "paragraphs": [
+        "Before worrying about solar wattage, verify that your 200Ah LiFePO4 battery's Battery Management System (BMS) can handle both the running amps and the compressor's locked-rotor startup surge. A standard 13,500 BTU AC can spike to 2,800W–3,500W AC (250A–300A DC) for half a second at startup. Choosing a 200Ah battery with a 200A continuous BMS (2,560W continuous, 400A+ peak surge) and installing an aftermarket soft starter on the AC unit trims startup surge by 60% to 70%, preventing nuisance inverter or BMS trips.",
+        "If you actually mount 1,500W to 2,200W of solar on a 12V system, watch your MPPT charge controller amperage. Delivering 1,650W of solar power into a 13.4V charging LiFePO4 bank equals 123 amps of DC charge current. A single 100A MPPT controller caps out around 1,340W at 13.4V, so arrays above 1,400W on a 12V bank require splitting panels across two 60A–100A MPPT controllers or stepping up to a 24V/48V battery architecture."
+      ]
+    },
+    {
+      "heading": "Eliminating Parasitic Inverter Loads to Save Solar Watts",
+      "paragraphs": [
+        "When every watt of rooftop solar is fighting to offset a 1,650W air conditioner, running small electronics through your inverter wastes precious battery capacity. Keeping a 2,000W–3,000W inverter awake for 12V-capable gear like routers or satellite dishes adds unnecessary conversion losses on top of your cooling budget. Converting your internet hardware with a dedicated DC step-up power supply—detailed in our guide on the best 12V Starlink conversion kit for RVs—shaves 25W to 45W off your continuous draw.",
+        "Finally, remember that solar panels only offset your 13,500 BTU AC during the 4 to 6 peak sun hours around midday. If you want to run air conditioning past sunset on a single 200Ah LiFePO4 battery, you will still need shade, reflective window insulation, or a second 200Ah battery in parallel (5,120Wh total) to bridge the evening heat."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Solar Array Size vs. Daytime Runtime for a 13,500 BTU AC on 200Ah 12V LiFePO4 (2,176Wh Usable)",
+    "headers": ["Solar Array (Nameplate)", "Real Output (75% Derate)", "Net Drain (at 1,650W DC AC)", "200Ah Usable Runtime", "Continuous Midday Offset?"],
+    "rows": [
+      ["0W (Battery Only)", "0W", "1,650W (129A DC)", "1.32 hrs", "No"],
+      ["800W Rooftop", "600W", "1,050W (82A DC)", "2.07 hrs", "No"],
+      ["1,200W Roof + Portable", "900W", "750W (59A DC)", "2.90 hrs", "Only on Inverter AC"],
+      ["1,500W Array", "1,125W", "525W (41A DC)", "4.14 hrs (100% duty)", "Yes (65% Duty Cycle)"],
+      ["2,200W Array", "1,650W", "0W (0A DC)", "Continuous (Peak Sun)", "Yes (100% Duty Cycle)"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Best 200Ah High-BMS Bank",
+    "title": "LiTime 12V 200Ah Plus LiFePO4 Battery (200A BMS)",
+    "subtitle": "Delivers 2,560W continuous DC output and 2,176Wh usable capacity at 85% DoD—built to handle high-draw 13,500 BTU AC inverters.",
+    "specs": ["2,560Wh total / 2,176Wh usable", "200A BMS (2,560W continuous)", "4,000+ cycles at 80% DoD"],
+    "queryUS": "LiTime 12V 200Ah Plus LiFePO4 battery 200A BMS",
+    "queryES": "LiTime 12V 200Ah LiFePO4 bateria 200A BMS",
+    "ctaLabel": "Check 200Ah LiFePO4 Price"
+  },
+  "targetTransactionalSlug": "best-12v-starlink-conversion-kit-rv",
+  "relatedSlugs": ["best-12v-starlink-conversion-kit-rv"],
+  "faqs": [
+    {
+      "question": "Can 800W of solar run a 13,500 BTU RV air conditioner continuously?",
+      "answer": "No. At a realistic 75% flat-mount efficiency, 800W of solar produces about 600W at midday, leaving a 1,050W net DC deficit against a 1,650W AC draw. On a 200Ah LiFePO4 battery, that extends runtime from 1.32 hours to roughly 2.07 hours."
+    },
+    {
+      "question": "How long will a 200Ah LiFePO4 battery run a 13,500 BTU AC without solar?",
+      "answer": "With 2,176Wh of usable energy (85% DoD), a 200Ah 12V LiFePO4 battery runs a continuous 1,650W DC air conditioner load for about 1 hour and 19 minutes, or nearly 2 hours if the compressor cycles at a 65% duty cycle."
+    },
+    {
+      "question": "Do I need a soft starter to run a 13,500 BTU AC on a 200Ah LiFePO4 battery?",
+      "answer": "Yes, a soft starter is strongly recommended. Without one, locked-rotor compressor startup surges can exceed 250A to 300A on the 12V side, tripping a 200A BMS or overloading a 2,000W–3,000W inverter."
+    }
+  ]
+}

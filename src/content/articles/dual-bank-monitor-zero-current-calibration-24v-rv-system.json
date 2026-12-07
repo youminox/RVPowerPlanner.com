@@ -1,0 +1,94 @@
+{
+  "id": 763,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "dual-bank-monitor-zero-current-calibration-24v-rv-system",
+  "title": "Dual Bank Monitor for 24V RV SYSTEM: Zero-Current Calibration Steps",
+  "metaDescription": "Follow these step-by-step zero-current calibration instructions for a dual bank battery monitor on a 24V RV system to eliminate shunt drift and SoC errors.",
+  "primaryKeyword": "dual bank monitor zero current calibration 24v rv system",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1214,
+  "directAnswer": "To zero-calibrate a dual bank monitor on a 24V RV system, turn off all inverters and DC loads, trip the solar PV breaker, and disconnect the load-side cable from the shunt while keeping the monitor's B+ power wire connected. Wait 10 minutes for shunt cooling, then trigger Zero Current Calibration in the setup menu.",
+  "sections": [
+    {
+      "heading": "Why Zero-Current Drift Wrecks 24V Dual-Bank SoC Math",
+      "paragraphs": [
+        "Most wired RV battery monitors measure current by reading the tiny voltage drop across a precision brass or manganin shunt. A standard 500A/50mV shunt has a resistance of just 0.0001 ohms (0.1 milliohms). If your monitor's analog-to-digital converter or cable lugs introduce a mere 0.03mV (30 microvolts) of offset error, the display reports a phantom 0.30A flow even when your 24V RV system is completely idle.",
+        "At a nominal 25.6V LiFePO4 bank voltage, a 0.30A zero-point error equals 7.68W of fake continuous draw, or 7.2Ah (184.3Wh) of cumulative error every 24 hours. Over a 7-day boondocking trip on a 24V 200Ah house bank (5,120Wh total), that single uncalibrated offset creates 50.4Ah (1,290Wh) of State of Charge (SoC) drift—a 25.2% gauge error that can leave you stranded with an empty bank when the panel still reads 30%."
+      ]
+    },
+    {
+      "heading": "Isolating Both Banks Before Touching the Calibration Menu",
+      "paragraphs": [
+        "A dual bank monitor in a 24V RV typically tracks a primary 24V house bank via the main shunt and a secondary 12V chassis starter battery (12.6V) or auxiliary 24V bank via a dedicated sense wire or second shunt. Before zeroing, you must stop all energy movement between both banks. A 24V-to-12V buck converter (often rated at 30A/360W) or a 12V-to-24V alternator DC-DC charger can leak 0.05A to 0.25A of standby current across the common negative bus if left enabled.",
+        "You also need to kill hidden parasitic loads on the 24V side. A 3,000W 24V pure sine wave inverter sitting in search or idle mode pulls 0.6A to 1.2A (15.4W to 30.7W at 25.6V), while an MPPT solar charge controller draws 0.015A to 0.045A at night or trickles micro-amps during dawn light. If any of those paths remain closed during calibration, you will bake a real load into your zero baseline and permanently under-report future power consumption."
+      ]
+    },
+    {
+      "heading": "Step-by-Step Zero-Current Calibration for a 24V Dual-Bank Monitor",
+      "paragraphs": [
+        "Never attempt to zero a shunt using software alone while loads are merely switched off at the RV breaker panel; phantom draws from propane detectors (0.08A at 12V, or ~0.04A through a 24V converter) and USB outlets still flow through the negative cable. Follow this physical isolation sequence to guarantee a true 0.00A reference:"
+      ],
+      "list": {
+        "items": [
+          "Power down the 24V inverter, 12V/24V refrigerator, furnace, and DC-DC converters, then trip the solar PV array breaker and unplug shore power.",
+          "Leave the monitor's positive sense wires (B1+ for the 24V bank and B2+ for the secondary 12V/24V bank) connected so the display stays energized (monitor draw is typically 0.002A to 0.015A, or under 0.4W).",
+          "Open the main 24V negative disconnect switch, or physically unbolt every cable on the LOAD/SYSTEM side of the shunt—leaving only the battery negative lug attached to the B- terminal.",
+          "Wait 10 to 15 minutes for the shunt resistor to cool to ambient temperature if you recently ran high-wattage loads.",
+          "Open the monitor's Settings or Calibration menu (usually by holding Set/OK for 3 seconds), select Zero Current Calibration, and confirm 0.00A on Bank 1 (repeat for Bank 2 if using a dual-shunt kit).",
+          "Reattach the load-side negative cables, torque the shunt bolts to manufacturer spec (typically 12–18 Nm for M8/M10 studs), and restore breakers."
+        ]
+      }
+    },
+    {
+      "heading": "Thermal Equilibrium, Seebeck Error, and Shunt Placement",
+      "paragraphs": [
+        "Calibrating immediately after running a 24V air conditioner or microwave skews your zero point due to the Seebeck (thermoelectric) effect. Drawing 100A at 25.6V (2,560W) through a 500A/50mV shunt dissipates 1.0W of heat right inside the resistor element (I²R = 100² × 0.0001). Because copper cable lugs and brass shunt blocks have different thermal properties, a temperature gradient of just 15°C across the shunt can generate 0.02mV to 0.04mV of thermoelectric voltage—enough to fake a 0.20A to 0.40A current reading until the metal cools.",
+        "Physical wiring order also determines whether your zero calibration holds over time. On a 24V dual-bank setup, the shunt's B- side must connect exclusively to the main negative bus of the 24V house bank, with zero chassis grounds or converter negatives attached ahead of the shunt. If a 24V-to-12V step-down converter or solar controller negative lands on the battery terminal instead of the load side of the shunt, your monitor will miss that current completely and drift out of sync within days."
+      ]
+    },
+    {
+      "heading": "Verifying Calibration With Known 24V Test Loads",
+      "paragraphs": [
+        "Once your load-side cables are reconnected and torqued, verify the zero point by switching on a single predictable load and checking the math. For example, turning on a 120W 24V DC load (or a 200W AC load through an inverter running at 90% efficiency, pulling 222W DC) should register 4.69A (120W / 25.6V) or 8.67A (222W / 25.6V) on your monitor. If the reading stays within ±0.1A of your multimeter clamp reading, your zero calibration is locked in.",
+        "After zeroing, confirm that your capacity and Peukert settings match your 24V bank chemistry—use a 1.05 Peukert exponent and 99% charge efficiency for LiFePO4, or 1.25 and 85% for AGM—and set your full-charge sync voltage to 28.4V–28.8V with a 2% tail current (4.0A on a 200Ah bank). For reliable hardware that holds a tight zero point across wide RV cabin temperatures, compare options in our guide to the best wired panel RV battery monitor."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Impact of Uncalibrated Zero-Current Drift on a 24V 200Ah (5,120Wh) RV Bank",
+    "headers": ["Zero-Point Offset", "Shunt Voltage Error (500A/50mV)", "Fake Power at 25.6V", "Daily Drift (Ah / Wh)", "7-Day SoC Error"],
+    "rows": [
+      ["0.10 A", "0.010 mV", "2.56 W", "2.4 Ah / 61.4 Wh", "8.4% (16.8 Ah)"],
+      ["0.25 A", "0.025 mV", "6.40 W", "6.0 Ah / 153.6 Wh", "21.0% (42.0 Ah)"],
+      ["0.30 A", "0.030 mV", "7.68 W", "7.2 Ah / 184.3 Wh", "25.2% (50.4 Ah)"],
+      ["0.50 A", "0.050 mV", "12.80 W", "12.0 Ah / 307.2 Wh", "42.0% (84.0 Ah)"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top Dual-Bank Shunt Monitor",
+    "title": "Victron Energy BMV-712 Smart 12V/24V Dual-Bank Battery Monitor",
+    "subtitle": "Tracks a 24V house bank via 500A shunt plus a secondary 12V or 24V bank voltage with easy zero-current calibration.",
+    "specs": ["Supports 6.5V–70V DC systems (ideal for 24V)", "500A/50mV precision shunt included", "Auxiliary input for 2nd battery bank"],
+    "queryUS": "Victron BMV-712 Smart battery monitor 24V",
+    "queryES": "Victron BMV-712 Smart monitor bateria 24V",
+    "ctaLabel": "Check Dual-Bank Monitor Price"
+  },
+  "targetTransactionalSlug": "best-wired-panel-rv-battery-monitor",
+  "relatedSlugs": ["best-wired-panel-rv-battery-monitor"],
+  "faqs": [
+    {
+      "question": "Can I zero-calibrate a 24V RV battery monitor without disconnecting the shunt?",
+      "answer": "You can only skip unbolting the shunt if you have a main negative disconnect switch on the load side that isolates 100% of your inverter, DC-DC converter, and parasitic loads while keeping the monitor's B+ sense wire powered."
+    },
+    {
+      "question": "Why does my 24V monitor still show 0.05A after zero calibration?",
+      "answer": "After reconnecting loads, 0.05A at 25.6V (1.28W) is usually real parasitic draw from your LiFePO4 BMS, propane/CO detector, or solar controller standby—not a calibration error."
+    },
+    {
+      "question": "How often should I run zero-current calibration on an RV dual bank monitor?",
+      "answer": "Once at initial installation and again whenever you replace a shunt, re-torque main negative lugs, or notice a persistent 0.1A+ reading with all loads physically disconnected."
+    }
+  ]
+}

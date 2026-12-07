@@ -1,0 +1,92 @@
+{
+  "id": 288,
+  "type": "informational",
+  "cluster": "rv-batteries",
+  "slug": "800ah-24v-lifepo4-rv-battery-charging-amps-and-time",
+  "title": "800AH 24V LIFEPO4 RV Battery: Recommended Charge Rate & Shore/Solar Recharge Time",
+  "metaDescription": "Calculate exact charging amps and shore or solar recharge hours for an 800Ah 24V LiFePO4 RV battery bank (20,480Wh). Includes 0.2C–0.5C rates, 30A/50A shore limits, and solar math.",
+  "primaryKeyword": "800ah 24v lifepo4 rv battery charging amps and time",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1111,
+  "directAnswer": "An 800Ah 24V LiFePO4 RV battery bank stores 20,480Wh nominal (25.6V × 800Ah) and requires 680Ah (17,408Wh) to recharge from an 85% Depth of Discharge. The ideal 0.2C charge rate is 160A (4.7 hours), while a 30A shore pedestal realistically delivers 80A (8.9 hours) and a 15A household outlet delivers 40A (17.4 hours).",
+  "sections": [
+    {
+      "heading": "24V Bank Capacity Math and Optimal C-Rate Charge Amps",
+      "paragraphs": [
+        "An 800Ah 24V LiFePO4 battery bank uses eight 3.2V cells in series for a nominal voltage of 25.6V, giving you 20,480Wh (20.48kWh) of total stored energy. For daily off-grid RV boondocking at an 85% Depth of Discharge (DoD), you consume 680Ah or 17,408Wh before recharging, leaving a 15% reserve (120Ah / 3,072Wh) to prevent sudden BMS low-voltage disconnects overnight.",
+        "Most LiFePO4 cell manufacturers specify a recommended continuous charge rate of 0.2C and a maximum continuous charge rate of 0.5C. On an 800Ah bank, 0.2C equals 160A DC (roughly 4,608W at a 28.8V absorption voltage), which balances fast turnaround with minimal cell heat and maximum cycle life. Pushing 0.5C (400A DC, or 11,520W) is electrically safe for properly wired banks with high-amperage BMS units, but in an RV you will almost always hit shore pedestal or alternator thermal limits long before 400A."
+      ]
+    },
+    {
+      "heading": "Shore Power Recharge Times: 15A Household vs. 30A and 50A Pedestals",
+      "paragraphs": [
+        "Because a 24V LiFePO4 charger operates around 28.8V during bulk charging at roughly 88% to 90% AC-to-DC conversion efficiency, your RV shore power pedestal dictates your maximum sustainable charging amps. Plugging into a 15A 120V household outlet (1,440W continuous NEC 80% limit) caps your DC output around 40A to 44A. Replacing 680Ah at 40A takes 17.0 hours in constant-current bulk mode plus roughly 0.4 hours for the constant-voltage (CV) absorption tail, totaling 17.4 hours.",
+        "Stepping up to a standard 30A 120V campground pedestal provides 2,880W continuous AC power, which translates to roughly 80A to 88A DC at 28.8V—matching a single 24V/3000VA inverter-charger and recharging 680Ah in 8.9 hours. On a 50A 240V/120V pedestal (9,600W continuous), dual 24V inverter-chargers can comfortably push 160A DC (consuming ~5,150W AC) to refill your 800Ah bank from 15% to 100% in just 4.7 hours while leaving plenty of AC headroom for an air conditioner."
+      ],
+      "list": {
+        "items": [
+          "15A 120V Outlet (40A DC Charge): 680Ah / 40A + 0.4h CV tail = 17.4 hours (1,152W DC).",
+          "30A 120V Pedestal (80A DC Charge): 680Ah / 80A + 0.4h CV tail = 8.9 hours (2,304W DC).",
+          "50A Pedestal Single/High-Output Charger (120A DC Charge): 680Ah / 120A + 0.4h CV tail = 6.1 hours (3,456W DC).",
+          "50A Pedestal Dual Inverter-Chargers (160A DC / 0.2C Ideal): 680Ah / 160A + 0.4h CV tail = 4.7 hours (4,608W DC).",
+          "High-Capacity Generator + Shore Hybrid (240A DC / 0.3C): 680Ah / 240A + 0.4h CV tail = 3.2 hours (6,912W DC)."
+        ]
+      }
+    },
+    {
+      "heading": "Solar Array Sizing and Peak Sun Hours for 17.4kWh Recovery",
+      "paragraphs": [
+        "Recharging an 800Ah 24V bank purely with rooftop solar requires serious panel wattage because real-world MPPT harvests average 85% of STC panel ratings after heat, flat-mounting, and wiring losses. In 5.0 peak sun hours, a 1,600W solar array produces roughly 6,800Wh per day (1,600W × 5.0h × 0.85), recovering about 245Ah at an average 27.8V charge voltage—meaning 2.6 cloudless days with zero RV loads to refill 680Ah.",
+        "Full-time boondockers running residential refrigerators, Starlink, and occasional 24V DC air conditioning typically install 2,400W to 3,200W of solar on a Class A motorhome or fifth-wheel roof. A 2,400W array harvests 10,200Wh/day (~367Ah), refilling an 85% depleted bank in 1.7 sunny days, while 3,200W harvests 13,600Wh/day (~489Ah) for a 1.3-day recovery. Even at solar noon, a 3,200W array outputs roughly 97A DC into a 28V bank—well below the 160A 0.2C ceiling."
+      ]
+    },
+    {
+      "heading": "Alternator, DC-DC Charging, and Cold-Weather BMS Limits",
+      "paragraphs": [
+        "When driving between campsites, alternator charging via DC-DC chargers supplements shore and solar power, though 12V chassis alternators must step voltage up to 28.8V. A pair of 50A 12V-to-24V DC-DC chargers delivers 50A total at 24V (~1,440W, pulling ~130A from the 12V chassis alternator) and adds 50Ah per hour of highway driving—cutting an 800Ah bank's recharge time noticeably on 4-hour travel days.",
+        "Always verify your charger voltage profile and battery temperature before pushing 80A to 160A. Set your MPPT controllers and inverter-chargers to a 28.8V–29.2V absorption voltage (3.60V–3.65V per cell) and disable equalization. Below 32°F (0°C), non-heated LiFePO4 cells cannot accept charge current without permanent lithium plating; ensure your 24V bank includes low-temperature charge protection or internal heating pads, and compare reliable lithium formats in our guide to the best Group 27 RV batteries if you are building a modular parallel-series bank."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "800Ah 24V LiFePO4 Recharge Time by Charger Amperage (From 15% SoC / 680Ah Needed)",
+    "headers": ["Power Source & Setup", "DC Charge Amps", "C-Rate", "DC Power (at 28.8V)", "Est. Recharge Time (incl. CV Tail)"],
+    "rows": [
+      ["15A 120V Household Outlet", "40 A", "0.05C", "1,152 W", "17.4 hours"],
+      ["30A RV Shore Pedestal", "80 A", "0.10C", "2,304 W", "8.9 hours"],
+      ["50A Pedestal (Single High-Output)", "120 A", "0.15C", "3,456 W", "6.1 hours"],
+      ["50A Pedestal (Dual Inverter-Chargers)", "160 A", "0.20C", "4,608 W", "4.7 hours"],
+      ["2,400W Rooftop Solar (5 Peak Sun Hrs)", "~73 A peak", "0.09C", "~2,040 W peak", "1.7 sunny days (367Ah/day)"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Recommended 24V High-Capacity Bank",
+    "title": "LiTime 24V 200Ah LiFePO4 Deep Cycle Battery (4x Parallel = 800Ah)",
+    "subtitle": "Modular 24V 200Ah blocks with 200A BMS; wire 4 in parallel for 800Ah (20,480Wh) and up to 160A–400A charging.",
+    "specs": [
+      "5,120Wh per unit (20,480Wh for 4-pack)",
+      "200A BMS continuous charge/discharge",
+      "4,000+ cycles at 100% DoD"
+    ],
+    "queryUS": "LiTime 24V 200Ah LiFePO4 battery",
+    "queryES": "LiTime 24V 200Ah LiFePO4 bateria",
+    "ctaLabel": "Check 24V LiFePO4 Price"
+  },
+  "targetTransactionalSlug": "best-group-27-rv-battery",
+  "relatedSlugs": ["best-group-27-rv-battery"],
+  "faqs": [
+    {
+      "question": "How many amps should I charge an 800Ah 24V LiFePO4 battery?",
+      "answer": "The ideal everyday charge rate is 0.2C, which equals 160A DC at 28.8V (roughly 4,608W). Most 800Ah 24V banks can safely accept up to 0.5C (400A) if wired in parallel with heavy-gauge 2/0 or 4/0 AWG busbars, though 80A to 160A is more realistic for RV shore power."
+    },
+    {
+      "question": "Can a 30A RV shore power pedestal charge an 800Ah 24V battery bank?",
+      "answer": "Yes, a 30A 120V pedestal supplies 2,880W continuous AC power, which supports an 80A 24V DC charger (around 2,304W DC). From an 85% Depth of Discharge (680Ah needed), it will recharge your 800Ah bank in roughly 8.9 hours."
+    },
+    {
+      "question": "How much solar do I need to recharge an 800Ah 24V RV battery in one day?",
+      "answer": "To replace 680Ah (17,408Wh) in a single 5-peak-sun-hour day with 85% system efficiency, you would need roughly 4,100W of solar panels (4,100W × 5h × 0.85 = 17,425Wh). Most RVers pair 2,400W to 3,200W of solar for 1.3 to 1.7-day recovery."
+    }
+  ]
+}

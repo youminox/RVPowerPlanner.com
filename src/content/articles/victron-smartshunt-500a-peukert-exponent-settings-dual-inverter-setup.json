@@ -1,0 +1,99 @@
+{
+  "id": 669,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "victron-smartshunt-500a-peukert-exponent-settings-dual-inverter-setup",
+  "title": "Victron Smartshunt 500a for DUAL INVERTER SETUP: Peukert Exponent & Tail Current Setup",
+  "metaDescription": "Step-by-step Victron SmartShunt 500A Peukert exponent, tail current, and charged voltage settings for dual-inverter RV lithium and AGM battery banks.",
+  "primaryKeyword": "victron smartshunt 500a peukert exponent settings dual inverter setup",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1127,
+  "directAnswer": "For a dual-inverter RV lithium (LiFePO4) bank, set your Victron SmartShunt 500A Peukert exponent to 1.05, charge efficiency to 99%, tail current to 2.0%–3.0%, and charged voltage 0.2V below absorption (14.2V for 12V or 28.4V for 24V). Keeping the default 1.25 Peukert setting exaggerates high-amp inverter draw and causes premature State of Charge drops.",
+  "sections": [
+    {
+      "heading": "Why Dual-Inverter Loads Break Default SmartShunt Math",
+      "paragraphs": [
+        "A dual-inverter RV power system—such as two 3,000W inverters wired in parallel or split-phase 50A service—routinely pulls 250A to 450A DC from a 12.8V battery bank (or 125A to 225A from a 25.6V bank) when running a 15,000 BTU rooftop air conditioner (1,700W) alongside a microwave (1,200W) and induction burner (1,400W). At 88% inverter efficiency, 4,300W of AC load demands roughly 4,886W from the batteries, which equals 382A at 12.8V.",
+        "Out of the box, the Victron SmartShunt 500A ships with a Peukert exponent of 1.25, calibrated for lead-acid chemistry. When your 600Ah 12V LiFePO4 bank (C20 rate = 30A) delivers 382A, the 1.25 Peukert formula calculates an effective discharge rate of 382 × (382 ÷ 30)^0.25 = 722A. That tells the monitor your bank is draining nearly twice as fast as reality, plummeting your State of Charge (SoC) percentage while actual voltage remains healthy."
+      ]
+    },
+    {
+      "heading": "Exact Peukert Exponent & Efficiency Settings by Battery Chemistry",
+      "paragraphs": [
+        "Lithium iron phosphate cells experience minimal capacity loss under 0.5C to 1.0C inverter loads compared to AGM batteries. Setting the Peukert exponent to 1.05 in VictronConnect accurately reflects real-world high-current LiFePO4 behavior: on that same 382A dual-inverter surge across a 600Ah bank, 382 × (382 ÷ 30)^0.05 equals 434A virtual draw, closely accounting for minor cell internal resistance and busbar losses without skewing your remaining amp-hours.",
+        "Alongside the Peukert exponent, adjust Charge Efficiency Factor to 99% for LiFePO4 (versus 85%–90% for AGM) and enter your exact C20 bank capacity in amp-hours—for example, 600Ah for three 200Ah 12V batteries in parallel (7,680Wh nominal). Use the checklist below inside VictronConnect > Settings > Battery to dial in the core parameters:"
+      ],
+      "list": {
+        "items": [
+          "Battery Capacity: Total parallel Ah at system voltage (e.g., 600Ah at 12.8V or 300Ah at 25.6V).",
+          "Peukert Exponent: 1.05 for LiFePO4 banks; keep 1.20–1.25 only if running dual inverters on AGM/Gel.",
+          "Charge Efficiency Factor: 99% for LiFePO4; 88% for AGM.",
+          "Discharge Floor: 10%–15% for LiFePO4 (leaves 768Wh–1,152Wh reserve on a 600Ah 12V bank) or 50% for AGM.",
+          "Current Threshold: 0.10A so minor parasitic draws do not drift Time-to-Go calculations."
+        ]
+      }
+    },
+    {
+      "heading": "Dialing In Tail Current and Charged Voltage for Clean 100% Resets",
+      "paragraphs": [
+        "Dual-inverter rigs carry higher standby loads than single-inverter campers. Two inverters idling in search or normal mode draw 20W to 45W combined (1.6A to 3.5A at 12.8V), plus a 12V compressor fridge (4A average) and Starlink router (3.5A). On a 600Ah bank, the SmartShunt's default 4.0% tail current equals 24A—meaning if solar clouds over or a charger tapers below 24A while bulk voltage is still rising, the shunt can falsely reset to 100% SoC early.",
+        "Lower Tail Current to 2.0%–3.0% (12A–18A on a 600Ah bank, or 6A–9A on a 300Ah 24V bank) and set Charged Voltage 0.2V to 0.3V below your charger's absorption target: 14.2V for a 14.4V 12V LiFePO4 profile, or 28.4V for a 28.8V 24V profile. Pair this with a 3-to-5-minute Charged Detection Time so brief solar spikes or generator surges do not trigger premature 100% synchronization."
+      ]
+    },
+    {
+      "heading": "Common-Negative Wiring and 500A Shunt Thermal Math",
+      "paragraphs": [
+        "Software settings cannot fix a bypassed shunt. In a dual-inverter RV, every single negative conductor—both inverters, MPPT solar controllers, DC-DC alternator chargers, and the chassis ground bond—must terminate on the LOAD/CHARGER side of the Victron SmartShunt 500A (or on a negative busbar fed solely by that terminal). Only the battery bank's negative busbar connects to BATT MINUS; if Inverter #2 grounds directly to the frame, the SmartShunt misses half your 380A load and your SoC drifts by 190Ah per hour.",
+        "Pay close attention to continuous amperage and heat. A 500A SmartShunt uses a 50mV/500A manganin resistor (0.0001 ohms). At a sustained 400A 12V dual-inverter draw (5,120W), the shunt dissipates I²R = 400² × 0.0001 = 16W of heat, plus lug contact resistance. Use 4/0 AWG cables torqued to spec with clean copper lugs, or step up to a 24V (200A = 4W shunt heat) or 48V (100A = 1W shunt heat) bank if you run both inverters near full output continuously."
+      ]
+    },
+    {
+      "heading": "Verifying Accuracy After Your First Full Discharge Cycle",
+      "paragraphs": [
+        "After saving your Peukert exponent and tail current settings, charge the bank until your inverter-charger or MPPT completes absorption and enters float, confirming the SmartShunt syncs to 100% SoC. Then run a realistic heavy AC test—such as a 1,600W A/C compressor and 1,200W microwave for 30 minutes (1,400Wh AC, or roughly 1,590Wh DC = 124Ah at 12.8V)—and compare the SmartShunt's Consumed Ah against your BMS app readout.",
+        "If the SmartShunt reads within 2% to 3% of your internal battery BMS after a 50% discharge, your Peukert exponent is dialed in. To compare shunt-based monitors against clamp-style sensors, see our guide on the best hall-effect RV battery monitors before finalizing your monitoring upgrade."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Recommended Victron SmartShunt 500A Settings for Dual-Inverter RV Banks",
+    "headers": ["Parameter", "12V LiFePO4 (600Ah)", "24V LiFePO4 (300Ah)", "12V AGM (800Ah)"],
+    "rows": [
+      ["Peukert Exponent", "1.05", "1.05", "1.22–1.25"],
+      ["Charge Efficiency", "99%", "99%", "88%"],
+      ["Tail Current", "2.5% (15A)", "2.5% (7.5A)", "2.0% (16A)"],
+      ["Charged Voltage", "14.2V (for 14.4V abs.)", "28.4V (for 28.8V abs.)", "14.3V (for 14.6V abs.)"],
+      ["Discharge Floor", "10%–15%", "10%–15%", "50%"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top Shunt-Based Monitor",
+    "title": "Victron Energy SmartShunt 500A/50mV Bluetooth Battery Monitor",
+    "subtitle": "Tracks dual-inverter DC loads up to 500A with ±0.4% current accuracy and VictronConnect Peukert tuning.",
+    "specs": [
+      "500A continuous rating (6.5V–70V DC)",
+      "Bluetooth app tuning for Peukert & tail current",
+      "VE.Direct port for Cerbo GX integration"
+    ],
+    "queryUS": "Victron SmartShunt 500A battery monitor",
+    "queryES": "Victron SmartShunt 500A monitor bateria",
+    "ctaLabel": "Check SmartShunt 500A Price"
+  },
+  "targetTransactionalSlug": "best-hall-effect-rv-battery-monitor",
+  "relatedSlugs": ["best-hall-effect-rv-battery-monitor"],
+  "faqs": [
+    {
+      "question": "What Peukert exponent should I use on a Victron SmartShunt 500A for LiFePO4 with dual inverters?",
+      "answer": "Set the Peukert exponent to 1.05 for LiFePO4 batteries. The factory default of 1.25 is meant for lead-acid and will drastically overstate capacity loss during 250A–400A dual-inverter surges."
+    },
+    {
+      "question": "Why does my SmartShunt jump to 100% before my dual-inverter bank is actually full?",
+      "answer": "This usually happens when Tail Current is too high (4% default) or Charged Voltage is too low. Lower Tail Current to 2.0%–3.0% and set Charged Voltage 0.2V below your charger's absorption voltage with a 3-to-5-minute detection time."
+    },
+    {
+      "question": "Can a single Victron SmartShunt 500A handle two 3,000W inverters?",
+      "answer": "On a 24V or 48V bank, yes—two 3,000W inverters draw around 250A at 24V or 125A at 48V, well within the 500A limit. On a 12V bank, full 6,000W output exceeds 500A (~530A+ DC), so you must cap combined AC draw or use a 1000A shunt."
+    }
+  ]
+}

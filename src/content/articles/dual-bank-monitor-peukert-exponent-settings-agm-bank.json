@@ -1,0 +1,87 @@
+{
+  "id": 767,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "dual-bank-monitor-peukert-exponent-settings-agm-bank",
+  "title": "Dual Bank Monitor for AGM BANK: Peukert Exponent & Tail Current Setup",
+  "metaDescription": "Configure your dual bank RV battery monitor for an AGM house bank with exact Peukert exponent (1.25), tail current (2%–4%), charged voltage, and starter bank alarms.",
+  "primaryKeyword": "dual bank monitor peukert exponent settings agm bank",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1060,
+  "directAnswer": "For a 12V AGM RV house bank on a dual bank battery monitor, set the Peukert exponent to 1.25, tail current to 3% of C20 capacity (6A on a 200Ah bank), charged voltage to 14.2V, and charge efficiency to 88%. Wire the shunt to the AGM house bank and use the auxiliary input to monitor starter battery voltage.",
+  "sections": [
+    {
+      "heading": "Why Peukert's Exponent Matters on an AGM House Bank",
+      "paragraphs": [
+        "Unlike lithium iron phosphate batteries, AGM lead-acid banks lose effective capacity rapidly as discharge current increases—a phenomenon described by Peukert's Law. Manufacturers rate AGM batteries at the 20-hour (C20) discharge rate: a 200Ah 12V AGM bank (two 100Ah batteries in parallel) delivers 10A continuously for 20 hours, equaling 2,400Wh nominal or 1,200Wh usable down to a safe 50% Depth of Discharge (DoD). If you leave the Peukert exponent at 1.00 or 1.05 (lithium defaults) on a dual bank monitor, the display will overestimate remaining amp-hours whenever you run high-draw appliances.",
+        "Consider running a 1,200W microwave or coffee maker through an 88% efficient inverter. That load pulls roughly 115A DC at 11.8V (1,357W). Over 20 minutes, the shunt counts 38.3Ah of raw current leaving the bank. However, with a Peukert exponent of 1.25, the AGM bank's effective capacity at a 115A draw shrinks from 200Ah down to roughly 108Ah—meaning those 38.3 raw amp-hours actually consume about 71Ah of your C20 budget and drop your true State of Charge (SoC) far faster than raw coulomb counting suggests."
+      ]
+    },
+    {
+      "heading": "Exact Dual-Bank Monitor Settings for AGM Batteries",
+      "paragraphs": [
+        "Most dual bank RV battery monitors—such as 500A shunt units with an auxiliary voltage input—allow you to program five core house-bank parameters plus a secondary voltage alarm for your chassis or tow-vehicle starter battery. Dialing in these numbers prevents premature low-voltage cutouts and keeps your SoC percentage accurate across multi-day boondocking trips.",
+        "If your AGM manufacturer publishes both a C20 and a C5 rating on the spec sheet, you can calculate the exact Peukert exponent; otherwise, 1.25 is the proven baseline for quality deep-cycle AGM banks. Use these target values when programming your monitor:"
+      ],
+      "list": {
+        "items": [
+          "Peukert Exponent: 1.25 (use 1.20 for high-rate pure-lead AGM like Odyssey or Lifeline, and 1.25–1.28 for standard deep-cycle AGM).",
+          "Tail Current: 2.0% to 4.0% of C20 capacity (4A–8A for a 200Ah bank; 8A–16A for a 400Ah bank).",
+          "Charged Voltage: 14.2V for a 12V bank (28.4V for 24V)—set 0.2V to 0.3V below your converter or MPPT absorption setpoint of 14.4V–14.7V.",
+          "Charged Detection Time: 3 minutes to prevent brief solar cloud spikes or alternator surges from triggering a false 100% reset.",
+          "Charge Efficiency Factor (CEF): 85% to 90% (88% default) to account for heat and internal oxygen recombination losses during AGM charging."
+        ]
+      }
+    },
+    {
+      "heading": "Dialing In Tail Current and Charged Voltage to Stop False 100% Resets",
+      "paragraphs": [
+        "The single most common mistake on an AGM battery monitor is setting the tail current too high or the charged voltage too low. When a 200Ah AGM bank discharged to 50% SoC (100Ah used) begins recharging from a 45A converter or 400W MPPT solar array, it hits the 14.4V absorption voltage while the battery is only around 80% to 85% full. At that moment, charge acceptance tapers from 45A down through 25A, 15A, and finally below 6A over the next two to three hours.",
+        "If your monitor's tail current is left at a generous 8% (16A) or charged voltage is set to 13.6V (float voltage), the monitor will jump to 100% SoC while your AGM bank still needs 25Ah to 35Ah of absorption charging. Repeating that partial-charge cycle causes hard lead-sulfate buildup on the plates. Setting tail current to 3% (6A on 200Ah) alongside a 14.2V charged voltage forces the monitor to wait until current genuinely tapers, ensuring all ~114Ah of required recharge energy (100Ah divided by 0.88 CEF) actually enters the bank."
+      ]
+    },
+    {
+      "heading": "Monitoring the Secondary Starter Bank Without Skewing House Math",
+      "paragraphs": [
+        "On a dual bank battery monitor, the heavy-duty 500A negative shunt is wired exclusively in series with the AGM house bank negative terminal, measuring bidirectional house current from 0.1A LED lights up to 200A inverter surges. The second channel uses a fused 18 AWG to 22 AWG positive sense wire connected to the chassis or starter battery, tracking voltage only so that engine cranking or chassis loads never corrupt your house Peukert calculations.",
+        "Even when parked, chassis parasitic loads—engine computers, radio memory, keyless entry receivers, and dash cameras—typically pull 0.15A to 0.40A continuously, draining 3.6Ah to 9.6Ah per day (43Wh to 115Wh at 12V). Over a 5-day off-grid stay, a 90Ah AGM starter battery can lose 24Ah to 48Ah, dropping resting voltage from 12.7V down to 12.15V and risking a no-start condition. Set your auxiliary low-voltage alarm to 12.2V on the dual bank monitor, and compare full-rig AC and DC metering options in our guide to the best RV power usage monitor for 30A and 50A setups."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Recommended Dual-Bank Monitor Settings by 12V AGM Bank Capacity",
+    "headers": ["AGM Bank Size (C20)", "Peukert Exponent", "Tail Current (3%)", "Charged Voltage", "Usable Wh (50% DoD)"],
+    "rows": [
+      ["100Ah 12V AGM", "1.25", "3.0 A", "14.2 V", "600 Wh"],
+      ["200Ah 12V AGM", "1.25", "6.0 A", "14.2 V", "1,200 Wh"],
+      ["300Ah 12V AGM", "1.25", "9.0 A", "14.2 V", "1,800 Wh"],
+      ["400Ah 12V AGM", "1.25", "12.0 A", "14.2 V", "2,400 Wh"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top Dual-Bank Shunt Monitor",
+    "title": "Victron Energy BMV-712 Smart Dual-Bank Battery Monitor",
+    "subtitle": "500A precision shunt with programmable Peukert exponent, tail current sync, and auxiliary starter battery voltage monitoring.",
+    "specs": ["1.00–1.50 adjustable Peukert exponent", "Aux input for 2nd starter bank voltage", "Built-in Bluetooth & programmable alarm relay"],
+    "queryUS": "Victron BMV-712 Smart battery monitor 500A dual bank",
+    "queryES": "Victron BMV-712 Smart monitor bateria 500A",
+    "ctaLabel": "Check Dual-Bank Monitor Price"
+  },
+  "targetTransactionalSlug": "best-rv-power-usage-monitor-30a-50a",
+  "relatedSlugs": ["best-rv-power-usage-monitor-30a-50a"],
+  "faqs": [
+    {
+      "question": "What Peukert exponent should I use for an AGM RV battery bank?",
+      "answer": "Set the Peukert exponent to 1.25 for most deep-cycle AGM RV batteries. If you use high-rate pure-lead AGM batteries (such as Lifeline or Odyssey), 1.20 is more accurate, while budget AGM banks may require 1.25 to 1.28."
+    },
+    {
+      "question": "What happens if tail current is set too high on an AGM monitor?",
+      "answer": "If tail current is set too high—such as 8% to 10% instead of 2% to 4%—the monitor resets to 100% State of Charge early in the absorption phase. This hides the last 15% to 20% of needed charge and accelerates battery sulfation."
+    },
+    {
+      "question": "Does a dual bank monitor measure amps on the starter battery too?",
+      "answer": "No. Standard dual bank RV monitors use a single shunt on the house AGM negative cable to track amp-hours and Peukert loss, while the second channel only reads voltage on the starter battery to trigger low-voltage alarms."
+    }
+  ]
+}

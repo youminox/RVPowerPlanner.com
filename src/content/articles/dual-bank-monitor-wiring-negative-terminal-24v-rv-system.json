@@ -1,0 +1,98 @@
+{
+  "id": 778,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "dual-bank-monitor-wiring-negative-terminal-24v-rv-system",
+  "title": "Dual Bank Monitor for 24V RV SYSTEM: Negative Busbar & Shunt Wiring Diagram",
+  "metaDescription": "Step-by-step wiring guide for a dual bank battery monitor on a 24V RV system, covering negative terminal shunt placement, negative busbars, and 12V/24V common grounds.",
+  "primaryKeyword": "dual bank monitor wiring negative terminal 24v rv system",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1155,
+  "directAnswer": "To wire a dual-bank monitor on a 24V RV system, connect the 24V house bank's main negative terminal exclusively to the shunt's B- (Battery Minus) stud. Route all 24V inverters, solar controllers, DC-DC converters, and the RV chassis ground to a Negative Busbar fed from the shunt's P- stud, then connect the secondary bank's fused Aux sense lead.",
+  "sections": [
+    {
+      "heading": "How 24V Shunt Placement Works on the Negative Terminal",
+      "paragraphs": [
+        "A precision battery monitor shunt—typically rated at 500A / 50mV—acts as a calibrated 0.0001-ohm (100-micro-ohm) resistor placed in series with your 24V battery bank's negative terminal. Every amp entering or leaving the bank creates a tiny proportional millivolt drop across the brass block. When your 3,000W inverter pulls 120A at 25.6V nominal (3,072W DC), the shunt produces a 12mV signal and dissipates just 1.44W of heat (I² × R = 120² × 0.0001).",
+        "Because the monitor counts coulombs (amp-hours) and watt-hours solely from that millivolt reading, zero other wires may share the 24V battery's negative post. If a 24V-to-12V buck converter drawing 20A (512W) is bolted directly to the battery negative instead of the load side of the shunt, the monitor misses 512Wh every hour—causing State of Charge (SoC) accuracy to drift by 10% per hour on a 200Ah 24V (5,120Wh) LiFePO4 bank."
+      ]
+    },
+    {
+      "heading": "Step-by-Step Negative Busbar & Shunt Wiring Sequence",
+      "paragraphs": [
+        "Follow this exact physical order from the 24V battery negative post to your Negative Busbar so every charging and discharging electron is accounted for:",
+        "Always protect the thin 22 AWG B1+ and Aux+ voltage-sense wires with 1A to 3A inline blade fuses placed within 7 inches of each battery positive stud. A 24V LiFePO4 bank has enough short-circuit current—often exceeding 1,500A—to vaporize an unfused sense wire instantly if its insulation chafes against an aluminum compartment wall."
+      ],
+      "list": {
+        "items": [
+          "Isolate power: Open the 24V main DC breaker and disconnect the 12V chassis negative before loosening any terminal.",
+          "Battery to Shunt (B-): Run a single heavy-gauge cable (2/0 AWG or 4/0 AWG copper) from the 24V house bank's main negative terminal to the shunt's B- (Battery Minus) bolt.",
+          "Shunt (P-) to Negative Busbar: Connect the shunt's P- (System/Load Minus) bolt to a high-amperage Negative Busbar using a short matching-gauge jumper under 12 inches long.",
+          "Land all 24V loads and chargers: Attach your 24V inverter negative, MPPT solar controller negative, 24V-to-12V converter negative, and RV chassis ground strap onto the Negative Busbar—never on B-.",
+          "Wire positive sense and Aux bank: Connect the monitor's fused 22 AWG B1+ wire to the 24V house positive terminal, and run the fused Aux+ wire to your 12V starter battery (sharing chassis ground) or secondary 24V bank."
+        ]
+      }
+    },
+    {
+      "heading": "Single-Shunt Aux Monitoring vs. True Dual-Shunt Systems",
+      "paragraphs": [
+        "Most RV dual-bank monitors—such as the Victron SmartShunt or BMV-712—track full amp-hour, wattage, and SoC telemetry on the primary 24V house bank via the main shunt, while the Aux input reads voltage only (typically 0V to 70V DC) on a second battery bank. Because voltage alone cannot measure coulomb flow, Aux monitoring is ideal for watching a 12V chassis starter battery (12.6V resting, 14.2V alternator charging) rather than tracking exact amp-hours.",
+        "If your RV runs two independent house banks—for example, a 24V 200Ah (5,120Wh) LiFePO4 main bank and a separate 12V 200Ah (2,560Wh) auxiliary bank—you need a true dual-shunt monitor or two networked shunts. Each bank requires its own dedicated shunt wired on its respective negative terminal before tying into a common negative busbar."
+      ]
+    },
+    {
+      "heading": "Series-Parallel 24V Bank Math and Cable Sizing",
+      "paragraphs": [
+        "A common 24V 200Ah RV bank uses four 12.8V 100Ah LiFePO4 batteries wired in 2S2P (two series pairs connected in parallel), yielding 5,120Wh nominal and 4,352Wh usable at an 85% Depth of Discharge. Always pull the main positive from one end of the parallel bus and the main negative (heading to B-) from the opposite diagonal corner so internal resistance stays balanced within 2% across both strings.",
+        "Under-sizing the B- to Negative Busbar cables creates heat and false low-voltage inverter shutdowns. At 150A continuous (3,840W DC draw at 25.6V), a 6-foot round-trip of 2/0 AWG copper (0.0779 ohms per 1,000 ft) has 0.000467 ohms of resistance, dropping just 0.070V (10.5W loss). Dropping down to 2 AWG (0.1563 ohms per 1,000 ft) doubles the drop to 0.141V and 21.1W of heat right at the shunt lugs."
+      ]
+    },
+    {
+      "heading": "Grounding Mistakes & Shunt Configuration for 24V LiFePO4",
+      "paragraphs": [
+        "The most frequent wiring error in a 24V RV conversion is bonding the 24V negative to the steel chassis frame on the battery side of the shunt. When a 24V-to-12V or 12V-to-24V DC-DC alternator charger pushes 30A at 28.8V (864W) into the house bank, return current travels through the RV frame. If the frame bond sits on B-, that 864W bypasses the shunt completely; landing the single chassis bond on the P- Negative Busbar captures 100% of alternator charge.",
+        "Finally, program your monitor for 24V LiFePO4 chemistry rather than factory 12V lead-acid defaults. Set Charged Voltage to 28.4V (0.4V below a 28.8V absorption target so the monitor syncs to 100% reliably), Tail Current to 3% (6A on a 200Ah bank), Peukert Exponent to 1.05, and Charge Efficiency to 99%. Leaving Peukert at 1.25 causes the monitor to under-report remaining watt-hours by roughly 12% to 15% during heavy 2,500W microwave or induction cooktop runs."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "24V Dual-Bank Shunt & Negative Cable Sizing Reference",
+    "headers": ["24V System Load", "Continuous Amps (25.6V)", "Recommended Shunt", "Min. Negative Cable (≤6 ft)", "50mV Shunt Heat Loss"],
+    "rows": [
+      ["1,500W Inverter + Lights", "66 A", "300A / 50mV", "4 AWG Copper", "0.73 W"],
+      ["3,000W Inverter (Full Load)", "133 A", "500A / 50mV", "2/0 AWG Copper", "1.77 W"],
+      ["4,000W Inverter + DC-DC", "178 A", "500A / 50mV", "4/0 AWG Copper", "3.17 W"],
+      ["Dual 3,000W Inverters (Peak)", "265 A", "500A–1000A / 50mV", "2× 2/0 AWG Parallel", "7.02 W"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top Dual-Bank Shunt",
+    "title": "Victron Energy SmartShunt 500A/50mV IP65 Battery Monitor",
+    "subtitle": "Tracks 24V house SoC and watt-hours via Bluetooth while monitoring a second 12V or 24V bank on the Aux port.",
+    "specs": [
+      "500A continuous / 50mV precision shunt",
+      "8V–70V DC range for 12V, 24V, and 48V banks",
+      "Aux input for starter battery voltage or midpoint"
+    ],
+    "queryUS": "Victron SmartShunt 500A battery monitor RV",
+    "queryES": "Victron SmartShunt 500A monitor bateria",
+    "ctaLabel": "Check SmartShunt 500A Price"
+  },
+  "targetTransactionalSlug": "best-smart-shunt-for-dual-battery-banks",
+  "relatedSlugs": ["best-smart-shunt-for-dual-battery-banks"],
+  "faqs": [
+    {
+      "question": "Can one shunt monitor both a 24V house bank and a 12V starter battery?",
+      "answer": "Yes, a single shunt with an Aux port tracks full amp-hours and watt-hours on the 24V house bank while reading voltage on the 12V starter battery, provided both banks share a common chassis negative ground on the P- busbar."
+    },
+    {
+      "question": "Where does the RV chassis ground wire connect on a 24V shunt?",
+      "answer": "Always connect the RV chassis ground strap to the P- (Load/System Minus) Negative Busbar, never to the B- battery post. Placing it on B- allows alternator DC-DC and frame-grounded loads to bypass the shunt."
+    },
+    {
+      "question": "What happens if I wire a charger negative directly to the 24V battery terminal?",
+      "answer": "Any solar or shore charger wired directly to the 24V negative terminal bypasses the shunt, so the monitor never counts those incoming amp-hours and displays an artificially low State of Charge."
+    }
+  ]
+}

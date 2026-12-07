@@ -1,0 +1,93 @@
+{
+  "id": 203,
+  "type": "informational",
+  "cluster": "rv-batteries",
+  "slug": "300ah-12v-lifepo4-rv-battery-parallel-and-series-wiring",
+  "title": "300AH 12V LIFEPO4 RV Battery: Series vs. Parallel Wiring & Terminal Balancing",
+  "metaDescription": "Learn how to wire 300Ah 12V LiFePO4 RV batteries in parallel (12V 600Ah) or series (24V 300Ah), balance terminal current, size Class-T fuses, and prevent BMS trips.",
+  "primaryKeyword": "300ah 12v lifepo4 rv battery parallel and series wiring",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1135,
+  "directAnswer": "Wiring two 300Ah 12.8V LiFePO4 RV batteries in parallel keeps voltage at 12.8V and doubles capacity to 600Ah (7,680Wh nominal, 6,528Wh usable at 85% DoD). Wiring them in series doubles voltage to 25.6V at 300Ah, cutting inverter amperage in half. Always pre-balance cells within 0.05V and use diagonal or equal-length busbar leads.",
+  "sections": [
+    {
+      "heading": "Parallel vs. Series Math: 12V 600Ah vs. 24V 300Ah RV Banks",
+      "paragraphs": [
+        "A single 300Ah 12.8V LiFePO4 battery stores 3,840Wh nominal (3,264Wh usable at 85% DoD) and typically includes a 200A BMS rated for 2,560W continuous DC output. Wiring two 300Ah batteries in parallel (+ to +, - to -) keeps voltage at 12.8V while doubling capacity to 600Ah (6,528Wh usable) and continuous output to 400A (5,120W). This drops straight into 12V RV panels without changing lights, pumps, or furnace blowers.",
+        "Wiring those same two batteries in series (+ of Battery A to - of Battery B) also yields 7,680Wh nominal (6,528Wh usable), but raises voltage to 25.6V at 300Ah. At 24V, a 3,000W inverter at 88% efficiency draws 142.0A DC instead of 284.1A at 12V—halving cable thickness and heat losses. Most 300Ah packs support up to 4P (1,200Ah at 12.8V) or 4S (300Ah at 51.2V), though you must verify your BMS series-voltage rating."
+      ]
+    },
+    {
+      "heading": "Diagonal Terminal Balancing and Busbar Topology",
+      "paragraphs": [
+        "Connecting both RV main leads to Battery 1 in a parallel 300Ah bank causes severe current imbalance. Even 18 inches of 2/0 AWG copper adds ~0.12 mΩ, plus 0.2–0.4 mΩ per crimped lug. Under a 200A load, Battery 1 may supply 125A while Battery 2 delivers only 75A—tripping Battery 1's 85% DoD or 200A BMS cutoff early while Battery 2 sits at 35% SoC.",
+        "For two parallel batteries, diagonal (cross-corner) wiring solves this: land main positive on Battery 1 and main negative on Battery 2 so every ampere travels through equal interconnect length. For three or four 300Ah batteries, use 400A–600A copper busbars with equal-length 2/0 AWG or 4/0 AWG leads (matched within 0.25 inches) from every terminal."
+      ]
+    },
+    {
+      "heading": "Cable Sizing, Voltage Drop, and Class-T Fusing at 300Ah+",
+      "paragraphs": [
+        "Running a 13,500 BTU RV air conditioner (1,750W running, 2,800W compressor surge) through a 3,000W inverter at 88% efficiency pulls 165.7A continuous at 12.0V—and briefly spikes past 260A on startup. Over a 6-foot round-trip cable run, 2 AWG copper drops 0.31V (2.58%) and runs hot, whereas 2/0 AWG copper cuts voltage drop to 0.15V (1.25%) and safely carries 285A+. Upgrading to a 24V series bank drops that same 1,750W running load to 82.9A, allowing lighter 2 AWG or 1/0 AWG cabling.",
+        "High-capacity LiFePO4 cells have ultra-low internal resistance and can dump 3,000A to 5,000A into a dead short before BMS MOSFETs react. Standard ANL or MEGA fuses only carry 1,000A to 2,000A interrupt ratings and can arc across during a catastrophic fault. Protect every 300Ah bank with a Class-T fuse (20,000A interrupt rating) mounted within 7 inches of the positive busbar or terminal:"
+      ],
+      "list": {
+        "items": [
+          "12V Parallel (600Ah, 3,000W Inverter): Use 4/0 AWG copper leads, a 350A–400A Class-T fuse, and 600A-rated busbars.",
+          "24V Series (300Ah, 3,000W Inverter): Use 1/0 AWG or 2/0 AWG copper leads and a 200A–250A Class-T fuse.",
+          "Torque Consistency: Tighten 5/16-inch or 3/8-inch M8 terminal bolts to 10–12 ft-lbs (13.5–16 Nm) with a calibrated torque wrench to eliminate hot spots.",
+          "No Stackable Washers: Never place stainless lock washers between a copper cable lug and the battery terminal pad—stack washers only on top of the lug."
+        ]
+      }
+    },
+    {
+      "heading": "Pre-Charging, Inrush Control, and Series Drift Prevention",
+      "paragraphs": [
+        "Never bolt 300Ah LiFePO4 batteries together out of the box without matching voltages first. If Battery A sits at 13.40V (90% SoC) and Battery B at 13.10V (40% SoC), their 0.006 Ω combined internal resistance allows a 50A+ surge—and a 0.5V gap can spike past 150A, tripping both BMS overcurrent circuits on contact. Charge each battery separately to 14.4V–14.6V, rest two hours, and confirm both sit within 0.05V (13.55V–13.60V) before connecting.",
+        "Parallel banks self-balance continuously, but 24V series strings can drift over 30–50 cycles from slight differences in self-discharge or BMS standby draw. If Battery A hits 14.6V while Battery B sits at 13.8V (~85% SoC), Battery A's BMS triggers over-voltage disconnect and halts charging for the entire 24V bank. An active 24V balancer (shuttling 5A–10A between halves) keeps both units synchronized."
+      ]
+    },
+    {
+      "heading": "Matching Converters, Solar, and Footprint Constraints",
+      "paragraphs": [
+        "Upgrading from lead-acid to a 300Ah or 600Ah LiFePO4 bank requires matching your charging hardware. A stock 45A RV converter takes 6.7 hours to recharge a single 300Ah battery from 15% to 100% (255Ah), whereas an 80A lithium-profile converter (14.4V–14.6V bulk) finishes in 3.2 hours. If you wire two 300Ah batteries in 24V series, you must also install a 24V-to-12V 50A–60A DC-DC converter (600W–720W) to power your RV's native 12V slide-outs, jacks, and lights, and verify your MPPT solar controller supports 24V battery detection.",
+        "Finally, measure your battery compartment before ordering multiple 300Ah cases, which typically measure 20.5 × 9.4 × 8.6 inches and weigh 60 to 65 lbs each. If your tongue-mounted tray or step-well box cannot accommodate oversized 300Ah footprints, compare compact drop-in options in our guide to the best Group 24 RV deep-cycle batteries to see whether parallel Group 24 lithium units fit your chassis with cleaner busbar routing."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "300Ah 12.8V LiFePO4 Wiring Configurations & Cable/Fuse Sizing",
+    "headers": ["Configuration", "Nominal V / Ah", "Usable Wh (85% DoD)", "3,000W Inv. Draw (88% Eff.)", "Recommended Cable & Class-T Fuse"],
+    "rows": [
+      ["Single 300Ah (1S1P)", "12.8V / 300Ah", "3,264 Wh", "284.1A (exceeds 200A BMS)", "2/0 AWG / 250A Class-T (2,000W max inv.)"],
+      ["Two 300Ah Parallel (1S2P)", "12.8V / 600Ah", "6,528 Wh", "284.1A (split ~142A/batt)", "4/0 AWG / 350A–400A Class-T"],
+      ["Two 300Ah Series (2S1P)", "25.6V / 300Ah", "6,528 Wh", "142.0A continuous", "1/0 or 2/0 AWG / 200A–250A Class-T"],
+      ["Four 300Ah (2S2P)", "25.6V / 600Ah", "13,056 Wh", "142.0A (split ~71A/string)", "2/0 AWG / 250A–300A Class-T"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "High-Capacity 300Ah Pick",
+    "title": "LiTime 12V 300Ah LiFePO4 Deep Cycle RV Battery",
+    "subtitle": "Delivers 3,840Wh nominal (3,264Wh usable at 85% DoD) with a 200A BMS, M8 terminals, and 4S/4P support.",
+    "specs": ["3,840Wh nominal / 3,264Wh usable", "200A BMS (2,560W max output)", "Supports up to 4P or 4S wiring"],
+    "queryUS": "12V 300Ah LiFePO4 RV battery 200A BMS",
+    "queryES": "bateria LiFePO4 12V 300Ah 200A BMS",
+    "ctaLabel": "Check 300Ah LiFePO4 Price"
+  },
+  "targetTransactionalSlug": "best-group-24-rv-deep-cycle-battery",
+  "relatedSlugs": ["best-group-24-rv-deep-cycle-battery"],
+  "faqs": [
+    {
+      "question": "Can I wire two 300Ah 12V LiFePO4 batteries in series for a 24V RV system?",
+      "answer": "Yes, provided the manufacturer rates the internal BMS for at least 24V (2S) series operation. Charge both 300Ah batteries individually to 14.4V–14.6V so they sit within 0.05V before connecting them in series, and use a 24V active battery balancer to prevent cell drift."
+    },
+    {
+      "question": "What size fuse do I need for two 300Ah 12V LiFePO4 batteries in parallel?",
+      "answer": "A parallel 600Ah 12.8V bank running a 3,000W inverter (up to 285A DC draw) requires a 350A or 400A Class-T fuse mounted within 7 inches of the positive busbar. Class-T fuses provide a 20,000A interrupt rating to safely clear lithium short-circuit currents."
+    },
+    {
+      "question": "How do I balance current between two 300Ah batteries in parallel?",
+      "answer": "Use diagonal (cross-corner) wiring by connecting the RV main positive cable to Battery 1 and the main negative cable to Battery 2, or run equal-length 2/0 AWG to 4/0 AWG leads from each battery to shared positive and negative copper busbars."
+    }
+  ]
+}

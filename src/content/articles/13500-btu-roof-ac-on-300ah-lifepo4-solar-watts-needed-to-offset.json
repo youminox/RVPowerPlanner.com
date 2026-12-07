@@ -1,0 +1,87 @@
+{
+  "id": 1036,
+  "type": "informational",
+  "cluster": "appliance-runtime",
+  "slug": "13500-btu-roof-ac-on-300ah-lifepo4-solar-watts-needed-to-offset",
+  "title": "Running a 13500 Btu Roof Ac on 300AH LIFEPO4: Solar Panel Watts Needed to Run Continuously",
+  "metaDescription": "Calculate the exact DC amp draw, inverter losses, and solar panel watts needed to offset a 13,500 BTU RV roof AC on a 300Ah 12V LiFePO4 battery bank.",
+  "primaryKeyword": "13500 btu roof ac on 300ah lifepo4 solar watts needed to offset",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1133,
+  "directAnswer": "A 13,500 BTU RV roof AC draws roughly 1,450W AC—or about 1,670W DC (130.5A at 12.8V) after 88% inverter efficiency. To offset that continuous compressor load in real time under hot summer sun (78% real-world solar output), you need roughly 2,140W of solar panels. With a 65% compressor duty cycle, 1,550W of solar keeps a 300Ah LiFePO4 bank net-neutral.",
+  "sections": [
+    {
+      "heading": "300Ah LiFePO4 Capacity vs. 13,500 BTU AC Amp Draw",
+      "paragraphs": [
+        "A 300Ah 12V LiFePO4 battery bank holds 3,840Wh of nominal energy (12.8V × 300Ah). Using a safe 85% Depth of Discharge (DoD) for daily boondocking leaves 3,264Wh of usable DC power—or 3,456Wh if you push to a 90% maximum DoD. While that sounds massive for lights and a 12V fridge, a standard non-inverter 13,500 BTU roof air conditioner pulls 1,350W to 1,600W of 120V AC power whenever the compressor is engaged, averaging around 1,450W AC (12.1A at 120V) in 90°F ambient heat.",
+        "Running that 1,450W AC load through a 2,000W or 3,000W pure sine wave inverter introduces an 88% conversion efficiency penalty plus roughly 22W of inverter standby draw. Dividing 1,450W by 0.88 equals 1,648W DC, and adding the 22W idle load brings total DC demand to 1,670W—or 130.5 amps at 12.8V. With zero solar input, your 3,264Wh usable reserve runs the compressor continuously for just 1.95 hours before hitting your 15% safety floor."
+      ]
+    },
+    {
+      "heading": "Real-World Solar Watts Needed for Continuous Offset",
+      "paragraphs": [
+        "Flat-mounted RV roof solar panels never produce 100% of their Standard Test Conditions (STC) sticker rating, especially in summer when dark roof heat raises cell temperatures above 130°F and drops output by 10% to 15%. Factoring in flat mounting angle, MPPT controller efficiency (95%), and 12V/24V wiring losses, a realistic midday summer harvest factor is 78% of rated panel wattage.",
+        "To achieve a 100% real-time solar offset while the compressor runs nonstop at 1,670W DC, divide 1,670W by 0.78, which requires 2,141W of solar panels (roughly eleven 200W panels). However, once your RV cabin cools down, a 13,500 BTU unit typically cycles its compressor at a 65% duty cycle while the evaporator fan runs continuously at ~320W DC. That blended load averages 1,198W DC ((1,670W × 0.65) + (320W × 0.35)), lowering the solar requirement for net-zero midday operation to 1,536W—practically a 1,600W solar array."
+      ],
+      "list": {
+        "items": [
+          "100% Continuous Compressor (1,670W DC): Requires ~2,140W solar at 78% real-world output for zero battery drain.",
+          "65% Cycling Compressor (1,198W DC avg): Requires ~1,540W solar to hold State of Charge steady during peak sun.",
+          "4-Hour Afternoon Run + Daily Recharge (4,792Wh/day): Requires ~1,120W solar across 5.5 peak sun hours (4.29 Wh/W/day).",
+          "Inrush & BMS Check: Add a soft-start kit to drop startup surge from ~60A AC to ~20A AC so a 200A BMS does not trip."
+        ]
+      }
+    },
+    {
+      "heading": "Roof Space Limits and Ground-Deployed Solar Math",
+      "paragraphs": [
+        "A single 200W rigid monocrystalline solar panel measures roughly 58 by 27 inches (10.9 square feet). Fitting 1,600W to 2,200W on an RV roof demands 87 to 120 square feet of unobstructed space. While a 40-foot fifth wheel or Class A motorhome can often accommodate 1,600W to 2,000W, most 24-to-30-foot travel trailers and Class C rigs max out at 800W to 1,200W once skylights, vents, and the AC shroud are accounted for.",
+        "If your roof caps out at 1,000W (producing ~780W DC at solar noon), your 300Ah LiFePO4 battery acts as a buffer rather than a standalone power source. During a 65% duty cycle run (1,198W DC average), 1,000W of roof solar leaves a net battery deficit of 418W DC (32.7A at 12.8V), extending your usable runtime from 2.7 hours to 7.8 hours. Adding a 400W portable ground-deployed suitcase array tilted toward the sun adds another ~340W DC, shrinking the net drain to just 78W DC (6.1A) and letting you run the AC all afternoon."
+      ]
+    },
+    {
+      "heading": "Cutting AC Duty Cycle with High-Efficiency 12V Ventilation",
+      "paragraphs": [
+        "Because fitting 1,600W+ of solar on smaller RVs is expensive and heavy, reducing how many hours the 13,500 BTU compressor runs is the fastest way to stay off-grid. A high-CFM 12V roof vent fan draws only 18W to 38W DC (1.4A to 3.0A at 12.8V)—roughly 45 to 90 times less power than your roof air conditioner.",
+        "Running a 12V vent fan on exhaust from 8:00 AM to 12:30 PM purges trapped ceiling heat and delays when you must switch on the 1,670W DC AC load. Even if you still run the roof AC for 3 peak afternoon hours (3,594Wh DC at 65% duty cycle), pairing 800W to 1,000W of roof solar with morning and evening vent-fan cooling lets a single 300Ah LiFePO4 bank finish the day near 100% State of Charge. Before buying extra panels, compare the best 12V roof vent fans for boondocking to cut your daily watt-hour budget."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "13,500 BTU Roof AC Runtime on 300Ah 12V LiFePO4 (3,264Wh Usable @ 85% DoD) by Solar Array Size",
+    "headers": ["Solar Array (STC)", "Real Midday Output (78%)", "Net Draw @ 1,670W Cont.", "Net Draw @ 1,198W Cycling", "Midday Runtime Before 15% Reserve"],
+    "rows": [
+      ["0W (Battery Only)", "0W", "1,670W (130.5A)", "1,198W (93.6A)", "1.95 hrs cont. / 2.7 hrs cycling"],
+      ["800W Roof Solar", "624W", "1,046W (81.7A)", "574W (44.8A)", "3.1 hrs cont. / 5.7 hrs cycling"],
+      ["1,200W Roof Solar", "936W", "734W (57.3A)", "262W (20.5A)", "4.4 hrs cont. / 12.5 hrs cycling"],
+      ["1,600W Roof Solar", "1,248W", "422W (33.0A)", "+50W Surplus", "7.7 hrs cont. / Continuous cycling"],
+      ["2,200W Solar Array", "1,716W", "+46W Surplus", "+518W Surplus", "Continuous cont. & cycling"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Recommended 300Ah Power Bank",
+    "title": "LiTime 12V 300Ah LiFePO4 Deep Cycle RV Battery",
+    "subtitle": "Provides 3,840Wh nominal (3,264Wh usable at 85% DoD) with a 200A BMS built for high-draw inverters.",
+    "specs": ["3,840Wh nominal / 3,264Wh usable", "200A BMS (2,560W max continuous)", "4,000+ cycles at 100% DoD"],
+    "queryUS": "LiTime 12V 300Ah LiFePO4 battery RV",
+    "queryES": "LiTime 12V 300Ah LiFePO4 bateria",
+    "ctaLabel": "Check 300Ah LiFePO4 Price"
+  },
+  "targetTransactionalSlug": "best-12v-roof-vent-fan-for-boondocking",
+  "relatedSlugs": ["best-12v-roof-vent-fan-for-boondocking"],
+  "faqs": [
+    {
+      "question": "How long will a 300Ah LiFePO4 battery run a 13,500 BTU AC without solar?",
+      "answer": "At 1,670W DC continuous draw (1,450W AC through an 88% efficient inverter), a 300Ah 12V LiFePO4 battery with 3,264Wh usable (85% DoD) runs the compressor for about 1.95 hours, or roughly 2.7 hours at a 65% cycling duty cycle."
+    },
+    {
+      "question": "Can a 200A BMS on a 300Ah battery handle a 13,500 BTU AC?",
+      "answer": "Yes for running load (130.5A DC), but only if you install a soft-start kit on the AC compressor. Without a soft starter, locked-rotor startup surges can exceed 400A DC and trip the 200A BMS."
+    },
+    {
+      "question": "Is 1,000W of solar enough to run a 13,500 BTU AC all day?",
+      "answer": "No for continuous midday offset—1,000W produces about 780W DC in hot sun, leaving a 418W DC deficit at a 65% duty cycle. It will stretch a 300Ah bank to roughly 7.8 hours of afternoon cooling, not indefinite runtime."
+    }
+  ]
+}

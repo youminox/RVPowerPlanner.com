@@ -1,0 +1,93 @@
+{
+  "id": 425,
+  "type": "informational",
+  "cluster": "rv-solar-panels",
+  "slug": "800w-portable-suitcase-rv-solar-panel-how-many-batteries-can-it-charge",
+  "title": "800W Portable Suitcase RV Solar: How Much Battery Capacity Can It Recharge Daily?",
+  "metaDescription": "Calculate how many 100Ah 12V LiFePO4 or AGM RV batteries an 800W portable suitcase solar setup recharges daily, including MPPT amp sizing and cable math.",
+  "primaryKeyword": "800w portable suitcase rv solar panel how many batteries can it charge",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1166,
+  "directAnswer": "An 800W portable suitcase solar setup typically harvests 2,600Wh to 3,600Wh per day across 4.0 to 5.5 peak sun hours after real-world MPPT and heat losses. That daily yield fully recharges two to three 100Ah 12V LiFePO4 batteries (200Ah–300Ah, or 2,176Wh–3,264Wh usable at 85% DoD) or four to five 100Ah AGM batteries at 50% DoD.",
+  "sections": [
+    {
+      "heading": "Real-World Daily Watt-Hours From an 800W Portable Suitcase Array",
+      "paragraphs": [
+        "Lab-rated 800W portable solar setups—usually deployed as two 400W folding suitcases or four 200W portable panels—rarely output a full 800W continuously. Once you account for cell temperatures climbing above 115°F, 97% MPPT conversion efficiency, and 2% to 3% line loss across portable extension leads, your real-world derating factor lands around 0.82. That gives you roughly 656W of sustained peak power under clear midday skies.",
+        "Where portable suitcase panels beat flat rooftop arrays is positioning. By tilting your panels toward the sun and chasing open light away from tree shade, you capture 15% to 25% more daily energy than a flat roof mount. Over 4.0 peak sun hours (PSH) in shoulder-season camping, 800W × 4.0 × 0.82 yields 2,624Wh per day; in 5.5 PSH across the Southwest, that climbs to 3,608Wh per day."
+      ]
+    },
+    {
+      "heading": "Matching 800W Solar Harvest to 100Ah LiFePO4 and AGM Battery Banks",
+      "paragraphs": [
+        "To translate daily watt-hours into battery count, divide your solar harvest by each battery's usable capacity. A standard 100Ah 12V LiFePO4 battery stores 1,280Wh nominal (12.8V × 100Ah), or 1,088Wh usable at a safe 85% Depth of Discharge (DoD). Meanwhile, a 100Ah 12V AGM battery holds 1,200Wh nominal but only 600Wh usable at its 50% DoD limit.",
+        "On a typical 4.5 PSH boondocking day (2,952Wh harvested), an 800W portable array restores roughly 230Ah of 12.8V lithium capacity—enough to take two depleted 100Ah LiFePO4 batteries (2,176Wh) back to 100% with 776Wh left over for daytime fridge and Starlink loads. Here is how an 800W array pairs with common RV battery banks:"
+      ],
+      "list": {
+        "items": [
+          "200Ah 12V LiFePO4 (2,176Wh usable at 85% DoD): Easily recharged in 3.3 to 4.0 peak sun hours, leaving surplus power for daytime inverter loads.",
+          "300Ah 12V LiFePO4 (3,264Wh usable at 85% DoD): Fully replenished in 5.0 peak sun hours, making 300Ah the sweet spot for an 800W portable setup.",
+          "400Ah 12V LiFePO4 (4,352Wh usable at 85% DoD): Recovers 60% to 83% of a full discharge per day (2,624Wh–3,608Wh), requiring 6.6+ PSH for a complete 15%-to-100% refill.",
+          "400Ah 12V AGM (2,400Wh usable at 50% DoD): Numerically covered by 4.0 PSH, though AGM's slow absorption tail above 80% SoC often prevents full recovery before sunset."
+        ]
+      }
+    },
+    {
+      "heading": "MPPT Controller Amps and System Voltage: 12V vs. 24V vs. 48V",
+      "paragraphs": [
+        "Sizing your charge controller correctly is critical when pushing 800W of portable solar into a 12V RV bank. At 656W real-world output into a 14.4V charging lithium bank, your MPPT delivers roughly 45.6A; during cold, bright cloud-edge spikes near the full 800W rating, current can hit 55A to 62.5A at 12.8V. A 60A MPPT is the bare minimum for 12V and may clip slightly at solar noon, while an 80A MPPT—or two separate 40A MPPTs, one per 400W suitcase—gives you full headroom.",
+        "Stepping up to a 24V or 48V battery architecture cuts controller amperage dramatically. At 24V (25.6V nominal), 800W produces a maximum of 31.25A, allowing a single 40A MPPT controller to handle the entire array without clipping. At 48V (51.2V nominal), peak charge current drops to just 15.6A, which fits comfortably on a compact 20A to 30A MPPT."
+      ]
+    },
+    {
+      "heading": "Series vs. Parallel Wiring Over 30-Foot Portable Extension Cables",
+      "paragraphs": [
+        "Portable suitcase panels are meant to sit 20 to 40 feet from your RV so you can park the rig in the shade. If you wire two 400W suitcases in parallel at 18V to 20V Vmp, you force 33A to 40A through a long extension cord. On standard 10AWG solar cable over a 35-foot run (70 feet round-trip), that high current creates roughly 5.6V of voltage drop—wasting over 200W as heat before power ever reaches your battery.",
+        "Wiring your portable panels in series (or 2S2P for four 200W suitcases) doubles array voltage to 36V–42V Vmp (around 45V–50V Voc) and cuts line current in half to roughly 16A–18A. That reduces voltage drop on the same 35-foot 10AWG cable to under 3%, preserving nearly 180W of extra charging power while keeping your MPPT well within a 100V input limit."
+      ]
+    },
+    {
+      "heading": "Accounting for Daytime RV Loads While Recharging",
+      "paragraphs": [
+        "Remember that your 800W suitcase array only puts net amp-hours into your batteries after covering whatever your RV consumes during daylight hours. A 12V compressor fridge, Starlink dish, laptop charger, and roof vent fan easily draw 120W to 180W continuously—consuming 840Wh to 1,260Wh across a seven-hour solar window. Subtracting 1,000Wh of daytime draw from a 3,280Wh harvest leaves 2,280Wh (178Ah at 12.8V) for actual battery replenishment.",
+        "If you plan to run heavy daytime loads alongside a 300Ah or 400Ah lithium bank, compare dual-400W modular kits in our guide to the best portable solar panel for power stations so you can verify Voc ratings, Anderson/MC4 cable lengths, and kickstand stability before buying."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "800W Portable Suitcase Solar Daily Harvest & 12V LiFePO4 Battery Recovery (0.82 Derating)",
+    "headers": ["Sun Conditions", "Peak Sun Hours", "Daily Harvest (Wh)", "12.8V Ah Restored", "100Ah LiFePO4 Batteries Recharged (85% DoD)"],
+    "rows": [
+      ["Overcast / Winter", "2.5 PSH", "1,640 Wh", "128 Ah", "1.5 batteries (150Ah)"],
+      ["Shoulder Season", "4.0 PSH", "2,624 Wh", "205 Ah", "2.4 batteries (241Ah)"],
+      ["Prime Boondocking", "5.5 PSH", "3,608 Wh", "282 Ah", "3.3 batteries (331Ah)"],
+      ["Peak Desert Tilted", "6.5 PSH", "4,264 Wh", "333 Ah", "3.9 batteries (392Ah)"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Modular 800W Portable Setup",
+    "title": "ECOFLOW 400W Portable Solar Panel (Pair 2 for 800W)",
+    "subtitle": "Two IP68-rated 400W folding monocrystalline suitcases deliver 800W total with self-supporting cases.",
+    "specs": ["800W combined (2 × 400W) / 22.6% efficiency", "48V Voc per panel (series-friendly)", "IP68 waterproof with adjustable kickstand case"],
+    "queryUS": "400W portable solar panel folding suitcase RV",
+    "queryES": "placa solar portatil 400W plegable autocaravana",
+    "ctaLabel": "Check 400W Suitcase Solar Price"
+  },
+  "targetTransactionalSlug": "best-portable-solar-panel-for-power-stations",
+  "relatedSlugs": ["best-portable-solar-panel-for-power-stations"],
+  "faqs": [
+    {
+      "question": "Can an 800W portable solar panel charge a 400Ah 12V LiFePO4 battery bank in one day?",
+      "answer": "Only under ideal conditions with minimal daytime loads. A 400Ah 12V LiFePO4 bank requires 4,352Wh to recharge from 85% DoD, while an 800W array averages 2,624Wh to 3,608Wh on 4.0 to 5.5 peak sun hours. You need 6.6+ peak sun hours to achieve a full single-day refill."
+    },
+    {
+      "question": "What size MPPT charge controller do I need for 800W of portable solar on 12V?",
+      "answer": "Use at least a 60A MPPT controller, though an 80A MPPT (or two 40A MPPT controllers wired independently) is better. At 12.8V to 14.4V, 800W pushes 45A to 62.5A, so a 60A unit will slightly clip peak noon output in cool weather."
+    },
+    {
+      "question": "Is an 800W portable suitcase solar panel actually one single panel?",
+      "answer": "Almost never. A single 800W folding suitcase would weigh over 70 pounds and catch heavy wind. Instead, RV owners achieve 800W portable solar by combining two 400W folding suitcases or four 200W portable panels in series or 2S2P."
+    }
+  ]
+}

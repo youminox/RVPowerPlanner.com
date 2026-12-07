@@ -1,0 +1,97 @@
+{
+  "id": 1592,
+  "type": "informational",
+  "cluster": "electrical-troubleshooting",
+  "slug": "fix-shore-pedestal-open-ground-with-starlink-and-fridge-12v-rv-bank",
+  "title": "How to Fix Shore Pedestal Open Ground With Starlink And Fridge (12V RV BANK)",
+  "metaDescription": "Diagnose a shore pedestal open ground fault safely, avoid hot-skin hazards, and calculate exact 12V RV battery runtime for Starlink and a 12V fridge.",
+  "primaryKeyword": "fix shore pedestal open ground with starlink and fridge 12v rv bank",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1140,
+  "directAnswer": "To resolve a shore pedestal open ground fault, unplug immediately and test the pedestal with a digital multimeter: Hot-to-Ground should read 115V–125V AC, and Neutral-to-Ground under 1V AC. Never bypass the ground with a bonding plug on shore power. While waiting on park maintenance, run your 12V fridge and Starlink off your 12V bank (~1,200Wh–1,390Wh/day).",
+  "sections": [
+    {
+      "heading": "Why an Open Ground Trips Your EMS and Threatens Your Rig",
+      "paragraphs": [
+        "When an Electrical Management System (EMS) flashes an open ground error (E2) at a 30A (3,600W) or 50A (12,000W) campground pedestal, it cuts shore AC before power enters your RV. Without a continuous Equipment Grounding Conductor (EGC) to the park's main panel, a stray hot wire inside your rig—or a neighbor's rig—can energize your RV skin and steps at 60V to 120V AC.",
+        "With shore AC blocked, your 45A to 60A converter/charger drops to 0W output. That shifts 100% of your 12V compressor fridge and Starlink load onto your 12V battery bank. Isolating the open ground fault while calculating your bank's amp-hour runtime prevents spoiled food and sudden low-voltage shutdowns."
+      ]
+    },
+    {
+      "heading": "Step-by-Step Diagnostic Checks at the Pedestal and Shore Cord",
+      "paragraphs": [
+        "Before calling the camp host, confirm whether the open ground is in the pedestal or your own shore cord, dogbone, or RV inlet. Unplug your RV, turn the pedestal breaker off, check for scorched blades or loose ground lugs, then switch the breaker on to measure voltage with a digital multimeter (DMM).",
+        "A healthy 120V leg reads 115V–125V AC Hot-to-Neutral, 115V–125V AC Hot-to-Ground, and under 1V AC Neutral-to-Ground. An open ground shows 120V Hot-to-Neutral, but 0V or a floating phantom voltage (30V–75V AC) Hot-to-Ground. Never use a neutral-ground bonding plug on a shore pedestal—bonding plugs are strictly for unbonded portable generators and create hazardous parallel neutral currents on shore power."
+      ],
+      "list": {
+        "items": [
+          "Test the bare pedestal outlet first: if Hot-to-Ground fails at the receptacle, the fault is on the park side—request a site move or electrician repair.",
+          "Test your 30A/50A shore cord and dogbone adapter with continuity mode (under 0.5 ohms on the ground pin) while gently flexing the strain reliefs.",
+          "Inspect the RV shore inlet behind the exterior box for backed-out green ground screws, which vibrate loose on rough roads.",
+          "Verify your EMS display after each check; never use a 3-to-2 prong cheater plug or disable EMS ground monitoring."
+        ]
+      }
+    },
+    {
+      "heading": "Calculating 12V Bank Runtime for Starlink and a 12V Fridge",
+      "paragraphs": [
+        "While waiting for pedestal repair, your 12V battery bank must carry both the refrigerator and Starlink without shore charging. A typical 10 cu ft 12V compressor fridge draws 4.5A at 12.8V (57.6W) when running. At a 45% duty cycle in 75°F cabin temperatures, it averages 2.02A (25.9W), consuming 622Wh (48.6Ah) every 24 hours—rising to roughly 830Wh (64.8Ah) at a 60% duty cycle in 95°F summer heat.",
+        "How you power Starlink dramatically changes daily drain. Running a 55W Starlink dish through a 1,000W pure sine wave inverter (88% efficiency plus 15W idle draw) pulls 77.5W DC (6.05A at 12.8V), or 775Wh (60.5Ah) over 10 work hours. Switching to a direct 12V-to-56V DC PoE injector (94% efficiency, zero inverter idle) drops that to 58.5W (4.57A), or 585Wh (45.7Ah) per 10 hours—saving 190Wh (14.8Ah) daily. On a 200Ah 12V LiFePO4 bank (2,560Wh nominal; 2,176Wh usable at 85% DoD), that extends autonomy from 1.56 days (37.4 hours) on an inverter to 1.80 days (43.3 hours) on direct DC."
+      ]
+    },
+    {
+      "heading": "Using a 500A Shunt and Proper Fusing During Prolonged Outages",
+      "paragraphs": [
+        "Relying on a basic 3-LED battery meter during a shore power outage leads to unpleasant surprises because LiFePO4 voltage stays nearly flat between 13.1V and 13.3V from 80% down to 20% State of Charge (SoC). Installing a 500A smart shunt on your main negative battery bus tracks exact net amp draw—showing roughly -6.6A continuous when Starlink and the fridge compressor run together—and calculates true remaining hours to 15% reserve.",
+        "Sustained inverter or DC-DC loads also stress weak overcurrent protection. If your 12V bank uses LiFePO4 cells capable of delivering 10,000A+ into a dead short, protect the main positive cable with a Class-T fuse (20,000A interrupt rating) sized to your cable ampacity, rather than a standard ANL fuse rated for lower interrupt currents. Keep cable runs tight and clean, and check our guide on the best ANL and Class-T fuses for RV lithium systems before upgrading high-draw circuits."
+      ]
+    },
+    {
+      "heading": "Safe Interim Workarounds Until Shore Ground Is Restored",
+      "paragraphs": [
+        "If the campground cannot fix the pedestal ground the same day, move to a verified pedestal whose Hot-to-Ground voltage holds 115V–125V AC under load. When moving isn't possible, replenish your 12V bank with 200W to 400W of portable solar (850Wh to 1,700Wh in 5.0 peak sun hours) or a portable inverter generator.",
+        "When plugging into an unbonded portable inverter generator, your EMS will trigger the same open ground fault. In that off-grid case—and never on a campground pedestal—inserting a neutral-ground bonding plug into the generator's 15A outlet creates a safe reference bond so your EMS closes and your 45A converter recharges the 12V bank."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "24-Hour 12V RV Bank Drain: 12V Fridge + 10-Hour Starlink (12.8V LiFePO4)",
+    "headers": ["Power Configuration", "Starlink Draw (10h)", "12V Fridge (24h)", "Total Daily Wh / Ah", "200Ah LiFePO4 Runtime (85% DoD)"],
+    "rows": [
+      ["Starlink on 1,000W Inverter + 75°F Fridge", "775 Wh (60.5 Ah)", "622 Wh (48.6 Ah)", "1,397 Wh / 109.1 Ah", "1.56 days (37.4 hrs)"],
+      ["Starlink on 12V DC PoE + 75°F Fridge", "585 Wh (45.7 Ah)", "622 Wh (48.6 Ah)", "1,207 Wh / 94.3 Ah", "1.80 days (43.3 hrs)"],
+      ["Starlink on 1,000W Inverter + 95°F Fridge", "775 Wh (60.5 Ah)", "830 Wh (64.8 Ah)", "1,605 Wh / 125.4 Ah", "1.36 days (32.5 hrs)"],
+      ["Starlink on 12V DC PoE + 95°F Fridge", "585 Wh (45.7 Ah)", "830 Wh (64.8 Ah)", "1,415 Wh / 110.5 Ah", "1.54 days (36.9 hrs)"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Diagnostic & Monitoring Essential",
+    "title": "Victron SmartShunt 500A + Progressive Industries EMS-PT30X",
+    "subtitle": "Monitor exact 12V amp-hour burn during outages while protecting your RV from open ground pedestals.",
+    "specs": [
+      "500A continuous shunt with 0.4% SoC accuracy",
+      "Real-time open ground, reverse polarity & surge cutoff",
+      "Bluetooth app logging for 12V fridge and Starlink loads"
+    ],
+    "queryUS": "500A RV battery shunt and 30A EMS surge protector",
+    "queryES": "shunt bateria RV 500A protector sobretensiones",
+    "ctaLabel": "Check 500A Shunt & EMS Price"
+  },
+  "targetTransactionalSlug": "best-anl-and-class-t-fuses-for-rv-lithium",
+  "relatedSlugs": ["best-anl-and-class-t-fuses-for-rv-lithium"],
+  "faqs": [
+    {
+      "question": "Can I use a neutral-ground bonding plug to fix an open ground on a campground pedestal?",
+      "answer": "No. A neutral-ground bonding plug is only for unbonded portable generators. Using one on a campground pedestal or downstream of shore power creates dangerous parallel neutral paths that can electrify your RV chassis."
+    },
+    {
+      "question": "Will my 12V fridge and Starlink drain a 100Ah LiFePO4 battery overnight?",
+      "answer": "If you run Starlink for 10 hours on an inverter (775Wh) plus a 12V fridge over 24 hours (622Wh), total daily use is 1,397Wh—exceeding a single 100Ah LiFePO4 battery's 1,088Wh usable limit in about 18.7 hours."
+    },
+    {
+      "question": "Why does my multimeter show 50V AC Hot-to-Ground on an open ground pedestal?",
+      "answer": "High-impedance digital multimeters pick up capacitive phantom voltage on disconnected ground wires. Testing with a low-impedance (LoZ) meter or a plug-in load tester confirms the ground is truly open."
+    }
+  ]
+}

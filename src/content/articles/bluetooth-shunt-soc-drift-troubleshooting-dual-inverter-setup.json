@@ -1,0 +1,98 @@
+{
+  "id": 794,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "bluetooth-shunt-soc-drift-troubleshooting-dual-inverter-setup",
+  "title": "Bluetooth Shunt for DUAL INVERTER SETUP: Fixing State-of-Charge (SoC) Drift",
+  "metaDescription": "Troubleshoot Bluetooth shunt State-of-Charge (SoC) drift on a dual-inverter RV system. Fix bypassed negative cables, Peukert settings, tail current, and phantom idle math.",
+  "primaryKeyword": "bluetooth shunt soc drift troubleshooting dual inverter setup",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1206,
+  "directAnswer": "Bluetooth shunt State-of-Charge (SoC) drift on a dual-inverter RV setup usually stems from one inverter's negative cable bypassing the shunt, misconfigured Peukert and tail-current thresholds, or uncounted phantom idle draw. Routing both inverter negatives through a single 500A shunt's load busbar and setting Charged Voltage to 14.2V (for 12V LiFePO4) eliminates 10% to 25% daily SoC drift.",
+  "sections": [
+    {
+      "heading": "Why Dual Inverters Cause Bluetooth Shunt SoC Drift",
+      "paragraphs": [
+        "In a single-inverter RV, every amp entering or leaving the battery passes through one negative cable. Adding a second 2,000W or 3,000W inverter—for split-phase 240V or dedicated A/C circuits—often leads to bolting its negative lug directly onto the battery post. Any current pulled by that bypassed unit is invisible to your Bluetooth shunt. Running a 1,500W microwave for 12 minutes at 88% efficiency draws 1,705W DC, or 133A at 12.8V—vanishing 26.6Ah (341Wh) without changing the shunt's SoC.",
+        "Even when both inverters pass through the shunt, dual units double standby load and DC ripple. Two 3,000W pure sine wave inverters idling at 18W each consume 36W continuously—2.8A at 12.8V, or 864Wh (67.5Ah) every 24 hours. If your shunt's zero-current calibration drifts by 0.5A, or compressor surges exceed a 200A–300A shunt's linear range, cumulative errors push displayed SoC 10% to 20% out of sync."
+      ]
+    },
+    {
+      "heading": "Wiring Audit: Enforcing the Single Negative Busbar Rule",
+      "paragraphs": [
+        "Accurate coulomb counting requires one strict rule: ONLY the shunt's Battery Minus (B-) terminal may touch the battery bank negative post. Every other negative conductor—Inverter A, Inverter B, MPPT solar controllers, DC-DC chargers, and the 12V fuse panel—must land on a common negative busbar fed by the shunt's Load Minus terminal. Even a small chassis ground strap bridging the battery post to the RV frame splits return current around the shunt.",
+        "Verify your shunt handles combined dual-inverter surge without thermal drift. Two 3,000W inverters running at 12.8V pull 469A DC before losses, or 533A at 88% efficiency. A 300A shunt overheats and distorts its 50mV sense signal under that load. Upgrade to a 500A Bluetooth shunt with matched 4/0 AWG cables, or step up to a 24V bank where 6,000W AC drops to 266A DC."
+      ]
+    },
+    {
+      "heading": "Step-by-Step Bluetooth Shunt Calibration for Dual-Inverter Banks",
+      "paragraphs": [
+        "Once your negative busbar wiring is verified, most remaining SoC drift comes from factory shunt defaults designed for small lead-acid banks rather than large LiFePO4 dual-inverter systems. Open your Bluetooth monitor app and dial in these five parameters to match real-world lithium chemistry and dual-inverter charge profiles:",
+        "Setting Charged Voltage too low is the most common software mistake on solar-equipped RVs. If your MPPT controller holds a 13.6V float while a second inverter cycles on and off, a shunt configured with a 13.2V Charged Voltage will prematurely reset to 100% SoC even when your 400Ah bank is actually at 82%—hiding a 72Ah (922Wh) deficit until your low-voltage disconnect trips unexpectedly overnight."
+      ],
+      "list": {
+        "items": [
+          "Battery Capacity: Enter exact bank amp-hours (e.g., 400Ah for four 12V 100Ah LiFePO4 batteries in parallel, totaling 5,120Wh nominal).",
+          "Charged Voltage: Set to 0.2V–0.3V below your charger's absorption target—14.2V for a 14.4V–14.6V 12V LiFePO4 bank, or 28.4V for a 24V bank.",
+          "Tail Current: Set between 2% and 4% of bank capacity (8A to 16A on a 400Ah bank) so dual-inverter ripple does not block a true full-charge sync.",
+          "Charged Detection Time: Use 3 to 5 minutes to ensure both voltage and low tail current hold steady before the shunt resets to 100%.",
+          "Peukert Exponent & Charge Efficiency: Set Peukert to 1.05 and Charge Efficiency to 99% for LiFePO4 (versus 1.25 and 85% for AGM) to prevent artificial SoC sag during 300A+ draws."
+        ]
+      }
+    },
+    {
+      "heading": "Taming Phantom Idle Draw and False 100% Resets",
+      "paragraphs": [
+        "Dual-inverter rigs suffer disproportionately from phantom draw because owners leave both inverters powered on for convenience. At 20W idle each, two inverters burn 40W continuously—3.13A at 12.8V, or 960Wh (75Ah) per day. Over a three-day cloudy boondocking stretch, that idle draw alone drains 2,880Wh (225Ah), consuming 56% of a 400Ah 12V bank before you brew coffee or run a roof air conditioner.",
+        "If your Bluetooth shunt includes a zero-current threshold (a deadband that ignores tiny currents below 0.1A–0.3A), make sure it is not set so high that it masks low-power sleep modes. More importantly, disable the second inverter whenever you do not need split-phase or simultaneous heavy AC loads. Dropping from two active inverters to one cuts standby waste from 960Wh/day to 480Wh/day, immediately recovering 37.5Ah of daily autonomy and giving your MPPT solar array a cleaner absorption window to trigger an accurate 100% SoC reset."
+      ]
+    },
+    {
+      "heading": "Verifying Shunt Accuracy Under Dual-Inverter Load",
+      "paragraphs": [
+        "After rewiring and calibrating, run a controlled 30-minute load test to confirm your Bluetooth shunt tracks true amp-hours. Start with a fully charged bank synced to 100% SoC, disconnect all solar and shore chargers, and turn on a known 1,800W AC load—such as a 1,500W space heater on Inverter A plus a 300W load on Inverter B. At 88% inverter efficiency, your battery bank must supply 2,045W DC, or roughly 160A at 12.8V, removing 80Ah (1,023Wh) in 30 minutes.",
+        "Compare the Bluetooth shunt's reported amp-hours consumed against the individual battery BMS apps. On a 400Ah four-battery parallel bank, each BMS should report roughly 20Ah removed (give or take 1Ah for cable resistance differences), while the master Bluetooth shunt should read within ±1.5% of the 80Ah total (78.8Ah to 81.2Ah). If the shunt reads significantly lower than the sum of the BMS readings, re-inspect the negative busbar for a hidden ground path bypassing the shunt."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Dual-Inverter Bluetooth Shunt SoC Drift Causes and Fixes",
+    "headers": ["Root Cause", "Typical 24h Drift Error", "App Symptom", "Exact Fix"],
+    "rows": [
+      ["Bypassed Inverter Negative", "15%–30% SoC (60Ah–120Ah)", "BMS drops faster than shunt", "Move all negatives to Load busbar"],
+      ["Charged Voltage Too Low (13.4V)", "12%–18% SoC (48Ah–72Ah)", "Hits 100% too early on solar", "Raise Charged Voltage to 14.2V"],
+      ["Wrong Peukert (1.25 on LiFePO4)", "5%–10% SoC (20Ah–40Ah)", "SoC drops fast under 250A+ load", "Set Peukert to 1.05, Eff. to 99%"],
+      ["Dual-Inverter Idle Left On", "75Ah/day (960Wh) real drain", "Unexpected overnight drop", "Power off Inverter B when idle"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Best 500A Bluetooth Shunt",
+    "title": "Victron Energy SmartShunt 500A/50mV IP65 Bluetooth Battery Monitor",
+    "subtitle": "Handles dual-inverter 500A surges with 0.01A resolution and full Peukert/tail-current tuning.",
+    "specs": [
+      "500A continuous rating (M10 bolts)",
+      "±0.4% current measurement accuracy",
+      "6.5V–70V DC range (12V/24V/48V)"
+    ],
+    "queryUS": "Victron SmartShunt 500A IP65 Bluetooth battery monitor",
+    "queryES": "Victron SmartShunt 500A Bluetooth monitor bateria",
+    "ctaLabel": "Check 500A SmartShunt Price"
+  },
+  "targetTransactionalSlug": "best-dc-watt-meter-for-rv-solar",
+  "relatedSlugs": ["best-dc-watt-meter-for-rv-solar"],
+  "faqs": [
+    {
+      "question": "Do I need two Bluetooth shunts for a dual-inverter RV setup?",
+      "answer": "No. You should use one appropriately sized shunt (typically 500A for 12V dual-inverter banks) wired on the single negative lead between the battery bank and a common negative busbar so all DC loads and chargers are counted together."
+    },
+    {
+      "question": "Why does my Bluetooth shunt say 95% SoC when my LiFePO4 BMS says 75%?",
+      "answer": "Either one inverter or charger is bypassing the shunt's load terminal, or your shunt's Charged Voltage is set too low (under 13.8V on 12V), causing solar float voltage to falsely reset the shunt to 100%."
+    },
+    {
+      "question": "What Peukert exponent should I use for LiFePO4 with dual inverters?",
+      "answer": "Use 1.05 for LiFePO4 batteries with a 99% charge efficiency factor. Leaving the default 1.25 lead-acid Peukert setting exaggerates capacity loss during heavy 250A to 450A dual-inverter draws."
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "id": 799,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "bluetooth-shunt-wiring-negative-terminal-dual-inverter-setup",
+  "title": "Bluetooth Shunt for DUAL INVERTER SETUP: Negative Busbar & Shunt Wiring Diagram",
+  "metaDescription": "Step-by-step negative terminal and busbar wiring guide for a Bluetooth shunt in a dual-inverter RV setup, including amp ratings, cable sizing, and voltage-drop math.",
+  "primaryKeyword": "bluetooth shunt wiring negative terminal dual inverter setup",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1217,
+  "directAnswer": "To wire a Bluetooth shunt in a dual-inverter RV setup, connect ONLY the battery bank's main negative lead to the shunt's Battery Minus (B-) stud. Run a short 4/0 AWG jumper from the shunt's System Minus (P-) stud to a high-amperage negative busbar, then land both inverters' equal-length negative cables, solar controllers, and chassis ground onto that busbar.",
+  "sections": [
+    {
+      "heading": "Why Dual Inverters Require a Negative Busbar Downstream of the Shunt",
+      "paragraphs": [
+        "Every amp entering or leaving your RV battery bank must pass through your Bluetooth shunt's brass sensing resistor, so the Battery Minus (B-) terminal can only accept the battery bank's main negative feed. Bolting a second inverter's negative lug directly to the battery post lets its 150A to 280A DC draw bypass the shunt, causing State of Charge (SoC) readings to drift out of sync within hours.",
+        "Because a shunt's System Minus (P-) stud only fits one or two 3/8-inch (M10) ring terminals without unsafe lug stacking, dual-inverter rigs require a heavy-duty copper negative busbar. Landing a single 4/0 AWG jumper from P- to a 600A–1,000A negative busbar gives Inverter 1, Inverter 2, your MPPT solar controller, DC-DC charger, and chassis ground dedicated, torque-verified studs."
+      ]
+    },
+    {
+      "heading": "Sizing Your Bluetooth Shunt and Busbar for 6,000W Surge Loads",
+      "paragraphs": [
+        "Two 3,000W 12V pure sine wave inverters running in parallel or split-phase can pull massive DC amperage. Assuming 88% inverter conversion efficiency and 12.2V under load, a combined 4,800W AC load—such as two 15,000 BTU rooftop air conditioners plus a microwave—draws 447A DC continuously (4,800W ÷ 0.88 ÷ 12.2V). During dual compressor startup surges, brief spikes can exceed 580A to 650A for several seconds.",
+        "At 447A continuous, a standard 500A Bluetooth shunt (50mV drop at 500A, or 0.1 milliohms resistance) dissipates roughly 20.0W of heat (447² × 0.0001 Ω) inside its brass block. While a quality 500A shunt handles 450A continuous and 600A for five minutes, pushing two 3,000W inverters to their full 6,000W AC limit (568A DC at 12.0V) exceeds a 500A shunt's continuous rating and warrants stepping up to a 1,000A shunt or a high-capacity Hall-effect monitor."
+      ]
+    },
+    {
+      "heading": "Step-by-Step Negative Terminal & Shunt Wiring Sequence",
+      "paragraphs": [
+        "Before touching a wrench to the negative terminal, trip all DC breakers, disconnect shore power, and switch off your solar PV isolator so no charging current arcs across the busbar. Follow this wiring order from the battery bank outward to keep every current path measured:",
+        "Verify that parallel battery negative interconnects use identical cable lengths to a combiner post before feeding B-. Keeping the B- to battery run under 18 inches with 4/0 AWG copper limits voltage drop to 0.033V at 450A (450A × 0.000049 Ω/ft × 1.5 ft), preserving inverter low-voltage headroom."
+      ],
+      "list": {
+        "items": [
+          "1. Battery Negative to Shunt B-: Run a single 4/0 AWG (or twin 2/0 AWG) cable from the main battery bank negative terminal to the shunt's B- (Battery Minus) stud, torqued to 15–18 ft-lbs.",
+          "2. Shunt P- to Main Negative Busbar: Connect a short, 6-to-12-inch 4/0 AWG jumper from the shunt's P- (Load/System Minus) stud to the primary input stud of a 600A+ tin-plated copper busbar.",
+          "3. Equal-Length Dual Inverter Negatives: Run matching-length 2/0 AWG or 4/0 AWG negative cables from the busbar's main studs to Inverter 1 and Inverter 2 so resistance stays identical on both legs.",
+          "4. Grounding & Auxiliary Negatives: Land the RV chassis ground strap, MPPT solar negative, DC-DC charger negative, and 12V fuse block return onto the remaining busbar studs—never on B- or the battery post.",
+          "5. Shunt Power & Sense Wire: Attach the fused 18–22 AWG red positive power lead (with its inline 1A fuse) from the shunt to the positive battery busbar so the Bluetooth module stays powered 24/7."
+        ]
+      }
+    },
+    {
+      "heading": "Equal-Length Cable Math and Voltage-Drop Balance",
+      "paragraphs": [
+        "In a dual-inverter installation, mismatched negative cable lengths create unequal voltage sag under heavy AC loads. Because 4/0 AWG copper has a resistance of 0.049 milliohms per foot, a 2-foot negative run to Inverter 1 drops 0.022V at 225A, whereas a 6-foot negative run to Inverter 2 drops 0.066V at the same 225A. When combined with positive cable resistance, that extra 0.088V round-trip sag can cause Inverter 2 to trigger a 10.5V low-voltage alarm while Inverter 1 is still running smoothly.",
+        "Always cut both inverters' negative cables to the exact same length—even if one sits 18 inches closer to the busbar—and route any slack in a gentle S-curve. On a 400Ah 12.8V LiFePO4 bank (5,120Wh nominal, 4,352Wh usable at 85% DoD), keeping round-trip voltage drop under 0.25V at 450A saves 112W of wasted heat and prevents nuisance shutdowns."
+      ]
+    },
+    {
+      "heading": "Bluetooth Shunt Calibration for Dual-Inverter LiFePO4 Banks",
+      "paragraphs": [
+        "Once wired, configure your Bluetooth shunt app for lithium iron phosphate chemistry rather than factory lead-acid defaults. Set the Peukert exponent to 1.05 (since LiFePO4 experiences minimal capacity loss even at 1C discharge rates of 400A on a 400Ah bank), set the charged voltage threshold to 0.2V–0.3V below your charger's absorption target (typically 14.0V–14.2V for a 14.4V–14.6V bulk profile), and set the tail current to 3%–4% of bank capacity (12A to 16A on a 400Ah bank).",
+        "Finally, run a zero-current calibration with both inverters switched off at their DC disconnects and all 12V loads isolated. Confirm the app reads 0.0A before enabling the inverters; a 1.5A to 3.0A reading afterward reflects the combined standby idle draw (18W to 38W) of two powered-on inverters."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Dual-Inverter DC Amperage & Shunt Sizing Reference (12.2V Under Load, 88% Efficiency)",
+    "headers": ["Combined AC Load", "Est. DC Draw (A)", "Min. Shunt Rating", "Cable Size (Each Inv.)", "Heat Loss in 500A Shunt"],
+    "rows": [
+      ["2,000W (Single A/C + Fridge)", "186 A", "300A–500A", "2/0 AWG", "3.5 W"],
+      ["3,600W (Dual 13.5k A/C)", "335 A", "500A", "4/0 AWG", "11.2 W"],
+      ["4,800W (Dual 15k A/C + Load)", "447 A", "500A (Max) / 1,000A", "4/0 AWG", "20.0 W"],
+      ["6,000W (Full Dual 3kW Output)", "559 A", "1,000A Shunt", "4/0 AWG", "Exceeds 500A Cont."]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Best Shunt for Dual Inverters",
+    "title": "Victron Energy SmartShunt 500A/50mV Bluetooth Battery Monitor",
+    "subtitle": "High-accuracy 0.4% current sensing with built-in Bluetooth and M10 studs for 4/0 AWG dual-inverter lugs.",
+    "specs": [
+      "500A continuous / 600A (5 min) / 1,000A peak",
+      "0.0001 Ω brass shunt with M10 bolts",
+      "Instant Bluetooth SoC, amps & time-remaining"
+    ],
+    "queryUS": "Victron SmartShunt 500A Bluetooth battery monitor",
+    "queryES": "Victron SmartShunt 500A monitor bateria Bluetooth",
+    "ctaLabel": "Check SmartShunt 500A Price"
+  },
+  "targetTransactionalSlug": "best-hall-effect-rv-battery-monitor",
+  "relatedSlugs": [
+    "best-hall-effect-rv-battery-monitor"
+  ],
+  "faqs": [
+    {
+      "question": "Can I connect both inverter negative cables directly to the shunt P- stud?",
+      "answer": "Avoid stacking two thick 4/0 AWG lugs on the shunt's P- stud, as it reduces contact surface area and increases resistance under 400A+ loads. Instead, run one 4/0 AWG jumper from P- to a 600A+ negative busbar and give each inverter its own dedicated stud."
+    },
+    {
+      "question": "What happens if my chassis ground is connected to the battery negative instead of the busbar?",
+      "answer": "Any 12V load returning through the RV frame—such as slide-outs, jacks, or furnace blowers—will bypass the shunt completely. Always move the chassis ground strap to the negative busbar downstream of the shunt's P- terminal."
+    },
+    {
+      "question": "Do I need a 500A or 1,000A Bluetooth shunt for two 3,000W inverters?",
+      "answer": "If your combined continuous load stays under 4,500W AC (~420A DC), a 500A shunt works well. If you routinely push 5,000W to 6,000W AC (465A to 560A DC), upgrade to a 1,000A shunt or a Hall-effect monitor to avoid overheating."
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "id": 866,
+  "type": "informational",
+  "cluster": "inverters-chargers",
+  "slug": "20a-dc-dc-charger-class-c-rv-idle-draw-and-efficiency",
+  "title": "20a Dc Dc Charger in a Class C Rv: Standby Draw & Conversion Efficiency",
+  "metaDescription": "Analyze 20A DC-DC charger standby draw and conversion efficiency in a Class C RV, with exact amp-hour, watt-hour, voltage drop, and parasitic drain math.",
+  "primaryKeyword": "20a dc dc charger class c rv idle draw and efficiency",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1085,
+  "directAnswer": "A 20A DC-DC charger in a Class C RV operates at 92% to 95% conversion efficiency, pulling roughly 22.9A at 13.4V (306W) from the chassis alternator to deliver 20A at 14.4V (288W) to LiFePO4 house batteries. With an ignition D+ trigger, standby draw is 1mA–5mA (0.02–0.12Ah/day); without it, voltage-sensing idle draw hits 30mA–80mA.",
+  "sections": [
+    {
+      "heading": "Conversion Efficiency Math: Alternator Input vs. House Bank Output",
+      "paragraphs": [
+        "When a 20A DC-DC charger pushes bulk current into a 12V LiFePO4 house bank at 14.4V, its output power equals 288W (20A × 14.4V). Because no DC-to-DC boost-buck converter is lossless, a quality 20A unit running at 94% conversion efficiency must draw 306.4W (288W ÷ 0.94) from the Class C chassis electrical system. At a typical 13.4V measured at the charger's input terminals after cable losses, that equals 22.87A of continuous input current—leaving 18.4W dissipated as heat inside the charger's aluminum heatsink.",
+        "If your Class C rides on a newer Mercedes Sprinter or Ford E-Series chassis with a variable-voltage smart alternator that dips to 12.6V under light cruise loads, the charger boosts voltage harder to maintain 14.4V output. Conversion efficiency typically slips from 94% down to 91%, pushing input power to 316.5W (288W ÷ 0.91) and input current to 25.1A at 12.6V. Over a 4-hour highway drive, the house battery gains 80Ah (1,024Wh at 12.8V nominal), while the chassis alternator supplies 1,266Wh and the charger radiates 114Wh of waste heat."
+      ]
+    },
+    {
+      "heading": "Standby and Parasitic Idle Draw When the Engine Is Off",
+      "paragraphs": [
+        "Standby draw—also called quiescent or idle current—determines whether your Class C starter battery survives a month in storage without a trickle charger. When wired with a dedicated ignition-switched D+ or ACC trigger wire, most 20A DC-DC chargers enter deep sleep within seconds of key-off, drawing just 1mA to 5mA (0.001A to 0.005A). At 12.6V resting starter voltage, 3mA equals 0.038W, consuming only 0.072Ah per day or 2.16Ah over 30 days.",
+        "By contrast, relying on automatic voltage-sensing mode without a D+ trigger keeps internal comparators and status LEDs awake, raising idle draw to 30mA–80mA (0.38W–1.01W). At 60mA continuous draw, the charger drains 1.44Ah every 24 hours—totaling 43.2Ah over 30 days. On a standard Group 49 or Group 65 Class C chassis battery (85Ah–95Ah total capacity, ~45Ah usable before no-start), a 60mA idle draw alone can leave the rig unable to crank after three weeks."
+      ],
+      "list": {
+        "items": [
+          "D+ Ignition-Controlled Sleep (1mA–5mA): Consumes 0.024Ah–0.12Ah/day (0.72Ah–3.6Ah per 30 days), safe for seasonal storage.",
+          "Active Voltage-Sensing Standby (30mA–80mA): Consumes 0.72Ah–1.92Ah/day (21.6Ah–57.6Ah per 30 days), risking a dead starter battery.",
+          "Dual-Input MPPT + DC-DC Bluetooth Awake (15mA–45mA house side): Consumes 0.36Ah–1.08Ah/day (4.6Wh–13.8Wh/day) from the LiFePO4 bank.",
+          "Manual Chassis Disconnect Switch (0mA): Eliminates 100% of DC-DC parasitic load during winterization."
+        ]
+      }
+    },
+    {
+      "heading": "Class C Cable Run Voltage Drop and Thermal Derating",
+      "paragraphs": [
+        "In a 24-to-31-foot Class C motorhome, the wire path from the under-hood starter battery to the coach battery compartment typically spans 18 to 25 feet one way—or 36 to 50 feet round-trip. Running 8 AWG copper over a 40-foot round-trip creates 0.0251 ohms of resistance; at 23A input current, that drops 0.58V (4.3%) and wastes 13.3W as wire heat. Stepping up to 6 AWG copper (0.0158 ohms for 40 feet) cuts voltage drop to 0.36V (2.7%) and wire loss to 8.3W, keeping input voltage above smart-alternator cutoff thresholds.",
+        "Compartment temperature also governs real-world efficiency. Most 20A DC-DC chargers are rated for full 288W output up to 104°F–113°F (40°C–45°C) ambient, then linearly derate to 12A–15A (173W–216W) if enclosed in an unventilated seat pedestal or engine-adjacent bay above 131°F (55°C). Leaving 4 inches of clearance around cooling fins preserves full 20A output and prevents efficiency from sagging below 90%."
+      ]
+    },
+    {
+      "heading": "Sizing a 20A DC-DC Charger Against Alternator and Shore Power",
+      "paragraphs": [
+        "Why choose 20A instead of 40A or 60A in a Class C RV? Factory Ford E-350/E-450 and Chevy Express alternators are commonly rated at 130A to 155A peak, but continuous hot output at highway RPM is closer to 80A–100A after subtracting 35A–50A for chassis ignition, headlights, blower motor, and cab A/C. A 20A DC-DC charger's 23A–25A input draw leaves a healthy 25A–45A thermal margin on the stock alternator without needing an upgraded high-output unit.",
+        "If your house bank is 100Ah to 200Ah of LiFePO4, a 20A DC-DC charger restores 20Ah per driving hour—recovering an overnight 60Ah (768Wh) fridge-and-Starlink deficit in three hours of travel. When parked at a campground with 30A shore power, your AC-to-DC converter handles bulk charging; if you still run an older lead-acid converter, see our guide on the best RV lithium converter charger to pair fast shore recovery with efficient alternator top-offs."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "20A DC-DC Charger Efficiency & Standby Draw Across Class C Operating States",
+    "headers": ["Operating State", "Chassis Draw / Output", "Efficiency", "Power Loss", "24h / 30-Day Impact"],
+    "rows": [
+      ["Bulk Charge (13.4V In / 14.4V Out)", "22.9A in / 20.0A out", "94.0%", "18.4 W heat", "+480Ah / 24h driving"],
+      ["Smart Alt. Boost (12.6V In / 14.4V Out)", "25.1A in / 20.0A out", "91.0%", "28.5 W heat", "+480Ah / 24h driving"],
+      ["Voltage-Sensing Idle (No D+ Wire)", "0.060A (60 mA) in / 0A", "N/A (Idle)", "0.76 W", "-1.44Ah/day (-43.2Ah/30d)"],
+      ["D+ Ignition-Off Sleep Mode", "0.003A (3 mA) in / 0A", "N/A (Sleep)", "0.04 W", "-0.07Ah/day (-2.16Ah/30d)"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top 20A Class C Pick",
+    "title": "Renogy 12V 20A DC to DC On-Board Battery Charger",
+    "subtitle": "Delivers 20A (288W) multi-stage LiFePO4 charging at up to 94% efficiency with D+ ignition isolation to prevent starter drain.",
+    "specs": ["20A output (288W at 14.4V)", "Up to 94% conversion efficiency", "D+ ignition wire for <5mA sleep"],
+    "queryUS": "Renogy 12V 20A DC to DC battery charger",
+    "queryES": "Renogy 12V 20A cargador DC a DC",
+    "ctaLabel": "Check 20A DC-DC Charger Price"
+  },
+  "targetTransactionalSlug": "best-rv-lithium-converter-charger",
+  "relatedSlugs": ["best-rv-lithium-converter-charger"],
+  "faqs": [
+    {
+      "question": "Will a 20A DC-DC charger drain my Class C starter battery when parked?",
+      "answer": "Not if wired to an ignition-switched D+ or ACC trigger, which drops standby draw to 1mA–5mA (under 3.6Ah per month). Without a D+ wire, voltage-sensing idle draw of 30mA–80mA can drain 22Ah–58Ah in 30 days."
+    },
+    {
+      "question": "How many amps does a 20A DC-DC charger pull from a Class C alternator?",
+      "answer": "Because it outputs 20A at 14.4V (288W) at roughly 91%–94% efficiency, it draws 22.5A to 25.1A from the chassis side depending on alternator voltage (12.6V–13.8V) and cable resistance."
+    },
+    {
+      "question": "What wire gauge should I use for a 20A DC-DC charger in a Class C RV?",
+      "answer": "For typical 36–50 ft round-trip runs from the cab starter battery to the coach bay, use 6 AWG copper wire with a 30A–40A fuse at each battery to keep voltage drop under 3%."
+    }
+  ]
+}

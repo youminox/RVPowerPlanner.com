@@ -1,0 +1,85 @@
+{
+  "id": 1041,
+  "type": "informational",
+  "cluster": "appliance-runtime",
+  "slug": "15000-btu-roof-ac-on-100ah-lifepo4-daily-watt-hours-and-nights",
+  "title": "Running a 15000 Btu Roof Ac on 100AH LIFEPO4: Daily Watt-Hours & Off-Grid Nights",
+  "metaDescription": "Calculate exact daily watt-hours, DC amp draw, BMS limits, and off-grid nights when running a 15,000 BTU RV roof AC on a 100Ah 12V LiFePO4 battery.",
+  "primaryKeyword": "15000 btu roof ac on 100ah lifepo4 daily watt hours and nights",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1080,
+  "directAnswer": "A single 100Ah 12V LiFePO4 battery provides 1,088Wh usable (85% DoD), which supports zero off-grid nights and only 35 minutes of continuous 15,000 BTU roof AC runtime. Because a 1,600W AC draws ~147A DC through an inverter, it trips a standard 100A BMS immediately; running 8 hours overnight at 50% duty cycle requires ~8,250Wh DC (eight 100Ah batteries).",
+  "sections": [
+    {
+      "heading": "15,000 BTU Roof AC Wattage, Startup Surge, and DC Amp Draw",
+      "paragraphs": [
+        "A standard 120V AC 15,000 BTU RV roof air conditioner pulls 1,450W to 1,750W while the compressor runs, with 1,600W (13.3A at 120V AC) serving as a realistic steady-state baseline on a 90°F afternoon. When the compressor kicks on, its locked-rotor startup surge spikes to 3,000W–3,800W for a fraction of a second unless you install a soft-start capacitor module, which trims startup demand down to roughly 1,800W–2,000W.",
+        "Running that 1,600W AC load off a 12V battery bank requires a pure sine wave inverter (typically 88% efficient under heavy load plus ~20W of standby overhead). That pushes total DC power draw to 1,838W (1,600W ÷ 0.88 + 20W). Under heavy discharge, a 12.8V LiFePO4 battery sags to roughly 12.5V, meaning the inverter pulls 147A DC continuously—and over 260A DC during an unassisted compressor start."
+      ]
+    },
+    {
+      "heading": "Why a Single 100Ah LiFePO4 Battery Hits a BMS Wall",
+      "paragraphs": [
+        "Even before watt-hour capacity runs out, current limits stop a single 100Ah 12V LiFePO4 battery from running a 15,000 BTU roof AC. Most 100Ah 12V lithium batteries ship with a 100A continuous Battery Management System (BMS), capping safe output at 1,280W DC (about 1,105W AC after inverter losses). Pulling 147A DC trips overcurrent protection within seconds, shutting down your inverter and AC unit.",
+        "Even if you buy a high-output 100Ah battery rated for 150A–200A continuous discharge, its 1,280Wh nominal bank only yields 1,088Wh at a safe 85% Depth of Discharge (or 1,152Wh at 90% DoD). Dividing 1,088Wh by 1,838W DC gives just 0.59 hours—35 minutes—of continuous compressor cooling before the battery is depleted."
+      ]
+    },
+    {
+      "heading": "Daily Watt-Hours and Off-Grid Nights by Cooling Schedule",
+      "paragraphs": [
+        "In real RV boondocking, a roof AC cycles its compressor on and off based on ambient heat, sun exposure, and rig insulation. During the fan-only phase, draw drops to roughly 180W AC (~225W DC). Below is the daily DC watt-hour budget and number of 100Ah 12V LiFePO4 batteries (at 1,088Wh usable each) required for common cooling schedules:"
+      ],
+      "list": {
+        "items": [
+          "1-Hour Evening Cool-Down (70% compressor duty cycle: 42 min at 1,600W + 18 min fan at 180W): 1,174Wh AC = 1,354Wh DC (~1.25 usable 100Ah batteries).",
+          "4-Hour Afternoon Peak (75% duty cycle: 3 hrs compressor + 1 hr fan): 4,980Wh AC = 5,739Wh DC (~5.3 usable 100Ah batteries).",
+          "8-Hour Overnight Sleep (50% duty cycle: 4 hrs compressor + 4 hrs fan): 7,120Wh AC = 8,251Wh DC (~7.6 usable 100Ah batteries, or an 800Ah 12V bank).",
+          "Full 12-Hour Hot-Day + Night Cycle (60% average duty cycle): 12,384Wh AC = 14,313Wh DC (~13.2 usable 100Ah batteries)."
+        ]
+      }
+    },
+    {
+      "heading": "Scaling Your Battery Bank, Solar Array, or Switching to 12V Cooling",
+      "paragraphs": [
+        "If your goal is a reliable 8-hour overnight AC run without a generator, you need at least 800Ah of 12V LiFePO4 (10,240Wh nominal / 8,704Wh usable at 85% DoD)—or better yet, a 24V or 48V bank paired with a 3,000W inverter to cut DC amperage by 50% to 75%. Recharging 8,251Wh per day purely from solar in 5.0 peak sun hours requires roughly 1,950W of rooftop panels at 85% MPPT harvest efficiency.",
+        "By contrast, if you only own one or two 100Ah 12V LiFePO4 batteries, reserve your lithium bank for high-efficiency 12V DC loads and rely on an inverter generator or 30A shore power for the 15,000 BTU roof AC. For example, swapping an absorption fridge or AC-powered cooler for one of the units in our guide to the best 12V compressor fridge for RV boondocking uses just 450Wh–550Wh per day—allowing a single 100Ah battery to deliver nearly two full off-grid nights."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "15,000 BTU Roof AC Daily Watt-Hours vs. 100Ah 12V LiFePO4 Bank Size (88% Inverter Efficiency)",
+    "headers": ["Cooling Scenario", "Duty Cycle", "AC Energy (Wh)", "DC Energy Needed (Wh)", "Usable 100Ah Batteries (1,088Wh)"],
+    "rows": [
+      ["35 Min Continuous Max", "100%", "933 Wh", "1,088 Wh", "1.0 battery (requires 150A+ BMS)"],
+      ["1 Hr Pre-Sleep Cool-Down", "70%", "1,174 Wh", "1,354 Wh", "1.3 batteries (200Ah min bank)"],
+      ["4 Hr Afternoon Heat", "75%", "4,980 Wh", "5,739 Wh", "5.3 batteries (600Ah bank)"],
+      ["8 Hr Overnight Sleep", "50%", "7,120 Wh", "8,251 Wh", "7.6 batteries (800Ah bank)"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Expandable 100Ah LiFePO4",
+    "title": "LiTime 12V 100Ah Mini LiFePO4 Deep Cycle Battery",
+    "subtitle": "Delivers 1,088Wh usable per module; wire 4S or 4P–8P banks to power inverters and 12V appliances.",
+    "specs": ["1,280Wh nominal / 1,088Wh usable", "100A BMS (parallel-ready)", "4,000+ cycles at 80%–100% DoD"],
+    "queryUS": "LiTime 12V 100Ah LiFePO4 battery RV",
+    "queryES": "LiTime 12V 100Ah LiFePO4 bateria",
+    "ctaLabel": "Check 100Ah LiFePO4 Price"
+  },
+  "targetTransactionalSlug": "best-12v-compressor-fridge-for-rv-boondocking",
+  "relatedSlugs": ["best-12v-compressor-fridge-for-rv-boondocking"],
+  "faqs": [
+    {
+      "question": "Can one 100Ah 12V LiFePO4 battery run a 15,000 BTU RV roof AC?",
+      "answer": "No—not practically. A 15,000 BTU roof AC draws roughly 147A DC through an inverter, which trips the 100A BMS on most single 100Ah batteries. Even with a 150A+ BMS, 1,088Wh usable capacity only lasts about 35 minutes of continuous compressor runtime."
+    },
+    {
+      "question": "How many 100Ah LiFePO4 batteries do I need to run a 15,000 BTU AC all night?",
+      "answer": "For an 8-hour night at a 50% compressor duty cycle (4 hours compressor at 1,600W plus 4 hours fan at 180W), you consume ~7,120Wh AC or ~8,251Wh DC after inverter losses. That requires eight 100Ah 12V LiFePO4 batteries (8,704Wh usable at 85% DoD)."
+    },
+    {
+      "question": "Does a soft-start kit reduce the daily watt-hours of a 15,000 BTU roof AC?",
+      "answer": "A soft-start kit cuts the brief startup surge from ~3,500W down to ~1,900W so your inverter and BMS do not trip on compressor start, but it does not reduce steady-state running wattage (1,450W–1,750W) or total daily watt-hours."
+    }
+  ]
+}

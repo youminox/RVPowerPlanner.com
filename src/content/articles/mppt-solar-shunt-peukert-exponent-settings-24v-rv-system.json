@@ -1,0 +1,93 @@
+{
+  "id": 748,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "mppt-solar-shunt-peukert-exponent-settings-24v-rv-system",
+  "title": "Mppt Solar Shunt for 24V RV SYSTEM: Peukert Exponent & Tail Current Setup",
+  "metaDescription": "Configure your MPPT solar shunt for a 24V RV system with exact Peukert exponent, charged voltage, and tail current settings for LiFePO4 and AGM battery banks.",
+  "primaryKeyword": "mppt solar shunt peukert exponent settings 24v rv system",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1150,
+  "directAnswer": "For a 24V LiFePO4 RV battery bank monitored by an MPPT solar shunt, set the Peukert exponent to 1.05, charged voltage to 28.4V–28.6V, tail current to 3%–4% of bank capacity, and charged detection time to 3 minutes. For 24V AGM banks, raise the Peukert exponent to 1.25 and set charged voltage to 28.2V.",
+  "sections": [
+    {
+      "heading": "Why 24V RV Shunts Drift Without Correct Peukert Math",
+      "paragraphs": [
+        "Most smart shunts ship with a factory Peukert exponent of 1.25, which models the sharp capacity loss of lead-acid batteries under heavy loads. Inside a Coulomb-counting monitor, Peukert's formula scales your effective amp-hour draw exponentially whenever discharge current rises above the battery's 20-hour (C20) test rate. On a 24V 200Ah LiFePO4 RV bank (25.6V nominal, 5,120Wh total), running a 2,500W inverter for a microwave or induction cooktop pulls roughly 108.5A at 90% inverter efficiency (2,500W ÷ 0.90 ÷ 25.6V). Leaving the Peukert exponent at 1.25 tricks the shunt into subtracting far more amp-hours than the lithium cells actually lost, causing State of Charge (SoC) to plunge artificially while resting voltage remains healthy.",
+        "Conversely, if you run a 24V 200Ah AGM bank (24.0V nominal, 4,800Wh total, 2,400Wh usable at 50% DoD), that same 108.5A (0.54C) inverter surge triggers severe Peukert losses, cutting usable capacity by 25% to 35%. Setting an AGM bank's Peukert exponent to 1.05 makes the shunt overly optimistic, risking an unexpected inverter low-voltage shutdown below 22.0V."
+      ]
+    },
+    {
+      "heading": "Step-by-Step MPPT Solar Shunt Settings for 24V Banks",
+      "paragraphs": [
+        "Before adjusting your shunt, confirm your MPPT solar charge controller's absorption and float targets so both devices agree on what a full 24V bank looks like. An eight-cell (8S) 24V LiFePO4 bank typically absorbs at 28.4V to 28.8V (3.55V–3.60V per cell) and floats at 27.0V to 27.2V. Your shunt's Charged Voltage must always be set 0.2V to 0.4V below the MPPT absorption voltage so minor cable resistance never blocks a 100% SoC synchronization.",
+        "Use the baseline configuration below in your smart shunt app for a 24V RV electrical system:"
+      ],
+      "list": {
+        "items": [
+          "Battery Capacity: Enter true 24V amp-hour capacity (for example, 200Ah for two 12V 200Ah batteries in series or two 24V 100Ah batteries in parallel, totaling 5,120Wh).",
+          "Peukert Exponent: Set to 1.05 for LiFePO4 (1.03–1.05), 1.25 for AGM, or 1.20–1.30 for flooded lead-acid.",
+          "Charged Voltage: Set to 28.4V–28.6V for 24V LiFePO4 (when MPPT absorbs at 28.8V), or 28.2V for 24V AGM.",
+          "Tail Current: Set to 3.0%–4.0% of bank capacity for LiFePO4 (6A–8A on a 200Ah bank) and 2.0% (4A) for AGM.",
+          "Charged Detection Time & Charge Efficiency: Set detection time to 3 minutes; set charge efficiency factor to 99% for LiFePO4 and 90%–92% for AGM."
+        ]
+      }
+    },
+    {
+      "heading": "Dialing In Tail Current When Solar Clouds Pass Overhead",
+      "paragraphs": [
+        "Tail current is the most frequently misconfigured setting on solar-fed RVs. A smart shunt only resets SoC to 100% when three conditions hold simultaneously: battery voltage stays above Charged Voltage, net charging current drops below the Tail Current threshold, and both states persist for the full Charged Detection Time. On shore power, charger current tapers smoothly until the battery is full. On rooftop solar, passing clouds can drop array output abruptly while battery voltage briefly remains elevated.",
+        "Consider an 800W solar array charging a 24V 200Ah LiFePO4 bank (5,120Wh) at 28.5V (~26A). If a cloud dips harvest to 5A for 45 seconds while terminal voltage lingers at 28.4V, a Tail Current set too high (5%, or 10A) with a 1-minute timer falsely resets SoC to 100% at only 88% true charge—leaving you 614Wh short overnight. Keeping Tail Current at 3% to 4% (6A–8A) with a 3-minute timer filters out cloud transients and 24V fridge cycling."
+      ]
+    },
+    {
+      "heading": "Synchronizing MPPT Solar Controllers with Your Shunt",
+      "paragraphs": [
+        "Even with accurate Peukert and tail current settings, an unlinked MPPT controller can undercharge a 24V RV bank due to voltage drop across solar-to-battery cabling. If your MPPT pushes 35A at 28.8V (1,008W) through 6 feet of 6 AWG wire, roughly 0.005 ohms of round-trip resistance causes a 0.175V drop—meaning the MPPT sees 28.80V while the battery posts only receive 28.62V. If the controller terminates absorption early and drops to 27.2V float, your battery bank stalls around 95% true SoC.",
+        "Networking your smart shunt with a compatible MPPT controller lets the solar charger read true battery-terminal voltage and net current directly. On a 24V 300Ah LiFePO4 bank (7,680Wh), eliminating a 5% early-float shortfall recovers 384Wh daily—enough to run a 45W 24V fridge for 8.5 extra hours. For dual-bank rigs, see our guide on the best smart shunt for dual battery banks."
+      ]
+    },
+    {
+      "heading": "Wiring, Zero-Current Calibration, and Common 24V Pitfalls",
+      "paragraphs": [
+        "Every negative conductor in your RV—including the MPPT solar controller negative, inverter negative, DC-DC alternator charger negative, and chassis ground—must connect to the Load/Charger side of the shunt. Only a single heavy-gauge cable should run from the shunt's Battery Minus terminal to the 24V battery bank's main negative post. If your MPPT negative lands directly on the battery post instead of the shunt, the monitor completely misses up to 40A–60A of daytime solar harvest, causing SoC to read 35% while your MPPT is already floating a full bank.",
+        "After wiring, isolate all loads and chargers (including the solar breaker) and run a Zero-Current Calibration so idle readings sit at 0.0A instead of drifting 0.1A–0.3A. On a 24V system, an uncalibrated 0.2A offset creates 4.8Ah (123Wh) of daily SoC error. Also recheck your Peukert exponent and 28.4V Charged Voltage after firmware updates, which can restore 12V (13.2V) defaults."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Recommended MPPT Solar Shunt Settings for 24V RV Battery Banks (200Ah Example)",
+    "headers": ["Battery Chemistry", "Peukert Exponent", "Charged Voltage", "Tail Current (% / Amps)", "Charge Efficiency"],
+    "rows": [
+      ["24V LiFePO4 (8S, 25.6V)", "1.05", "28.4V – 28.6V", "3% – 4% (6A – 8A)", "99%"],
+      ["24V AGM (2x 12V Series)", "1.25", "28.2V", "2% (4A)", "90% – 92%"],
+      ["24V Flooded Lead-Acid", "1.25 – 1.30", "28.6V", "2% (4A)", "85% – 88%"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top 24V Smart Shunt Pick",
+    "title": "Victron Energy SmartShunt 500A/50mV IP65 Battery Monitor",
+    "subtitle": "Auto-detects 12V, 24V, and 48V RV banks with programmable Peukert exponent, tail current, and VE.Smart MPPT networking.",
+    "specs": ["Supports 6.5V–70V DC systems (24V native)", "500A continuous current / ±0.4% accuracy", "Bluetooth app + VE.Direct / VE.Smart sync"],
+    "queryUS": "Victron SmartShunt 500A IP65 battery monitor",
+    "queryES": "Victron SmartShunt 500A monitor bateria",
+    "ctaLabel": "Check SmartShunt 500A Price"
+  },
+  "targetTransactionalSlug": "best-smart-shunt-for-dual-battery-banks",
+  "relatedSlugs": ["best-smart-shunt-for-dual-battery-banks"],
+  "faqs": [
+    {
+      "question": "What Peukert exponent should I use for a 24V LiFePO4 RV battery?",
+      "answer": "Set the Peukert exponent to 1.05 for 24V LiFePO4 batteries. Unlike lead-acid chemistry, lithium iron phosphate retains roughly 96% to 98% of its rated capacity even under 0.5C inverter loads, so a 1.05 exponent prevents artificial State of Charge drops."
+    },
+    {
+      "question": "Why does my 24V MPPT solar shunt jump to 100% before the battery is full?",
+      "answer": "Premature 100% resets happen when Charged Voltage is set too low (such as 27.6V instead of 28.4V–28.6V) or Tail Current is too high. Passing clouds temporarily lower solar amps below a high Tail Current threshold, triggering a false sync."
+    },
+    {
+      "question": "Do I need to double the Peukert exponent for a 24V system compared to 12V?",
+      "answer": "No. The Peukert exponent depends on battery chemistry, not system voltage. Keep it at 1.05 for LiFePO4 or 1.25 for AGM regardless of whether your RV runs 12V, 24V, or 48V—only your Charged Voltage doubles from 14.2V to 28.4V."
+    }
+  ]
+}

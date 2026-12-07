@@ -1,0 +1,94 @@
+{
+  "id": 677,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "victron-smartshunt-500a-wiring-negative-terminal-agm-bank",
+  "title": "Victron Smartshunt 500a for AGM BANK: Negative Busbar & Shunt Wiring Diagram",
+  "metaDescription": "Step-by-step guide to wiring a Victron SmartShunt 500A to an AGM RV battery bank, including negative busbar layout, cable sizing, and Peukert SoC math.",
+  "primaryKeyword": "victron smartshunt 500a wiring negative terminal agm bank",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1160,
+  "directAnswer": "Wire the Victron SmartShunt 500A in series on the main negative cable between your AGM bank's final negative post and a dedicated negative busbar. Connect only one cable to the BATTERY MINUS stud, land all RV loads, inverters, solar controllers, and chassis grounds on the busbar connected to LOAD MINUS, and attach the fused Vbatt+ sense wire to battery positive.",
+  "sections": [
+    {
+      "heading": "The Golden Rule of Shunt Placement: Battery Minus vs. System Minus",
+      "paragraphs": [
+        "Every amp entering or leaving your AGM bank must pass through the Victron SmartShunt 500A's 50-millivolt resistor block to calculate accurate State of Charge (SoC). The SmartShunt has two M10 brass terminals: BATTERY MINUS and LOAD MINUS. Your AGM bank's final negative terminal connects exclusively to BATTERY MINUS with one heavy-gauge cable, while LOAD MINUS feeds your main negative busbar. Zero accessories, inverter leads, or frame grounds may touch the AGM negative posts directly.",
+        "On a 200Ah 12V AGM bank (2,400Wh nominal, 1,200Wh usable at 50% DoD), landing a 1,500W inverter negative directly on the AGM post lets a 142A DC microwave draw (at 12.0V, 88% efficiency) bypass the shunt. In 15 minutes, you consume 35.5Ah—over 35% of your safe 100Ah reserve—while the SmartShunt still reports 100% SoC."
+      ],
+      "list": {
+        "items": [
+          "1. Interconnect your AGM batteries first (parallel 12V banks or two 6V GC2 batteries in series) so the bank acts as one 12V unit.",
+          "2. Run one short, heavy-gauge negative cable from the bank's final negative post to the SmartShunt BATTERY MINUS stud.",
+          "3. Run an identically sized cable from LOAD MINUS to your main negative busbar.",
+          "4. Land all RV negatives—12V fuse panel, inverter, MPPT solar, converter, DC-DC charger, and chassis ground—on the negative busbar.",
+          "5. Connect the red Vbatt+ wire (with its 1A inline fuse) to the AGM bank's main positive post or positive busbar."
+        ]
+      }
+    },
+    {
+      "heading": "Sizing Cable, Negative Busbars, and M10 Lugs for 500A Peaks",
+      "paragraphs": [
+        "Although the SmartShunt is rated for 500A continuous, its 0.1-milliohm shunt drops 50mV and dissipates 25W of heat at 500A ($P = I^2 \\times R$). Your cable and busbar must handle worst-case inverter surges without excessive voltage drop. For a 2,000W inverter on a 12V AGM bank sagging to 11.8V under load, DC draw hits 192.6A ($2,000W / 0.88 / 11.8V$).",
+        "Use 2/0 AWG marine copper cable with tinned M10 (3/8-inch) lugs for BATTERY MINUS and LOAD MINUS, keeping round-trip length under 4 feet to hold voltage drop below 1.2% at 200A. Pair it with a 250A–600A negative busbar. Place each lug flat against the SmartShunt brass block—never put a washer between lug and shunt—and torque to 21 Nm (15.5 ft-lbs)."
+      ]
+    },
+    {
+      "heading": "Wiring the Positive Sense Lead and Aux Input on an AGM Bank",
+      "paragraphs": [
+        "The SmartShunt includes a two-wire harness: a red Vbatt+ lead with a 1A inline fuse and an optional Aux lead. Vbatt+ powers the electronics—drawing under 1mA (0.29Wh/day at 12.0V, negligible against a 1,200Wh AGM reserve)—and measures pack voltage to calculate real-time watts ($W = V \\times A$) and detect full-charge synchronization.",
+        "Leave Aux disconnected on a basic 12V house bank, or configure it in VictronConnect to monitor your chassis starter battery, track midpoint voltage on a 24V series AGM bank (alerting above 0.2V–0.3V deviation), or read a Victron temperature sensor. Temperature sensing helps AGM longevity because absorption voltage shifts roughly -18mV per °C (-3mV per cell) from 77°F (25°C)."
+      ]
+    },
+    {
+      "heading": "VictronConnect AGM Settings: Peukert Exponent, Tail Current, and Charged Voltage",
+      "paragraphs": [
+        "Default SmartShunt settings underestimate AGM voltage sag and miscount high-amp inverter draws. Unlike LiFePO4 (Peukert ~1.05), AGM batteries lose effective capacity under heavy loads and need a Peukert exponent of 1.25. By Peukert's law ($C_{eff} = C_{20} \\times (I_{20}/I)^{k-1}$), a 200Ah AGM bank rated at 10A drops to 112.5Ah effective capacity at 100A—so a 5-minute 100A microwave run (8.3Ah raw) consumes 14.8Ah effective capacity.",
+        "Program these VictronConnect baselines for 12V AGM: Battery Capacity = C20 rating (e.g., 200Ah), Charged Voltage = 14.1V–14.2V (0.2V–0.3V below your 14.4V absorption target), Tail Current = 2.0% (4.0A on 200Ah), Charged Detection Time = 3 minutes, Peukert Exponent = 1.25, Charge Efficiency Factor = 88%, and Discharge Floor = 50% for accurate Time-to-Go."
+      ]
+    },
+    {
+      "heading": "Common AGM Shunt Wiring Mistakes That Ruin State of Charge",
+      "paragraphs": [
+        "The top installation mistake is leaving an MPPT solar negative or chassis ground bolted to the AGM negative post. If solar pushes 25A (350W at 14.0V) into the bank while bypassing the shunt, the monitor logs zero charging amps—causing SoC to drift 30% to 45% low within two days and triggering false low-battery alarms.",
+        "Avoid stacking small ring terminals under the BATTERY MINUS bolt, and remember that a DC shunt only tracks 12V battery flow—not 120V/240V pedestal power. For surge protection and real-time shore-power amp, volt, and kilowatt-hour tracking at the campground pedestal, pair your SmartShunt with a dedicated 30A or 50A RV power usage monitor."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Victron SmartShunt 500A Wiring & VictronConnect Specs for 12V AGM Banks",
+    "headers": ["AGM Bank Size (C20)", "Usable Energy (50% DoD)", "Recommended Shunt Cable", "Tail Current (2.0%)", "Charged Voltage (14.4V Abs.)"],
+    "rows": [
+      ["100Ah 12V AGM", "600 Wh (50 Ah)", "2 AWG (up to 150A)", "2.0 A", "14.1 V – 14.2 V"],
+      ["200Ah 12V AGM", "1,200 Wh (100 Ah)", "2/0 AWG (up to 250A)", "4.0 A", "14.1 V – 14.2 V"],
+      ["225Ah (2x 6V GC2 AGM)", "1,350 Wh (112.5 Ah)", "2/0 AWG (up to 250A)", "4.5 A", "14.1 V – 14.2 V"],
+      ["400Ah 12V AGM", "2,400 Wh (200 Ah)", "4/0 AWG (up to 350A)", "8.0 A", "14.1 V – 14.2 V"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top RV Battery Monitor",
+    "title": "Victron Energy SmartShunt 500A/50mV Bluetooth Battery Monitor",
+    "subtitle": "Tracks real-time AGM voltage, amps, watts, and Peukert-compensated State of Charge via Bluetooth.",
+    "specs": ["500A continuous / 50mV shunt with M10 studs", "Bluetooth VictronConnect app + VE.Direct port", "Aux input for starter battery, midpoint, or temp"],
+    "queryUS": "Victron SmartShunt 500A battery monitor",
+    "queryES": "Victron SmartShunt 500A monitor bateria",
+    "ctaLabel": "Check SmartShunt 500A Price"
+  },
+  "targetTransactionalSlug": "best-rv-power-usage-monitor-30a-50a",
+  "relatedSlugs": ["best-rv-power-usage-monitor-30a-50a"],
+  "faqs": [
+    {
+      "question": "Can I connect the RV chassis ground directly to the AGM negative battery terminal?",
+      "answer": "No. If your RV alternator, starter battery, or DC appliances use the chassis as a return path, landing the chassis ground on the AGM negative post lets current bypass the SmartShunt. Always land the chassis ground on the negative busbar connected to LOAD MINUS."
+    },
+    {
+      "question": "What happens if I wire the Victron SmartShunt 500A backwards?",
+      "answer": "If you swap BATTERY MINUS and LOAD MINUS, the SmartShunt will still power on, but current signs will be inverted: discharging your AGM bank will show as positive charging amps, and solar or converter charging will count as a discharge, corrupting State of Charge."
+    },
+    {
+      "question": "Do I need a 500A fuse for the Victron SmartShunt?",
+      "answer": "The SmartShunt itself is a solid brass-and-manganin resistor on the negative side and does not require a negative fuse, though its thin red Vbatt+ sense wire must use the included 1A inline fuse. Always install an appropriately sized Class-T or ANL main fuse on your positive battery cable."
+    }
+  ]
+}

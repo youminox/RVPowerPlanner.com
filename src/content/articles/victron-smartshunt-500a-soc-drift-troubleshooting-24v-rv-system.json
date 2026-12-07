@@ -1,0 +1,86 @@
+{
+  "id": 673,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "victron-smartshunt-500a-soc-drift-troubleshooting-24v-rv-system",
+  "title": "Victron Smartshunt 500a for 24V RV SYSTEM: Fixing State-of-Charge (SoC) Drift",
+  "metaDescription": "Step-by-step State-of-Charge (SoC) drift troubleshooting for a Victron SmartShunt 500A on a 24V RV LiFePO4 system, including exact VictronConnect voltage, tail current, and Peukert math.",
+  "primaryKeyword": "victron smartshunt 500a soc drift troubleshooting 24v rv system",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1075,
+  "directAnswer": "To fix State-of-Charge (SoC) drift on a Victron SmartShunt 500A in a 24V RV LiFePO4 system, set Charged Voltage 0.2V–0.3V below your charger's absorption voltage (typically 28.0V–28.2V), set Tail Current to 4.0%, Peukert Exponent to 1.05, and Charge Efficiency to 99%, then verify all 24V negatives land on the shunt's load side.",
+  "sections": [
+    {
+      "heading": "Why 24V RV Banks Amplify SmartShunt SoC Drift",
+      "paragraphs": [
+        "A 24V LiFePO4 RV battery bank operates at a nominal 25.6V (eight 3.2V cells in series), meaning a 200Ah bank stores 5,120Wh and a 300Ah bank stores 7,680Wh. Because 24V systems push half the amperage of 12V systems for the same wattage—running a 1,500W microwave pulls roughly 65A at 25.6V versus 130A at 12.8V—your Victron SmartShunt 500A/50mV operates at lower millivolt drops across its brass resistor. At 0.1mV per amp, even a 0.3A zero-current calibration offset represents 7.7W of phantom load, accumulating 7.2Ah (184Wh) of error every 24 hours.",
+        "Unlike lead-acid batteries whose resting voltage drops linearly with discharge, a 24V LiFePO4 bank holds between 26.2V and 26.8V across roughly 70% of its usable capacity. Because the SmartShunt cannot infer SoC from voltage alone, it relies strictly on coulomb counting—integrating amps in and out over time—and resets to 100% only when voltage, tail current, and time criteria align. If those three sync thresholds are misconfigured for 24V lithium chemistry, drift compounds every boondocking day."
+      ]
+    },
+    {
+      "heading": "Recalibrating Charged Voltage, Tail Current, and Peukert Math",
+      "paragraphs": [
+        "The single most common cause of 24V SoC drift is setting Charged Voltage equal to—or higher than—your MPPT solar controller or MultiPlus-II inverter-charger absorption target. If your charger absorbs at 28.4V (3.55V per cell) and your SmartShunt Charged Voltage is also 28.4V, minor 0.15V voltage drop across 2/0 AWG cabling keeps the shunt reading 28.25V. The monitor never triggers its 3-minute Charged Detection Time, so the SoC counter drifts downward from 92% to 78% over a week despite full daily recharges.",
+        "Lowering Charged Voltage to 28.0V (0.2V–0.4V below absorption) and adjusting Peukert and efficiency values eliminates math-induced drift. Leaving the factory lead-acid Peukert Exponent of 1.25 active on a 24V 200Ah LiFePO4 bank under-reports capacity during heavy 100A (2,560W) air-conditioner draws by nearly 14%, making your SmartShunt read 60% when 74% (3,788Wh) actually remains. Changing Peukert to 1.05 and Charge Efficiency Factor to 99% aligns the shunt with true lithium coulombic behavior."
+      ]
+    },
+    {
+      "heading": "Step-by-Step SmartShunt 500A Drift Troubleshooting Checklist",
+      "paragraphs": [
+        "Follow this exact sequence in the VictronConnect app while your 24V RV is parked in daylight or connected to shore power to isolate wiring faults from configuration errors:"
+      ],
+      "list": {
+        "items": [
+          "Audit negative wiring: Confirm only one cable connects the 24V battery bank's main negative post to the SmartShunt 'BATTERY MINUS' terminal; every MPPT, DC-DC charger, inverter, and 24V-to-12V converter negative must land on 'LOADS AND CHARGERS' or a downstream busbar.",
+          "Perform Zero-Current Calibration: Disconnect all 24V loads and chargers (or pull the main DC fuse), verify 0.0A flow with a clamp meter, and tap 'Calibrate' under Settings > Misc in VictronConnect.",
+          "Set 24V LiFePO4 battery parameters: Enter exact bank Ah (e.g., 200Ah or 300Ah), Charged Voltage at 28.0V–28.2V, Tail Current at 4.0% (8A on 200Ah), Charged Detection Time at 3m, Peukert Exponent at 1.05, and Charge Efficiency at 99%.",
+          "Check daytime parasitic loads: If your 24V-to-12V Orion converter powers a 12V fridge (6A at 12V = ~3.2A at 24V) during absorption, raise Tail Current to 5.0% (10A on 200Ah) so steady house loads do not block 100% sync.",
+          "Force manual sync after full absorption: Once your charger holds 28.4V and current tapers below 4A, tap 'Synchronize SoC to 100%' once to establish a clean baseline."
+        ]
+      }
+    },
+    {
+      "heading": "Fixing Bypassed Negatives and High-Load Voltage Sag",
+      "paragraphs": [
+        "Even with flawless VictronConnect settings, a single bypassed negative wire will corrupt your 24V SoC reading within 48 hours. A common RV installation mistake is grounding a DC-DC alternator charger (such as a 12V-to-24V 30A unit pulling 768W) or chassis ground strap directly to the battery negative post instead of the shunt's load busbar. Every hour of driving injects 30Ah (768Wh) that the SmartShunt never counts, causing the monitor to show 45% SoC when the 200Ah bank is actually sitting at 75% (3,840Wh).",
+        "High-amperage inverter surges also expose loose shunt lugs. A 3,000W 24V inverter running a rooftop A/C compressor pulls 125A to 140A continuously; if the 500A shunt's M10 bolts are torqued unevenly or stacked with painted washers, contact resistance creates localized heating and skewed millivolt sense readings. Torque both M10 lugs to 15–18 Nm, verify zero-current stability after heavy loads cool down, and compare your SmartShunt against a dedicated display using our guide to the best wired panel RV battery monitor if you want a permanent helm readout alongside Bluetooth."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Victron SmartShunt 500A Settings: Lead-Acid Default vs. 24V LiFePO4 Target (200Ah / 5,120Wh Bank)",
+    "headers": ["VictronConnect Parameter", "Factory Default", "24V LiFePO4 Target", "Why It Prevents SoC Drift"],
+    "rows": [
+      ["Charged Voltage", "26.4V (Auto) / 27.6V", "28.0V – 28.2V", "Triggers 100% sync 0.2V–0.4V below 28.4V absorption"],
+      ["Tail Current", "4.0% (8.0A)", "4.0% – 5.0% (8A–10A)", "Allows sync even with 3A–4A 24V-to-12V fridge loads"],
+      ["Peukert Exponent", "1.25", "1.05", "Stops 10%–14% under-reporting during 100A+ inverter draws"],
+      ["Charge Efficiency Factor", "95%", "99%", "Matches true LiFePO4 coulombic efficiency to prevent daily creep"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "24V RV Precision Shunt",
+    "title": "Victron Energy SmartShunt 500A/50mV IP65 Battery Monitor",
+    "subtitle": "Tracks 6.5V–70V DC banks with ±0.4% current accuracy and built-in Bluetooth VictronConnect telemetry.",
+    "specs": ["500A continuous / 50mV shunt", "Supports 12V, 24V, and 48V banks", "IP65 waterproof + VE.Direct port"],
+    "queryUS": "Victron SmartShunt 500A IP65 battery monitor",
+    "queryES": "Victron SmartShunt 500A monitor bateria",
+    "ctaLabel": "Check SmartShunt 500A Price"
+  },
+  "targetTransactionalSlug": "best-wired-panel-rv-battery-monitor",
+  "relatedSlugs": ["best-wired-panel-rv-battery-monitor"],
+  "faqs": [
+    {
+      "question": "Why does my Victron SmartShunt 500A jump from 82% straight to 100% on a 24V RV system?",
+      "answer": "This happens when SoC has drifted low over several days—often due to a 1.25 Peukert setting or bypassed DC-DC charger negative—and your bank finally hits Charged Voltage (28.0V+) and Tail Current for 3 minutes, forcing an immediate 100% resync."
+    },
+    {
+      "question": "What should Charged Voltage be on a 24V LiFePO4 RV battery with a SmartShunt?",
+      "answer": "Set Charged Voltage 0.2V to 0.3V below your charger's absorption voltage. For a standard 28.4V or 28.8V lithium absorption profile, 28.0V to 28.2V ensures reliable daily 100% synchronization without false early resets."
+    },
+    {
+      "question": "Can I use a Victron SmartShunt 500A if my 24V RV has a 3,000W inverter?",
+      "answer": "Yes. A 3,000W 24V inverter draws roughly 125A continuous (and ~250A surge) at 24V–25.6V, which stays comfortably within the SmartShunt 500A's continuous thermal rating."
+    }
+  ]
+}

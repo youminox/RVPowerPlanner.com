@@ -1,0 +1,92 @@
+{
+  "id": 368,
+  "type": "informational",
+  "cluster": "rv-solar-panels",
+  "slug": "400w-rooftop-rigid-rv-solar-panel-wire-gauge-and-fuse-size",
+  "title": "400W Rooftop Rigid RV Solar: Correct AWG Wire Gauge & Inline Fuse Rating",
+  "metaDescription": "Calculate the exact AWG wire gauge and inline fuse size for a 400W rooftop rigid RV solar array. Compare 4P, 2S2P, and 4S wiring to stop voltage drop.",
+  "primaryKeyword": "400w rooftop rigid rv solar panel wire gauge and fuse size",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1189,
+  "directAnswer": "For a 400W rooftop rigid RV solar array wired in 2S2P (36.4V, 11A), use 10 AWG PV wire with a 20A inline fuse or DC breaker to keep voltage drop under 1.5% on a 40-foot round trip. If wired 4P parallel (18.2V, 22A), use 6 AWG wire with a 40A fuse, plus a 50A fuse on 6 AWG battery cable.",
+  "sections": [
+    {
+      "heading": "How Array Wiring Changes Current on a 400W Rigid Roof Setup",
+      "paragraphs": [
+        "Most 400W rooftop rigid RV solar arrays use four 100W monocrystalline panels (18.2V Vmp, 5.5A Imp, 22.0V Voc, 5.9A Isc per panel) or two 200W panels. Because copper wire thickness and fuse ratings depend on amperage rather than wattage, your rooftop wiring layout dictates your cable budget. Wiring four 100W panels in full parallel (4P) keeps voltage at 18.2V Vmp while multiplying current to 22.0A Imp and 23.6A Isc.",
+        "Wiring those four panels in series-parallel (2S2P) doubles operating voltage to 36.4V Vmp and cuts current in half to 11.0A Imp (11.8A Isc). Full series (4S) pushes voltage to 72.8V Vmp and drops current to 5.5A Imp. Since resistive heat loss scales with the square of current (P = I² × R), halving current in 2S2P cuts voltage drop by 75% versus 4P."
+      ]
+    },
+    {
+      "heading": "AWG Wire Gauge Math: Keeping Rooftop Voltage Drop Under 3%",
+      "paragraphs": [
+        "On a typical travel trailer or Class C RV, the cable run from the roof junction box to the charge controller is 15 to 20 feet one way (30 to 40 feet round trip). Using copper resistance at rooftop temperatures (~1.0 mΩ/ft for 10 AWG, 0.64 mΩ/ft for 8 AWG, 0.40 mΩ/ft for 6 AWG), a 40-foot round trip in 4P parallel at 22.0A drops 0.88V on 10 AWG (40 × 22 × 0.0010)—a 4.84% loss, wasting 19.4W as heat.",
+        "Stepping up to 8 AWG reduces 4P drop to 0.56V (3.09%), while 6 AWG brings it to 0.35V (1.93%). Switch that 40-foot run to 2S2P (11.0A at 36.4V), and 10 AWG PV wire drops just 0.44V—a 1.21% loss (4.8W). Here is how each layout performs over 40 feet round trip:"
+      ],
+      "list": {
+        "items": [
+          "4P Parallel (18.2V, 22.0A Imp): Requires 6 AWG copper wire for a 1.93% drop (8 AWG hits 3.09%; 10 AWG fails at 4.84%).",
+          "2S2P Series-Parallel (36.4V, 11.0A Imp): 10 AWG PV wire delivers a 1.21% drop and easily fits standard MC4 connectors.",
+          "4S Full Series (72.8V, 5.5A Imp): 10 AWG PV wire achieves a negligible 0.30% drop, though 88.0V Voc climbs to ~97.2V at 14°F (-10°C)—dangerously close to a 100V MPPT limit."
+        ]
+      }
+    },
+    {
+      "heading": "Solar-Side Inline Fuse and DC Breaker Sizing (1.56× Rule)",
+      "paragraphs": [
+        "Overcurrent protection on the solar side follows the NEC 690 continuous-current multiplier: multiply array short-circuit current (Isc) by 1.56 (1.25 × 1.25) to prevent nuisance trips during cloud-edge spikes while protecting your wire. For a 4P parallel array (23.6A Isc), 23.6A × 1.56 = 36.8A, so install a 40A inline fuse or DC breaker on the positive lead.",
+        "With 4P parallel, whenever three or more strings combine, a shorted panel can draw fault current from the other strings. Protect each 100W panel lead with a 15A inline MC4 fuse before the 4-to-1 branch connector. With 2S2P (11.8A Isc), 11.8A × 1.56 = 18.4A, so a single 20A fuse or double-pole DC breaker at the controller input suffices."
+      ]
+    },
+    {
+      "heading": "Controller-to-Battery Wire Gauge and Fuse Rating for 12V Banks",
+      "paragraphs": [
+        "Even when using 2S2P with 10 AWG solar wire, your MPPT controller steps 36.4V down to 13.6V–14.4V for a 12V LiFePO4 bank. Under 400W of midday sun, output current reaches 28A–31A (400W ÷ 12.8V = 31.25A). Since a 30A MPPT runs near its limit at 400W, a 40A MPPT controller gives cooler, safer headroom.",
+        "Keep controller-to-battery cables short—3 to 6 feet one way (6 to 12 feet round trip). Multiply MPPT max output by 1.25 for the battery fuse: a 30A MPPT needs a 40A ANL or MIDI fuse on 8 AWG copper (0.19V drop over 10 feet), while a 40A MPPT needs a 50A fuse on 6 AWG (0.16V drop over 10 feet) within 7 inches of the battery positive terminal."
+      ]
+    },
+    {
+      "heading": "MPPT vs. PWM Controllers: Why Wiring Choice Locks Your Hardware",
+      "paragraphs": [
+        "Your rooftop wiring directly determines your charge controller choice. A PWM controller pulls array voltage down to battery voltage, meaning 2S2P (36.4V) or 4S (72.8V) wastes over half your power or damages a 12V PWM input. PWM forces you into 4P parallel with heavier 6 AWG roof cable while losing 20% to 30% of daily harvest versus MPPT.",
+        "A 100V/40A MPPT controller lets you run 2S2P on 10 AWG wire, recovering 98.8% of rooftop wattage with cold-weather voltage margin. Compare full controller specs in our guide to the best PWM vs. MPPT RV solar kits before buying your roof glands and breakers."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "400W Rooftop Rigid RV Solar Wiring & Fuse Matrix (40 ft Roof Run / 10 ft Battery Run)",
+    "headers": ["Circuit Segment", "Operating Voltage & Current", "Recommended Wire Gauge", "Voltage Drop %", "Fuse / Breaker Rating"],
+    "rows": [
+      ["4P Parallel Roof Array (4×100W)", "18.2V Vmp / 22.0A Imp (23.6A Isc)", "6 AWG Copper (15A per string)", "1.93% (0.35V)", "40A Main + 15A/String"],
+      ["2S2P Roof Array (4×100W)", "36.4V Vmp / 11.0A Imp (11.8A Isc)", "10 AWG PV Wire", "1.21% (0.44V)", "20A Inline / DC Breaker"],
+      ["4S Series Roof Array (4×100W)", "72.8V Vmp / 5.5A Imp (5.9A Isc)", "10 AWG PV Wire", "0.30% (0.22V)", "10A–15A DC Breaker"],
+      ["40A MPPT to 12V LiFePO4 Bank", "12.8V–14.4V / ~31A Max (40A Rated)", "6 AWG Marine Copper", "1.25% (0.16V)", "50A ANL / MIDI Fuse"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Best 400W Rigid RV Kit",
+    "title": "Renogy 400W 12V Monocrystalline Rigid RV Solar Panel Kit with 40A MPPT",
+    "subtitle": "Includes four 100W rigid panels and a 40A MPPT controller ready for 2S2P 10 AWG wiring.",
+    "specs": ["4×100W rigid mono panels (18.2V Vmp)", "40A Rover MPPT (100V max Voc)", "20 ft 10 AWG PV adapter & tray cables"],
+    "queryUS": "400w rooftop rigid RV solar panel kit 40a mppt",
+    "queryES": "kit panel solar rigido 400w 12v camper mppt",
+    "ctaLabel": "Check 400W Rigid Kit Price"
+  },
+  "targetTransactionalSlug": "best-pwm-vs-mppt-rv-solar-kits",
+  "relatedSlugs": ["best-pwm-vs-mppt-rv-solar-kits"],
+  "faqs": [
+    {
+      "question": "Is 10 AWG wire big enough for 400W of RV solar?",
+      "answer": "Yes, if you wire the four 100W panels in 2S2P (11A at 36.4V) or 4S (5.5A at 72.8V), 10 AWG PV wire keeps voltage drop under 1.3% on a 40-foot round trip. If you wire all four panels in 4P parallel (22A at 18.2V), 10 AWG drops nearly 5%, so you should upgrade to 6 AWG."
+    },
+    {
+      "question": "What size fuse goes between a 400W solar panel array and an MPPT controller?",
+      "answer": "Multiply your array's short-circuit current (Isc) by 1.56. A 2S2P 400W array (11.8A Isc) needs a 20A fuse or DC breaker, while a 4P parallel array (23.6A Isc) needs a 40A main fuse plus 15A inline MC4 fuses on each individual panel string."
+    },
+    {
+      "question": "What size fuse and wire go between a 40A MPPT and a 12V RV battery?",
+      "answer": "Use 6 AWG marine-grade copper wire and a 50A ANL or MIDI fuse (40A × 1.25 = 50A) installed within 7 inches of the battery positive terminal. If you use a 30A MPPT instead, use 8 AWG wire with a 40A fuse."
+    }
+  ]
+}

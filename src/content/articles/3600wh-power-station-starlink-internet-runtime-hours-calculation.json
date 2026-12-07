@@ -1,0 +1,99 @@
+{
+  "id": 651,
+  "type": "informational",
+  "cluster": "portable-power-stations",
+  "slug": "3600wh-power-station-starlink-internet-runtime-hours-calculation",
+  "title": "3600WH Power Station for Starlink Internet: Exact Runtime Hours & Overnight Math",
+  "metaDescription": "Calculate exact runtime hours for a 3600Wh LiFePO4 power station running Starlink Gen 3, Gen 2, or Mini in an RV, including inverter idle losses and overnight math.",
+  "primaryKeyword": "3600wh power station starlink internet runtime hours calculation",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1165,
+  "directAnswer": "A 3,600Wh LiFePO4 power station provides about 3,240Wh of usable DC energy at a safe 90% Depth of Discharge. Running Starlink Gen 3 on 120V AC (60W dish load plus 25W inverter idle at 88% efficiency, totaling 93.2W DC) yields 34.8 continuous hours, while DC-powered Starlink Mini (26.6W DC) runs for 121.8 hours.",
+  "sections": [
+    {
+      "heading": "Real Usable Watt-Hours Inside a 3,600Wh LiFePO4 Pack",
+      "paragraphs": [
+        "Before dividing battery capacity by Starlink wattage, convert the 3,600Wh nameplate rating into usable watt-hours. Most 3,600Wh stations use an internal 51.2V (16-cell) or 48V LiFePO4 pack rated around 70Ah to 75Ah. Leaving a 10% bottom reserve (360Wh) protects cell longevity and prevents sudden BMS shutdowns overnight, leaving 3,240Wh of usable DC energy at 90% Depth of Discharge (DoD).",
+        "If you plug the standard Starlink router into the 120V AC outlet, two losses reduce that 3,240Wh budget. Pure sine wave inverter conversion runs around 88% efficiency under light loads, and 3,000W–3,600W inverters burn 20W to 30W of continuous standby idle power. Assuming 25W idle tare loss and 88% efficiency, a 60W AC load pulls (60W ÷ 0.88) + 25W = 93.2W from the battery."
+      ]
+    },
+    {
+      "heading": "Starlink Dish Power Draw: Gen 3 vs. Gen 2 vs. Mini",
+      "paragraphs": [
+        "Starlink generations vary significantly in watt-hour consumption, which directly dictates RV runtime. A Starlink Gen 3 dish averages 55W to 65W AC (60W nominal) during active use, while the motorized Gen 2 dish averages 45W to 55W AC (50W nominal). On a 3,600Wh station's AC inverter with 25W idle draw, Gen 3 pulls 93.2W DC for 34.8 continuous hours, whereas Gen 2 pulls 81.8W DC for 39.6 hours.",
+        "Switching to DC power eliminates the 12% inverter penalty and 25W standby overhead. A Starlink Mini on a 100W USB-C PD port or 12V/24V DC cable averages 25W, drawing 26.6W DC at 94% DC-to-DC efficiency—stretching 3,240Wh to 121.8 hours (5.1 days). Converting Gen 3 to a 48V DC PoE injector drops draw to ~55W DC (58.5W after 6% loss), boosting runtime to 55.4 hours."
+      ],
+      "list": {
+        "items": [
+          "Starlink Gen 3 on 120V AC (60W load + 25W inverter idle, 88% eff.): 93.2W DC draw = 34.8 hours (3,240Wh ÷ 93.2W).",
+          "Starlink Gen 2 on 120V AC (50W load + 25W inverter idle, 88% eff.): 81.8W DC draw = 39.6 hours (3,240Wh ÷ 81.8W).",
+          "Starlink Gen 3 with Snow Melt Active (130W AC + 25W idle, 88% eff.): 172.7W DC draw = 18.8 hours.",
+          "Starlink Gen 3 via 48V DC PoE Kit (55W DC, 94% eff., inverter OFF): 58.5W DC draw = 55.4 hours.",
+          "Starlink Mini via USB-C PD / 12V DC (25W DC, 94% eff., inverter OFF): 26.6W DC draw = 121.8 hours."
+        ]
+      }
+    },
+    {
+      "heading": "Overnight Math: 12-Hour Sleep Cycles and Workday Budgets",
+      "paragraphs": [
+        "Most RVers calculate overnight draw from 7:00 PM to 7:00 AM (12 hours) or a 12-hour workday-plus-evening window rather than 24-hour continuous use. Running Starlink Gen 3 on AC for 12 hours consumes 93.2W × 12h = 1,118Wh—31.1% of the 3,600Wh pack (34.5% of your 3,240Wh usable limit). With zero solar, a 3,600Wh station supports 2.9 twelve-hour cycles before hitting a 10% reserve.",
+        "Leaving AC Starlink on 24 hours a day doubles consumption to 2,237Wh (62.1% of the pack), leaving 1,003Wh for laptops, lights, and a 12V fridge—draining the station in 1.0 to 1.4 days. By contrast, running Starlink Mini on DC for 12 hours overnight uses just 26.6W × 12h = 319Wh (8.9% of capacity), allowing 10 nights on one charge."
+      ]
+    },
+    {
+      "heading": "Accounting for Real-World RV Co-Loads Alongside Starlink",
+      "paragraphs": [
+        "In a real boondocking setup, your 3,600Wh power station rarely powers Starlink alone. Adding a 12V RV compressor refrigerator (averaging 42W or ~500Wh per 24 hours), a 65W laptop charged for 8 hours (520Wh), and LED cabin lights plus water pump (150Wh) adds 1,170Wh of daily baseline demand. Combined with 12 hours of AC Starlink Gen 3 (1,118Wh), total daily consumption reaches 2,288Wh—reducing autonomy from 2.9 days to 1.4 days without solar.",
+        "Cold weather and snow-melt mode can shrink that margin even further. When dish temperatures drop below freezing and Starlink's heating element engages at 130W AC, total DC draw spikes to 172.7W. A single 12-hour snowy night consumes 2,072Wh (64% of usable capacity), leaving little headroom for an electric furnace blower or CPAP machine unless you disable snow melt or switch to a DC-converted dish."
+      ]
+    },
+    {
+      "heading": "Solar and Fast-Charging Recovery for Multi-Day Off-Grid Trips",
+      "paragraphs": [
+        "Pairing a 3,600Wh power station with portable or rooftop solar turns a 1.4-day Starlink budget into indefinite autonomy. Using a standard 85% MPPT harvest factor over 5.0 peak sun hours, a 400W solar array generates 400W × 5.0h × 0.85 = 1,700Wh per day. That daily harvest completely offsets a 12-hour AC Starlink session (1,118Wh) with 582Wh left over, or cuts a 24-hour AC Starlink load (2,237Wh) to a net drain of just 537Wh/day—extending runtime to 6.0 days.",
+        "For cloudy weeks or forest camping under tree canopy, high-wattage AC fast charging is equally valuable. Modern 3,600Wh LiFePO4 stations accept 1,800W from a standard 15A shore pedestal or up to 3,000W via a 30A RV TT-30 port, replenishing 3,240Wh of depleted energy in 1.2 to 2.0 hours of generator runtime. Compare high-input models in our guide to the best fast-charging RV power stations before sizing your solar array."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "3,600Wh LiFePO4 Power Station (3,240Wh Usable @ 90% DoD) Starlink Runtime Breakdown",
+    "headers": ["Starlink Configuration", "Dish Load", "Total DC Draw (incl. Losses)", "12-Hour Overnight Wh", "Max Continuous Hours"],
+    "rows": [
+      ["Starlink Mini (USB-C / 12V DC)", "25W DC", "26.6W", "319 Wh", "121.8 hrs"],
+      ["Starlink Gen 3 (48V DC PoE Kit)", "55W DC", "58.5W", "702 Wh", "55.4 hrs"],
+      ["Starlink Gen 2 (120V AC Inverter)", "50W AC", "81.8W", "982 Wh", "39.6 hrs"],
+      ["Starlink Gen 3 (120V AC Inverter)", "60W AC", "93.2W", "1,118 Wh", "34.8 hrs"],
+      ["Starlink Gen 3 (AC + Snow Melt)", "130W AC", "172.7W", "2,072 Wh", "18.8 hrs"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top 3600Wh RV Station",
+    "title": "EcoFlow DELTA Pro 3600Wh LiFePO4 Portable Power Station",
+    "subtitle": "3,600Wh LiFePO4 capacity with 30A RV port, 1,600W solar input, and 1.8-hour AC fast charging.",
+    "specs": [
+      "3,600Wh LiFePO4 (3,240Wh usable @ 90% DoD)",
+      "3,600W AC output with 30A TT-30 RV outlet",
+      "1,600W MPPT solar & 3,000W fast charging"
+    ],
+    "queryUS": "3600Wh LiFePO4 portable power station RV 30A",
+    "queryES": "estacion de energia portatil 3600Wh LiFePO4",
+    "ctaLabel": "Check 3600Wh Power Station Price"
+  },
+  "targetTransactionalSlug": "best-fast-charging-rv-power-station",
+  "relatedSlugs": ["best-fast-charging-rv-power-station"],
+  "faqs": [
+    {
+      "question": "How many hours will a 3600Wh power station run Starlink?",
+      "answer": "At 90% usable capacity (3,240Wh), a 3600Wh power station runs Starlink Gen 3 on 120V AC for about 34.8 hours (93.2W total DC draw including 88% inverter efficiency and 25W idle loss). Switching to a DC-powered Starlink Mini extends runtime to 121.8 hours."
+    },
+    {
+      "question": "How much battery does Starlink use overnight in an RV?",
+      "answer": "Over a 12-hour night, Starlink Gen 3 on AC uses roughly 1,118Wh (34.5% of a 3600Wh station's usable capacity). If you power Starlink Mini via DC with the AC inverter switched off, overnight consumption drops to 319Wh."
+    },
+    {
+      "question": "Does turning off the AC inverter really save power with Starlink?",
+      "answer": "Yes. A large 3600Wh power station's AC inverter burns 20W to 30W in idle overhead plus ~12% conversion loss. Bypassing the inverter with a 12V/48V DC PoE kit or USB-C PD cable saves 35W+ per hour, adding over 20 extra hours of runtime on Gen 3."
+    }
+  ]
+}

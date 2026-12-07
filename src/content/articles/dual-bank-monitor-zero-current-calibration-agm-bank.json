@@ -1,0 +1,94 @@
+{
+  "id": 762,
+  "type": "informational",
+  "cluster": "power-monitors",
+  "slug": "dual-bank-monitor-zero-current-calibration-agm-bank",
+  "title": "Dual Bank Monitor for AGM BANK: Zero-Current Calibration Steps",
+  "metaDescription": "Follow these exact zero-current calibration steps for a dual bank battery monitor on an AGM RV bank to eliminate shunt drift and track true usable watt-hours.",
+  "primaryKeyword": "dual bank monitor zero current calibration agm bank",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 5,
+  "wordCount": 1150,
+  "directAnswer": "Zero-current calibration on a dual-bank RV battery monitor resets the shunt's baseline reading to 0.00A when no current flows across the main AGM house bank. By disconnecting all DC loads and charging sources—while isolating the auxiliary voltage-sense lead—you eliminate phantom drift of 0.05A to 0.25A, preventing false 6Ah to 30Ah State of Charge errors over a five-day boondocking trip.",
+  "sections": [
+    {
+      "heading": "Why Shunt Drift Ruins AGM State of Charge Readings",
+      "paragraphs": [
+        "Most dual-bank RV battery monitors measure current using a 500A/50mV brass shunt wired in series with your primary AGM house bank's negative terminal. Every 1.0A of DC current produces just 0.10 millivolts (mV) across the shunt. Minor thermal gradients, loose sense-wire crimps, or analog-to-digital offsets can create a 0.015mV phantom reading—which your monitor interprets as a constant 0.15A draw or charge even when the RV is shut down.",
+        "On a 200Ah 12V AGM bank (2,400Wh nominal), you only have 100Ah (1,200Wh at 12.0V) of safe usable energy before hitting 50% Depth of Discharge. A 0.15A zero-point error adds 3.6Ah (43.2Wh) of false drift every 24 hours. Over five days off-grid, that offset accumulates an 18Ah (216Wh) error—making your monitor claim 68% State of Charge when your AGM bank has actually dropped to 50%."
+      ]
+    },
+    {
+      "heading": "Preparing a Dual-Bank AGM System for Zeroing",
+      "paragraphs": [
+        "Before calibrating, understand how a dual-bank monitor separates its two channels. The heavy-duty shunt sits on the main AGM house bank's negative bus, measuring bidirectional amps and watt-hours. The second channel (Aux or Bank 2) is a thin positive sense wire connected to your chassis starter battery to read voltage only, so it bypasses the shunt unless a DC-DC charger or combiner solenoid bridges the banks.",
+        "To guarantee true zero current across the shunt, isolate every path for electrons. Turn off your 12V house disconnect switch, open the breaker on your solar MPPT controller, unplug shore power so the converter stops floating at 13.6V, and keep the engine off so the alternator isolator stays open. Even a 0.08A (1.0W) LP gas detector or stereo memory wire will corrupt the zero-point baseline if left connected."
+      ]
+    },
+    {
+      "heading": "Step-by-Step Zero-Current Calibration Procedure",
+      "paragraphs": [
+        "Once isolated, wait 10 to 15 minutes for the shunt temperature to stabilize and AGM surface charge to settle. Clamp a 0.01A-resolution DC clamp meter around the main negative cable between the AGM bank and the shunt to verify 0.00A flow. Never calibrate while a 12V compressor fridge (4.5A / 54W) or inverter standby load (1.2A / 14.4W) is active, or the monitor will subtract that load from every future reading.",
+        "With zero physical current confirmed, complete the calibration sequence in your monitor's Bluetooth app or display:"
+      ],
+      "list": {
+        "items": [
+          "Disconnect the negative load bus from the load side of the shunt—or verify all breakers, MPPT solar inputs, and converters read 0.00A on a DC clamp meter.",
+          "Leave the monitor's thin B+ power wire connected to the AGM house bank (and Aux sense wire to the chassis bank) so the display stays powered during calibration.",
+          "Open the monitor settings menu, navigate to Shunt Calibration or Zero Current Calibration, and confirm the live raw reading shows a small offset such as +0.12A or -0.08A.",
+          "Tap Calibrate Zero Current, wait 5 seconds for the firmware to store the new 0.000mV reference, and confirm the display locks at 0.00A (0W).",
+          "Reconnect the negative load bus or close the main 12V disconnect switch, then verify that known parasitic loads (such as a 0.10A / 1.2W propane detector) register accurately."
+        ]
+      }
+    },
+    {
+      "heading": "Syncing 100% Full Charge Parameters for AGM Banks",
+      "paragraphs": [
+        "Zero-current calibration stops coulomb-counting drift, but your monitor still needs accurate AGM full-charge thresholds to reset its 100% State of Charge counter reliably. Unlike LiFePO4 batteries, AGM cells require a distinct absorption phase at 14.4V to 14.7V followed by a tapering tail current. Set your monitor's Charged Voltage parameter 0.2V to 0.3V below your charger's absorption setpoint—typically 14.1V or 14.2V—so minor voltage drops across 4 AWG wiring do not prevent a 100% sync.",
+        "Next, configure the Tail Current setting to 1.5% to 2.0% of your total AGM bank capacity, with a Charged Detection Time of 3 to 5 minutes. For a 200Ah AGM bank, 2.0% equals 4.0A (roughly 57W at 14.2V), while a 400Ah bank uses an 8.0A (114W) threshold. Set the Peukert exponent to 1.20 (standard for deep-cycle AGM) and Charge Efficiency Factor to 88%–90% so the monitor accounts for the 10% to 12% energy lost as heat during lead-acid recharging."
+      ]
+    },
+    {
+      "heading": "Verifying Accuracy Under Real RV Loads and Solar",
+      "paragraphs": [
+        "After calibrating zero current and programming AGM thresholds, run a quick load check to confirm shunt scaling across real RV wattage. Turn on a 12V compressor fridge (4.5A / 54W), three LED ceiling pucks (1.5A / 18W), and the furnace blower (7.0A / 84W) for a combined 13.0A (156W at 12.0V). Compare the monitor's amp readout against a DC clamp meter; both should agree within 0.2A (about 1.5%).",
+        "Finally, check the Bank 2 (Aux) voltage reading to verify your chassis AGM battery sits around 12.6V to 12.7V at rest while the house bank tracks independently. If you are upgrading from a voltage-only gauge, compare shunt-based options in our guide to the best Bluetooth RV battery monitor for dual-bank voltage sensing and in-app zeroing."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "Impact of Uncalibrated Zero-Current Offset on a 200Ah 12V AGM Bank (100Ah / 1,200Wh Usable at 50% DoD)",
+    "headers": ["Phantom Offset (A)", "Shunt Error (mV)", "24-Hour Drift (Ah / Wh)", "5-Day Drift (Ah / Wh)", "Usable AGM Capacity Error"],
+    "rows": [
+      ["0.00 A (Calibrated)", "0.000 mV", "0.0 Ah / 0 Wh", "0.0 Ah / 0 Wh", "0.0%"],
+      ["0.05 A", "0.005 mV", "1.2 Ah / 14.4 Wh", "6.0 Ah / 72 Wh", "6.0% of 100Ah usable"],
+      ["0.15 A", "0.015 mV", "3.6 Ah / 43.2 Wh", "18.0 Ah / 216 Wh", "18.0% of 100Ah usable"],
+      ["0.25 A", "0.025 mV", "6.0 Ah / 72.0 Wh", "30.0 Ah / 360 Wh", "30.0% of 100Ah usable"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top Dual-Bank Shunt Monitor",
+    "title": "Victron Energy SmartShunt 500A Bluetooth Battery Monitor",
+    "subtitle": "Tracks main AGM house bank amps, watts, and SoC while monitoring auxiliary starter bank voltage.",
+    "specs": ["500A / 50mV precision shunt", "Dual-bank Aux voltage input", "One-tap zero-current calibration"],
+    "queryUS": "Victron SmartShunt 500A dual bank battery monitor",
+    "queryES": "Victron SmartShunt 500A monitor bateria",
+    "ctaLabel": "Check Dual-Bank Monitor Price"
+  },
+  "targetTransactionalSlug": "best-bluetooth-rv-battery-monitor",
+  "relatedSlugs": ["best-bluetooth-rv-battery-monitor"],
+  "faqs": [
+    {
+      "question": "How often should I run zero-current calibration on an AGM RV battery monitor?",
+      "answer": "Perform zero-current calibration once during initial installation, after replacing or re-torquing shunt bolts, or anytime the monitor shows a non-zero amp reading (such as 0.05A to 0.20A) with the main battery disconnect switched off."
+    },
+    {
+      "question": "Do I need to disconnect the auxiliary bank wire during zero-current calibration?",
+      "answer": "No, the auxiliary voltage-sense wire only measures voltage on the second AGM bank and does not pass current through the shunt. However, you must ensure any DC-DC charger or battery combiner relay linking the two banks is turned off."
+    },
+    {
+      "question": "What happens if I calibrate zero current while a small 12V load is still running?",
+      "answer": "If you zero the monitor while a 0.5A (6W) load is active, the shunt treats 0.5A as 0.00A. Every hour afterward, it will under-report consumption by 0.5Ah (12Ah or 144Wh per day), causing your AGM bank to drop below 50% DoD unexpectedly."
+    }
+  ]
+}

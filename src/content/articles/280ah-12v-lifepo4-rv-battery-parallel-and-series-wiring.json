@@ -1,0 +1,86 @@
+{
+  "id": 183,
+  "type": "informational",
+  "cluster": "rv-batteries",
+  "slug": "280ah-12v-lifepo4-rv-battery-parallel-and-series-wiring",
+  "title": "280AH 12V LIFEPO4 RV Battery: Series vs. Parallel Wiring & Terminal Balancing",
+  "metaDescription": "Learn how to wire 280Ah 12V LiFePO4 RV batteries in parallel or series, calculate amp draw and cable gauge, and balance terminal current to prevent BMS trips.",
+  "primaryKeyword": "280ah 12v lifepo4 rv battery parallel and series wiring",
+  "updatedAt": "2026-12-07",
+  "readingTimeMinutes": 6,
+  "wordCount": 1150,
+  "directAnswer": "Wiring 280Ah 12V LiFePO4 RV batteries in parallel maintains 12.8V while doubling capacity to 560Ah (7,168Wh nominal, 6,093Wh usable at 85% DoD) and combining BMS amp limits. Series wiring raises voltage to 25.6V (24V) or 51.2V (48V) at 280Ah, cutting inverter amp draw by 50% to 75% while requiring equal-length busbar leads or an active balancer.",
+  "sections": [
+    {
+      "heading": "Parallel vs. Series Math for a 280Ah 12V LiFePO4 Bank",
+      "paragraphs": [
+        "A single 280Ah 12V LiFePO4 RV battery operates at 12.8V nominal (four 3.2V cells in series), storing 3,584Wh total—or 3,046Wh usable at 85% Depth of Discharge (DoD). Wiring two 280Ah batteries in parallel (2P) keeps voltage at 12.8V while doubling capacity to 560Ah (7,168Wh nominal, 6,093Wh usable). Two 200A Battery Management Systems (BMS) in parallel also share current, raising continuous discharge capacity to 400A (5,120W DC) so a 3,000W inverter can run a microwave or rooftop air conditioner without tripping a single-battery shutdown.",
+        "Wiring two 280Ah batteries in series (2S) delivers the same 7,168Wh nominal and 6,093Wh usable energy, but doubles voltage to 25.6V (24V class) at 280Ah. That jump transforms RV math: powering a 2,500W AC load through a 90% efficient inverter requires 2,778W DC, pulling 217A at 12.8V versus 108.5A at 25.6V. Because resistive heat loss follows I²R (current squared times resistance), halving current cuts copper losses by 75% and lets you use lighter 2 AWG wire instead of 4/0 AWG."
+      ]
+    },
+    {
+      "heading": "Diagonal Wiring, Equal-Length Leads, and Busbar Balancing",
+      "paragraphs": [
+        "In a parallel 280Ah 12V bank, connecting both main inverter cables to Battery 1 while daisy-chaining Battery 2 creates immediate current imbalance. Because lithium cells have internal resistance under 0.5 milliohms, even 1.5 milliohms of extra interconnect resistance forces Battery 1 to carry 15% to 25% more current. On a 260A inverter draw, that pushes 150A+ through Battery 1 and ~110A through Battery 2—causing Battery 1 to hit 85% DoD sooner or trip its 200A BMS during an A/C surge.",
+        "To keep every 280Ah battery sharing amperage within 2% to 3%, use diagonal takeoffs for a two-battery bank or copper busbars for two to four batteries, and follow these four terminal-balancing rules:"
+      ],
+      "list": {
+        "items": [
+          "Match State of Charge Within 0.05V: Charge each 280Ah battery independently to 14.4V–14.6V, let them rest 30 minutes, and confirm resting voltages match within 50mV before paralleling to prevent massive inrush currents.",
+          "Use Equal-Length, Equal-Gauge Home Runs: For 2P to 4P banks, run identical-length 2/0 AWG cables from every positive post to a 600A copper busbar, and identical-length negative cables to the negative busbar.",
+          "Wire Diagonally on 2-Battery Banks Without Busbars: Pull your main positive lead from Battery 1 and your main negative lead from Battery 2 so every electron travels through the exact same number of interconnects.",
+          "Torque M8 Terminals Properly and Avoid Stacking Lugs: Tighten M8 battery bolts to 10–12 N·m (88–106 in-lbs) and never stack inverter, solar, and shunt lugs on a single battery post, which causes uneven contact resistance."
+        ]
+      }
+    },
+    {
+      "heading": "Cable Sizing, Class T Fuses, and Voltage Drop at 280Ah Loads",
+      "paragraphs": [
+        "High-capacity 280Ah batteries deliver sustained currents that overheat undersized RV wiring. A single 280Ah battery with a 200A BMS supplies 2,560W continuous, while a 2P 560Ah bank feeding a 3,000W inverter pulls ~260A at 12.8V (rising near 300A at 11.1V). Over a 6-foot round-trip run, 2 AWG copper (0.156 ohms/1,000 ft) drops 0.24V at 260A and wastes 62W as heat, whereas 2/0 AWG (0.078 ohms/1,000 ft) cuts drop to 0.12V (under 1%) and 31W loss. For 300A+ sustained 12V draws, use 4/0 AWG tinned copper.",
+        "Overcurrent protection is equally critical because a dead short across a 280Ah bank discharges thousands of amps before the BMS reacts. Install a Class T fuse (20,000A interrupt rating) within 7 inches of the positive busbar—250A for a single 200A-BMS battery, or 350A–400A for a 2P bank feeding a 3,000W inverter—plus 200A MRBF terminal fuses on each parallel positive post."
+      ]
+    },
+    {
+      "heading": "Series String Imbalance, Active Balancers, and Cold-Weather Cutoffs",
+      "paragraphs": [
+        "Wiring two 280Ah 12V batteries in series for a 24V RV system—or four in series for 48V—introduces a different balancing challenge because each battery's internal BMS only monitors its own four 3.2V cells, not the neighboring battery. If Battery A sits at 98% SoC and Battery B sits at 90% SoC during bulk charging at 28.8V, Battery A hits 14.6V first and opens its charge MOSFET. That shuts down the entire series string, leaving Battery B permanently undercharged at ~13.4V and shrinking your usable capacity from 6,093Wh down to whatever Battery B can hold.",
+        "Before assembling any 2S or 4S 280Ah bank, top-balance every battery in parallel at 14.4V–14.6V for 12 hours, verify the manufacturer explicitly rates the BMS MOSFETs for 24V or 48V series voltage, and wire an active 24V/48V battery equalizer across the inter-battery midpoint to automatically shuttle up to 5A–10A from higher-voltage batteries to lower-voltage ones. If you camp in freezing climates where one battery bay cools faster than another, cold-weather BMS lockouts can also unbalance a series string; see our guide on the best low-temp cutoff RV lithium batteries for cold-climate protection."
+      ]
+    }
+  ],
+  "dataTable": {
+    "caption": "280Ah 12V LiFePO4 RV Battery Bank Configurations & Wiring Specs",
+    "headers": ["Configuration", "Voltage & Capacity", "Usable Wh (85% DoD)", "Draw @ 2,500W AC (90% Inv.)", "Recommended Main Cable & Class T Fuse"],
+    "rows": [
+      ["1x 280Ah (1S1P)", "12.8V / 280Ah", "3,046 Wh", "217.0 A (Exceeds 200A BMS)", "2/0 AWG / 250A Class T"],
+      ["2x 280Ah Parallel (2P)", "12.8V / 560Ah", "6,093 Wh", "217.0 A (108.5A per battery)", "4/0 AWG / 350A–400A Class T"],
+      ["2x 280Ah Series (2S)", "25.6V / 280Ah", "6,093 Wh", "108.5 A", "2 AWG / 175A–200A Class T"],
+      ["4x 280Ah Series (4S)", "51.2V / 280Ah", "12,186 Wh", "54.3 A", "4 AWG / 100A–125A Class T"]
+    ]
+  },
+  "amazonRecommendation": {
+    "badge": "Top 280Ah 12V Pick",
+    "title": "LiTime 12V 280Ah Low-Temp Cutoff LiFePO4 RV Battery",
+    "subtitle": "Delivers 3,584Wh nominal (3,046Wh usable at 85% DoD) with a 200A BMS and 4S4P series/parallel support.",
+    "specs": ["3,584Wh nominal / 200A BMS", "Supports up to 4S or 4P banks", "Low-temp charging protection"],
+    "queryUS": "LiTime 12V 280Ah LiFePO4 battery low temp",
+    "queryES": "LiTime 12V 280Ah LiFePO4 bateria",
+    "ctaLabel": "Check 280Ah LiFePO4 Price"
+  },
+  "targetTransactionalSlug": "best-low-temp-cutoff-rv-lithium-battery",
+  "relatedSlugs": ["best-low-temp-cutoff-rv-lithium-battery"],
+  "faqs": [
+    {
+      "question": "Can I wire two 280Ah 12V LiFePO4 batteries in series for a 24V RV system?",
+      "answer": "Yes, provided the manufacturer explicitly rates the internal BMS for at least 2S (24V) series operation, both batteries are identical in age and capacity, and you top-balance them to the same voltage (within 0.05V) in parallel before connecting them in series."
+    },
+    {
+      "question": "What happens if I don't balance parallel 280Ah LiFePO4 battery terminals?",
+      "answer": "Unequal cable lengths or daisy-chained takeoffs create higher resistance on the further battery, forcing the closest battery to supply 15%–25% more current during high-amp inverter loads and potentially triggering an early 200A BMS overcurrent shutoff."
+    },
+    {
+      "question": "What size fuse and wire do two parallel 280Ah 12V batteries need for a 3,000W inverter?",
+      "answer": "A 3,000W inverter at 12.8V (90% efficiency) draws roughly 260A, rising near 300A at low voltage. Use 4/0 AWG copper cable for runs over 3 feet and a 350A to 400A Class T main fuse within 7 inches of the positive busbar."
+    }
+  ]
+}
